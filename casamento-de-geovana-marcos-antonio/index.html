@@ -61,7 +61,8 @@
       overflow:hidden;
       background:var(--ivory);
       box-shadow:var(--shadow);
-      perspective:1600px
+      perspective:1600px;
+      touch-action:none
     }
     @supports not (height:100dvh){
       .stage{width:min(100vw,calc(100vh * 9 / 16));height:min(100vh,calc(100vw * 16 / 9));max-height:100vh}
@@ -93,6 +94,73 @@
     .page.exit-prev{opacity:0;visibility:visible;transform:translateX(18%) rotateY(12deg) scale(.985);z-index:8}
     .page.enter-prev{opacity:0;visibility:visible;transform:translateX(-18%) rotateY(-8deg) scale(.99);z-index:7}
     .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+    /* LIVE PAGE CURL | drag follows the finger */
+    .page.drag-current,
+    .page.drag-under{
+      visibility:visible !important;
+      pointer-events:none !important;
+      transition:none !important;
+      will-change:transform,opacity,filter;
+      backface-visibility:visible;
+    }
+
+    .page.drag-current{
+      z-index:14 !important;
+      opacity:1;
+    }
+
+    .page.drag-under{
+      z-index:4 !important;
+      opacity:1;
+    }
+
+    .page-curl-band{
+      position:absolute;
+      top:-2%;
+      bottom:-2%;
+      width:30%;
+      z-index:26;
+      opacity:0;
+      pointer-events:none;
+      filter:blur(.35px);
+      transform:translateZ(1px);
+      will-change:left,right,opacity,transform;
+    }
+
+    .page-curl-band.forward{
+      background:
+        linear-gradient(
+          90deg,
+          rgba(62,48,37,0) 0%,
+          rgba(62,48,37,.03) 24%,
+          rgba(62,48,37,.18) 44%,
+          rgba(255,255,255,.46) 56%,
+          rgba(93,71,52,.14) 69%,
+          rgba(93,71,52,0) 100%
+        );
+    }
+
+    .page-curl-band.backward{
+      background:
+        linear-gradient(
+          90deg,
+          rgba(93,71,52,0) 0%,
+          rgba(93,71,52,.14) 31%,
+          rgba(255,255,255,.46) 44%,
+          rgba(62,48,37,.18) 56%,
+          rgba(62,48,37,.03) 76%,
+          rgba(62,48,37,0) 100%
+        );
+    }
+
+    .page.drag-current .page-turn-cue{
+      transition:none !important;
+    }
+
+    .page.drag-current .page-fold{
+      filter:drop-shadow(-6px -5px 7px rgba(67,52,39,.18));
+    }
 
 
     /* PAGE TURN CUE START */
@@ -391,8 +459,10 @@
     let pages = [];
     let opened = false;
     let transitionLock = false;
-    let touchX = null;
     let toastTimer = null;
+
+    let drag = null;
+    let suppressClickUntil = 0;
     let resumeAfterExternal = false;
 
     const versioned = (url, v) => `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(v || "1")}`;
@@ -440,6 +510,11 @@
         img.decoding = i < 2 ? "sync" : "async";
         img.loading = i < 2 ? "eager" : "lazy";
         section.appendChild(img);
+
+        const curlBand = document.createElement("div");
+        curlBand.className = "page-curl-band";
+        curlBand.setAttribute("aria-hidden","true");
+        section.appendChild(curlBand);
 
         if(p.id === CONFIG.countdown?.paginaId){
           const layer = document.createElement("div");
@@ -491,6 +566,7 @@
 
           cue.addEventListener("click", ev => {
             ev.stopPropagation();
+            if(Date.now() < suppressClickUntil) return;
             showPage(i + 1);
           });
 
@@ -554,6 +630,357 @@
       }, 440);
     }
 
+
+    function clamp(v,min,max){
+      return Math.max(min,Math.min(max,v));
+    }
+
+    function interactiveDragBlock(target){
+      return Boolean(
+        target.closest(
+          ".hotspot,.nav,#sound,.modal-backdrop,.modal,iframe,a,input,textarea,select"
+        )
+      );
+    }
+
+    function clearDragStyles(page){
+      if(!page) return;
+      page.classList.remove("drag-current","drag-under");
+      page.style.transform = "";
+      page.style.transformOrigin = "";
+      page.style.opacity = "";
+      page.style.boxShadow = "";
+      page.style.filter = "";
+      page.style.transition = "";
+
+      const band = page.querySelector(".page-curl-band");
+      if(band){
+        band.classList.remove("forward","backward");
+        band.style.opacity = "";
+        band.style.left = "";
+        band.style.right = "";
+        band.style.transform = "";
+      }
+
+      const cue = page.querySelector(".page-turn-cue");
+      if(cue){
+        cue.style.opacity = "";
+        cue.style.transform = "";
+      }
+    }
+
+    function prepareDrag(direction){
+      const targetIndex = current + direction;
+      if(targetIndex < 0 || targetIndex >= pages.length) return null;
+
+      const currentPage = pages[current];
+      const underPage = pages[targetIndex];
+
+      pages.forEach((p,i)=>{
+        if(i !== current && i !== targetIndex){
+          clearDragStyles(p);
+          p.classList.remove("current");
+        }
+      });
+
+      currentPage.classList.add("current","drag-current");
+      underPage.classList.add("drag-under");
+      underPage.classList.remove("current","enter-next","enter-prev","exit-next","exit-prev");
+
+      underPage.style.transform = direction > 0
+        ? "translateX(3.2%) scale(.985)"
+        : "translateX(-3.2%) scale(.985)";
+      underPage.style.opacity = ".9";
+
+      return {targetIndex,currentPage,underPage};
+    }
+
+    function renderDrag(){
+      if(!drag || !drag.started) return;
+
+      const width = Math.max(1,drag.width);
+      const progress = clamp(Math.abs(drag.dx) / width,0,1);
+      drag.progress = progress;
+
+      const direction = drag.direction;
+      const currentPage = drag.currentPage;
+      const underPage = drag.underPage;
+      const signed = direction > 0 ? -1 : 1;
+
+      const angle = progress * 68;
+      const slide = progress * 12;
+      const scale = 1 - progress * .018;
+
+      currentPage.style.transformOrigin =
+        direction > 0 ? "left center" : "right center";
+
+      currentPage.style.transform =
+        `perspective(1450px) translateX(${signed * slide}%) rotateY(${signed * angle}deg) scale(${scale})`;
+
+      currentPage.style.opacity = String(1 - progress * .28);
+      currentPage.style.boxShadow =
+        `${-signed * (8 + progress * 28)}px 0 ${18 + progress * 34}px rgba(54,42,32,${.10 + progress * .15})`;
+
+      const underOffset = (1-progress) * 3.2 * (direction > 0 ? 1 : -1);
+      const underScale = .985 + progress * .015;
+
+      underPage.style.transform =
+        `translateX(${underOffset}%) scale(${underScale})`;
+      underPage.style.opacity =
+        String(.90 + progress * .10);
+
+      const band = currentPage.querySelector(".page-curl-band");
+      if(band){
+        band.classList.toggle("forward",direction > 0);
+        band.classList.toggle("backward",direction < 0);
+
+        const travel = progress * 76;
+        band.style.opacity = String(clamp(progress * 1.15,0,.92));
+        band.style.transform =
+          `skewY(${signed * (.35 + progress * .9)}deg) scaleX(${1 + progress * .22})`;
+
+        if(direction > 0){
+          band.style.right = `${travel}%`;
+          band.style.left = "auto";
+        }else{
+          band.style.left = `${travel}%`;
+          band.style.right = "auto";
+        }
+      }
+
+      const cue = currentPage.querySelector(".page-turn-cue");
+      if(cue){
+        cue.style.opacity = String(clamp(1-progress*1.35,0,1));
+        cue.style.transform =
+          direction > 0
+            ? `translateX(${-progress*16}px) translateY(${progress*5}px)`
+            : `translateX(${progress*10}px)`;
+      }
+    }
+
+    function startPointerDrag(e){
+      if(
+        !opened ||
+        transitionLock ||
+        modalBackdrop.classList.contains("open") ||
+        e.pointerType === "mouse" && e.button !== 0 ||
+        interactiveDragBlock(e.target)
+      ){
+        return;
+      }
+
+      const rect = stage.getBoundingClientRect();
+
+      drag = {
+        pointerId:e.pointerId,
+        startX:e.clientX,
+        startY:e.clientY,
+        lastX:e.clientX,
+        lastT:performance.now(),
+        velocityX:0,
+        dx:0,
+        dy:0,
+        width:rect.width,
+        direction:0,
+        progress:0,
+        started:false,
+        currentPage:null,
+        underPage:null,
+        targetIndex:null
+      };
+
+      try{ stage.setPointerCapture(e.pointerId); }catch{}
+    }
+
+    function movePointerDrag(e){
+      if(!drag || e.pointerId !== drag.pointerId) return;
+
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+
+      drag.dx = dx;
+      drag.dy = dy;
+
+      const now = performance.now();
+      const dt = Math.max(1,now-drag.lastT);
+      drag.velocityX = (e.clientX-drag.lastX)/dt;
+      drag.lastX = e.clientX;
+      drag.lastT = now;
+
+      if(!drag.started){
+        if(Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+
+        if(Math.abs(dy) > Math.abs(dx) * 1.15){
+          cancelPointerDrag(false);
+          return;
+        }
+
+        const direction = dx < 0 ? 1 : -1;
+        const prepared = prepareDrag(direction);
+
+        if(!prepared){
+          cancelPointerDrag(false);
+          return;
+        }
+
+        Object.assign(drag,prepared,{
+          direction,
+          started:true
+        });
+      }
+
+      e.preventDefault();
+      renderDrag();
+    }
+
+    function finishPointerDrag(e){
+      if(!drag || e.pointerId !== drag.pointerId) return;
+
+      if(!drag.started){
+        drag = null;
+        return;
+      }
+
+      const d = drag;
+      drag = null;
+
+      const directionalVelocity =
+        d.direction > 0 ? -d.velocityX : d.velocityX;
+
+      const commit =
+        d.progress >= .22 ||
+        directionalVelocity >= .48;
+
+      suppressClickUntil = Date.now() + 380;
+
+      const currentPage = d.currentPage;
+      const underPage = d.underPage;
+      const band = currentPage.querySelector(".page-curl-band");
+      const cue = currentPage.querySelector(".page-turn-cue");
+      const signed = d.direction > 0 ? -1 : 1;
+
+      currentPage.style.transition =
+        "transform .28s cubic-bezier(.2,.72,.2,1), opacity .25s ease, box-shadow .28s ease";
+
+      underPage.style.transition =
+        "transform .28s cubic-bezier(.2,.72,.2,1), opacity .25s ease";
+
+      if(band){
+        band.style.transition =
+          "right .28s cubic-bezier(.2,.72,.2,1), left .28s cubic-bezier(.2,.72,.2,1), opacity .22s ease, transform .28s ease";
+      }
+
+      if(cue){
+        cue.style.transition = "opacity .16s ease, transform .22s ease";
+      }
+
+      if(commit){
+        currentPage.style.transformOrigin =
+          d.direction > 0 ? "left center" : "right center";
+
+        currentPage.style.transform =
+          `perspective(1450px) translateX(${signed * 18}%) rotateY(${signed * 88}deg) scale(.975)`;
+        currentPage.style.opacity = ".04";
+        currentPage.style.boxShadow =
+          `${-signed * 40}px 0 56px rgba(54,42,32,.18)`;
+
+        underPage.style.transform = "translateX(0) scale(1)";
+        underPage.style.opacity = "1";
+
+        if(band){
+          band.style.opacity = "0";
+          if(d.direction > 0){
+            band.style.right = "82%";
+          }else{
+            band.style.left = "82%";
+          }
+        }
+
+        if(cue){
+          cue.style.opacity = "0";
+        }
+
+        transitionLock = true;
+
+        setTimeout(()=>{
+          clearDragStyles(currentPage);
+          clearDragStyles(underPage);
+
+          currentPage.classList.remove("current");
+          underPage.classList.remove("drag-under");
+          underPage.classList.add("current");
+
+          current = d.targetIndex;
+          transitionLock = false;
+          updateNav();
+          smartPreload();
+        },285);
+
+      }else{
+        currentPage.style.transform = "none";
+        currentPage.style.opacity = "1";
+        currentPage.style.boxShadow = "none";
+
+        underPage.style.transform =
+          d.direction > 0
+            ? "translateX(3.2%) scale(.985)"
+            : "translateX(-3.2%) scale(.985)";
+        underPage.style.opacity = ".0";
+
+        if(band){
+          band.style.opacity = "0";
+          if(d.direction > 0){
+            band.style.right = "0";
+          }else{
+            band.style.left = "0";
+          }
+        }
+
+        if(cue){
+          cue.style.opacity = "1";
+          cue.style.transform = "none";
+        }
+
+        setTimeout(()=>{
+          clearDragStyles(currentPage);
+          clearDragStyles(underPage);
+          underPage.classList.remove("current","drag-under");
+          currentPage.classList.add("current");
+        },285);
+      }
+    }
+
+    function cancelPointerDrag(animateBack=true){
+      if(!drag) return;
+
+      const d = drag;
+      drag = null;
+
+      if(!d.started) return;
+
+      const currentPage = d.currentPage;
+      const underPage = d.underPage;
+
+      if(animateBack){
+        currentPage.style.transition =
+          "transform .22s ease, opacity .22s ease, box-shadow .22s ease";
+        underPage.style.transition =
+          "transform .22s ease, opacity .22s ease";
+      }
+
+      currentPage.style.transform = "none";
+      currentPage.style.opacity = "1";
+      currentPage.style.boxShadow = "none";
+      underPage.style.opacity = "0";
+
+      setTimeout(()=>{
+        clearDragStyles(currentPage);
+        clearDragStyles(underPage);
+        underPage.classList.remove("current","drag-under");
+        currentPage.classList.add("current");
+      },animateBack ? 230 : 0);
+    }
+
     function smartPreload(){
       if(!CONFIG.preloadInteligente) return;
       [current+1,current+2].forEach(i=>{
@@ -601,6 +1028,7 @@
     }
 
     function showModal(inner, className=""){
+      if(drag) cancelPointerDrag(false);
       modalBackdrop.innerHTML = "";
       const modal = document.createElement("div");
       modal.className = `modal ${className}`.trim();
@@ -782,10 +1210,20 @@
     });
 
     const stage=document.querySelector(".stage");
-    stage.addEventListener("touchstart",e=>{
-      if(modalBackdrop.classList.contains("open") || e.touches.length!==1) return;
-      touchX=e.touches[0].clientX;
-    },{passive:true});
+
+    stage.addEventListener("pointerdown",startPointerDrag);
+
+    stage.addEventListener("pointermove",movePointerDrag,{passive:false});
+
+    stage.addEventListener("pointerup",finishPointerDrag);
+
+    stage.addEventListener("pointercancel",()=>{
+      cancelPointerDrag(true);
+    });
+
+    stage.addEventListener("lostpointercapture",()=>{
+      if(drag) cancelPointerDrag(true);
+    });
     stage.addEventListener("touchend",e=>{
       if(touchX===null || modalBackdrop.classList.contains("open")) return;
       const dx=e.changedTouches[0].clientX-touchX;

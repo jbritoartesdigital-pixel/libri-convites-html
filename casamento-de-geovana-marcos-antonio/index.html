@@ -96,14 +96,12 @@
     .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
     /* ==================================================
-       REVISTA | FOLHA CONTÍNUA, MACIA E BIDIRECIONAL
+       REVISTA | PAGE CURL 2D CONTÍNUO
 
-       Modelo:
-       - a página de baixo fica inteira atrás;
-       - a folha atual é recortada na linha da dobra;
-       - a parte virada é UMA superfície contínua;
-       - uma dobra cilíndrica estreita acompanha o dedo;
-       - sem tiras verticais / efeito persiana.
+       A página é tratada como uma folha única.
+       A linha da dobra nasce do canto puxado e acompanha
+       o dedo em X e Y. A página adjacente fica realmente
+       por baixo, sem "placa" deslizando sobre ela.
        ================================================== */
 
     .page.drag-current,
@@ -116,7 +114,7 @@
       z-index:12 !important;
       opacity:1 !important;
       pointer-events:none !important;
-      will-change:clip-path,filter;
+      will-change:clip-path,-webkit-clip-path;
     }
 
     .page.drag-under{
@@ -124,130 +122,37 @@
       opacity:1 !important;
       pointer-events:none !important;
       transform:none !important;
-      will-change:filter;
+      filter:none !important;
     }
 
     .curl-layer{
       position:absolute;
       inset:0;
-      z-index:18;
+      z-index:19;
       pointer-events:none;
-      overflow:hidden;
-      transform-style:preserve-3d;
-      perspective:1500px;
+      overflow:visible;
     }
 
-    /*
-      Verso da folha virada.
-      É uma única faixa de papel flexível entre a ponta puxada
-      e a linha de dobra, sem fragmentação.
-    */
-    .curl-back{
-      position:absolute;
-      top:-1%;
-      height:102%;
-      z-index:20;
-      opacity:0;
-      transform-origin:center center;
-      will-change:left,width,transform,opacity;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(224,214,203,.98) 0%,
-          rgba(250,246,240,.995) 18%,
-          rgba(255,253,249,1) 54%,
-          rgba(235,226,216,.98) 100%
-        );
-      box-shadow:
-        inset 0 0 20px rgba(87,67,50,.055);
-      filter:saturate(.88);
-    }
-
-    /*
-      Região cilíndrica da dobra.
-      Usa a imagem da própria página apenas numa faixa curta
-      para a arte parecer enrolar, e não simplesmente cortar.
-    */
-    .curl-roll{
-      position:absolute;
-      top:-1%;
-      height:102%;
-      z-index:23;
-      opacity:0;
-      overflow:hidden;
-      transform-origin:center center;
-      border-radius:50%;
-      will-change:left,width,transform,opacity,filter;
-      background-repeat:no-repeat;
-      box-shadow:
-        inset 16px 0 22px rgba(61,46,35,.13),
-        inset -12px 0 18px rgba(255,255,255,.42);
-    }
-
-    .curl-roll::after{
-      content:"";
+    .curl-canvas{
       position:absolute;
       inset:0;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(54,41,31,.16) 0%,
-          rgba(255,255,255,.46) 38%,
-          rgba(255,255,255,.16) 57%,
-          rgba(64,48,36,.14) 100%
-        );
-      mix-blend-mode:soft-light;
+      width:100%;
+      height:100%;
       pointer-events:none;
-    }
-
-    .curl-shadow{
-      position:absolute;
-      top:-2%;
-      bottom:-2%;
-      z-index:19;
-      width:74px;
-      opacity:0;
-      filter:blur(6px);
-      pointer-events:none;
-      will-change:left,right,opacity;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(44,33,25,0) 0%,
-          rgba(44,33,25,.19) 48%,
-          rgba(44,33,25,0) 100%
-        );
-    }
-
-    .curl-glow{
-      position:absolute;
-      top:-2%;
-      bottom:-2%;
-      z-index:24;
-      width:28px;
-      opacity:0;
-      filter:blur(3px);
-      pointer-events:none;
-      will-change:left,right,opacity;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(255,255,255,0),
-          rgba(255,255,255,.62),
-          rgba(255,255,255,0)
-        );
     }
 
     /* ==================================================
        CANTOS "PUXE AQUI"
-       Mostram a página ADJACENTE por baixo da dobradura.
+
+       O espaço descoberto mostra a página adjacente.
+       A dobra clara representa apenas o verso da folha atual.
        ================================================== */
 
     .page-turn-cue{
       position:absolute;
       bottom:0;
-      width:126px;
-      height:96px;
+      width:128px;
+      height:98px;
       z-index:28;
       border:0;
       padding:0;
@@ -281,35 +186,29 @@
       text-shadow:0 1px 0 rgba(255,255,255,.84);
       opacity:.96;
       pointer-events:none;
-      transition:transform .18s ease,opacity .18s ease;
+      transition:transform .16s ease,opacity .16s ease;
     }
 
     .next-cue .page-turn-label{
-      right:57px;
+      right:58px;
       transform:rotate(-3deg);
     }
 
     .prev-cue .page-turn-label{
-      left:57px;
+      left:58px;
       transform:rotate(3deg);
     }
 
-    /*
-      O triângulo maior é a página que está embaixo.
-      A imagem é reposicionada um pouco para dentro da página
-      para que não vire um simples triângulo marfim quando o
-      canto exato da arte é vazio.
-    */
     .fold-preview{
       position:absolute;
       bottom:0;
-      width:78px;
-      height:78px;
+      width:82px;
+      height:82px;
       z-index:1;
       pointer-events:none;
       background-repeat:no-repeat;
       background-color:transparent;
-      filter:saturate(.98) brightness(.98);
+      filter:saturate(.98) brightness(.99);
     }
 
     .next-cue .fold-preview{
@@ -323,46 +222,47 @@
     }
 
     /*
-      A folha atual dobrada fica MENOR que o triângulo exposto.
-      Assim sempre sobra uma área visível da próxima/anterior.
+      A dobra da folha atual é menor que a área da página
+      descoberta. Assim o cantinho nunca vira um triângulo
+      branco que encobre a próxima página.
     */
     .page-fold{
       position:absolute;
       bottom:0;
+      width:48px;
+      height:48px;
       z-index:2;
-      width:50px;
-      height:50px;
       pointer-events:none;
       background:
         linear-gradient(
           145deg,
           rgba(255,253,249,.995) 0%,
-          rgba(246,238,228,.99) 56%,
-          rgba(224,211,197,.98) 100%
+          rgba(247,240,231,.99) 58%,
+          rgba(226,214,201,.98) 100%
         );
-      transition:transform .18s ease;
+      transition:transform .16s ease;
     }
 
     .next-cue .page-fold{
       right:0;
       clip-path:polygon(0 0,100% 0,0 100%);
       transform:translate(-7px,-7px) rotate(-1deg);
-      filter:drop-shadow(4px 5px 6px rgba(67,52,39,.16));
+      filter:drop-shadow(3px 4px 4px rgba(67,52,39,.09));
     }
 
     .prev-cue .page-fold{
       left:0;
       clip-path:polygon(0 0,100% 0,100% 100%);
       transform:translate(7px,-7px) rotate(1deg);
-      filter:drop-shadow(-4px 5px 6px rgba(67,52,39,.16));
+      filter:drop-shadow(-3px 4px 4px rgba(67,52,39,.09));
     }
 
     .next-cue:active .page-fold{
-      transform:translate(-13px,-13px) rotate(-5deg);
+      transform:translate(-12px,-12px) rotate(-5deg);
     }
 
     .prev-cue:active .page-fold{
-      transform:translate(13px,-13px) rotate(5deg);
+      transform:translate(12px,-12px) rotate(5deg);
     }
 
     .next-cue:active .page-turn-label{
@@ -381,8 +281,8 @@
 
     @media(max-width:420px){
       .page-turn-cue{
-        width:112px;
-        height:86px;
+        width:114px;
+        height:88px;
       }
 
       .page-turn-label{
@@ -391,23 +291,25 @@
       }
 
       .next-cue .page-turn-label{
-        right:50px;
+        right:51px;
       }
 
       .prev-cue .page-turn-label{
-        left:50px;
+        left:51px;
       }
 
       .fold-preview{
-        width:70px;
-        height:70px;
+        width:72px;
+        height:72px;
       }
 
       .page-fold{
-        width:45px;
-        height:45px;
+        width:43px;
+        height:43px;
       }
     }
+
+
 
 
 
@@ -855,6 +757,7 @@
     }
 
 
+
     function clamp(v,min,max){
       return Math.max(min,Math.min(max,v));
     }
@@ -914,52 +817,168 @@
       resetTurnCue(page);
     }
 
+    function clipHalfPlane(poly,m,n,keepPositive){
+      const eps = .0001;
+      const out = [];
+
+      const signed = p =>
+        (p.x-m.x)*n.x +
+        (p.y-m.y)*n.y;
+
+      const inside = d =>
+        keepPositive
+          ? d >= -eps
+          : d <= eps;
+
+      for(let i=0;i<poly.length;i++){
+        const a = poly[i];
+        const b = poly[(i+1)%poly.length];
+
+        const da = signed(a);
+        const db = signed(b);
+
+        const ia = inside(da);
+        const ib = inside(db);
+
+        if(ia && ib){
+          out.push({...b});
+        }else if(ia && !ib){
+          const denom = da-db;
+          if(Math.abs(denom) > 1e-7){
+            const t = da/denom;
+            out.push({
+              x:a.x+(b.x-a.x)*t,
+              y:a.y+(b.y-a.y)*t
+            });
+          }
+        }else if(!ia && ib){
+          const denom = da-db;
+          if(Math.abs(denom) > 1e-7){
+            const t = da/denom;
+            out.push({
+              x:a.x+(b.x-a.x)*t,
+              y:a.y+(b.y-a.y)*t
+            });
+          }
+          out.push({...b});
+        }
+      }
+
+      return out;
+    }
+
+    function polygonArea(poly){
+      if(!poly || poly.length < 3) return 0;
+
+      let sum = 0;
+
+      for(let i=0;i<poly.length;i++){
+        const a = poly[i];
+        const b = poly[(i+1)%poly.length];
+        sum += a.x*b.y-b.x*a.y;
+      }
+
+      return Math.abs(sum)/2;
+    }
+
+    function reflectPoint(p,m,n){
+      const d =
+        (p.x-m.x)*n.x +
+        (p.y-m.y)*n.y;
+
+      return {
+        x:p.x-2*d*n.x,
+        y:p.y-2*d*n.y
+      };
+    }
+
+    function polygonCss(poly){
+      if(!poly || poly.length < 3){
+        return "polygon(0 0,0 0,0 0)";
+      }
+
+      return `polygon(${
+        poly
+          .map(p=>`${p.x.toFixed(2)}px ${p.y.toFixed(2)}px`)
+          .join(",")
+      })`;
+    }
+
+    function canvasPath(ctx,poly){
+      if(!poly || poly.length < 3) return;
+
+      ctx.beginPath();
+      ctx.moveTo(poly[0].x,poly[0].y);
+
+      for(let i=1;i<poly.length;i++){
+        ctx.lineTo(poly[i].x,poly[i].y);
+      }
+
+      ctx.closePath();
+    }
+
     function createCurlLayer(page,direction){
       destroyCurlLayer();
 
       const rect = stage.getBoundingClientRect();
       const width = Math.max(1,rect.width);
       const height = Math.max(1,rect.height);
-      const src = page.querySelector("img")?.src || "";
+      const dpr = Math.min(window.devicePixelRatio || 1,2);
 
       const layer = document.createElement("div");
       layer.className = "curl-layer";
       layer.dataset.direction = String(direction);
 
-      const back = document.createElement("div");
-      back.className = "curl-back";
-      layer.appendChild(back);
+      const canvas = document.createElement("canvas");
+      canvas.className = "curl-canvas";
+      canvas.width = Math.round(width*dpr);
+      canvas.height = Math.round(height*dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
 
-      const roll = document.createElement("div");
-      roll.className = "curl-roll";
-      roll.style.backgroundImage = `url("${src}")`;
-      roll.style.backgroundSize = `${width}px ${height}px`;
-      layer.appendChild(roll);
-
-      const shadow = document.createElement("div");
-      shadow.className = "curl-shadow";
-      layer.appendChild(shadow);
-
-      const glow = document.createElement("div");
-      glow.className = "curl-glow";
-      layer.appendChild(glow);
-
+      layer.appendChild(canvas);
       book.appendChild(layer);
+
+      const ctx = canvas.getContext("2d",{
+        alpha:true,
+        desynchronized:true
+      });
+
+      ctx.setTransform(
+        dpr,0,0,dpr,0,0
+      );
 
       return {
         layer,
-        back,
-        roll,
-        shadow,
-        glow,
+        canvas,
+        ctx,
         width,
         height,
+        dpr,
         direction,
-        src
+        image:page.querySelector("img")
       };
     }
 
-    function prepareCurl(direction){
+    function chooseAnchor(direction,startY,height,startedOnCue){
+      /*
+        "Puxe aqui" nasce sempre no canto inferior.
+        Num arraste iniciado na própria página, usamos o canto
+        mais próximo verticalmente. Isso permite puxar para cima,
+        para baixo, na diagonal e voltar durante o mesmo gesto.
+      */
+      const bottom =
+        startedOnCue ||
+        startY >= height/2;
+
+      return {
+        x:direction > 0 ? stage.getBoundingClientRect().width : 0,
+        y:bottom ? height : 0,
+        bottom
+      };
+    }
+
+    function prepareCurl(direction,startY,startedOnCue=false){
       const targetIndex = current + direction;
 
       if(
@@ -983,11 +1002,16 @@
         "exit-prev"
       );
 
-      underPage.style.filter = "brightness(.965)";
-
       const curl = createCurlLayer(
         currentPage,
         direction
+      );
+
+      const anchor = chooseAnchor(
+        direction,
+        startY,
+        curl.height,
+        startedOnCue
       );
 
       return {
@@ -995,244 +1019,425 @@
         currentPage,
         underPage,
         direction,
-        virtualPull:0,
+        anchor,
+        pointer:{...anchor},
+        progress:0,
         ...curl
       };
     }
 
-    /*
-      q = virtual pull measured in page widths.
-      0   = untouched page
-      1   = finger has crossed one full page width
-      2   = page completely turned
+    function drawFoldBack(state,m,n,foldedOriginal,foldedTarget){
+      const {
+        ctx,
+        width,
+        height,
+        image
+      } = state;
 
-      For a right-to-left turn:
-      free edge = W * (1-q)
-      fold line = W * (1-q/2)
+      ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+      );
 
-      This midpoint model is what makes the sheet feel flexible:
-      the free edge follows the pull while the fold advances at
-      half speed, creating a real rolled-back paper region.
-    */
-    function renderCurl(state,q){
+      if(
+        !image ||
+        !image.complete ||
+        !image.naturalWidth ||
+        foldedOriginal.length < 3 ||
+        foldedTarget.length < 3
+      ){
+        return;
+      }
+
+      /*
+        Reflection matrix across the fold line.
+        This maps the original dragged corner exactly onto the
+        pointer, so the page feels attached to the finger rather
+        than sliding as an independent card.
+      */
+      const nx = n.x;
+      const ny = n.y;
+
+      const a = 1-2*nx*nx;
+      const b = -2*nx*ny;
+      const c = -2*nx*ny;
+      const d = 1-2*ny*ny;
+
+      const nm =
+        nx*m.x +
+        ny*m.y;
+
+      const e =
+        2*nm*nx;
+
+      const f =
+        2*nm*ny;
+
+      /*
+        Very soft contact shadow.
+        No broad dark stripe: the previous versions looked like
+        a separate layer floating above the page.
+      */
+      ctx.save();
+
+      canvasPath(
+        ctx,
+        foldedTarget
+      );
+
+      ctx.clip();
+
+      ctx.shadowColor =
+        "rgba(52,40,30,.08)";
+
+      ctx.shadowBlur =
+        5;
+
+      ctx.shadowOffsetX =
+        nx*2;
+
+      ctx.shadowOffsetY =
+        ny*2;
+
+      ctx.setTransform(
+        state.dpr*a,
+        state.dpr*b,
+        state.dpr*c,
+        state.dpr*d,
+        state.dpr*e,
+        state.dpr*f
+      );
+
+      ctx.globalAlpha = .18;
+      ctx.filter =
+        "saturate(.45) brightness(1.08)";
+
+      ctx.drawImage(
+        image,
+        0,
+        0,
+        width,
+        height
+      );
+
+      ctx.restore();
+
+      /*
+        Paper backside: ivory but slightly translucent, allowing
+        a ghost of the printed front to remain, like thin paper.
+      */
+      ctx.save();
+
+      canvasPath(
+        ctx,
+        foldedTarget
+      );
+
+      ctx.clip();
+
+      ctx.globalCompositeOperation =
+        "source-over";
+
+      ctx.fillStyle =
+        "rgba(250,246,239,.78)";
+
+      ctx.fill();
+
+      ctx.restore();
+
+      /*
+        Cylindrical crease illusion.
+        The fold itself is intentionally narrow and subtle.
+        It follows the real 2D fold line, including diagonals.
+      */
+      const tangent = {
+        x:-ny,
+        y:nx
+      };
+
+      const L =
+        Math.hypot(
+          width,
+          height
+        )*1.6;
+
+      const band =
+        clamp(
+          Math.min(width,height)*.055,
+          14,
+          30
+        );
+
+      const p1 = {
+        x:m.x-tangent.x*L-nx*band,
+        y:m.y-tangent.y*L-ny*band
+      };
+
+      const p2 = {
+        x:m.x+tangent.x*L-nx*band,
+        y:m.y+tangent.y*L-ny*band
+      };
+
+      const p3 = {
+        x:m.x+tangent.x*L+nx*band,
+        y:m.y+tangent.y*L+ny*band
+      };
+
+      const p4 = {
+        x:m.x-tangent.x*L+nx*band,
+        y:m.y-tangent.y*L+ny*band
+      };
+
+      const grad =
+        ctx.createLinearGradient(
+          m.x-nx*band,
+          m.y-ny*band,
+          m.x+nx*band,
+          m.y+ny*band
+        );
+
+      grad.addColorStop(
+        0,
+        "rgba(70,52,39,0)"
+      );
+
+      grad.addColorStop(
+        .28,
+        "rgba(70,52,39,.035)"
+      );
+
+      grad.addColorStop(
+        .47,
+        "rgba(255,255,255,.18)"
+      );
+
+      grad.addColorStop(
+        .58,
+        "rgba(255,255,255,.10)"
+      );
+
+      grad.addColorStop(
+        .76,
+        "rgba(86,65,47,.025)"
+      );
+
+      grad.addColorStop(
+        1,
+        "rgba(86,65,47,0)"
+      );
+
+      ctx.save();
+
+      canvasPath(
+        ctx,
+        [p1,p2,p3,p4]
+      );
+
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function renderCurl(state,pointer){
       if(!state) return;
-
-      const pull = clamp(q,0,2);
-      state.virtualPull = pull;
 
       const {
         width,
         height,
         direction,
+        anchor,
         currentPage,
-        underPage,
-        back,
-        roll,
-        shadow,
-        glow
+        underPage
       } = state;
 
-      const freeX =
-        direction > 0
-          ? width * (1-pull)
-          : width * pull;
-
-      const foldX =
-        direction > 0
-          ? width * (1-pull/2)
-          : width * (pull/2);
-
-      const foldPct =
-        clamp(
-          foldX / width * 100,
-          0,
-          100
-        );
+      /*
+        Pointer is allowed to move above/below the page and a little
+        beyond the opposite side. It can also move back toward the
+        original corner at any time.
+      */
+      const p = {
+        x:clamp(
+          pointer.x,
+          -width*.35,
+          width*1.35
+        ),
+        y:clamp(
+          pointer.y,
+          -height*.30,
+          height*1.30
+        )
+      };
 
       /*
-        Current page remains as one intact sheet until the crease.
-        Target page is already fully behind it.
+        Prevent only pulling outward past the original spine edge.
+        Vertical movement remains fully free.
       */
       if(direction > 0){
-        currentPage.style.clipPath =
-          `inset(0 ${100-foldPct}% 0 0)`;
-
-        currentPage.style.webkitClipPath =
-          `inset(0 ${100-foldPct}% 0 0)`;
+        p.x = Math.min(
+          p.x,
+          anchor.x
+        );
       }else{
+        p.x = Math.max(
+          p.x,
+          anchor.x
+        );
+      }
+
+      state.pointer = p;
+
+      const vx =
+        anchor.x-p.x;
+
+      const vy =
+        anchor.y-p.y;
+
+      const dist =
+        Math.hypot(
+          vx,
+          vy
+        );
+
+      if(dist < 1.5){
+        currentPage.style.clipPath = "";
+        currentPage.style.webkitClipPath = "";
+
+        state.ctx.clearRect(
+          0,
+          0,
+          width,
+          height
+        );
+
+        state.progress = 0;
+        return;
+      }
+
+      const n = {
+        x:vx/dist,
+        y:vy/dist
+      };
+
+      /*
+        The physical fold is the perpendicular bisector between
+        the original corner and the dragged corner.
+      */
+      const m = {
+        x:(anchor.x+p.x)/2,
+        y:(anchor.y+p.y)/2
+      };
+
+      const rect = [
+        {x:0,y:0},
+        {x:width,y:0},
+        {x:width,y:height},
+        {x:0,y:height}
+      ];
+
+      const stationary =
+        clipHalfPlane(
+          rect,
+          m,
+          n,
+          false
+        );
+
+      const foldedOriginal =
+        clipHalfPlane(
+          rect,
+          m,
+          n,
+          true
+        );
+
+      const foldedTarget =
+        foldedOriginal.map(
+          pt =>
+            reflectPoint(
+              pt,
+              m,
+              n
+            )
+        );
+
+      const stationaryArea =
+        polygonArea(
+          stationary
+        );
+
+      if(
+        stationaryArea <= 1
+      ){
         currentPage.style.clipPath =
-          `inset(0 0 0 ${foldPct}%)`;
+          "polygon(0 0,0 0,0 0)";
 
         currentPage.style.webkitClipPath =
-          `inset(0 0 0 ${foldPct}%)`;
+          "polygon(0 0,0 0,0 0)";
+      }else{
+        const css =
+          polygonCss(
+            stationary
+          );
+
+        currentPage.style.clipPath =
+          css;
+
+        currentPage.style.webkitClipPath =
+          css;
       }
 
       /*
-        As more of the target page is revealed, remove the initial
-        slight darkening. No cross-fade is used: the target remains
-        a solid real page underneath.
+        The next/previous page is not moved. It simply exists under
+        the current sheet and becomes visible through the fold.
       */
-      const underLight =
-        .965 +
-        clamp(pull,0,1) * .035;
+      underPage.style.transform =
+        "none";
+
+      underPage.style.opacity =
+        "1";
 
       underPage.style.filter =
-        `brightness(${underLight})`;
+        "none";
 
-      const flapLeft =
-        Math.min(
-          freeX,
-          foldX
-        );
+      drawFoldBack(
+        state,
+        m,
+        n,
+        foldedOriginal,
+        foldedTarget
+      );
 
-      const flapRight =
-        Math.max(
-          freeX,
-          foldX
-        );
-
-      const flapWidth =
-        Math.max(
-          0,
-          flapRight - flapLeft
-        );
-
-      back.style.left =
-        `${flapLeft}px`;
-
-      back.style.width =
-        `${flapWidth + 2}px`;
-
-      back.style.opacity =
-        String(
-          clamp(
-            pull * 1.55,
-            0,
-            .995
-          )
-        );
-
-      /*
-        One soft back-face surface. Tiny perspective/skew only,
-        because the cylindrical character belongs to the crease.
-      */
-      const backTilt =
-        Math.sin(
-          Math.min(1,pull) *
-          Math.PI
-        ) *
-        4.2;
-
-      back.style.transform =
+      const horizontalPull =
         direction > 0
-          ? `perspective(1200px) rotateY(${backTilt}deg)`
-          : `perspective(1200px) rotateY(${-backTilt}deg)`;
+          ? anchor.x-p.x
+          : p.x-anchor.x;
 
-      /*
-        Cylindrical roll around the fold.
-        It stays narrow and rounded, like the reference, instead
-        of spreading vertical strips across the whole page.
-      */
-      const interaction =
-        Math.sin(
-          Math.min(1,pull) *
-          Math.PI
-        );
-
-      const rollWidth =
+      const horizontalProgress =
         clamp(
-          width * (.115 + interaction*.045),
-          44,
-          86
-        );
-
-      const rollLeft =
-        foldX -
-        rollWidth/2;
-
-      roll.style.left =
-        `${rollLeft}px`;
-
-      roll.style.width =
-        `${rollWidth}px`;
-
-      roll.style.opacity =
-        String(
-          clamp(
-            pull * 2,
-            0,
-            .995
-          )
-        );
-
-      const sourceLeft =
-        clamp(
-          foldX - rollWidth/2,
+          horizontalPull/width,
           0,
-          Math.max(0,width-rollWidth)
+          1.35
         );
 
-      roll.style.backgroundPosition =
-        `${-sourceLeft}px 0`;
-
-      /*
-        Slight squash plus perspective makes the crease read as
-        rounded paper rather than a straight sliding rectangle.
-      */
-      const rollScale =
-        .78 +
-        interaction * .16;
-
-      const rollTurn =
-        direction > 0
-          ? -10 - interaction*11
-          : 10 + interaction*11;
-
-      roll.style.transform =
-        `perspective(1100px) rotateY(${rollTurn}deg) scaleX(${rollScale})`;
-
-      /*
-        Shadow falls onto the real target page.
-      */
-      shadow.style.opacity =
-        String(
-          clamp(
-            pull * 1.45,
-            0,
-            .74
-          )
+      const distanceProgress =
+        clamp(
+          dist/
+          Math.hypot(
+            width,
+            height
+          ),
+          0,
+          1
         );
 
-      glow.style.opacity =
-        String(
-          clamp(
-            pull * 1.35,
-            0,
-            .62
-          )
+      state.progress =
+        Math.max(
+          horizontalProgress,
+          distanceProgress*.72
         );
-
-      if(direction > 0){
-        shadow.style.left =
-          `${foldX - 33}px`;
-        shadow.style.right =
-          "auto";
-
-        glow.style.left =
-          `${foldX - 8}px`;
-        glow.style.right =
-          "auto";
-      }else{
-        shadow.style.right =
-          `${width - foldX - 33}px`;
-        shadow.style.left =
-          "auto";
-
-        glow.style.right =
-          `${width - foldX - 8}px`;
-        glow.style.left =
-          "auto";
-      }
 
       const activeCue =
         currentPage.querySelector(
@@ -1257,9 +1462,9 @@
             ".fold-preview"
           );
 
-        const cueProgress =
+        const q =
           clamp(
-            pull,
+            state.progress,
             0,
             1
           );
@@ -1268,7 +1473,7 @@
           label.style.opacity =
             String(
               clamp(
-                1-cueProgress*1.8,
+                1-q*2.2,
                 0,
                 1
               )
@@ -1276,18 +1481,30 @@
         }
 
         if(fold){
+          /*
+            Move the decorative mini-fold in the same vertical
+            direction as the real gesture before it disappears.
+          */
+          const dyNorm =
+            clamp(
+              (p.y-anchor.y)/
+              height,
+              -.25,
+              .25
+            );
+
           const lift =
-            cueProgress * 20;
+            q*18;
 
           fold.style.transform =
             direction > 0
-              ? `translate(${-7-lift}px,${-7-lift}px) rotate(${-1-cueProgress*7}deg)`
-              : `translate(${7+lift}px,${-7-lift}px) rotate(${1+cueProgress*7}deg)`;
+              ? `translate(${-7-lift}px,${-7-lift+dyNorm*32}px) rotate(${-1-q*8}deg)`
+              : `translate(${7+lift}px,${-7-lift+dyNorm*32}px) rotate(${1+q*8}deg)`;
         }
 
         if(preview){
           preview.style.filter =
-            `saturate(.98) brightness(${.98+cueProgress*.04})`;
+            `saturate(.98) brightness(${.99+q*.03})`;
         }
       }
     }
@@ -1315,11 +1532,13 @@
         "current"
       );
 
-      current = targetIndex;
+      current =
+        targetIndex;
 
       destroyCurlLayer();
 
-      transitionLock = false;
+      transitionLock =
+        false;
 
       updateNav();
       syncCuePreviews();
@@ -1348,12 +1567,13 @@
 
       destroyCurlLayer();
 
-      transitionLock = false;
+      transitionLock =
+        false;
 
       syncCuePreviews();
     }
 
-    function animateCurl(
+    function animatePointer(
       state,
       from,
       to,
@@ -1375,35 +1595,42 @@
           );
 
         /*
-          Smooth quintic curve: slower start/end, fluid middle.
-          This is deliberately softer than the former cubic snap.
+          Smoothstep quintic: soft acceleration and soft landing.
         */
         const t =
-          raw < .5
-            ? 16*Math.pow(raw,5)
-            : 1 -
-              Math.pow(
-                -2*raw+2,
-                5
-              )/2;
+          raw*raw*raw*
+          (
+            raw*
+            (
+              raw*6-15
+            )
+            +10
+          );
 
-        const q =
-          from +
-          (to-from)*t;
+        const p = {
+          x:from.x+
+            (to.x-from.x)*t,
+          y:from.y+
+            (to.y-from.y)*t
+        };
 
         renderCurl(
           state,
-          q
+          p
         );
 
         if(raw < 1){
-          requestAnimationFrame(frame);
+          requestAnimationFrame(
+            frame
+          );
         }else{
           done();
         }
       }
 
-      requestAnimationFrame(frame);
+      requestAnimationFrame(
+        frame
+      );
     }
 
     function autoTurn(direction){
@@ -1416,24 +1643,88 @@
         return;
       }
 
+      const rect =
+        stage.getBoundingClientRect();
+
+      const startY =
+        rect.height*.93;
+
       const state =
-        prepareCurl(direction);
+        prepareCurl(
+          direction,
+          startY,
+          true
+        );
 
       if(!state){
         return;
       }
 
-      animateCurl(
+      const from = {
+        ...state.anchor
+      };
+
+      const to = {
+        x:direction > 0
+          ? -state.width*.18
+          : state.width*1.18,
+        y:state.height*.76
+      };
+
+      animatePointer(
         state,
-        .015,
-        2,
-        620,
+        from,
+        to,
+        680,
         () =>
           finishCurlState(
             state,
             state.targetIndex
           )
       );
+    }
+
+    function resolveDragDirection(
+      startX,
+      dx,
+      cueDirection,
+      width
+    ){
+      if(cueDirection){
+        return cueDirection;
+      }
+
+      /*
+        Prefer the side where the finger started, like a real
+        magazine edge. Near the middle, use gesture direction.
+      */
+      let direction;
+
+      if(startX >= width*.58){
+        direction = 1;
+      }else if(startX <= width*.42){
+        direction = -1;
+      }else{
+        direction = dx < 0
+          ? 1
+          : -1;
+      }
+
+      if(
+        direction > 0 &&
+        current >= pages.length-1
+      ){
+        direction = -1;
+      }
+
+      if(
+        direction < 0 &&
+        current <= 0
+      ){
+        direction = 1;
+      }
+
+      return direction;
     }
 
     function startPointerDrag(e){
@@ -1453,18 +1744,29 @@
       const rect =
         stage.getBoundingClientRect();
 
+      const cue =
+        e.target.closest(
+          ".page-turn-cue"
+        );
+
       drag = {
         pointerId:e.pointerId,
-        startX:e.clientX,
-        startY:e.clientY,
+        startX:e.clientX-rect.left,
+        startY:e.clientY-rect.top,
         lastX:e.clientX,
+        lastY:e.clientY,
         lastT:performance.now(),
         velocityX:0,
+        velocityY:0,
         dx:0,
         dy:0,
         width:rect.width,
+        height:rect.height,
+        cueDirection:cue
+          ? Number(cue.dataset.direction)
+          : 0,
+        startedOnCue:Boolean(cue),
         direction:0,
-        virtualPull:0,
         started:false,
         curlState:null
       };
@@ -1484,13 +1786,20 @@
         return;
       }
 
+      const rect =
+        stage.getBoundingClientRect();
+
+      const x =
+        e.clientX-rect.left;
+
+      const y =
+        e.clientY-rect.top;
+
       const dx =
-        e.clientX -
-        drag.startX;
+        x-drag.startX;
 
       const dy =
-        e.clientY -
-        drag.startY;
+        y-drag.startY;
 
       drag.dx =
         dx;
@@ -1508,11 +1817,18 @@
         );
 
       drag.velocityX =
-        (e.clientX-drag.lastX) /
+        (e.clientX-drag.lastX)/
+        dt;
+
+      drag.velocityY =
+        (e.clientY-drag.lastY)/
         dt;
 
       drag.lastX =
         e.clientX;
+
+      drag.lastY =
+        e.clientY;
 
       drag.lastT =
         now;
@@ -1520,39 +1836,54 @@
       if(
         !drag.started
       ){
+        const movement =
+          Math.hypot(
+            dx,
+            dy
+          );
+
         if(
-          Math.abs(dx) < 5 &&
-          Math.abs(dy) < 5
+          movement <
+          (
+            drag.startedOnCue
+              ? 3.5
+              : 6
+          )
         ){
           return;
         }
 
+        /*
+          When the user grabs "Puxe aqui", vertical and diagonal
+          motion is accepted immediately. Away from the cue, a
+          mostly vertical browser-like gesture is ignored.
+        */
         if(
+          !drag.startedOnCue &&
           Math.abs(dy) >
-          Math.abs(dx)*1.18
+          Math.abs(dx)*1.65
         ){
-          drag =
-            null;
-
+          drag = null;
           return;
         }
 
         const direction =
-          dx < 0
-            ? 1
-            : -1;
-
-        const curlState =
-          prepareCurl(
-            direction
+          resolveDragDirection(
+            drag.startX,
+            dx,
+            drag.cueDirection,
+            drag.width
           );
 
-        if(
-          !curlState
-        ){
-          drag =
-            null;
+        const state =
+          prepareCurl(
+            direction,
+            drag.startY,
+            drag.startedOnCue
+          );
 
+        if(!state){
+          drag = null;
           return;
         }
 
@@ -1560,7 +1891,7 @@
           direction;
 
         drag.curlState =
-          curlState;
+          state;
 
         drag.started =
           true;
@@ -1568,33 +1899,17 @@
 
       e.preventDefault();
 
-      const directionalDistance =
-        drag.direction > 0
-          ? -dx
-          : dx;
-
       /*
-        Finger movement is direct and continuous.
-        q reaches 1 when the finger travels one page width.
-        Completion to q=2 happens only after release.
+        Pointer position is used directly.
+        There is no 1D "progress bar", so going up/down/backwards
+        reshapes the same physical fold in real time.
       */
-      const q =
-        clamp(
-          directionalDistance /
-          Math.max(
-            1,
-            drag.width
-          ),
-          0,
-          1.04
-        );
-
-      drag.virtualPull =
-        q;
-
       renderCurl(
         drag.curlState,
-        q
+        {
+          x,
+          y
+        }
       );
     }
 
@@ -1609,66 +1924,101 @@
       if(
         !drag.started
       ){
-        drag =
-          null;
-
+        drag = null;
         return;
       }
 
       const d =
         drag;
 
-      drag =
-        null;
+      drag = null;
 
       suppressClickUntil =
-        Date.now() + 460;
+        Date.now()+480;
 
-      const directionalVelocity =
+      const state =
+        d.curlState;
+
+      const horizontalVelocity =
         d.direction > 0
           ? -d.velocityX
           : d.velocityX;
 
-      /*
-        Reference-like behavior:
-        a deliberate pull finishes at ~27%,
-        while a quick flick may finish earlier.
-      */
+      const speed =
+        Math.hypot(
+          d.velocityX,
+          d.velocityY
+        );
+
+      const anchor =
+        state.anchor;
+
+      const pointer =
+        state.pointer;
+
+      const horizontalPull =
+        d.direction > 0
+          ? anchor.x-pointer.x
+          : pointer.x-anchor.x;
+
+      const distance =
+        Math.hypot(
+          anchor.x-pointer.x,
+          anchor.y-pointer.y
+        );
+
       const commit =
-        d.virtualPull >= .27 ||
+        horizontalPull >=
+          state.width*.255 ||
+        distance >=
+          state.width*.40 ||
         (
-          d.virtualPull >= .09 &&
-          directionalVelocity >= .52
+          state.progress >= .10 &&
+          (
+            horizontalVelocity >= .50 ||
+            speed >= .68
+          )
         );
 
       if(commit){
-        animateCurl(
-          d.curlState,
-          d.virtualPull,
-          2,
-          410,
+        const target = {
+          x:d.direction > 0
+            ? -state.width*.20
+            : state.width*1.20,
+          y:clamp(
+            pointer.y,
+            state.height*.08,
+            state.height*.92
+          )
+        };
+
+        animatePointer(
+          state,
+          pointer,
+          target,
+          430,
           () =>
             finishCurlState(
-              d.curlState,
-              d.curlState.targetIndex
+              state,
+              state.targetIndex
             )
         );
       }else{
-        animateCurl(
-          d.curlState,
-          d.virtualPull,
-          0,
-          300,
+        animatePointer(
+          state,
+          pointer,
+          state.anchor,
+          330,
           () =>
             restoreCurlState(
-              d.curlState
+              state
             )
         );
       }
     }
 
     function cancelPointerDrag(
-      animateBack = true
+      animateBack=true
     ){
       if(!drag){
         return;
@@ -1688,11 +2038,11 @@
       }
 
       if(animateBack){
-        animateCurl(
+        animatePointer(
           d.curlState,
-          d.virtualPull,
-          0,
-          260,
+          d.curlState.pointer,
+          d.curlState.anchor,
+          300,
           () =>
             restoreCurlState(
               d.curlState

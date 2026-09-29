@@ -95,18 +95,20 @@
     .page.enter-prev{opacity:0;visibility:visible;transform:translateX(-18%) rotateY(-8deg) scale(.99);z-index:7}
     .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-    /* LIVE PAGE CURL | drag follows the finger */
+    /* ==================================================
+       VIRADA DE PÁGINA | PAPEL MALEÁVEL / CILÍNDRICO
+    ================================================== */
+
     .page.drag-current,
     .page.drag-under{
       visibility:visible !important;
       pointer-events:none !important;
       transition:none !important;
-      will-change:transform,opacity,filter;
-      backface-visibility:visible;
+      will-change:clip-path,transform,opacity;
     }
 
     .page.drag-current{
-      z-index:14 !important;
+      z-index:16 !important;
       opacity:1;
     }
 
@@ -115,155 +117,265 @@
       opacity:1;
     }
 
-    .page-curl-band{
+    /*
+      A página plana é recortada conforme o dedo avança.
+      A faixa abaixo representa a parte que está curvando,
+      evitando o aspecto de "placa dura" girando inteira.
+    */
+    .page-curl-surface{
       position:absolute;
-      top:-2%;
-      bottom:-2%;
-      width:30%;
-      z-index:26;
+      top:-1.5%;
+      height:103%;
+      width:24%;
+      z-index:24;
       opacity:0;
       pointer-events:none;
-      filter:blur(.35px);
-      transform:translateZ(1px);
-      will-change:left,right,opacity,transform;
+
+      background-repeat:no-repeat;
+      background-color:#f8f1e8;
+
+      border-radius:50% / 4%;
+      transform-style:preserve-3d;
+      transform-origin:center center;
+
+      box-shadow:
+        -8px 0 18px rgba(52,40,30,.10),
+         8px 0 20px rgba(52,40,30,.10);
+
+      overflow:hidden;
+
+      will-change:
+        left,
+        right,
+        width,
+        opacity,
+        transform,
+        background-position;
     }
 
-    .page-curl-band.forward{
+    .page-curl-surface::before{
+      content:"";
+      position:absolute;
+      inset:0;
       background:
         linear-gradient(
           90deg,
-          rgba(62,48,37,0) 0%,
-          rgba(62,48,37,.03) 24%,
-          rgba(62,48,37,.18) 44%,
-          rgba(255,255,255,.46) 56%,
-          rgba(93,71,52,.14) 69%,
-          rgba(93,71,52,0) 100%
+          rgba(39,29,22,.24) 0%,
+          rgba(77,58,43,.12) 12%,
+          rgba(255,255,255,.40) 31%,
+          rgba(255,255,255,.68) 48%,
+          rgba(106,81,60,.12) 67%,
+          rgba(49,36,27,.24) 100%
         );
+      mix-blend-mode:soft-light;
+      pointer-events:none;
     }
 
-    .page-curl-band.backward{
+    .page-curl-surface::after{
+      content:"";
+      position:absolute;
+      inset:0;
       background:
-        linear-gradient(
-          90deg,
-          rgba(93,71,52,0) 0%,
-          rgba(93,71,52,.14) 31%,
-          rgba(255,255,255,.46) 44%,
-          rgba(62,48,37,.18) 56%,
-          rgba(62,48,37,.03) 76%,
-          rgba(62,48,37,0) 100%
+        radial-gradient(
+          ellipse at center,
+          rgba(255,255,255,.22) 0%,
+          rgba(255,255,255,.04) 44%,
+          rgba(70,52,38,.16) 100%
         );
+      pointer-events:none;
     }
 
     .page.drag-current .page-turn-cue{
       transition:none !important;
     }
 
-    .page.drag-current .page-fold{
-      filter:drop-shadow(-6px -5px 7px rgba(67,52,39,.18));
-    }
+    /* ==================================================
+       DOBRADURA FIXA | MOSTRA A PÁGINA SEGUINTE/ANTERIOR
+    ================================================== */
 
-
-    /* PAGE TURN CUE START */
     .page-turn-cue{
       position:absolute;
-      right:0;
       bottom:0;
-      width:116px;
-      height:88px;
-      z-index:28;
+      width:128px;
+      height:94px;
+      z-index:30;
+
       border:0;
       padding:0;
       margin:0;
+
       background:transparent;
-      cursor:pointer;
-      touch-action:manipulation;
+
+      cursor:grab;
+      touch-action:none;
+    }
+
+    .page-turn-cue.next{
+      right:0;
+    }
+
+    .page-turn-cue.prev{
+      left:0;
+    }
+
+    .page-turn-cue:active{
+      cursor:grabbing;
     }
 
     .page-turn-label{
       position:absolute;
-      right:50px;
-      bottom:14px;
+      bottom:15px;
       white-space:nowrap;
-      color:rgba(118,93,71,.78);
+
+      color:rgba(118,93,71,.82);
+
       font-size:clamp(10px,2.7vw,13px);
       line-height:1;
       font-style:italic;
       letter-spacing:.02em;
-      text-shadow:0 1px 0 rgba(255,255,255,.72);
+
+      text-shadow:0 1px 0 rgba(255,255,255,.75);
+
+      pointer-events:none;
+
+      transition:
+        transform .16s ease,
+        opacity .16s ease;
+    }
+
+    .page-turn-cue.next .page-turn-label{
+      right:55px;
       transform:rotate(-3deg);
-      transition:transform .16s ease,opacity .16s ease;
-      opacity:.92;
-      pointer-events:none;
     }
 
-    .page-fold{
+    .page-turn-cue.prev .page-turn-label{
+      left:55px;
+      transform:rotate(3deg);
+    }
+
+    /*
+      Triângulo revelado no canto.
+      Ele usa a arte REAL da página de destino como fundo.
+    */
+    .page-fold-preview{
       position:absolute;
-      right:0;
       bottom:0;
-      width:60px;
-      height:60px;
+
+      width:66px;
+      height:66px;
+
+      background-repeat:no-repeat;
+      background-size:565% 100%;
+      background-position:center bottom;
+
+      filter:saturate(.96) brightness(.98);
+
       pointer-events:none;
-      transition:transform .16s ease;
-      filter:drop-shadow(-3px -3px 4px rgba(67,52,39,.13));
     }
 
-    .page-fold::before{
-      content:"";
-      position:absolute;
-      inset:0;
+    .page-turn-cue.next .page-fold-preview{
+      right:0;
       clip-path:polygon(100% 0,100% 100%,0 100%);
-      background:rgba(86,65,48,.12);
-      transform:translate(-3px,-3px);
+      background-position:right bottom;
     }
 
-    .page-fold::after{
-      content:"";
+    .page-turn-cue.prev .page-fold-preview{
+      left:0;
+      clip-path:polygon(0 0,100% 100%,0 100%);
+      background-position:left bottom;
+    }
+
+    /*
+      Papel levantado por cima da pequena prévia.
+    */
+    .page-fold-paper{
       position:absolute;
-      inset:0;
-      clip-path:polygon(100% 0,100% 100%,0 100%);
+      bottom:0;
+
+      width:57px;
+      height:57px;
+
+      pointer-events:none;
+
       background:
         linear-gradient(
           135deg,
-          #fffdf8 0%,
-          #f8f1e8 48%,
-          #ebdfd2 100%
+          rgba(255,255,255,.98) 0%,
+          #faf4eb 43%,
+          #eadfD2 100%
         );
-      border-top-left-radius:2px;
+
+      box-shadow:
+        -4px -4px 8px rgba(67,52,39,.13);
+
+      transition:transform .16s ease;
     }
 
-    .page-turn-cue:active .page-fold{
-      transform:translate(-3px,-3px) scale(1.035);
+    .page-turn-cue.next .page-fold-paper{
+      right:0;
+      clip-path:polygon(100% 0,100% 100%,0 100%);
+      transform-origin:right bottom;
     }
 
-    .page-turn-cue:active .page-turn-label{
+    .page-turn-cue.prev .page-fold-paper{
+      left:0;
+      clip-path:polygon(0 0,100% 100%,0 100%);
+      transform-origin:left bottom;
+      box-shadow:
+        4px -4px 8px rgba(67,52,39,.13);
+    }
+
+    .page-turn-cue.next:active .page-fold-paper{
+      transform:translate(-4px,-4px) scale(1.04);
+    }
+
+    .page-turn-cue.prev:active .page-fold-paper{
+      transform:translate(4px,-4px) scale(1.04);
+    }
+
+    .page-turn-cue.next:active .page-turn-label{
       transform:translateX(-2px) rotate(-3deg);
-      opacity:1;
+    }
+
+    .page-turn-cue.prev:active .page-turn-label{
+      transform:translateX(2px) rotate(3deg);
     }
 
     .page-turn-cue:focus-visible{
       outline:2px solid var(--blue);
       outline-offset:-4px;
-      border-radius:20px 0 0 0;
     }
 
     @media(max-width:420px){
       .page-turn-cue{
-        width:104px;
-        height:78px;
+        width:112px;
+        height:82px;
+      }
+
+      .page-fold-preview{
+        width:58px;
+        height:58px;
+      }
+
+      .page-fold-paper{
+        width:50px;
+        height:50px;
+      }
+
+      .page-turn-cue.next .page-turn-label{
+        right:48px;
+      }
+
+      .page-turn-cue.prev .page-turn-label{
+        left:48px;
       }
 
       .page-turn-label{
-        right:43px;
         bottom:12px;
         font-size:10px;
       }
-
-      .page-fold{
-        width:52px;
-        height:52px;
-      }
     }
-    /* PAGE TURN CUE END */
+
 
     .nav{
       position:fixed;top:50%;transform:translateY(-50%);
@@ -297,18 +409,27 @@
     .hotspot:focus-visible,.nav:focus-visible,.modal-close:focus-visible,#sound:focus-visible,#openCover:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
 
     .countdown{
-      position:absolute;z-index:12;
-      display:grid;grid-template-columns:repeat(4,1fr);gap:3%;
-      align-items:center;text-align:center;
-      pointer-events:none
+      position:absolute;
+      inset:0;
+      z-index:12;
+      pointer-events:none;
     }
-    .countdown span{
-      display:grid;place-items:center;height:100%;
+
+    .countdown-slot{
+      position:absolute;
+      display:grid;
+      place-items:center;
+      text-align:center;
+
       color:#765d47;
-      font-size:clamp(20px,5.2vw,40px);
+
+      font-size:clamp(20px,5.05vw,38px);
       font-weight:500;
+      line-height:1;
+
       font-variant-numeric:tabular-nums;
-      text-shadow:0 1px 0 rgba(255,255,255,.75)
+
+      text-shadow:0 1px 0 rgba(255,255,255,.78);
     }
 
     #sound{
@@ -464,6 +585,7 @@
     let drag = null;
     let suppressClickUntil = 0;
     let resumeAfterExternal = false;
+    let pausedByVisibility = false;
 
     const versioned = (url, v) => `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(v || "1")}`;
 
@@ -511,26 +633,44 @@
         img.loading = i < 2 ? "eager" : "lazy";
         section.appendChild(img);
 
-        const curlBand = document.createElement("div");
-        curlBand.className = "page-curl-band";
-        curlBand.setAttribute("aria-hidden","true");
-        section.appendChild(curlBand);
+        const curlSurface = document.createElement("div");
+        curlSurface.className = "page-curl-surface";
+        curlSurface.setAttribute("aria-hidden","true");
+        curlSurface.style.backgroundImage = `url("${localAsset(p.arquivo)}")`;
+        section.appendChild(curlSurface);
 
         if(p.id === CONFIG.countdown?.paginaId){
           const layer = document.createElement("div");
           layer.className = "countdown";
-          Object.assign(layer.style,{
-            top:CONFIG.countdown.top,
-            left:CONFIG.countdown.left,
-            width:CONFIG.countdown.width,
-            height:CONFIG.countdown.height
-          });
-          ["d","h","m","s"].forEach(k=>{
-            const span=document.createElement("span");
-            span.dataset.unit=k;
-            span.textContent="00";
+
+          /*
+            Medição feita sobre a arte real 941 × 1672 px.
+            Cada número fica centralizado dentro do SEU próprio quadro,
+            evitando qualquer desalinhamento causado por grid/gap.
+          */
+          const slots = [
+            { unit:"d", left:"16.472%", top:"83.672%", width:"14.772%", height:"6.818%" },
+            { unit:"h", left:"33.900%", top:"83.612%", width:"14.772%", height:"6.878%" },
+            { unit:"m", left:"51.328%", top:"83.553%", width:"14.878%", height:"6.938%" },
+            { unit:"s", left:"68.757%", top:"83.553%", width:"14.772%", height:"6.938%" }
+          ];
+
+          slots.forEach(slot=>{
+            const span = document.createElement("span");
+            span.className = "countdown-slot";
+            span.dataset.unit = slot.unit;
+            span.textContent = "00";
+
+            Object.assign(span.style,{
+              left:slot.left,
+              top:slot.top,
+              width:slot.width,
+              height:slot.height
+            });
+
             layer.appendChild(span);
           });
+
           section.appendChild(layer);
         }
 
@@ -544,33 +684,57 @@
 
 
         // PAGE TURN CUE START
-        if(
-          i < CONFIG.paginas.length - 1 &&
-          CONFIG.pageTurnCue?.enabled !== false
-        ){
-          const cue = document.createElement("button");
-          cue.type = "button";
-          cue.className = "page-turn-cue";
-          cue.setAttribute("aria-label","Ir para a próxima página");
+        if(CONFIG.pageTurnCue?.enabled !== false){
 
-          const cueLabel = document.createElement("span");
-          cueLabel.className = "page-turn-label";
-          cueLabel.textContent = CONFIG.pageTurnCue?.label || "Puxe aqui";
+          const createTurnCue = (direction, targetIndex) => {
+            const cue = document.createElement("button");
+            cue.type = "button";
+            cue.className = `page-turn-cue ${direction}`;
+            cue.setAttribute(
+              "aria-label",
+              direction === "next"
+                ? "Puxar para a próxima página"
+                : "Puxar para voltar à página anterior"
+            );
 
-          const fold = document.createElement("span");
-          fold.className = "page-fold";
-          fold.setAttribute("aria-hidden","true");
+            const cueLabel = document.createElement("span");
+            cueLabel.className = "page-turn-label";
+            cueLabel.textContent = CONFIG.pageTurnCue?.label || "Puxe aqui";
 
-          cue.appendChild(cueLabel);
-          cue.appendChild(fold);
+            const preview = document.createElement("span");
+            preview.className = "page-fold-preview";
+            preview.setAttribute("aria-hidden","true");
+            preview.style.backgroundImage =
+              `url("${localAsset(CONFIG.paginas[targetIndex].arquivo)}")`;
 
-          cue.addEventListener("click", ev => {
-            ev.stopPropagation();
-            if(Date.now() < suppressClickUntil) return;
-            showPage(i + 1);
-          });
+            const paper = document.createElement("span");
+            paper.className = "page-fold-paper";
+            paper.setAttribute("aria-hidden","true");
 
-          section.appendChild(cue);
+            cue.appendChild(preview);
+            cue.appendChild(paper);
+            cue.appendChild(cueLabel);
+
+            cue.addEventListener("click", ev => {
+              ev.stopPropagation();
+              if(Date.now() < suppressClickUntil) return;
+              showPage(targetIndex);
+            });
+
+            return cue;
+          };
+
+          if(i > 0){
+            section.appendChild(
+              createTurnCue("prev", i - 1)
+            );
+          }
+
+          if(i < CONFIG.paginas.length - 1){
+            section.appendChild(
+              createTurnCue("next", i + 1)
+            );
+          }
         }
         // PAGE TURN CUE END
 
@@ -645,120 +809,279 @@
 
     function clearDragStyles(page){
       if(!page) return;
-      page.classList.remove("drag-current","drag-under");
+
+      page.classList.remove(
+        "drag-current",
+        "drag-under"
+      );
+
       page.style.transform = "";
       page.style.transformOrigin = "";
       page.style.opacity = "";
       page.style.boxShadow = "";
       page.style.filter = "";
       page.style.transition = "";
+      page.style.clipPath = "";
+      page.style.webkitClipPath = "";
 
-      const band = page.querySelector(".page-curl-band");
-      if(band){
-        band.classList.remove("forward","backward");
-        band.style.opacity = "";
-        band.style.left = "";
-        band.style.right = "";
-        band.style.transform = "";
+      const curl = page.querySelector(".page-curl-surface");
+
+      if(curl){
+        curl.style.opacity = "";
+        curl.style.left = "";
+        curl.style.right = "";
+        curl.style.width = "";
+        curl.style.transform = "";
+        curl.style.transition = "";
+        curl.style.backgroundSize = "";
+        curl.style.backgroundPosition = "";
       }
 
-      const cue = page.querySelector(".page-turn-cue");
-      if(cue){
+      page.querySelectorAll(".page-turn-cue").forEach(cue=>{
         cue.style.opacity = "";
         cue.style.transform = "";
-      }
+        cue.style.transition = "";
+      });
     }
 
     function prepareDrag(direction){
-      const targetIndex = current + direction;
-      if(targetIndex < 0 || targetIndex >= pages.length) return null;
 
-      const currentPage = pages[current];
-      const underPage = pages[targetIndex];
+      const targetIndex =
+        current + direction;
 
-      pages.forEach((p,i)=>{
-        if(i !== current && i !== targetIndex){
-          clearDragStyles(p);
-          p.classList.remove("current");
+      if(
+        targetIndex < 0 ||
+        targetIndex >= pages.length
+      ){
+        return null;
+      }
+
+      const currentPage =
+        pages[current];
+
+      const underPage =
+        pages[targetIndex];
+
+      pages.forEach(
+        (p,i) => {
+          if(
+            i !== current &&
+            i !== targetIndex
+          ){
+            clearDragStyles(p);
+            p.classList.remove("current");
+          }
         }
-      });
+      );
 
-      currentPage.classList.add("current","drag-current");
-      underPage.classList.add("drag-under");
-      underPage.classList.remove("current","enter-next","enter-prev","exit-next","exit-prev");
+      currentPage.classList.add(
+        "current",
+        "drag-current"
+      );
 
-      underPage.style.transform = direction > 0
-        ? "translateX(3.2%) scale(.985)"
-        : "translateX(-3.2%) scale(.985)";
-      underPage.style.opacity = ".9";
+      underPage.classList.add(
+        "drag-under"
+      );
 
-      return {targetIndex,currentPage,underPage};
-    }
-
-    function renderDrag(){
-      if(!drag || !drag.started) return;
-
-      const width = Math.max(1,drag.width);
-      const progress = clamp(Math.abs(drag.dx) / width,0,1);
-      drag.progress = progress;
-
-      const direction = drag.direction;
-      const currentPage = drag.currentPage;
-      const underPage = drag.underPage;
-      const signed = direction > 0 ? -1 : 1;
-
-      const angle = progress * 68;
-      const slide = progress * 12;
-      const scale = 1 - progress * .018;
-
-      currentPage.style.transformOrigin =
-        direction > 0 ? "left center" : "right center";
-
-      currentPage.style.transform =
-        `perspective(1450px) translateX(${signed * slide}%) rotateY(${signed * angle}deg) scale(${scale})`;
-
-      currentPage.style.opacity = String(1 - progress * .28);
-      currentPage.style.boxShadow =
-        `${-signed * (8 + progress * 28)}px 0 ${18 + progress * 34}px rgba(54,42,32,${.10 + progress * .15})`;
-
-      const underOffset = (1-progress) * 3.2 * (direction > 0 ? 1 : -1);
-      const underScale = .985 + progress * .015;
+      underPage.classList.remove(
+        "current",
+        "enter-next",
+        "enter-prev",
+        "exit-next",
+        "exit-prev"
+      );
 
       underPage.style.transform =
-        `translateX(${underOffset}%) scale(${underScale})`;
+        direction > 0
+          ? "translateX(1.6%) scale(.992)"
+          : "translateX(-1.6%) scale(.992)";
+
       underPage.style.opacity =
-        String(.90 + progress * .10);
+        ".94";
 
-      const band = currentPage.querySelector(".page-curl-band");
-      if(band){
-        band.classList.toggle("forward",direction > 0);
-        band.classList.toggle("backward",direction < 0);
+      return {
+        targetIndex,
+        currentPage,
+        underPage
+      };
+    }
 
-        const travel = progress * 76;
-        band.style.opacity = String(clamp(progress * 1.15,0,.92));
-        band.style.transform =
-          `skewY(${signed * (.35 + progress * .9)}deg) scaleX(${1 + progress * .22})`;
+    /*
+      A folha não gira inteira como uma placa.
+      Ela permanece plana até a linha da dobra,
+      e somente a região próxima ao dedo assume
+      a curvatura cilíndrica.
+    */
+    function renderDrag(){
 
-        if(direction > 0){
-          band.style.right = `${travel}%`;
-          band.style.left = "auto";
-        }else{
-          band.style.left = `${travel}%`;
-          band.style.right = "auto";
-        }
+      if(
+        !drag ||
+        !drag.started
+      ){
+        return;
       }
 
-      const cue = currentPage.querySelector(".page-turn-cue");
-      if(cue){
-        cue.style.opacity = String(clamp(1-progress*1.35,0,1));
-        cue.style.transform =
+      const width =
+        Math.max(
+          1,
+          drag.width
+        );
+
+      const progress =
+        clamp(
+          Math.abs(drag.dx) / width,
+          0,
+          1
+        );
+
+      drag.progress =
+        progress;
+
+      const direction =
+        drag.direction;
+
+      const currentPage =
+        drag.currentPage;
+
+      const underPage =
+        drag.underPage;
+
+      const curl =
+        currentPage.querySelector(
+          ".page-curl-surface"
+        );
+
+      const foldPercent =
+        direction > 0
+          ? 100 - progress * 100
+          : progress * 100;
+
+      /*
+        Recorta somente a parte plana restante da folha.
+      */
+      const clip =
+        direction > 0
+          ? `polygon(0 0, ${foldPercent}% 0, ${foldPercent}% 100%, 0 100%)`
+          : `polygon(${foldPercent}% 0, 100% 0, 100% 100%, ${foldPercent}% 100%)`;
+
+      currentPage.style.clipPath =
+        clip;
+
+      currentPage.style.webkitClipPath =
+        clip;
+
+      currentPage.style.transform =
+        `scale(${1 - progress * .004})`;
+
+      currentPage.style.opacity =
+        "1";
+
+      const underShift =
+        (1 - progress) *
+        1.6 *
+        (direction > 0 ? 1 : -1);
+
+      underPage.style.transform =
+        `translateX(${underShift}%) scale(${.992 + progress * .008})`;
+
+      underPage.style.opacity =
+        String(
+          .94 + progress * .06
+        );
+
+      if(curl){
+
+        const rect =
+          stage.getBoundingClientRect();
+
+        const curlWidthPct =
+          clamp(
+            11 + progress * 17,
+            11,
+            28
+          );
+
+        const curlWidthPx =
+          rect.width *
+          curlWidthPct /
+          100;
+
+        const foldPx =
+          rect.width *
+          foldPercent /
+          100;
+
+        const leftPx =
+          clamp(
+            foldPx - curlWidthPx / 2,
+            -curlWidthPx * .35,
+            rect.width - curlWidthPx * .65
+          );
+
+        curl.style.width =
+          `${curlWidthPct}%`;
+
+        curl.style.left =
+          `${leftPx / rect.width * 100}%`;
+
+        curl.style.right =
+          "auto";
+
+        curl.style.opacity =
+          String(
+            clamp(
+              progress * 1.5,
+              0,
+              1
+            )
+          );
+
+        /*
+          A imagem da própria página continua sobre a faixa curvada.
+          Isso cria a sensação de folha impressa realmente dobrando.
+        */
+        curl.style.backgroundSize =
+          `${rect.width}px ${rect.height}px`;
+
+        curl.style.backgroundPosition =
+          `${-leftPx}px center`;
+
+        const bend =
+          28 + progress * 38;
+
+        const squash =
+          .92 - progress * .22;
+
+        const skew =
           direction > 0
-            ? `translateX(${-progress*16}px) translateY(${progress*5}px)`
-            : `translateX(${progress*10}px)`;
+            ? -progress * 1.3
+            : progress * 1.3;
+
+        curl.style.transform =
+          `perspective(520px) rotateY(${direction > 0 ? -bend : bend}deg) scaleX(${squash}) skewY(${skew}deg)`;
+
+        curl.style.boxShadow =
+          direction > 0
+            ? `-12px 0 ${18 + progress * 24}px rgba(47,35,26,${.10 + progress * .13}), 7px 0 ${12 + progress * 18}px rgba(255,255,255,.20)`
+            : `12px 0 ${18 + progress * 24}px rgba(47,35,26,${.10 + progress * .13}), -7px 0 ${12 + progress * 18}px rgba(255,255,255,.20)`;
       }
+
+      currentPage
+        .querySelectorAll(".page-turn-cue")
+        .forEach(cue=>{
+          cue.style.opacity =
+            String(
+              clamp(
+                1 - progress * 1.55,
+                0,
+                1
+              )
+            );
+        });
     }
 
     function startPointerDrag(e){
+
       if(
         !opened ||
         transitionLock ||
@@ -769,7 +1092,8 @@
         return;
       }
 
-      const rect = stage.getBoundingClientRect();
+      const rect =
+        stage.getBoundingClientRect();
 
       drag = {
         pointerId:e.pointerId,
@@ -777,208 +1101,452 @@
         startY:e.clientY,
         lastX:e.clientX,
         lastT:performance.now(),
+
         velocityX:0,
+
         dx:0,
         dy:0,
+
         width:rect.width,
+
         direction:0,
         progress:0,
+
         started:false,
+
         currentPage:null,
         underPage:null,
         targetIndex:null
       };
 
-      try{ stage.setPointerCapture(e.pointerId); }catch{}
+      try{
+        stage.setPointerCapture(
+          e.pointerId
+        );
+      }catch{}
     }
 
     function movePointerDrag(e){
-      if(!drag || e.pointerId !== drag.pointerId) return;
 
-      const dx = e.clientX - drag.startX;
-      const dy = e.clientY - drag.startY;
+      if(
+        !drag ||
+        e.pointerId !== drag.pointerId
+      ){
+        return;
+      }
 
-      drag.dx = dx;
-      drag.dy = dy;
+      const dx =
+        e.clientX -
+        drag.startX;
 
-      const now = performance.now();
-      const dt = Math.max(1,now-drag.lastT);
-      drag.velocityX = (e.clientX-drag.lastX)/dt;
-      drag.lastX = e.clientX;
-      drag.lastT = now;
+      const dy =
+        e.clientY -
+        drag.startY;
 
-      if(!drag.started){
-        if(Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+      drag.dx =
+        dx;
 
-        if(Math.abs(dy) > Math.abs(dx) * 1.15){
-          cancelPointerDrag(false);
+      drag.dy =
+        dy;
+
+      const now =
+        performance.now();
+
+      const dt =
+        Math.max(
+          1,
+          now - drag.lastT
+        );
+
+      drag.velocityX =
+        (e.clientX - drag.lastX) /
+        dt;
+
+      drag.lastX =
+        e.clientX;
+
+      drag.lastT =
+        now;
+
+      if(
+        !drag.started
+      ){
+
+        if(
+          Math.abs(dx) < 7 &&
+          Math.abs(dy) < 7
+        ){
           return;
         }
 
-        const direction = dx < 0 ? 1 : -1;
-        const prepared = prepareDrag(direction);
+        /*
+          Movimento claramente vertical não vira página.
+        */
+        if(
+          Math.abs(dy) >
+          Math.abs(dx) * 1.2
+        ){
 
-        if(!prepared){
-          cancelPointerDrag(false);
+          cancelPointerDrag(
+            false
+          );
+
           return;
         }
 
-        Object.assign(drag,prepared,{
-          direction,
-          started:true
-        });
+        const direction =
+          dx < 0
+            ? 1
+            : -1;
+
+        const prepared =
+          prepareDrag(
+            direction
+          );
+
+        if(
+          !prepared
+        ){
+
+          cancelPointerDrag(
+            false
+          );
+
+          return;
+        }
+
+        Object.assign(
+          drag,
+          prepared,
+          {
+            direction,
+            started:true
+          }
+        );
       }
 
       e.preventDefault();
+
       renderDrag();
     }
 
     function finishPointerDrag(e){
-      if(!drag || e.pointerId !== drag.pointerId) return;
 
-      if(!drag.started){
-        drag = null;
+      if(
+        !drag ||
+        e.pointerId !== drag.pointerId
+      ){
         return;
       }
 
-      const d = drag;
-      drag = null;
+      if(
+        !drag.started
+      ){
+
+        drag =
+          null;
+
+        return;
+      }
+
+      const d =
+        drag;
+
+      drag =
+        null;
 
       const directionalVelocity =
-        d.direction > 0 ? -d.velocityX : d.velocityX;
+        d.direction > 0
+          ? -d.velocityX
+          : d.velocityX;
 
       const commit =
-        d.progress >= .22 ||
-        directionalVelocity >= .48;
+        d.progress >= .24 ||
+        directionalVelocity >= .52;
 
-      suppressClickUntil = Date.now() + 380;
+      suppressClickUntil =
+        Date.now() + 420;
 
-      const currentPage = d.currentPage;
-      const underPage = d.underPage;
-      const band = currentPage.querySelector(".page-curl-band");
-      const cue = currentPage.querySelector(".page-turn-cue");
-      const signed = d.direction > 0 ? -1 : 1;
+      const currentPage =
+        d.currentPage;
+
+      const underPage =
+        d.underPage;
+
+      const curl =
+        currentPage.querySelector(
+          ".page-curl-surface"
+        );
 
       currentPage.style.transition =
-        "transform .28s cubic-bezier(.2,.72,.2,1), opacity .25s ease, box-shadow .28s ease";
+        "clip-path .30s cubic-bezier(.22,.72,.18,1), -webkit-clip-path .30s cubic-bezier(.22,.72,.18,1), transform .30s ease";
 
       underPage.style.transition =
-        "transform .28s cubic-bezier(.2,.72,.2,1), opacity .25s ease";
+        "transform .30s cubic-bezier(.22,.72,.18,1), opacity .25s ease";
 
-      if(band){
-        band.style.transition =
-          "right .28s cubic-bezier(.2,.72,.2,1), left .28s cubic-bezier(.2,.72,.2,1), opacity .22s ease, transform .28s ease";
+      if(curl){
+        curl.style.transition =
+          "left .30s cubic-bezier(.22,.72,.18,1), width .30s ease, opacity .22s ease, transform .30s ease";
       }
 
-      if(cue){
-        cue.style.transition = "opacity .16s ease, transform .22s ease";
-      }
+      currentPage
+        .querySelectorAll(".page-turn-cue")
+        .forEach(cue=>{
+          cue.style.transition =
+            "opacity .16s ease";
+        });
 
-      if(commit){
-        currentPage.style.transformOrigin =
-          d.direction > 0 ? "left center" : "right center";
+      if(
+        commit
+      ){
 
-        currentPage.style.transform =
-          `perspective(1450px) translateX(${signed * 18}%) rotateY(${signed * 88}deg) scale(.975)`;
-        currentPage.style.opacity = ".04";
-        currentPage.style.boxShadow =
-          `${-signed * 40}px 0 56px rgba(54,42,32,.18)`;
+        const finalClip =
+          d.direction > 0
+            ? "polygon(0 0, 0 0, 0 100%, 0 100%)"
+            : "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)";
 
-        underPage.style.transform = "translateX(0) scale(1)";
-        underPage.style.opacity = "1";
+        currentPage.style.clipPath =
+          finalClip;
 
-        if(band){
-          band.style.opacity = "0";
-          if(d.direction > 0){
-            band.style.right = "82%";
-          }else{
-            band.style.left = "82%";
-          }
+        currentPage.style.webkitClipPath =
+          finalClip;
+
+        underPage.style.transform =
+          "translateX(0) scale(1)";
+
+        underPage.style.opacity =
+          "1";
+
+        if(curl){
+
+          curl.style.opacity =
+            "0";
+
+          curl.style.transform =
+            `perspective(520px) rotateY(${d.direction > 0 ? -82 : 82}deg) scaleX(.48)`;
         }
 
-        if(cue){
-          cue.style.opacity = "0";
-        }
+        currentPage
+          .querySelectorAll(".page-turn-cue")
+          .forEach(cue=>{
+            cue.style.opacity =
+              "0";
+          });
 
-        transitionLock = true;
+        transitionLock =
+          true;
 
-        setTimeout(()=>{
-          clearDragStyles(currentPage);
-          clearDragStyles(underPage);
+        setTimeout(
+          () => {
 
-          currentPage.classList.remove("current");
-          underPage.classList.remove("drag-under");
-          underPage.classList.add("current");
+            clearDragStyles(
+              currentPage
+            );
 
-          current = d.targetIndex;
-          transitionLock = false;
-          updateNav();
-          smartPreload();
-        },285);
+            clearDragStyles(
+              underPage
+            );
+
+            currentPage
+              .classList
+              .remove(
+                "current"
+              );
+
+            underPage
+              .classList
+              .remove(
+                "drag-under"
+              );
+
+            underPage
+              .classList
+              .add(
+                "current"
+              );
+
+            current =
+              d.targetIndex;
+
+            transitionLock =
+              false;
+
+            updateNav();
+
+            smartPreload();
+
+          },
+          305
+        );
 
       }else{
-        currentPage.style.transform = "none";
-        currentPage.style.opacity = "1";
-        currentPage.style.boxShadow = "none";
+
+        const fullClip =
+          "polygon(0 0, 100% 0, 100% 100%, 0 100%)";
+
+        currentPage.style.clipPath =
+          fullClip;
+
+        currentPage.style.webkitClipPath =
+          fullClip;
+
+        currentPage.style.transform =
+          "none";
+
+        underPage.style.opacity =
+          "0";
 
         underPage.style.transform =
           d.direction > 0
-            ? "translateX(3.2%) scale(.985)"
-            : "translateX(-3.2%) scale(.985)";
-        underPage.style.opacity = ".0";
+            ? "translateX(1.6%) scale(.992)"
+            : "translateX(-1.6%) scale(.992)";
 
-        if(band){
-          band.style.opacity = "0";
-          if(d.direction > 0){
-            band.style.right = "0";
-          }else{
-            band.style.left = "0";
-          }
+        if(curl){
+          curl.style.opacity =
+            "0";
+
+          curl.style.transform =
+            `perspective(520px) rotateY(${d.direction > 0 ? -12 : 12}deg) scaleX(.94)`;
         }
 
-        if(cue){
-          cue.style.opacity = "1";
-          cue.style.transform = "none";
-        }
+        currentPage
+          .querySelectorAll(".page-turn-cue")
+          .forEach(cue=>{
+            cue.style.opacity =
+              "1";
+          });
 
-        setTimeout(()=>{
-          clearDragStyles(currentPage);
-          clearDragStyles(underPage);
-          underPage.classList.remove("current","drag-under");
-          currentPage.classList.add("current");
-        },285);
+        setTimeout(
+          () => {
+
+            clearDragStyles(
+              currentPage
+            );
+
+            clearDragStyles(
+              underPage
+            );
+
+            underPage
+              .classList
+              .remove(
+                "current",
+                "drag-under"
+              );
+
+            currentPage
+              .classList
+              .add(
+                "current"
+              );
+
+          },
+          305
+        );
       }
     }
 
-    function cancelPointerDrag(animateBack=true){
-      if(!drag) return;
+    function cancelPointerDrag(
+      animateBack = true
+    ){
 
-      const d = drag;
-      drag = null;
-
-      if(!d.started) return;
-
-      const currentPage = d.currentPage;
-      const underPage = d.underPage;
-
-      if(animateBack){
-        currentPage.style.transition =
-          "transform .22s ease, opacity .22s ease, box-shadow .22s ease";
-        underPage.style.transition =
-          "transform .22s ease, opacity .22s ease";
+      if(
+        !drag
+      ){
+        return;
       }
 
-      currentPage.style.transform = "none";
-      currentPage.style.opacity = "1";
-      currentPage.style.boxShadow = "none";
-      underPage.style.opacity = "0";
+      const d =
+        drag;
 
-      setTimeout(()=>{
-        clearDragStyles(currentPage);
-        clearDragStyles(underPage);
-        underPage.classList.remove("current","drag-under");
-        currentPage.classList.add("current");
-      },animateBack ? 230 : 0);
+      drag =
+        null;
+
+      if(
+        !d.started
+      ){
+        return;
+      }
+
+      const currentPage =
+        d.currentPage;
+
+      const underPage =
+        d.underPage;
+
+      const curl =
+        currentPage.querySelector(
+          ".page-curl-surface"
+        );
+
+      if(
+        animateBack
+      ){
+
+        currentPage.style.transition =
+          "clip-path .22s ease, -webkit-clip-path .22s ease";
+
+        underPage.style.transition =
+          "opacity .22s ease, transform .22s ease";
+
+        if(curl){
+          curl.style.transition =
+            "opacity .18s ease, transform .22s ease";
+        }
+      }
+
+      const fullClip =
+        "polygon(0 0, 100% 0, 100% 100%, 0 100%)";
+
+      currentPage.style.clipPath =
+        fullClip;
+
+      currentPage.style.webkitClipPath =
+        fullClip;
+
+      currentPage.style.transform =
+        "none";
+
+      currentPage.style.opacity =
+        "1";
+
+      underPage.style.opacity =
+        "0";
+
+      if(curl){
+        curl.style.opacity =
+          "0";
+      }
+
+      setTimeout(
+        () => {
+
+          clearDragStyles(
+            currentPage
+          );
+
+          clearDragStyles(
+            underPage
+          );
+
+          underPage
+            .classList
+            .remove(
+              "current",
+              "drag-under"
+            );
+
+          currentPage
+            .classList
+            .add(
+              "current"
+            );
+
+        },
+        animateBack
+          ? 230
+          : 0
+      );
     }
 
     function smartPreload(){
@@ -1224,13 +1792,48 @@
     stage.addEventListener("lostpointercapture",()=>{
       if(drag) cancelPointerDrag(true);
     });
-    stage.addEventListener("touchend",e=>{
-      if(touchX===null || modalBackdrop.classList.contains("open")) return;
-      const dx=e.changedTouches[0].clientX-touchX;
-      touchX=null;
-      if(Math.abs(dx)<48) return;
-      dx<0 ? showPage(current+1) : showPage(current-1);
-    },{passive:true});
+
+
+    /*
+      ÁUDIO:
+      se a pessoa sair da aba/app/página, a música PARA imediatamente.
+      Ao voltar para o convite, ela retoma somente se estava tocando antes.
+    */
+    document.addEventListener("visibilitychange",async()=>{
+      if(!CONFIG?.musicaArquivo) return;
+
+      if(document.hidden){
+        pausedByVisibility =
+          !music.paused &&
+          !music.muted;
+
+        if(!music.paused){
+          music.pause();
+        }
+
+        return;
+      }
+
+      if(
+        pausedByVisibility &&
+        opened &&
+        !music.muted
+      ){
+        pausedByVisibility = false;
+
+        try{
+          await music.play();
+        }catch{}
+      }
+    });
+
+    window.addEventListener("pagehide",()=>{
+      pausedByVisibility = false;
+
+      if(!music.paused){
+        music.pause();
+      }
+    });
 
     window.addEventListener("focus",async()=>{
       if(resumeAfterExternal && CONFIG?.musicaArquivo){

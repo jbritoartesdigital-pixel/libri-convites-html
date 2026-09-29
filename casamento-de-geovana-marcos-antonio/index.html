@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="theme-color" content="#F7F2EA">
+
+  <title>Geovana &amp; Marcos Antonio | 28.11.2026</title>
+  <meta name="description" content="Convite de casamento de Geovana &amp; Marcos Antonio.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Geovana &amp; Marcos Antonio | 28.11.2026">
+  <meta property="og:description" content="Você recebeu um convite muito especial para celebrar o casamento de Geovana &amp; Marcos Antonio.">
+  <meta property="og:url" content="https://libriconvites.com.br/casamento-de-geovana-marcos-antonio/">
+  <meta property="og:image" content="https://libriconvites.com.br/casamento-de-geovana-marcos-antonio/imagens/preview-otimizada.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://libriconvites.com.br/casamento-de-geovana-marcos-antonio/imagens/preview-otimizada.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Geovana &amp; Marcos Antonio | 28.11.2026">
+  <meta name="twitter:description" content="Você recebeu um convite muito especial para celebrar o casamento de Geovana &amp; Marcos Antonio.">
+  <meta name="twitter:image" content="https://libriconvites.com.br/casamento-de-geovana-marcos-antonio/imagens/preview-otimizada.jpg?v=1">
+
+  <link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+  <link rel="dns-prefetch" href="//midia.libriconvites.com.br">
+
+  <style>
+    :root{
+      --ivory:#F7F2EA;
+      --surface:#FFFDF8;
+      --ink:#51473E;
+      --blue:#8DA0B3;
+      --gold:#B99B69;
+      --shadow:0 18px 55px rgba(46,37,29,.25);
+      --safe-top:max(12px, env(safe-area-inset-top));
+      --safe-bottom:max(12px, env(safe-area-inset-bottom));
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d8d0c4}
+    body{
+      position:fixed;inset:0;
+      font-family:Georgia,"Times New Roman",serif;
+      color:var(--ink);
+      user-select:none;-webkit-user-select:none;
+      -webkit-touch-callout:none;
+      overscroll-behavior:none
+    }
+    button{font:inherit}
+    img{display:block;-webkit-user-drag:none;user-drag:none}
+    .app{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:
+      radial-gradient(circle at 50% 20%,rgba(255,255,255,.7),transparent 45%),
+      linear-gradient(160deg,#ece6dc,#cfc5b7)}
+    .stage{
+      position:relative;
+      width:min(100vw,calc(100dvh * 9 / 16));
+      height:min(100dvh,calc(100vw * 16 / 9));
+      max-width:100vw;max-height:100dvh;
+      aspect-ratio:9/16;
+      overflow:hidden;
+      background:var(--ivory);
+      box-shadow:var(--shadow);
+      perspective:1600px
+    }
+    @supports not (height:100dvh){
+      .stage{width:min(100vw,calc(100vh * 9 / 16));height:min(100vh,calc(100vw * 16 / 9));max-height:100vh}
+    }
+    .screen{position:absolute;inset:0}
+    .cover{
+      z-index:40;opacity:1;visibility:visible;
+      transition:opacity .28s ease,transform .35s ease;
+      transform-origin:left center
+    }
+    .cover.opening{opacity:0;transform:rotateY(-8deg) translateX(-3%);pointer-events:none}
+    .full-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    #openCover{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;z-index:4}
+
+    .book{z-index:20;opacity:0;visibility:hidden;transition:opacity .25s ease}
+    .book.ready{opacity:1;visibility:visible}
+    .page{
+      position:absolute;inset:0;
+      opacity:0;visibility:hidden;pointer-events:none;
+      transform:translateX(9%) rotateY(-2deg) scale(.992);
+      transform-origin:left center;
+      transition:transform .42s cubic-bezier(.22,.61,.36,1),opacity .32s ease;
+      background:var(--ivory);
+      backface-visibility:hidden
+    }
+    .page.current{opacity:1;visibility:visible;pointer-events:auto;transform:none;z-index:5}
+    .page.exit-next{opacity:0;visibility:visible;transform:translateX(-18%) rotateY(-12deg) scale(.985);z-index:8}
+    .page.enter-next{opacity:0;visibility:visible;transform:translateX(18%) rotateY(8deg) scale(.99);z-index:7}
+    .page.exit-prev{opacity:0;visibility:visible;transform:translateX(18%) rotateY(12deg) scale(.985);z-index:8}
+    .page.enter-prev{opacity:0;visibility:visible;transform:translateX(-18%) rotateY(-8deg) scale(.99);z-index:7}
+    .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+
+    /* PAGE TURN CUE START */
+    .page-turn-cue{
+      position:absolute;
+      right:0;
+      bottom:0;
+      width:116px;
+      height:88px;
+      z-index:28;
+      border:0;
+      padding:0;
+      margin:0;
+      background:transparent;
+      cursor:pointer;
+      touch-action:manipulation;
+    }
+
+    .page-turn-label{
+      position:absolute;
+      right:50px;
+      bottom:14px;
+      white-space:nowrap;
+      color:rgba(118,93,71,.78);
+      font-size:clamp(10px,2.7vw,13px);
+      line-height:1;
+      font-style:italic;
+      letter-spacing:.02em;
+      text-shadow:0 1px 0 rgba(255,255,255,.72);
+      transform:rotate(-3deg);
+      transition:transform .16s ease,opacity .16s ease;
+      opacity:.92;
+      pointer-events:none;
+    }
+
+    .page-fold{
+      position:absolute;
+      right:0;
+      bottom:0;
+      width:60px;
+      height:60px;
+      pointer-events:none;
+      transition:transform .16s ease;
+      filter:drop-shadow(-3px -3px 4px rgba(67,52,39,.13));
+    }
+
+    .page-fold::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      clip-path:polygon(100% 0,100% 100%,0 100%);
+      background:rgba(86,65,48,.12);
+      transform:translate(-3px,-3px);
+    }
+
+    .page-fold::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      clip-path:polygon(100% 0,100% 100%,0 100%);
+      background:
+        linear-gradient(
+          135deg,
+          #fffdf8 0%,
+          #f8f1e8 48%,
+          #ebdfd2 100%
+        );
+      border-top-left-radius:2px;
+    }
+
+    .page-turn-cue:active .page-fold{
+      transform:translate(-3px,-3px) scale(1.035);
+    }
+
+    .page-turn-cue:active .page-turn-label{
+      transform:translateX(-2px) rotate(-3deg);
+      opacity:1;
+    }
+
+    .page-turn-cue:focus-visible{
+      outline:2px solid var(--blue);
+      outline-offset:-4px;
+      border-radius:20px 0 0 0;
+    }
+
+    @media(max-width:420px){
+      .page-turn-cue{
+        width:104px;
+        height:78px;
+      }
+
+      .page-turn-label{
+        right:43px;
+        bottom:12px;
+        font-size:10px;
+      }
+
+      .page-fold{
+        width:52px;
+        height:52px;
+      }
+    }
+    /* PAGE TURN CUE END */
+
+    .nav{
+      position:fixed;top:50%;transform:translateY(-50%);
+      z-index:70;width:42px;height:72px;border:0;border-radius:22px;
+      background:rgba(255,253,248,.72);color:var(--ink);
+      box-shadow:0 6px 18px rgba(50,40,30,.13);
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      display:grid;place-items:center;cursor:pointer;
+      transition:opacity .2s ease,transform .15s ease
+    }
+    .nav:active{transform:translateY(-50%) scale(.94)}
+    .nav[hidden]{display:none}
+    #prev{left:max(8px,calc((100vw - min(100vw,calc(100dvh * 9 / 16)))/2 - 52px))}
+    #next{right:max(8px,calc((100vw - min(100vw,calc(100dvh * 9 / 16)))/2 - 52px))}
+    .nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:680px){
+      .nav{width:34px;height:54px;background:rgba(255,253,248,.58)}
+      #prev{left:5px}#next{right:5px}
+    }
+    .progress{
+      position:fixed;left:50%;bottom:calc(var(--safe-bottom) + 2px);transform:translateX(-50%);
+      z-index:68;padding:5px 10px;border-radius:999px;
+      background:rgba(255,253,248,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      color:rgba(81,71,62,.78);font:12px/1.1 Arial,sans-serif;
+      opacity:0;transition:opacity .2s ease
+    }
+    .book.ready ~ .progress{opacity:1}
+
+    .hotspot{position:absolute;border:0;background:transparent;padding:0;margin:0;z-index:20;cursor:pointer;touch-action:manipulation}
+    .hotspot:active{background:rgba(185,155,105,.06);border-radius:16px}
+    .hotspot:focus-visible,.nav:focus-visible,.modal-close:focus-visible,#sound:focus-visible,#openCover:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+
+    .countdown{
+      position:absolute;z-index:12;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:3%;
+      align-items:center;text-align:center;
+      pointer-events:none
+    }
+    .countdown span{
+      display:grid;place-items:center;height:100%;
+      color:#765d47;
+      font-size:clamp(20px,5.2vw,40px);
+      font-weight:500;
+      font-variant-numeric:tabular-nums;
+      text-shadow:0 1px 0 rgba(255,255,255,.75)
+    }
+
+    #sound{
+      position:fixed;right:max(12px,env(safe-area-inset-right));top:var(--safe-top);
+      z-index:90;width:40px;height:40px;border-radius:50%;
+      border:1px solid rgba(185,155,105,.55);
+      background:rgba(255,253,248,.78);color:var(--ink);
+      box-shadow:0 4px 16px rgba(50,40,30,.12);
+      display:none;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
+    }
+    #sound.visible{display:grid}
+    #sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+    .modal-backdrop{
+      position:fixed;inset:0;z-index:200;
+      display:grid;place-items:center;
+      padding:calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 12px);
+      background:rgba(35,31,27,.58);
+      backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+      opacity:0;visibility:hidden;pointer-events:none;
+      transition:opacity .2s ease,visibility .2s ease
+    }
+    .modal-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+    .modal{
+      position:relative;
+      width:min(94vw,570px);
+      max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+      border:1px solid rgba(185,155,105,.4);
+      border-radius:24px;
+      background:var(--surface);
+      box-shadow:0 26px 80px rgba(24,20,17,.35);
+      overflow:hidden;
+      transform:translateY(10px) scale(.985);
+      transition:transform .2s ease
+    }
+    .modal-backdrop.open .modal{transform:none}
+    .modal.art-modal{width:min(92vw,560px);background:transparent;border:0;border-radius:22px}
+    .art-wrap{position:relative;width:100%;background:var(--surface);border-radius:22px;overflow:hidden}
+    .art-wrap img{width:100%;height:auto;max-height:calc(100dvh - 72px);object-fit:contain;background:var(--surface)}
+    .modal-close{
+      position:absolute;right:10px;top:10px;z-index:35;
+      width:38px;height:38px;border-radius:50%;
+      border:1px solid rgba(185,155,105,.45);
+      background:rgba(255,253,248,.92);color:var(--ink);
+      box-shadow:0 5px 18px rgba(50,40,30,.18);
+      display:grid;place-items:center;cursor:pointer;
+      font:24px/1 Arial,sans-serif
+    }
+    .rsvp-modal{width:min(96vw,620px);height:min(88dvh,860px);background:#fff}
+    .rsvp-modal iframe{width:100%;height:100%;border:0;background:#fff}
+    .text-modal{
+      padding:56px 30px 34px;
+      background:
+        radial-gradient(circle at 88% 12%,rgba(141,160,179,.13),transparent 22%),
+        radial-gradient(circle at 12% 88%,rgba(185,155,105,.10),transparent 23%),
+        var(--surface)
+    }
+    .ornament{width:70px;height:1px;margin:4px auto 24px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .text-modal p{margin:0;text-align:center}
+    .text-modal .main{font-size:clamp(24px,6vw,34px);line-height:1.18;color:#8a693f;margin-bottom:22px}
+    .text-modal .support{font-size:clamp(16px,4vw,20px);line-height:1.5;color:#6f645b;font-style:italic}
+    .text-modal .mini{margin-top:26px;font:12px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9c8d7d}
+
+    .toast{
+      position:fixed;z-index:300;left:50%;bottom:calc(var(--safe-bottom) + 18px);
+      transform:translate(-50%,14px);
+      max-width:calc(100vw - 36px);
+      padding:11px 17px;border-radius:999px;
+      background:rgba(51,44,38,.92);color:#fff;
+      font:14px/1.25 Arial,sans-serif;text-align:center;
+      opacity:0;visibility:hidden;pointer-events:none;
+      transition:opacity .18s ease,transform .18s ease,visibility .18s ease
+    }
+    .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+    .error{
+      position:fixed;inset:0;z-index:500;display:none;place-items:center;padding:24px;
+      background:var(--ivory);color:var(--ink);text-align:center
+    }
+    .error.show{display:grid}
+    .error div{max-width:520px}
+    .error h1{font-size:25px;font-weight:500}
+    .error p{font:15px/1.5 Arial,sans-serif;color:#766b61}
+
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="stage">
+      <section class="screen cover" id="coverScreen" aria-label="Capa do convite">
+        <img id="coverImage" class="full-art" alt="Convite de Geovana e Marcos Antonio" draggable="false">
+        <button id="openCover" type="button" aria-label="Abrir convite"></button>
+      </section>
+
+      <section class="screen book" id="bookScreen" aria-live="polite"></section>
+    </section>
+
+    <button class="nav" id="prev" type="button" aria-label="Página anterior" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="nav" id="next" type="button" aria-label="Próxima página" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="progress" id="progress"></div>
+
+    <button id="sound" type="button" aria-label="Ativar ou silenciar música">
+      <svg id="soundOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9.5c.8.7 1.2 1.5 1.2 2.5s-.4 1.8-1.2 2.5"/><path d="M18.5 7c1.5 1.3 2.3 3 2.3 5s-.8 3.7-2.3 5"/></svg>
+      <svg id="soundOff" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 4"/><path d="M21 9l-4 4"/></svg>
+    </button>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite">Chave Pix copiada!</div>
+    <audio id="music" preload="metadata" loop></audio>
+
+    <section class="error" id="errorScreen">
+      <div>
+        <h1>Não foi possível abrir o convite.</h1>
+        <p>Atualize a página e tente novamente. Se o problema continuar, confira se o <strong>config.json</strong> e a pasta <strong>imagens</strong> foram publicados junto com o convite.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const book = $("bookScreen");
+    const coverScreen = $("coverScreen");
+    const coverImage = $("coverImage");
+    const openCover = $("openCover");
+    const prev = $("prev");
+    const next = $("next");
+    const progress = $("progress");
+    const sound = $("sound");
+    const soundOn = $("soundOn");
+    const soundOff = $("soundOff");
+    const music = $("music");
+    const modalBackdrop = $("modalBackdrop");
+    const toast = $("toast");
+    const errorScreen = $("errorScreen");
+
+    let CONFIG = null;
+    let current = 0;
+    let pages = [];
+    let opened = false;
+    let transitionLock = false;
+    let touchX = null;
+    let toastTimer = null;
+    let resumeAfterExternal = false;
+
+    const versioned = (url, v) => `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(v || "1")}`;
+
+    function localAsset(name){
+      return versioned(new URL(`imagens/${name}`, location.href).href, CONFIG.versaoArquivos);
+    }
+
+    function mediaAsset(name){
+      if(!name) return "";
+      const base = `${CONFIG.hostMidia.replace(/\/$/,"")}/${encodeURIComponent(CONFIG.pastaCliente)}/${encodeURIComponent(name)}`;
+      return versioned(base, CONFIG.versaoMidia);
+    }
+
+    function applyRect(el, r){
+      Object.assign(el.style, {
+        left:r.left, top:r.top, width:r.width, height:r.height
+      });
+    }
+
+    function makeHotspot(rect, label, handler){
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "hotspot";
+      b.setAttribute("aria-label", label);
+      applyRect(b, rect);
+      b.addEventListener("click", ev => {
+        ev.stopPropagation();
+        handler();
+      });
+      return b;
+    }
+
+    function buildPages(){
+      book.innerHTML = "";
+      pages = CONFIG.paginas.map((p, i) => {
+        const section = document.createElement("section");
+        section.className = "page";
+        section.dataset.pageId = p.id;
+
+        const img = document.createElement("img");
+        img.src = localAsset(p.arquivo);
+        img.alt = p.alt || "";
+        img.draggable = false;
+        img.decoding = i < 2 ? "sync" : "async";
+        img.loading = i < 2 ? "eager" : "lazy";
+        section.appendChild(img);
+
+        if(p.id === CONFIG.countdown?.paginaId){
+          const layer = document.createElement("div");
+          layer.className = "countdown";
+          Object.assign(layer.style,{
+            top:CONFIG.countdown.top,
+            left:CONFIG.countdown.left,
+            width:CONFIG.countdown.width,
+            height:CONFIG.countdown.height
+          });
+          ["d","h","m","s"].forEach(k=>{
+            const span=document.createElement("span");
+            span.dataset.unit=k;
+            span.textContent="00";
+            layer.appendChild(span);
+          });
+          section.appendChild(layer);
+        }
+
+        if(p.id === CONFIG.interacoes?.paginaId){
+          const h = CONFIG.interacoes.hotspots;
+          section.appendChild(makeHotspot(h.confirmacao,"Confirmar presença",openRsvp));
+          section.appendChild(makeHotspot(h.localizacao,"Abrir localização",openLocation));
+          section.appendChild(makeHotspot(h.presentes,"Abrir opções de presentes",openGifts));
+          section.appendChild(makeHotspot(h.dressCode,"Ver orientação de traje",openDressCode));
+        }
+
+
+        // PAGE TURN CUE START
+        if(
+          i < CONFIG.paginas.length - 1 &&
+          CONFIG.pageTurnCue?.enabled !== false
+        ){
+          const cue = document.createElement("button");
+          cue.type = "button";
+          cue.className = "page-turn-cue";
+          cue.setAttribute("aria-label","Ir para a próxima página");
+
+          const cueLabel = document.createElement("span");
+          cueLabel.className = "page-turn-label";
+          cueLabel.textContent = CONFIG.pageTurnCue?.label || "Puxe aqui";
+
+          const fold = document.createElement("span");
+          fold.className = "page-fold";
+          fold.setAttribute("aria-hidden","true");
+
+          cue.appendChild(cueLabel);
+          cue.appendChild(fold);
+
+          cue.addEventListener("click", ev => {
+            ev.stopPropagation();
+            showPage(i + 1);
+          });
+
+          section.appendChild(cue);
+        }
+        // PAGE TURN CUE END
+
+        book.appendChild(section);
+        return section;
+      });
+
+      showPage(0, false);
+    }
+
+    function updateNav(){
+      prev.hidden = !opened || current <= 0;
+      next.hidden = !opened || current >= pages.length - 1;
+      progress.textContent = opened ? `${current + 1} / ${pages.length}` : "";
+    }
+
+    function showPage(target, animate=true){
+      if(transitionLock || target < 0 || target >= pages.length || target === current && opened) return;
+      const old = pages[current];
+      const incoming = pages[target];
+      const forward = target > current;
+
+      if(!opened){
+        pages.forEach(p => p.classList.remove("current","exit-next","exit-prev","enter-next","enter-prev"));
+        incoming.classList.add("current");
+        current = target;
+        updateNav();
+        return;
+      }
+
+      if(!animate){
+        pages.forEach(p => p.classList.remove("current","exit-next","exit-prev","enter-next","enter-prev"));
+        incoming.classList.add("current");
+        current = target;
+        updateNav();
+        return;
+      }
+
+      transitionLock = true;
+      incoming.classList.remove("current","exit-next","exit-prev");
+      incoming.classList.add(forward ? "enter-next" : "enter-prev");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if(old) old.classList.add(forward ? "exit-next" : "exit-prev");
+          incoming.classList.remove(forward ? "enter-next" : "enter-prev");
+          incoming.classList.add("current");
+        });
+      });
+
+      setTimeout(() => {
+        if(old) old.classList.remove("current","exit-next","exit-prev");
+        current = target;
+        updateNav();
+        transitionLock = false;
+        smartPreload();
+      }, 440);
+    }
+
+    function smartPreload(){
+      if(!CONFIG.preloadInteligente) return;
+      [current+1,current+2].forEach(i=>{
+        const p=CONFIG.paginas[i];
+        if(!p) return;
+        const im=new Image();
+        im.src=localAsset(p.arquivo);
+      });
+    }
+
+    async function startMusic(){
+      if(!CONFIG.musicaArquivo) return;
+      if(!music.src) music.src = mediaAsset(CONFIG.musicaArquivo);
+      music.volume = Math.max(0, Math.min(1, Number(CONFIG.volumeMusica ?? .42)));
+      if(Number(CONFIG.inicioMusica) > 0 && !music.dataset.positioned){
+        try{ music.currentTime = Number(CONFIG.inicioMusica); music.dataset.positioned="1"; }catch{}
+      }
+      try{
+        await music.play();
+        sound.classList.add("visible");
+        setMutedUI(false);
+      }catch{
+        sound.classList.add("visible");
+        setMutedUI(true);
+      }
+    }
+
+    function setMutedUI(muted){
+      music.muted = muted;
+      soundOn.style.display = muted ? "none" : "block";
+      soundOff.style.display = muted ? "block" : "none";
+      sound.setAttribute("aria-label", muted ? "Ativar música" : "Silenciar música");
+    }
+
+    function openBook(){
+      if(opened) return;
+      opened = true;
+      startMusic();
+      book.classList.add("ready");
+      coverScreen.classList.add("opening");
+      setTimeout(()=>coverScreen.style.visibility="hidden",360);
+      showPage(0,false);
+      updateNav();
+      smartPreload();
+    }
+
+    function showModal(inner, className=""){
+      modalBackdrop.innerHTML = "";
+      const modal = document.createElement("div");
+      modal.className = `modal ${className}`.trim();
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "modal-close";
+      close.setAttribute("aria-label","Fechar");
+      close.innerHTML = "&times;";
+      close.addEventListener("click", closeModal);
+      modal.appendChild(close);
+      modal.appendChild(inner);
+      modalBackdrop.appendChild(modal);
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden","false");
+      setTimeout(()=>close.focus({preventScroll:true}),20);
+    }
+
+    function closeModal(){
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden","true");
+      setTimeout(()=>modalBackdrop.innerHTML="",210);
+    }
+
+    function openArtModal(file, hotspots){
+      const wrap = document.createElement("div");
+      wrap.className = "art-wrap";
+      const img = document.createElement("img");
+      img.src = localAsset(file);
+      img.alt = "";
+      img.draggable = false;
+      wrap.appendChild(img);
+
+      hotspots.forEach(h => {
+        wrap.appendChild(makeHotspot(h.rect,h.label,h.action));
+      });
+      showModal(wrap,"art-modal");
+    }
+
+    function openRsvp(){
+      const frame = document.createElement("iframe");
+      frame.src = CONFIG.rsvp.url;
+      frame.title = "Confirmação de presença";
+      frame.loading = "eager";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      showModal(frame,"rsvp-modal");
+    }
+
+    function openLocation(){
+      const h = CONFIG.localizacao.hotspots;
+      openArtModal(CONFIG.localizacao.arteArquivo,[
+        {rect:h.maps,label:"Abrir no Google Maps",action:()=>openExternal(CONFIG.localizacao.mapsUrl)},
+        {rect:h.waze,label:"Abrir no Waze",action:()=>openExternal(CONFIG.localizacao.wazeUrl)},
+        {rect:h.uber,label:"Chamar Uber",action:()=>openExternal(CONFIG.localizacao.uberUrl)}
+      ]);
+    }
+
+    function openGifts(){
+      const h = CONFIG.presentes.hotspots;
+      openArtModal(CONFIG.presentes.arteArquivo,[
+        {rect:h.lista,label:"Abrir lista de presentes",action:()=>openExternal(CONFIG.presentes.listaUrl)},
+        {rect:h.pix,label:"Copiar chave Pix",action:copyPix}
+      ]);
+    }
+    function openDressCode(){
+      openArtModal(
+        CONFIG.dressCode.arteArquivo,
+        []
+      );
+    }
+
+    function escapeHtml(v=""){
+      return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    async function copyPix(){
+      try{
+        await navigator.clipboard.writeText(CONFIG.presentes.chavePix);
+      }catch{
+        const ta=document.createElement("textarea");
+        ta.value=CONFIG.presentes.chavePix;
+        ta.style.position="fixed";ta.style.opacity="0";
+        document.body.appendChild(ta);ta.select();
+        document.execCommand("copy");ta.remove();
+      }
+      closeModal();
+      showToast("Chave Pix copiada!");
+    }
+
+    function showToast(msg){
+      clearTimeout(toastTimer);
+      toast.textContent=msg;
+      toast.classList.add("show");
+      toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+    }
+
+    function openExternal(url){
+      if(!url) return;
+      if(CONFIG.musicaArquivo && !music.paused && !music.muted){
+        resumeAfterExternal = true;
+        music.pause();
+      }
+      window.open(url,"_blank","noopener,noreferrer");
+    }
+
+    function updateCountdown(){
+      const root = document.querySelector(".page .countdown");
+      if(!root || !CONFIG.countdown?.alvo) return;
+      let ms = new Date(CONFIG.countdown.alvo).getTime() - Date.now();
+      if(!Number.isFinite(ms)) return;
+      ms = Math.max(0,ms);
+      const d=Math.floor(ms/86400000); ms%=86400000;
+      const h=Math.floor(ms/3600000); ms%=3600000;
+      const m=Math.floor(ms/60000); ms%=60000;
+      const s=Math.floor(ms/1000);
+      const values={d:String(d).padStart(2,"0"),h:String(h).padStart(2,"0"),m:String(m).padStart(2,"0"),s:String(s).padStart(2,"0")};
+      Object.entries(values).forEach(([k,v])=>{
+        const el=root.querySelector(`[data-unit="${k}"]`);
+        if(el) el.textContent=v;
+      });
+    }
+
+    async function init(){
+      try{
+        const res = await fetch(versioned("config.json",Date.now()),{cache:"no-store"});
+        if(!res.ok) throw new Error(`config.json: ${res.status}`);
+        CONFIG = await res.json();
+
+        document.title = CONFIG.tituloPagina || document.title;
+        document.documentElement.style.setProperty("--ivory",CONFIG.tema?.claro || "#F7F2EA");
+        document.documentElement.style.setProperty("--surface",CONFIG.tema?.superficie || "#FFFDF8");
+        document.documentElement.style.setProperty("--ink",CONFIG.tema?.texto || "#51473E");
+        document.documentElement.style.setProperty("--blue",CONFIG.tema?.principal || "#8DA0B3");
+        document.documentElement.style.setProperty("--gold",CONFIG.tema?.acento || "#B99B69");
+
+        coverImage.src = localAsset(CONFIG.capaArquivo);
+        coverImage.fetchPriority = "high";
+
+        buildPages();
+        updateCountdown();
+        setInterval(updateCountdown,1000);
+
+        if(CONFIG.preloadInteligente){
+          const i = new Image();
+          i.src = localAsset(CONFIG.paginas[0].arquivo);
+          if(CONFIG.musicaArquivo){
+            const l=document.createElement("link");
+            l.rel="preload";l.as="audio";l.href=mediaAsset(CONFIG.musicaArquivo);
+            document.head.appendChild(l);
+          }
+        }
+      }catch(err){
+        console.error(err);
+        errorScreen.classList.add("show");
+      }
+    }
+
+    openCover.addEventListener("click",openBook);
+    prev.addEventListener("click",()=>showPage(current-1));
+    next.addEventListener("click",()=>showPage(current+1));
+
+    sound.addEventListener("click",async()=>{
+      if(!CONFIG?.musicaArquivo) return;
+      if(music.paused){
+        try{await music.play();setMutedUI(false)}catch{}
+        return;
+      }
+      setMutedUI(!music.muted);
+    });
+
+    modalBackdrop.addEventListener("click",e=>{
+      if(e.target===modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape" && modalBackdrop.classList.contains("open")) return closeModal();
+      if(!opened || modalBackdrop.classList.contains("open")) return;
+      if(e.key==="ArrowRight") showPage(current+1);
+      if(e.key==="ArrowLeft") showPage(current-1);
+    });
+
+    const stage=document.querySelector(".stage");
+    stage.addEventListener("touchstart",e=>{
+      if(modalBackdrop.classList.contains("open") || e.touches.length!==1) return;
+      touchX=e.touches[0].clientX;
+    },{passive:true});
+    stage.addEventListener("touchend",e=>{
+      if(touchX===null || modalBackdrop.classList.contains("open")) return;
+      const dx=e.changedTouches[0].clientX-touchX;
+      touchX=null;
+      if(Math.abs(dx)<48) return;
+      dx<0 ? showPage(current+1) : showPage(current-1);
+    },{passive:true});
+
+    window.addEventListener("focus",async()=>{
+      if(resumeAfterExternal && CONFIG?.musicaArquivo){
+        resumeAfterExternal=false;
+        try{await music.play()}catch{}
+      }
+    });
+
+    document.addEventListener("contextmenu",e=>e.preventDefault());
+    document.addEventListener("dragstart",e=>e.preventDefault());
+
+    init();
+  })();
+  </script>
+</body>
+</html>

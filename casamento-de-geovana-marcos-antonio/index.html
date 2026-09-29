@@ -190,34 +190,34 @@
 
     .page-turn-label{
       position:absolute;
-      bottom:27px;
-      width:82px;
-      height:34px;
+      bottom:0;
+      width:72px;
+      height:62px;
       z-index:4;
       overflow:visible;
-      opacity:.88;
+      opacity:.82;
       pointer-events:none;
       transition:transform .16s ease,opacity .16s ease;
-      filter:drop-shadow(0 1px 0 rgba(255,255,255,.88));
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.76));
     }
 
     .page-turn-label text{
-      fill:rgba(101,79,61,.86);
+      fill:rgba(98,76,59,.80);
       font-family:Georgia,"Times New Roman",serif;
-      font-size:10.8px;
+      font-size:8.7px;
       font-style:italic;
-      letter-spacing:.08px;
+      letter-spacing:.10px;
     }
 
     .next-cue .page-turn-label{
-      right:2px;
-      transform:rotate(-5deg);
+      right:0;
+      transform:none;
       transform-origin:center center;
     }
 
     .prev-cue .page-turn-label{
-      left:2px;
-      transform:rotate(5deg);
+      left:0;
+      transform:none;
       transform-origin:center center;
     }
 
@@ -308,21 +308,21 @@
       }
 
       .page-turn-label{
-        width:76px;
-        height:31px;
-        bottom:24px;
+        width:68px;
+        height:58px;
+        bottom:0;
       }
 
       .page-turn-label text{
-        font-size:10px;
+        font-size:8.2px;
       }
 
       .next-cue .page-turn-label{
-        right:1px;
+        right:0;
       }
 
       .prev-cue .page-turn-label{
-        left:1px;
+        left:0;
       }
 
       .fold-preview{
@@ -601,7 +601,7 @@
       );
 
       label.classList.add("page-turn-label");
-      label.setAttribute("viewBox","0 0 82 34");
+      label.setAttribute("viewBox","0 0 72 62");
       label.setAttribute("aria-hidden","true");
 
       const curveId =
@@ -618,7 +618,12 @@
       );
 
       curve.setAttribute("id",curveId);
-      curve.setAttribute("d","M 4 26 Q 41 4 78 26");
+      curve.setAttribute(
+        "d",
+        direction > 0
+          ? "M 7 53 C 15 31 31 15 59 9"
+          : "M 65 53 C 57 31 41 15 13 9"
+      );
 
       defs.appendChild(curve);
 
@@ -636,7 +641,7 @@
       textPath.setAttribute("startOffset","50%");
       textPath.setAttribute("text-anchor","middle");
       textPath.textContent =
-        CONFIG.pageTurnCue?.label || "Puxe aqui";
+        (CONFIG.pageTurnCue?.label || "Puxe aqui").toUpperCase();
 
       text.appendChild(textPath);
       label.appendChild(defs);

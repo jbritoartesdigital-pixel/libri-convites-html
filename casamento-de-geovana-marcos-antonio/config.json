@@ -38,10 +38,32 @@
   "countdown": {
     "paginaId": "save-the-date",
     "alvo": "2026-11-28T10:00:00-03:00",
-    "top": "83.7%",
-    "left": "16.5%",
-    "width": "67.0%",
-    "height": "6.0%"
+    "boxes": [
+      {
+        "left": "16.366%",
+        "top": "83.852%",
+        "width": "14.878%",
+        "height": "6.579%"
+      },
+      {
+        "left": "33.794%",
+        "top": "83.852%",
+        "width": "14.878%",
+        "height": "6.579%"
+      },
+      {
+        "left": "51.222%",
+        "top": "83.852%",
+        "width": "14.878%",
+        "height": "6.579%"
+      },
+      {
+        "left": "68.650%",
+        "top": "83.852%",
+        "width": "14.878%",
+        "height": "6.579%"
+      }
+    ]
   },
   "musicaArquivo": "musica.mp3",
   "inicioMusica": 0,
@@ -140,6 +162,8 @@
   "previewArquivo": "preview.png",
   "pageTurnCue": {
     "enabled": true,
-    "label": "Puxe aqui"
+    "label": "Puxe aqui",
+    "showPrevious": true,
+    "showNext": true
   }
 }

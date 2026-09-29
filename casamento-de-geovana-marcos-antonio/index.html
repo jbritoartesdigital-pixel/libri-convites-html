@@ -165,8 +165,8 @@
     .page-turn-cue{
       position:absolute;
       bottom:0;
-      width:154px;
-      height:110px;
+      width:104px;
+      height:76px;
       z-index:28;
       border:0;
       padding:0;
@@ -190,41 +190,42 @@
 
     .page-turn-label{
       position:absolute;
-      bottom:36px;
-      width:96px;
-      height:38px;
+      bottom:5px;
+      width:56px;
+      height:23px;
+      z-index:4;
       overflow:visible;
-      opacity:.96;
+      opacity:.66;
       pointer-events:none;
       transition:transform .16s ease,opacity .16s ease;
-      filter:drop-shadow(0 1px 0 rgba(255,255,255,.92));
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.65));
     }
 
     .page-turn-label text{
-      fill:rgba(118,93,71,.86);
+      fill:rgba(102,82,66,.70);
       font-family:Georgia,"Times New Roman",serif;
-      font-size:12px;
+      font-size:8.6px;
       font-style:italic;
-      letter-spacing:.12px;
+      letter-spacing:.02px;
     }
 
     .next-cue .page-turn-label{
-      right:18px;
-      transform:rotate(-5deg);
+      right:1px;
+      transform:rotate(-10deg);
       transform-origin:center center;
     }
 
     .prev-cue .page-turn-label{
-      left:18px;
-      transform:rotate(5deg);
+      left:1px;
+      transform:rotate(10deg);
       transform-origin:center center;
     }
 
     .fold-preview{
       position:absolute;
       bottom:0;
-      width:82px;
-      height:82px;
+      width:58px;
+      height:58px;
       z-index:1;
       pointer-events:none;
       background-repeat:no-repeat;
@@ -250,8 +251,8 @@
     .page-fold{
       position:absolute;
       bottom:0;
-      width:48px;
-      height:48px;
+      width:34px;
+      height:34px;
       z-index:2;
       pointer-events:none;
       background:
@@ -267,14 +268,14 @@
     .next-cue .page-fold{
       right:0;
       clip-path:polygon(0 0,100% 0,0 100%);
-      transform:translate(-7px,-7px) rotate(-1deg);
+      transform:translate(-4px,-4px) rotate(-1deg);
       filter:drop-shadow(3px 4px 4px rgba(67,52,39,.09));
     }
 
     .prev-cue .page-fold{
       left:0;
       clip-path:polygon(0 0,100% 0,100% 100%);
-      transform:translate(7px,-7px) rotate(1deg);
+      transform:translate(4px,-4px) rotate(1deg);
       filter:drop-shadow(-3px 4px 4px rgba(67,52,39,.09));
     }
 
@@ -302,36 +303,36 @@
 
     @media(max-width:420px){
       .page-turn-cue{
-        width:142px;
-        height:100px;
+        width:96px;
+        height:70px;
       }
 
       .page-turn-label{
-        width:88px;
-        height:34px;
-        bottom:32px;
+        width:52px;
+        height:21px;
+        bottom:4px;
       }
 
       .page-turn-label text{
-        font-size:10.5px;
+        font-size:8px;
       }
 
       .next-cue .page-turn-label{
-        right:15px;
+        right:0;
       }
 
       .prev-cue .page-turn-label{
-        left:15px;
+        left:0;
       }
 
       .fold-preview{
-        width:72px;
-        height:72px;
+        width:54px;
+        height:54px;
       }
 
       .page-fold{
-        width:43px;
-        height:43px;
+        width:31px;
+        height:31px;
       }
     }
 
@@ -341,6 +342,7 @@
 
 
     .nav{
+      display:none !important;
       position:fixed;top:50%;transform:translateY(-50%);
       z-index:70;width:42px;height:72px;border:0;border-radius:22px;
       background:rgba(255,253,248,.72);color:var(--ink);

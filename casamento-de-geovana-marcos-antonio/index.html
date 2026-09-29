@@ -165,8 +165,8 @@
     .page-turn-cue{
       position:absolute;
       bottom:0;
-      width:128px;
-      height:98px;
+      width:154px;
+      height:110px;
       z-index:28;
       border:0;
       padding:0;
@@ -190,27 +190,34 @@
 
     .page-turn-label{
       position:absolute;
-      bottom:13px;
-      white-space:nowrap;
-      color:rgba(118,93,71,.82);
-      font-size:clamp(10px,2.7vw,13px);
-      line-height:1;
-      font-style:italic;
-      letter-spacing:.02em;
-      text-shadow:0 1px 0 rgba(255,255,255,.84);
+      bottom:36px;
+      width:96px;
+      height:38px;
+      overflow:visible;
       opacity:.96;
       pointer-events:none;
       transition:transform .16s ease,opacity .16s ease;
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.92));
+    }
+
+    .page-turn-label text{
+      fill:rgba(118,93,71,.86);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:12px;
+      font-style:italic;
+      letter-spacing:.12px;
     }
 
     .next-cue .page-turn-label{
-      right:58px;
-      transform:rotate(-3deg);
+      right:18px;
+      transform:rotate(-5deg);
+      transform-origin:center center;
     }
 
     .prev-cue .page-turn-label{
-      left:58px;
-      transform:rotate(3deg);
+      left:18px;
+      transform:rotate(5deg);
+      transform-origin:center center;
     }
 
     .fold-preview{
@@ -280,11 +287,11 @@
     }
 
     .next-cue:active .page-turn-label{
-      transform:translateX(-3px) rotate(-4deg);
+      transform:translate(-3px,-2px) rotate(-7deg);
     }
 
     .prev-cue:active .page-turn-label{
-      transform:translateX(3px) rotate(4deg);
+      transform:translate(3px,-2px) rotate(7deg);
     }
 
     .page-turn-cue:focus-visible{
@@ -295,21 +302,26 @@
 
     @media(max-width:420px){
       .page-turn-cue{
-        width:114px;
-        height:88px;
+        width:142px;
+        height:100px;
       }
 
       .page-turn-label{
-        font-size:10px;
-        bottom:11px;
+        width:88px;
+        height:34px;
+        bottom:32px;
+      }
+
+      .page-turn-label text{
+        font-size:10.5px;
       }
 
       .next-cue .page-turn-label{
-        right:51px;
+        right:15px;
       }
 
       .prev-cue .page-turn-label{
-        left:51px;
+        left:15px;
       }
 
       .fold-preview{
@@ -581,9 +593,52 @@
       cue.dataset.targetIndex = String(targetIndex);
       cue.setAttribute("aria-label",direction > 0 ? "Puxar para a próxima página" : "Puxar para voltar à página anterior");
 
-      const label = document.createElement("span");
-      label.className = "page-turn-label";
-      label.textContent = CONFIG.pageTurnCue?.label || "Puxe aqui";
+      const label = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg"
+      );
+
+      label.classList.add("page-turn-label");
+      label.setAttribute("viewBox","0 0 96 38");
+      label.setAttribute("aria-hidden","true");
+
+      const curveId =
+        `turn-curve-${pageIndex}-${direction > 0 ? "next" : "prev"}`;
+
+      const defs = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "defs"
+      );
+
+      const curve = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path"
+      );
+
+      curve.setAttribute("id",curveId);
+      curve.setAttribute("d","M 7 27 Q 48 6 89 27");
+
+      defs.appendChild(curve);
+
+      const text = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "text"
+      );
+
+      const textPath = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "textPath"
+      );
+
+      textPath.setAttribute("href",`#${curveId}`);
+      textPath.setAttribute("startOffset","50%");
+      textPath.setAttribute("text-anchor","middle");
+      textPath.textContent =
+        CONFIG.pageTurnCue?.label || "Puxe aqui";
+
+      text.appendChild(textPath);
+      label.appendChild(defs);
+      label.appendChild(text);
 
       const preview = document.createElement("span");
       preview.className = "fold-preview";

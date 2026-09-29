@@ -114,15 +114,21 @@
       z-index:12 !important;
       opacity:1 !important;
       pointer-events:none !important;
-      will-change:clip-path,-webkit-clip-path;
+      transform:translateZ(0) !important;
+      backface-visibility:hidden !important;
+      -webkit-backface-visibility:hidden !important;
+      isolation:isolate;
     }
 
     .page.drag-under{
       z-index:4 !important;
       opacity:1 !important;
       pointer-events:none !important;
-      transform:none !important;
+      transform:translateZ(0) !important;
+      backface-visibility:hidden !important;
+      -webkit-backface-visibility:hidden !important;
       filter:none !important;
+      isolation:isolate;
     }
 
     .curl-layer{
@@ -130,7 +136,12 @@
       inset:0;
       z-index:19;
       pointer-events:none;
-      overflow:visible;
+      overflow:hidden;
+      transform:translateZ(0);
+      backface-visibility:hidden;
+      -webkit-backface-visibility:hidden;
+      isolation:isolate;
+      contain:paint;
     }
 
     .curl-canvas{
@@ -139,6 +150,9 @@
       width:100%;
       height:100%;
       pointer-events:none;
+      transform:translateZ(0);
+      backface-visibility:hidden;
+      -webkit-backface-visibility:hidden;
     }
 
     /* ==================================================
@@ -519,6 +533,9 @@
     let drag = null;
     let suppressClickUntil = 0;
 
+    let dragFrameRequest = 0;
+    let pendingDragPointer = null;
+
     const versioned = (url, v) => `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(v || "1")}`;
 
     function localAsset(name){
@@ -897,9 +914,12 @@
         return "polygon(0 0,0 0,0 0)";
       }
 
+      const snap = value =>
+        Math.round(value*4)/4;
+
       return `polygon(${
         poly
-          .map(p=>`${p.x.toFixed(2)}px ${p.y.toFixed(2)}px`)
+          .map(p=>`${snap(p.x)}px ${snap(p.y)}px`)
           .join(",")
       })`;
     }
@@ -923,7 +943,7 @@
       const rect = stage.getBoundingClientRect();
       const width = Math.max(1,rect.width);
       const height = Math.max(1,rect.height);
-      const dpr = Math.min(window.devicePixelRatio || 1,2);
+      const dpr = Math.min(window.devicePixelRatio || 1,1.6);
 
       const layer = document.createElement("div");
       layer.className = "curl-layer";
@@ -940,9 +960,14 @@
       book.appendChild(layer);
 
       const ctx = canvas.getContext("2d",{
-        alpha:true,
-        desynchronized:true
+        alpha:true
       });
+
+      ctx.imageSmoothingEnabled = true;
+
+      if("imageSmoothingQuality" in ctx){
+        ctx.imageSmoothingQuality = "high";
+      }
 
       ctx.setTransform(
         dpr,0,0,dpr,0,0
@@ -1076,9 +1101,9 @@
         2*nm*ny;
 
       /*
-        Very soft contact shadow.
-        No broad dark stripe: the previous versions looked like
-        a separate layer floating above the page.
+        Reflected print from the front of the sheet.
+        Filter-free on purpose: Chrome Android can flash when
+        canvas filter/shadow and clip-path repaint together.
       */
       ctx.save();
 
@@ -1089,18 +1114,6 @@
 
       ctx.clip();
 
-      ctx.shadowColor =
-        "rgba(52,40,30,.08)";
-
-      ctx.shadowBlur =
-        5;
-
-      ctx.shadowOffsetX =
-        nx*2;
-
-      ctx.shadowOffsetY =
-        ny*2;
-
       ctx.setTransform(
         state.dpr*a,
         state.dpr*b,
@@ -1110,9 +1123,7 @@
         state.dpr*f
       );
 
-      ctx.globalAlpha = .18;
-      ctx.filter =
-        "saturate(.45) brightness(1.08)";
+      ctx.globalAlpha = .10;
 
       ctx.drawImage(
         image,
@@ -1165,9 +1176,9 @@
 
       const band =
         clamp(
-          Math.min(width,height)*.055,
-          14,
-          30
+          Math.min(width,height)*.043,
+          12,
+          23
         );
 
       const p1 = {
@@ -1205,12 +1216,12 @@
 
       grad.addColorStop(
         .28,
-        "rgba(70,52,39,.035)"
+        "rgba(70,52,39,.018)"
       );
 
       grad.addColorStop(
         .47,
-        "rgba(255,255,255,.18)"
+        "rgba(255,255,255,.06)"
       );
 
       grad.addColorStop(
@@ -1741,6 +1752,8 @@
         return;
       }
 
+      cancelDragFrame();
+
       const rect =
         stage.getBoundingClientRect();
 
@@ -1776,6 +1789,45 @@
           e.pointerId
         );
       }catch{}
+    }
+
+
+    function cancelDragFrame(){
+      if(dragFrameRequest){
+        cancelAnimationFrame(dragFrameRequest);
+        dragFrameRequest = 0;
+      }
+
+      pendingDragPointer = null;
+    }
+
+    function scheduleDragRender(pointer){
+      pendingDragPointer = pointer;
+
+      if(dragFrameRequest){
+        return;
+      }
+
+      dragFrameRequest = requestAnimationFrame(()=>{
+        dragFrameRequest = 0;
+
+        const latest = pendingDragPointer;
+        pendingDragPointer = null;
+
+        if(
+          !drag ||
+          !drag.started ||
+          !drag.curlState ||
+          !latest
+        ){
+          return;
+        }
+
+        renderCurl(
+          drag.curlState,
+          latest
+        );
+      });
     }
 
     function movePointerDrag(e){
@@ -1904,8 +1956,7 @@
         There is no 1D "progress bar", so going up/down/backwards
         reshapes the same physical fold in real time.
       */
-      renderCurl(
-        drag.curlState,
+      scheduleDragRender(
         {
           x,
           y
@@ -1930,6 +1981,19 @@
 
       const d =
         drag;
+
+      if(
+        pendingDragPointer &&
+        d.started &&
+        d.curlState
+      ){
+        renderCurl(
+          d.curlState,
+          pendingDragPointer
+        );
+      }
+
+      cancelDragFrame();
 
       drag = null;
 
@@ -2026,6 +2090,8 @@
 
       const d =
         drag;
+
+      cancelDragFrame();
 
       drag =
         null;

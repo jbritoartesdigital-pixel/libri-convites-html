@@ -190,34 +190,34 @@
 
     .page-turn-label{
       position:absolute;
-      bottom:5px;
-      width:56px;
-      height:23px;
+      bottom:27px;
+      width:82px;
+      height:34px;
       z-index:4;
       overflow:visible;
-      opacity:.66;
+      opacity:.88;
       pointer-events:none;
       transition:transform .16s ease,opacity .16s ease;
-      filter:drop-shadow(0 1px 0 rgba(255,255,255,.65));
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.88));
     }
 
     .page-turn-label text{
-      fill:rgba(102,82,66,.70);
+      fill:rgba(101,79,61,.86);
       font-family:Georgia,"Times New Roman",serif;
-      font-size:8.6px;
+      font-size:10.8px;
       font-style:italic;
-      letter-spacing:.02px;
+      letter-spacing:.08px;
     }
 
     .next-cue .page-turn-label{
-      right:1px;
-      transform:rotate(-10deg);
+      right:2px;
+      transform:rotate(-5deg);
       transform-origin:center center;
     }
 
     .prev-cue .page-turn-label{
-      left:1px;
-      transform:rotate(10deg);
+      left:2px;
+      transform:rotate(5deg);
       transform-origin:center center;
     }
 
@@ -308,21 +308,21 @@
       }
 
       .page-turn-label{
-        width:52px;
-        height:21px;
-        bottom:4px;
+        width:76px;
+        height:31px;
+        bottom:24px;
       }
 
       .page-turn-label text{
-        font-size:8px;
+        font-size:10px;
       }
 
       .next-cue .page-turn-label{
-        right:0;
+        right:1px;
       }
 
       .prev-cue .page-turn-label{
-        left:0;
+        left:1px;
       }
 
       .fold-preview{
@@ -601,7 +601,7 @@
       );
 
       label.classList.add("page-turn-label");
-      label.setAttribute("viewBox","0 0 96 38");
+      label.setAttribute("viewBox","0 0 82 34");
       label.setAttribute("aria-hidden","true");
 
       const curveId =
@@ -618,7 +618,7 @@
       );
 
       curve.setAttribute("id",curveId);
-      curve.setAttribute("d","M 7 27 Q 48 6 89 27");
+      curve.setAttribute("d","M 4 26 Q 41 4 78 26");
 
       defs.appendChild(curve);
 

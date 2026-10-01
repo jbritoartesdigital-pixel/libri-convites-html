@@ -409,7 +409,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       background: color-mix(in srgb, var(--tema-claro) 70%, #fff);
       border-bottom: 1px solid color-mix(in srgb, var(--tema-principal) 16%, transparent);
@@ -534,16 +534,18 @@
 
     .presentes-shell {
       width: min(94vw, 540px);
-      aspect-ratio: 9 / 16;
       max-height: 94dvh;
       background: #fff;
+      display: grid;
+      place-items: center;
     }
 
     #presentesImagem {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      display: block;
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 94dvh;
       object-fit: contain;
       background: #fff;
     }

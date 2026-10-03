@@ -7,6 +7,20 @@
     "dataISO": "2026-11-21T16:00:00-03:00",
     "rotulo": "21 de novembro de 2026 às 16h"
   },
+  "abertura": {
+    "ativo": true,
+    "capaLocal": "imagens/capa",
+    "capaExtensoes": [
+      "webp",
+      "png",
+      "jpg",
+      "jpeg"
+    ],
+    "hostMidia": "https://midia.libriconvites.com.br",
+    "videoArquivo": "abertura.mp4",
+    "versao": 1,
+    "videoMudo": false
+  },
   "countdown": {
     "ativo": true,
     "left": 18.0,
@@ -53,14 +67,5 @@
       "width": 34.5,
       "height": 5.4
     }
-  ],
-  "abertura": {
-    "ativo": true,
-    "hostMidia": "https://midia.libriconvites.com.br",
-    "capaArquivo": "capa.jpg",
-    "videoArquivo": "abertura.mp4",
-    "versao": 1,
-    "videoMudo": false,
-    "abrirConviteAoFinal": true
-  }
+  ]
 }

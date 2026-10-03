@@ -1,0 +1,66 @@
+{
+  "tituloPagina": "Ana Paula & Carlos Roberto | Casamento",
+  "slug": "casamento-de-ana-paula-carlos-roberto",
+  "pastaCliente": "casamento-de-ana-paula-carlos-roberto",
+  "imagem": "imagens/convite.png",
+  "evento": {
+    "dataISO": "2026-11-21T16:00:00-03:00",
+    "rotulo": "21 de novembro de 2026 às 16h"
+  },
+  "countdown": {
+    "ativo": true,
+    "left": 18.0,
+    "top": 38.4,
+    "width": 64.0,
+    "height": 4.6,
+    "cor": "#ffffff",
+    "sombra": "0 1px 4px rgba(0,0,0,.42)"
+  },
+  "musica": {
+    "ativo": true,
+    "hostMidia": "https://midia.libriconvites.com.br",
+    "arquivo": "musica.mp3",
+    "versao": 1,
+    "volume": 0.45,
+    "loop": true,
+    "iniciarNoPrimeiroToque": true
+  },
+  "hotspots": [
+    {
+      "id": "localizacao",
+      "label": "Como chegar",
+      "url": "https://maps.app.goo.gl/pABuMMNWUW6o1A5j9",
+      "left": 7.7,
+      "top": 71.9,
+      "width": 33.5,
+      "height": 5.2
+    },
+    {
+      "id": "lista-presentes",
+      "label": "Lista de presentes",
+      "url": "https://www.anapaulacarlos.com.br/",
+      "left": 60.8,
+      "top": 71.9,
+      "width": 34.0,
+      "height": 5.2
+    },
+    {
+      "id": "confirmacao-presenca",
+      "label": "Confirme sua presença",
+      "url": "https://www.anapaulacarlos.com.br/confirmacao-de-presenca",
+      "left": 33.0,
+      "top": 75.7,
+      "width": 34.5,
+      "height": 5.4
+    }
+  ],
+  "abertura": {
+    "ativo": true,
+    "hostMidia": "https://midia.libriconvites.com.br",
+    "capaArquivo": "capa.jpg",
+    "videoArquivo": "abertura.mp4",
+    "versao": 1,
+    "videoMudo": false,
+    "abrirConviteAoFinal": true
+  }
+}

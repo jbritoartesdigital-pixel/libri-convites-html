@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe7">
+  <title>Carregando convite...</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#f4efe7;color:#fff}
+    body{font-family:Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}
+    body.intro-active{overflow:hidden}
+
+    .intro{
+      position:fixed;inset:0;z-index:100;
+      display:grid;place-items:center;
+      background:#f4efe7;
+      opacity:1;visibility:visible;
+      transition:opacity .35s ease,visibility .35s ease;
+    }
+    .intro.is-finished{opacity:0;visibility:hidden;pointer-events:none}
+    .intro-stage{position:relative;width:min(100vw,900px);height:100dvh;max-height:100dvh;overflow:hidden;background:#f4efe7}
+    .intro-cover-button{
+      position:absolute;inset:0;z-index:2;width:100%;height:100%;
+      border:0;padding:0;margin:0;background:#f4efe7;cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .intro-cover,.intro-video{
+      display:block;width:100%;height:100%;object-fit:contain;background:#f4efe7;
+    }
+    .intro-video{position:absolute;inset:0;z-index:1;visibility:hidden}
+    .intro.is-playing .intro-cover-button{display:none}
+    .intro.is-playing .intro-video{visibility:visible}
+    .intro-cover-button:focus-visible{outline:3px solid rgba(90,58,40,.8);outline-offset:-6px}
+
+    .page{width:100%;display:flex;justify-content:center}
+    .invite{position:relative;width:min(100%,900px);line-height:0;container-type:inline-size;overflow:hidden;background:#f4efe7}
+    .invite>img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+
+    .countdown{
+      position:absolute;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      line-height:1;
+      pointer-events:none;
+      z-index:4;
+      font-variant-numeric:tabular-nums;
+      text-align:center;
+      white-space:nowrap;
+    }
+    .countdown .unit{min-width:0;flex:1 1 0}
+    .countdown .value{
+      display:block;
+      font-size:clamp(16px,5.55cqw,48px);
+      font-weight:400;
+      letter-spacing:.035em;
+    }
+    .countdown .label{
+      display:block;
+      margin-top:clamp(3px,.75cqw,8px);
+      font-size:clamp(6px,1.45cqw,14px);
+      font-weight:600;
+      letter-spacing:.12em;
+    }
+    .countdown .colon{
+      flex:0 0 auto;
+      padding:0 .23em;
+      font-size:clamp(16px,5.2cqw,46px);
+      line-height:1;
+      transform:translateY(-.02em)
+    }
+
+    .hotspot{position:absolute;z-index:7;display:block;background:transparent;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .hotspot:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:12px}
+    body.debug .hotspot{outline:2px dashed rgba(255,0,0,.9);background:rgba(255,0,0,.12)}
+    body.debug .countdown{outline:2px dashed rgba(0,140,255,.95);background:rgba(0,140,255,.1)}
+
+    .sound{
+      position:fixed;
+      right:max(14px,env(safe-area-inset-right));
+      bottom:max(14px,env(safe-area-inset-bottom));
+      width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+      background:rgba(58,37,26,.72);color:#fff;display:grid;place-items:center;
+      font-size:19px;line-height:1;z-index:30;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+      box-shadow:0 4px 18px rgba(0,0,0,.18);cursor:pointer
+    }
+    .sound[hidden]{display:none}
+    .sound[data-needs-gesture="true"]{animation:pulse 1.6s ease-in-out infinite}
+    @keyframes pulse{50%{transform:scale(1.07)}}
+    @media (prefers-reduced-motion:reduce){
+      .sound[data-needs-gesture="true"]{animation:none}
+      .intro{transition:none}
+    }
+    .error{padding:24px;color:#3d2b22;background:#fff;line-height:1.5;font:16px/1.5 Arial,sans-serif}
+  </style>
+</head>
+<body>
+  <section class="intro" id="intro" aria-label="Abertura do convite" hidden>
+    <div class="intro-stage">
+      <button class="intro-cover-button" id="introCoverButton" type="button" aria-label="Abrir convite">
+        <img class="intro-cover" id="introCover" alt="Capa do convite de Ana Paula e Carlos Roberto">
+      </button>
+      <video class="intro-video" id="introVideo" playsinline webkit-playsinline preload="auto"></video>
+    </div>
+  </section>
+
+  <main class="page">
+    <div class="invite" id="invite" aria-label="Convite de casamento de Ana Paula e Carlos Roberto">
+      <img id="inviteImage" alt="Convite de casamento de Ana Paula e Carlos Roberto">
+      <div class="countdown" id="countdown" aria-label="Contagem regressiva para o casamento">
+        <div class="unit"><span class="value" id="days">00</span><span class="label">DIAS</span></div>
+        <span class="colon">:</span>
+        <div class="unit"><span class="value" id="hours">00</span><span class="label">HORAS</span></div>
+        <span class="colon">:</span>
+        <div class="unit"><span class="value" id="minutes">00</span><span class="label">MINUTOS</span></div>
+        <span class="colon">:</span>
+        <div class="unit"><span class="value" id="seconds">00</span><span class="label">SEGUNDOS</span></div>
+      </div>
+      <div id="hotspots"></div>
+    </div>
+  </main>
+
+  <button class="sound" id="soundButton" type="button" aria-label="Ativar ou pausar música" title="Música" hidden>🔊</button>
+  <audio id="music" preload="auto"></audio>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const $ = (id) => document.getElementById(id);
+    const invite = $('invite');
+    const image = $('inviteImage');
+    const countdown = $('countdown');
+    const hotspotsRoot = $('hotspots');
+    const music = $('music');
+    const soundButton = $('soundButton');
+    const intro = $('intro');
+    const introCoverButton = $('introCoverButton');
+    const introCover = $('introCover');
+    const introVideo = $('introVideo');
+
+    let config;
+    let countdownTimer;
+    let wantsMusic = true;
+    let introFinished = false;
+
+    const pct = (n) => `${Number(n)}%`;
+    const two = (n) => String(Math.max(0,n)).padStart(2,'0');
+
+    function position(el, box){
+      el.style.left = pct(box.left);
+      el.style.top = pct(box.top);
+      el.style.width = pct(box.width);
+      el.style.height = pct(box.height);
+    }
+
+    function mediaUrl(host, folder, file, version){
+      const cleanHost = String(host || '').replace(/\/$/,'');
+      const cleanFolder = String(folder || '').replace(/^\/+|\/+$/g,'');
+      const cleanFile = String(file || '').replace(/^\//,'');
+      const base = cleanFolder ? `${cleanHost}/${cleanFolder}/${cleanFile}` : `${cleanHost}/${cleanFile}`;
+      return version ? `${base}?v=${encodeURIComponent(version)}` : base;
+    }
+
+    function setupCountdown(){
+      if (!config.countdown?.ativo){countdown.hidden = true;return;}
+      position(countdown, config.countdown);
+      countdown.style.color = config.countdown.cor || '#fff';
+      countdown.style.textShadow = config.countdown.sombra || 'none';
+      const target = new Date(config.evento.dataISO).getTime();
+
+      const update = () => {
+        const diff = Math.max(0, target - Date.now());
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        $('days').textContent = String(days).padStart(2,'0');
+        $('hours').textContent = two(hours);
+        $('minutes').textContent = two(minutes);
+        $('seconds').textContent = two(seconds);
+        if (diff <= 0 && countdownTimer) clearInterval(countdownTimer);
+      };
+      update();
+      countdownTimer = setInterval(update,1000);
+    }
+
+    function setupHotspots(){
+      hotspotsRoot.innerHTML = '';
+      (config.hotspots || []).forEach((h) => {
+        const a = document.createElement('a');
+        a.className = 'hotspot';
+        a.href = h.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', h.label || h.id || 'Abrir link');
+        a.title = h.label || '';
+        position(a,h);
+        hotspotsRoot.appendChild(a);
+      });
+    }
+
+    async function tryPlayMusic(){
+      if (!config.musica?.ativo || !wantsMusic || !introFinished) return;
+      try{
+        music.volume = Math.max(0,Math.min(1,Number(config.musica.volume ?? .45)));
+        await music.play();
+        soundButton.textContent = '🔊';
+        soundButton.dataset.needsGesture = 'false';
+      }catch(_){
+        soundButton.textContent = '🔈';
+        soundButton.dataset.needsGesture = 'true';
+      }
+    }
+
+    async function unlockMusicDuringGesture(){
+      if (!config.musica?.ativo) return;
+      try{
+        const oldVolume = music.volume;
+        music.volume = 0;
+        await music.play();
+        music.pause();
+        music.currentTime = 0;
+        music.volume = oldVolume;
+      }catch(_){ /* o botão de som ficará disponível depois */ }
+    }
+
+    function setupMusic(){
+      if (!config.musica?.ativo){soundButton.hidden = true;return;}
+      const host = config.musica.hostMidia || '';
+      const folder = config.pastaCliente || config.slug || '';
+      const file = config.musica.arquivo || 'musica.mp3';
+      music.src = mediaUrl(host, folder, file, config.musica.versao);
+      music.loop = config.musica.loop !== false;
+      music.volume = Math.max(0,Math.min(1,Number(config.musica.volume ?? .45)));
+
+      soundButton.addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        if (!music.paused){
+          wantsMusic = false;
+          music.pause();
+          soundButton.textContent = '🔇';
+          soundButton.dataset.needsGesture = 'false';
+        }else{
+          wantsMusic = true;
+          await tryPlayMusic();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && wantsMusic && introFinished && music.paused) tryPlayMusic();
+      });
+    }
+
+    function finishIntro(){
+      if (introFinished) return;
+      introFinished = true;
+      introVideo.pause();
+      intro.classList.add('is-finished');
+      document.body.classList.remove('intro-active');
+      soundButton.hidden = !config.musica?.ativo;
+      window.scrollTo({top:0,left:0,behavior:'auto'});
+      tryPlayMusic();
+      setTimeout(() => { intro.hidden = true; }, 400);
+    }
+
+    function setupIntro(){
+      const params = new URLSearchParams(location.search);
+      const shouldSkip = params.get('skipIntro') === '1' || params.get('debug') === '1';
+
+      if (!config.abertura?.ativo || shouldSkip){
+        intro.hidden = true;
+        introFinished = true;
+        soundButton.hidden = !config.musica?.ativo;
+        tryPlayMusic();
+        return;
+      }
+
+      const host = config.abertura.hostMidia || config.musica?.hostMidia || '';
+      const folder = config.pastaCliente || config.slug || '';
+      introCover.src = mediaUrl(host, folder, config.abertura.capaArquivo || 'capa.jpg', config.abertura.versao);
+      introVideo.src = mediaUrl(host, folder, config.abertura.videoArquivo || 'abertura.mp4', config.abertura.versao);
+      introVideo.muted = config.abertura.videoMudo === true;
+      introVideo.controls = false;
+      introVideo.loop = false;
+
+      intro.hidden = false;
+      document.body.classList.add('intro-active');
+
+      introCoverButton.addEventListener('click', async () => {
+        await unlockMusicDuringGesture();
+        intro.classList.add('is-playing');
+        try{
+          introVideo.currentTime = 0;
+          await introVideo.play();
+        }catch(err){
+          console.warn('Não foi possível iniciar a abertura em vídeo.', err);
+          finishIntro();
+        }
+      }, {once:true});
+
+      introVideo.addEventListener('ended', finishIntro, {once:true});
+      introVideo.addEventListener('error', () => {
+        console.warn('Falha ao carregar o vídeo de abertura. Abrindo o convite.');
+        finishIntro();
+      }, {once:true});
+    }
+
+    async function init(){
+      const params = new URLSearchParams(location.search);
+      if (params.get('debug') === '1') document.body.classList.add('debug');
+      try{
+        const response = await fetch('config.json', {cache:'no-store'});
+        if (!response.ok) throw new Error(`config.json: HTTP ${response.status}`);
+        config = await response.json();
+        document.title = config.tituloPagina || 'Convite';
+        image.src = config.imagem;
+        setupCountdown();
+        setupHotspots();
+        setupMusic();
+        setupIntro();
+      }catch(err){
+        console.error(err);
+        intro.hidden = true;
+        document.body.classList.remove('intro-active');
+        invite.innerHTML = `<div class="error"><strong>Não foi possível carregar o convite.</strong><br>Confira se <code>config.json</code> está na mesma pasta do <code>index.html</code>.</div>`;
+        soundButton.hidden = true;
+      }
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

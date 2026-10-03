@@ -1,0 +1,44 @@
+CASAMENTO DE ANA PAULA & CARLOS ROBERTO
+Slug/pasta: casamento-de-ana-paula-carlos-roberto
+
+FLUXO DE ABERTURA
+1. A pessoa entra no link e vê a imagem de capa.
+2. Ao tocar na capa, toca o vídeo de abertura em tela cheia.
+3. Quando o vídeo termina, a abertura desaparece automaticamente e o convite infinito é exibido no topo.
+4. A música do convite começa depois da abertura. Se o navegador bloquear a reprodução automática, o botão de som permite iniciar a música com um toque.
+
+ARQUIVOS DE MÍDIA NO R2
+Pasta:
+casamento-de-ana-paula-carlos-roberto/
+
+Subir com estes nomes:
+- capa.jpg
+- abertura.mp4
+- musica.mp3
+
+URLs esperadas:
+https://midia.libriconvites.com.br/casamento-de-ana-paula-carlos-roberto/capa.jpg
+https://midia.libriconvites.com.br/casamento-de-ana-paula-carlos-roberto/abertura.mp4
+https://midia.libriconvites.com.br/casamento-de-ana-paula-carlos-roberto/musica.mp3
+
+IMPORTANTE:
+- Se a capa for PNG/WEBP, altere apenas "capaArquivo" em config.json para o nome real, por exemplo capa.png.
+- O vídeo recomendado para compatibilidade móvel é MP4/H.264 + AAC.
+- Não é necessário colocar capa, vídeo ou música dentro da pasta do site se forem servidos pelo R2.
+
+PACOTE DO SITE
+/index.html
+/config.json
+/imagens/convite.png
+
+EVENTO
+21/11/2026 às 16h (-03:00)
+
+HOTSPOTS
+- Localização: https://maps.app.goo.gl/pABuMMNWUW6o1A5j9
+- Lista de presentes: https://www.anapaulacarlos.com.br/
+- Confirmação: https://www.anapaulacarlos.com.br/confirmacao-de-presenca
+
+TESTES
+?debug=1     mostra diretamente o convite e os limites dos hotspots/contador
+?skipIntro=1 pula somente a capa e o vídeo de abertura

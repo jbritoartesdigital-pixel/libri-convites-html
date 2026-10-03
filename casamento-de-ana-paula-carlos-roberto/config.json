@@ -19,7 +19,8 @@
     "hostMidia": "https://midia.libriconvites.com.br",
     "videoArquivo": "abertura.mp4",
     "versao": 1,
-    "videoMudo": false
+    "videoMudo": false,
+    "volumeVideo": 1
   },
   "countdown": {
     "ativo": true,
@@ -36,6 +37,9 @@
     "arquivo": "musica.mp3",
     "versao": 1,
     "volume": 0.45,
+    "volumeDuranteVideo": 0.22,
+    "inicioMusica": 0.2,
+    "transicaoVolume": 350,
     "loop": true,
     "iniciarNoPrimeiroToque": true
   },

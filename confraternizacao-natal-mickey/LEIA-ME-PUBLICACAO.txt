@@ -7,13 +7,27 @@ PASTA
 confraternizacao-natal-mickey
 
 GITHUB | confraternizacao-natal-mickey/imagens/
-Subir:
-- capa.jpg
-- final.jpg
-- preview.png
 
+NOMES-BASE DAS IMAGENS:
+- capa
+- final
+- preview
+
+EXTENSOES ACEITAS PELO MOTOR PARA CAPA/FINAL:
+.jpg
+.jpeg
+.png
+.webp
+.avif
+
+EXEMPLOS VALIDOS:
+capa.jpg OU capa.png
+final.jpg OU final.png
+
+PREVIEW:
+subir como preview.png, preview.jpg ou preview.jpeg.
 O workflow gera automaticamente:
-- preview-otimizada.jpg
+preview-otimizada.jpg
 
 R2 | confraternizacao-natal-mickey/
 Subir:

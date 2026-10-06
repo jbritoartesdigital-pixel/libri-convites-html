@@ -19,11 +19,11 @@ IMPORTANTE
   Os hotspots já estão configurados para essa disposição.
 
 R2 | midia.libriconvites.com.br/confraternizacao-natal-mickey/
-Subir EXATAMENTE:
-- abertura.mp4
-- musica.mp3
+Subir EXATAMENTE, SEM EXTENSÃO:
+- abertura
+- musica
 
-abertura.mp4 = vídeo final já unindo os 2 clipes.
+abertura = vídeo final já unindo os 2 clipes.
 
 CONFIRMACAO DE PRESENCA
 Botao "Confirmar presenca" abre o WhatsApp da cerimonial:

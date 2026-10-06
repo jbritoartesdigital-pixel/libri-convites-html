@@ -1,11 +1,14 @@
-SUBA AQUI EXATAMENTE:
-capa.jpg
-final.jpg
-preview.png
-local.jpg
+SUBA AQUI:
+- capa.jpg
+- final.jpg
+- preview.png
 
-O workflow gera preview-otimizada.jpg automaticamente.
+NAO SUBIR:
+- local.jpg
 
-CARD FINAL:
-Confirmar presença = botão inferior esquerdo
-Localização = botão inferior direito
+O popup de Localizacao e gerado pelo motor Web.
+O workflow gera preview-otimizada.jpg automaticamente a partir de preview.png.
+
+HOTSPOTS DA ARTE FINAL REAL:
+Confirmar presenca = botao vermelho superior
+Localizacao = botao azul inferior

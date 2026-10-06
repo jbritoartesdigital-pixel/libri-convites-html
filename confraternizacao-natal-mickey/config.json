@@ -1,0 +1,59 @@
+{
+  "tituloPagina": "Uma Confraternização Mágica",
+  "pastaCliente": "confraternizacao-natal-mickey",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "rsvpUrl": "https://confirmacao.libriconvites.com.br/e/confraternizacao-natal-mickey",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Espaço e Buffet Samsara",
+    "linha1": "Rua Paulo Fachardo Junqueira, 410",
+    "linha2": "Jardim Roseira",
+    "linha3": "Limeira - SP • CEP 13481-631"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Espa%C3%A7o%20e%20Buffet%20Samsara%2C%20Rua%20Paulo%20Fachardo%20Junqueira%2C%20410%2C%20Jardim%20Roseira%2C%20Limeira%20-%20SP%2C%2013481-631&dir_action=navigate",
+  "linkWaze": "https://waze.com/ul?q=Espa%C3%A7o%20e%20Buffet%20Samsara%2C%20Rua%20Paulo%20Fachardo%20Junqueira%2C%20410%2C%20Jardim%20Roseira%2C%20Limeira%20-%20SP%2C%2013481-631&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Espa%C3%A7o+e+Buffet+Samsara%22%2C%22addressLine2%22%3A%22Rua+Paulo+Fachardo+Junqueira%2C+410%2C+Jardim+Roseira%2C+Limeira+-+SP%2C+13481-631%22%7D",
+  "uberDestinoNome": "Espaço e Buffet Samsara",
+  "uberDestinoEndereco": "Rua Paulo Fachardo Junqueira, 410, Jardim Roseira, Limeira - SP, CEP 13481-631",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "8.1%",
+      "top": "86.6%",
+      "width": "40.3%",
+      "height": "7.9%"
+    },
+    "localizacao": {
+      "left": "51.0%",
+      "top": "86.6%",
+      "width": "40.5%",
+      "height": "7.9%"
+    }
+  },
+  "tema": {
+    "escuro": "#071A3A",
+    "principal": "#174A8B",
+    "claro": "#F5F7FB",
+    "acento": "#B8232F",
+    "superficie": "#FFFDF8",
+    "texto": "#15243A"
+  }
+}

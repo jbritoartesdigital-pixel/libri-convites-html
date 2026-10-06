@@ -1,45 +1,60 @@
-LIBRI-1009 | ARQUIVOS FINAIS
+LIBRI-1009 | PUBLICACAO
 
 LINK
 https://libriconvites.com.br/confraternizacao-natal-mickey/
 
 GITHUB | confraternizacao-natal-mickey/imagens/
-Subir EXATAMENTE:
+Subir:
 - capa.jpg
 - final.jpg
 - preview.png
-- local.jpg
 
-IMPORTANTE
-- preview.png será otimizada pelo workflow "Publicar Libri Convites" e gerará preview-otimizada.jpg automaticamente.
-- local.jpg deve ser FOTO REAL do Espaço e Buffet Samsara.
-- O Card Final deve manter os dois botões na faixa inferior:
-  ESQUERDA: Confirmar presença
-  DIREITA: Localização
-  Os hotspots já estão configurados para essa disposição.
+PREVIEW
+O workflow "Publicar Libri Convites" encontra preview.png e gera:
+- preview-otimizada.jpg
 
 R2 | midia.libriconvites.com.br/confraternizacao-natal-mickey/
-Subir EXATAMENTE, SEM EXTENSÃO:
+Subir EXATAMENTE, SEM EXTENSAO:
 - abertura
 - musica
 
-abertura = vídeo final já unindo os 2 clipes.
+abertura = video final ja unindo os 2 clipes.
 
 CONFIRMACAO DE PRESENCA
-Botao "Confirmar presenca" abre o WhatsApp da cerimonial:
+Nao usa Libri RSVP.
+O botao "Confirmar presenca" abre o WhatsApp de:
 Juliana Cabrini Assessoria e Cerimonial
 (19) 98345-8335
 
-LOCAL
-Espaço e Buffet Samsara
+LOCALIZACAO
+O popup e gerado pelo motor Web.
+Nao existe imagem de popup neste projeto.
+Nao e necessario subir local.jpg.
+
+Espaco e Buffet Samsara
 Rua Paulo Fachardo Junqueira, 410
 Jardim Roseira
 Limeira - SP • CEP 13481-631
 
-EVENTO
-29/11/2026 às 18h
-Dress code: Branco / Preto / Vermelho
-Confirmar presença até 10/11/2026
+HOTSPOTS MEDIDOS NA ARTE FINAL REAL
+Arte analisada: 941 x 1672 px.
 
-DEPOIS DE SUBIR AS MÍDIAS
+Confirmar presenca | botao vermelho superior
+left: 29.1%
+top: 45.9%
+width: 42.1%
+height: 5.0%
+
+Localizacao | botao azul inferior
+left: 29.1%
+top: 51.6%
+width: 42.1%
+height: 4.8%
+
+EVENTO
+29/11/2026 as 18h
+Dress code: Branco / Preto / Vermelho
+Confirmar presenca ate 10/11/2026
+
+DEPOIS DE SUBIR AS MIDIAS
 GitHub Actions > Publicar Libri Convites > Run workflow

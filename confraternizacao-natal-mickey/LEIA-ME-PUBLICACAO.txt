@@ -1,0 +1,43 @@
+LIBRI-1009 | ARQUIVOS FINAIS
+
+LINK
+https://libriconvites.com.br/confraternizacao-natal-mickey/
+
+GITHUB | confraternizacao-natal-mickey/imagens/
+Subir EXATAMENTE:
+- capa.jpg
+- final.jpg
+- preview.png
+- local.jpg
+
+IMPORTANTE
+- preview.png será otimizada pelo workflow "Publicar Libri Convites" e gerará preview-otimizada.jpg automaticamente.
+- local.jpg deve ser FOTO REAL do Espaço e Buffet Samsara.
+- O Card Final deve manter os dois botões na faixa inferior:
+  ESQUERDA: Confirmar presença
+  DIREITA: Localização
+  Os hotspots já estão configurados para essa disposição.
+
+R2 | midia.libriconvites.com.br/confraternizacao-natal-mickey/
+Subir EXATAMENTE:
+- abertura.mp4
+- musica.mp3
+
+abertura.mp4 = vídeo final já unindo os 2 clipes.
+
+RSVP configurado:
+https://confirmacao.libriconvites.com.br/e/confraternizacao-natal-mickey
+
+LOCAL
+Espaço e Buffet Samsara
+Rua Paulo Fachardo Junqueira, 410
+Jardim Roseira
+Limeira - SP • CEP 13481-631
+
+EVENTO
+29/11/2026 às 18h
+Dress code: Branco / Preto / Vermelho
+Confirmar presença até 10/11/2026
+
+DEPOIS DE SUBIR AS MÍDIAS
+GitHub Actions > Publicar Libri Convites > Run workflow

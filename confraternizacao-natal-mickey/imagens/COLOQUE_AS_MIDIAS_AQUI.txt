@@ -1,0 +1,11 @@
+SUBA AQUI EXATAMENTE:
+capa.jpg
+final.jpg
+preview.png
+local.jpg
+
+O workflow gera preview-otimizada.jpg automaticamente.
+
+CARD FINAL:
+Confirmar presença = botão inferior esquerdo
+Localização = botão inferior direito

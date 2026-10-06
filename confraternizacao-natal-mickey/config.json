@@ -3,9 +3,10 @@
   "pastaCliente": "confraternizacao-natal-mickey",
   "hostMidia": "https://midia.libriconvites.com.br",
   "capaArquivo": "imagens/capa",
-  "videoArquivo": "abertura",
-  "musicaArquivo": "musica",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
   "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
   "versaoArquivos": "1",
   "versaoMidia": "1",
   "inicioMusica": 0.2,
@@ -14,7 +15,9 @@
   "transicaoAudio": 260,
   "tempoPular": 7000,
   "preloadInteligente": true,
-  "rsvpUrl": "",
+  "numeroWhatsapp": "5519983458335",
+  "mensagemWhatsapp": "Olá! Gostaria de confirmar minha presença na confraternização do dia 29/11/2026.",
+  "chavePix": "",
   "local": {
     "fotoArquivo": "",
     "nome": "Espaço e Buffet Samsara",
@@ -35,17 +38,31 @@
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
+    "localizacao": {
+      "left": "29.1%",
+      "top": "51.6%",
+      "width": "42.1%",
+      "height": "4.8%"
+    },
     "confirmacao": {
       "left": "29.1%",
       "top": "45.9%",
       "width": "42.1%",
       "height": "5.0%"
     },
-    "localizacao": {
-      "left": "29.1%",
-      "top": "51.6%",
-      "width": "42.1%",
-      "height": "4.8%"
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
     }
   },
   "tema": {
@@ -55,7 +72,5 @@
     "acento": "#B8232F",
     "superficie": "#FFFDF8",
     "texto": "#15243A"
-  },
-  "numeroWhatsapp": "5519983458335",
-  "mensagemWhatsapp": "Olá! Gostaria de confirmar minha presença na confraternização do dia 29/11/2026."
+  }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LIBRI WEB | LIBRI-1009 | BASE OFICIAL V1.7 + RSVP MODAL TESTADO | UBER UNIVERSAL DEEPLINK | SYNC 0.2
+<!-- LIBRI WEB | INDEX OFICIAL V1.7 | HTML + JSON | UBER UNIVERSAL DEEPLINK | SYNC 0.2
      BASE: motor validado no projeto Lorena Thomas, sanitizado para reutilizacao.
      EDITAR POR PROJETO: metatags OG/Twitter, theme-color e config.json.
      NAO refatorar o motor silenciosamente. -->
@@ -47,12 +47,12 @@
       --fundo: #000;
       --transicao-video: 240ms;
       /* PERSONALIZAR POR PROJETO */
-      --tema-escuro: #071A3A; /* fallback; CONFIG.tema sobrescreve */
-      --tema-principal: #174A8B; /* fallback; CONFIG.tema sobrescreve */
-      --tema-claro: #F5F7FB; /* fallback; CONFIG.tema sobrescreve */
-      --tema-acento: #B8232F; /* fallback; CONFIG.tema sobrescreve */
-      --tema-superficie: #FFFDF8; /* fallback; CONFIG.tema sobrescreve */
-      --tema-texto: #15243A; /* fallback; CONFIG.tema sobrescreve */
+      --tema-escuro: #4F514B; /* fallback; CONFIG.tema sobrescreve */
+      --tema-principal: #8D9A86; /* fallback; CONFIG.tema sobrescreve */
+      --tema-claro: #EEF0EA; /* fallback; CONFIG.tema sobrescreve */
+      --tema-acento: #B8C7D1; /* fallback; CONFIG.tema sobrescreve */
+      --tema-superficie: #FFFCF6; /* fallback; CONFIG.tema sobrescreve */
+      --tema-texto: #4A4843; /* fallback; CONFIG.tema sobrescreve */
       --branco: #fff;
     }
 
@@ -309,7 +309,6 @@
     ================================================== */
 
     .modal,
-    .rsvp-modal,
     .presentes-modal {
       position: fixed;
       inset: 0;
@@ -331,11 +330,9 @@
     }
 
     .modal { z-index: 1000; }
-    .rsvp-modal { z-index: 1100; }
     .presentes-modal { z-index: 1200; }
 
     .modal.aberto,
-    .rsvp-modal.aberto,
     .presentes-modal.aberto {
       opacity: 1;
       visibility: visible;
@@ -592,62 +589,6 @@
         transition-duration: 1ms !important;
       }
     }
-
-
-    /* ==================================================
-       LIBRI RSVP | MODAL INTEGRADO
-       Mantem o convidado dentro do convite e nao interfere
-       na trilha/musica do convite.
-    ================================================== */
-
-    .rsvp-shell {
-      position: relative;
-      width: min(96vw, 620px);
-      height: min(90dvh, 860px);
-      overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--tema-principal) 24%, transparent);
-      border-radius: 30px;
-      background: color-mix(in srgb, var(--tema-superficie) 96%, #fff);
-      box-shadow: 0 24px 74px rgba(0,0,0,.34);
-      transform: translateY(6px) scale(.99);
-      transition: transform 180ms ease;
-    }
-
-    .rsvp-modal.aberto .rsvp-shell {
-      transform: translateY(0) scale(1);
-    }
-
-    .rsvp-frame {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: var(--tema-superficie);
-    }
-
-    .rsvp-modal .modal-fechar {
-      z-index: 4;
-      color: var(--tema-texto);
-      background: color-mix(in srgb, var(--tema-superficie) 88%, transparent);
-      box-shadow: 0 6px 22px rgba(0,0,0,.18);
-    }
-
-    @media (max-width: 540px) {
-      .rsvp-modal {
-        padding:
-          max(8px, env(safe-area-inset-top))
-          max(6px, env(safe-area-inset-right))
-          max(8px, env(safe-area-inset-bottom))
-          max(6px, env(safe-area-inset-left));
-      }
-
-      .rsvp-shell {
-        width: 100%;
-        height: calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)));
-        border-radius: 24px;
-      }
-    }
-
   </style>
 </head>
 
@@ -735,22 +676,6 @@
     </div>
   </section>
 
-
-
-  <div id="modalRsvp" class="rsvp-modal" role="dialog" aria-modal="true" aria-label="Confirmar presença">
-    <div class="rsvp-shell">
-      <button id="fecharRsvp" class="modal-fechar" type="button" aria-label="Fechar confirmação de presença">&times;</button>
-      <iframe
-        id="rsvpFrame"
-        class="rsvp-frame"
-        title="Confirmação de presença"
-        loading="eager"
-        referrerpolicy="strict-origin-when-cross-origin"
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
-      ></iframe>
-    </div>
-  </div>
-
   <div id="modalLocalizacao" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloLocalizacao">
     <div class="modal-card">
       <button id="fecharLocalizacao" class="modal-fechar" type="button" aria-label="Fechar localiza&#231;&#227;o">&times;</button>
@@ -834,10 +759,6 @@
       const abrirWaze = document.getElementById("abrirWaze");
       const abrirUber = document.getElementById("abrirUber");
       const fecharLocalizacao = document.getElementById("fecharLocalizacao");
-
-      const modalRsvp = document.getElementById("modalRsvp");
-      const rsvpFrame = document.getElementById("rsvpFrame");
-      const fecharRsvp = document.getElementById("fecharRsvp");
 
       const modalPresentes = document.getElementById("modalPresentes");
       const presentesImagem = document.getElementById("presentesImagem");
@@ -961,7 +882,7 @@
       };
 
       const carregarPresentes = () => {
-        if (!presentesCarregado) presentesCarregado = resolverImagem(presentesImagem, CONFIG.presentesArquivo || "");
+        if (!presentesCarregado) presentesCarregado = resolverImagem(presentesImagem, CONFIG.presentesArquivo);
         return presentesCarregado;
       };
 
@@ -995,12 +916,6 @@
       }
 
       function posicionar(elemento, dados) {
-        if (!elemento) return;
-        if (!dados || !dados.left || !dados.top || !dados.width || !dados.height) {
-          elemento.hidden = true;
-          return;
-        }
-        elemento.hidden = false;
         elemento.style.left = dados.left;
         elemento.style.top = dados.top;
         elemento.style.width = dados.width;
@@ -1009,8 +924,8 @@
 
       posicionar(hotspotConfirmacao, CONFIG.hotspotsFinal.confirmacao);
       posicionar(hotspotLocalizacao, CONFIG.hotspotsFinal.localizacao);
-      posicionar(hotspotPresentes, CONFIG.hotspotsFinal?.presentes);
-      posicionar(hotspotPix, CONFIG.hotspotPresentes?.pix);
+      posicionar(hotspotPresentes, CONFIG.hotspotsFinal.presentes);
+      posicionar(hotspotPix, CONFIG.hotspotPresentes.pix);
       tituloLocalizacao.textContent = CONFIG.local.nome;
       enderecoTexto.innerHTML = [
         CONFIG.local.linha1,
@@ -1281,40 +1196,6 @@
         });
       }
 
-      function normalizarRsvpUrl() {
-        const valor = String(CONFIG.rsvpUrl || "").trim();
-        if (!valor) return "";
-
-        try {
-          const url = new URL(valor);
-          if (url.protocol !== "https:") return "";
-          if (url.hostname !== "confirmacao.libriconvites.com.br") return "";
-          if (!url.pathname.startsWith("/e/")) return "";
-          return url.href;
-        } catch (_) {
-          return "";
-        }
-      }
-
-      function abrirRsvp() {
-        const url = normalizarRsvpUrl();
-        if (!url) {
-          abrirWhatsApp();
-          return;
-        }
-
-        if (rsvpFrame.src !== url) {
-          rsvpFrame.src = url;
-        }
-
-        modalRsvp.classList.add("aberto");
-        fecharRsvp.focus();
-      }
-
-      function fecharRsvpModal() {
-        modalRsvp.classList.remove("aberto");
-      }
-
       async function abrirLocalizacao() {
         modalLocalizacao.classList.add("aberto");
         fecharLocalizacao.focus();
@@ -1326,7 +1207,7 @@
       }
 
       function construirLinkUber() {
-        if (CONFIG.linkUber) {
+        if (CONFIG.linkUber && !CONFIG.linkUber.includes("LINK_REAL_OU_VALIDADO_DO_UBER")) {
           return CONFIG.linkUber;
         }
 
@@ -1454,7 +1335,7 @@
       pular.addEventListener("click", finalizarVideo);
       controleSom.addEventListener("click", alternarSom);
 
-      hotspotConfirmacao.addEventListener("click", abrirRsvp);
+      hotspotConfirmacao.addEventListener("click", abrirWhatsApp);
       hotspotLocalizacao.addEventListener("click", abrirLocalizacao);
       hotspotPresentes.addEventListener("click", abrirPresentes);
       hotspotPix.addEventListener("click", copiarChavePix);
@@ -1465,14 +1346,6 @@
         const link = construirLinkUber();
         if (link) abrirDestino(link);
       });
-      fecharRsvp.addEventListener("click", fecharRsvpModal);
-
-      modalRsvp.addEventListener("click", (event) => {
-        if (event.target === modalRsvp) {
-          fecharRsvpModal();
-        }
-      });
-
       fecharLocalizacao.addEventListener("click", fecharLocalizacaoModal);
 
       modalLocalizacao.addEventListener("click", (event) => {
@@ -1494,11 +1367,6 @@
 
         if (modalPresentes.classList.contains("aberto")) {
           fecharPresentesModal();
-          return;
-        }
-
-        if (modalRsvp.classList.contains("aberto")) {
-          fecharRsvpModal();
           return;
         }
 

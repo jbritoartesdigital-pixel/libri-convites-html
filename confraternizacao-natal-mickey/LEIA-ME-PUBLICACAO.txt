@@ -1,7 +1,10 @@
-LIBRI-1009 | PUBLICACAO
+LIBRI-1009 | PUBLICACAO FINAL
 
 LINK
 https://libriconvites.com.br/confraternizacao-natal-mickey/
+
+PASTA
+confraternizacao-natal-mickey
 
 GITHUB | confraternizacao-natal-mickey/imagens/
 Subir:
@@ -9,52 +12,41 @@ Subir:
 - final.jpg
 - preview.png
 
-PREVIEW
-O workflow "Publicar Libri Convites" encontra preview.png e gera:
+O workflow gera automaticamente:
 - preview-otimizada.jpg
 
-R2 | midia.libriconvites.com.br/confraternizacao-natal-mickey/
-Subir EXATAMENTE, SEM EXTENSAO:
-- abertura
-- musica
+R2 | confraternizacao-natal-mickey/
+Subir:
+- abertura.mp4
+- musica.mp3
 
-abertura = video final ja unindo os 2 clipes.
-
-CONFIRMACAO DE PRESENCA
-Nao usa Libri RSVP.
-O botao "Confirmar presenca" abre o WhatsApp de:
-Juliana Cabrini Assessoria e Cerimonial
+CONFIRMACAO
+WhatsApp de Juliana Cabrini Assessoria e Cerimonial
 (19) 98345-8335
 
 LOCALIZACAO
-O popup e gerado pelo motor Web.
-Nao existe imagem de popup neste projeto.
-Nao e necessario subir local.jpg.
+Popup gerado pelo motor Web.
+Sem imagem de popup.
+Foto real do local nao foi definida para este projeto, portanto local.fotoArquivo permanece vazio.
 
-Espaco e Buffet Samsara
-Rua Paulo Fachardo Junqueira, 410
-Jardim Roseira
-Limeira - SP • CEP 13481-631
+HOTSPOTS MEDIDOS NA ARTE FINAL REAL 941 x 1672 px
+Confirmar presenca:
+left 29.1%
+top 45.9%
+width 42.1%
+height 5.0%
 
-HOTSPOTS MEDIDOS NA ARTE FINAL REAL
-Arte analisada: 941 x 1672 px.
-
-Confirmar presenca | botao vermelho superior
-left: 29.1%
-top: 45.9%
-width: 42.1%
-height: 5.0%
-
-Localizacao | botao azul inferior
-left: 29.1%
-top: 51.6%
-width: 42.1%
-height: 4.8%
+Localizacao:
+left 29.1%
+top 51.6%
+width 42.1%
+height 4.8%
 
 EVENTO
 29/11/2026 as 18h
+Buffet Samsara
 Dress code: Branco / Preto / Vermelho
 Confirmar presenca ate 10/11/2026
 
-DEPOIS DE SUBIR AS MIDIAS
+DEPLOY
 GitHub Actions > Publicar Libri Convites > Run workflow

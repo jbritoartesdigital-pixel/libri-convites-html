@@ -16,7 +16,7 @@
   "preloadInteligente": true,
   "rsvpUrl": "",
   "local": {
-    "fotoArquivo": "imagens/local",
+    "fotoArquivo": "",
     "nome": "Espaço e Buffet Samsara",
     "linha1": "Rua Paulo Fachardo Junqueira, 410",
     "linha2": "Jardim Roseira",
@@ -36,16 +36,16 @@
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
     "confirmacao": {
-      "left": "8.1%",
-      "top": "86.6%",
-      "width": "40.3%",
-      "height": "7.9%"
+      "left": "29.1%",
+      "top": "45.9%",
+      "width": "42.1%",
+      "height": "5.0%"
     },
     "localizacao": {
-      "left": "51.0%",
-      "top": "86.6%",
-      "width": "40.5%",
-      "height": "7.9%"
+      "left": "29.1%",
+      "top": "51.6%",
+      "width": "42.1%",
+      "height": "4.8%"
     }
   },
   "tema": {

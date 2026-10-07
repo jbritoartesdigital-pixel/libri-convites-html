@@ -2,10 +2,11 @@
   "mode": "animated",
   "skipMs": 7000,
   "assets": {
-    "cover": "imagens/capa.jpg",
+    "cover": "imagens/capa.png",
     "opening": "https://midia.libriconvites.com.br/demo-helena-frozen/abertura.mp4",
     "final": "imagens/final.jpg",
-    "music": "https://midia.libriconvites.com.br/demo-helena-frozen/musica.mp3"
+    "music": "https://midia.libriconvites.com.br/demo-helena-frozen/musica.mp3",
+    "gifts": "imagens/presentes"
   },
   "hotspots": {
     "confirmacao": {

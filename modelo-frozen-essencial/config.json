@@ -2,7 +2,8 @@
   "mode": "essential",
   "assets": {
     "final": "imagens/final.jpg",
-    "cover": "imagens/capa.jpg"
+    "cover": "imagens/capa.jpg",
+    "music": "https://midia.libriconvites.com.br/demo-helena-frozen/musica.mp3"
   },
   "hotspots": {
     "confirmacao": {
@@ -37,5 +38,6 @@
       "title": "Sugestões de Presentes",
       "text": "No convite real, este botão abre as sugestões de presentes preparadas pela família, mantendo tudo dentro da identidade do convite."
     }
-  }
+  },
+  "musicVolume": 0.35
 }

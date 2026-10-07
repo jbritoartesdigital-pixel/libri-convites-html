@@ -10,3 +10,12 @@ capa -> toque -> card final estático interativo
 
 Não há vídeo neste modelo.
 O card final deve ser exatamente a arte 9:16 medida para os hotspots.
+
+
+MÚSICA COMPARTILHADA NO R2:
+- demo-helena-frozen/musica.mp3
+
+URL:
+https://midia.libriconvites.com.br/demo-helena-frozen/musica.mp3
+
+A música começa no primeiro clique da capa e continua durante o convite.

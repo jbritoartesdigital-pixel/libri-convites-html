@@ -3,8 +3,7 @@
   "assets": {
     "final": "imagens/final.jpg",
     "cover": "imagens/capa.png",
-    "music": "https://midia.libriconvites.com.br/demo-helena-frozen/musica.mp3",
-    "gifts": "imagens/presentes"
+    "music": "https://midia.libriconvites.com.br/demo-helena-frozen/musica.mp3"
   },
   "hotspots": {
     "confirmacao": {

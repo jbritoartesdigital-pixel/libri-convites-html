@@ -16,3 +16,12 @@ capa -> toque -> loop.mp4 como card interativo contínuo
 
 O loop deve ter 6 s, câmera travada, repetição contínua e sem áudio.
 Os hotspots ficam ativos sobre o vídeo.
+
+
+MÚSICA COMPARTILHADA NO R2:
+- demo-helena-frozen/musica.mp3
+
+URL:
+https://midia.libriconvites.com.br/demo-helena-frozen/musica.mp3
+
+A música começa no primeiro clique da capa e continua durante o convite.

@@ -1,0 +1,43 @@
+{
+  "mode": "animated",
+  "skipMs": 7000,
+  "assets": {
+    "cover": "imagens/capa.jpg",
+    "opening": "https://midia.libriconvites.com.br/demo-helena-frozen/abertura.mp4",
+    "final": "imagens/final.jpg"
+  },
+  "hotspots": {
+    "confirmacao": {
+      "left": "3.70%",
+      "top": "84.51%",
+      "width": "30.32%",
+      "height": "8.33%"
+    },
+    "localizacao": {
+      "left": "34.72%",
+      "top": "84.51%",
+      "width": "31.02%",
+      "height": "8.33%"
+    },
+    "presentes": {
+      "left": "67.01%",
+      "top": "84.51%",
+      "width": "30.44%",
+      "height": "8.33%"
+    }
+  },
+  "modals": {
+    "confirmacao": {
+      "title": "Confirmar presença",
+      "text": "No convite real, este botão leva o convidado à confirmação de presença configurada para a festa, de forma simples e organizada."
+    },
+    "localizacao": {
+      "title": "Localização",
+      "text": "No convite real, este botão mostra o local da festa e pode direcionar o convidado para os aplicativos de navegação configurados."
+    },
+    "presentes": {
+      "title": "Sugestões de Presentes",
+      "text": "No convite real, este botão abre as sugestões de presentes preparadas pela família, mantendo tudo dentro da identidade do convite."
+    }
+  }
+}

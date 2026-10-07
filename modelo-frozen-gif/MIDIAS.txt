@@ -1,0 +1,18 @@
+DEMO | INTERATIVO GIF / LOOP
+
+GIT / pasta da demo:
+- imagens/capa.jpg
+- imagens/final.jpg
+- imagens/preview-otimizada.jpg
+
+R2 / midia.libriconvites.com.br:
+- demo-helena-frozen/loop.mp4
+
+URL esperada:
+https://midia.libriconvites.com.br/demo-helena-frozen/loop.mp4
+
+FLUXO:
+capa -> toque -> loop.mp4 como card interativo contínuo
+
+O loop deve ter 6 s, câmera travada, repetição contínua e sem áudio.
+Os hotspots ficam ativos sobre o vídeo.

@@ -1,0 +1,12 @@
+DEMO | INTERATIVO ESSENCIAL
+
+GIT / pasta da demo:
+- imagens/capa.jpg
+- imagens/final.jpg
+- imagens/preview-otimizada.jpg
+
+FLUXO:
+capa -> toque -> card final estático interativo
+
+Não há vídeo neste modelo.
+O card final deve ser exatamente a arte 9:16 medida para os hotspots.

@@ -90,6 +90,23 @@
     const close = document.getElementById('close');
     const hotspots = [...document.querySelectorAll('.hotspot')];
 
+    const music = cfg.assets?.music ? new Audio(cfg.assets.music) : null;
+    let resumeMusicAfterVisibility = false;
+
+    if (music) {
+      music.loop = true;
+      music.preload = 'auto';
+      music.volume = Math.min(
+        1,
+        Math.max(0, Number(cfg.musicVolume ?? 0.35)),
+      );
+    }
+
+    const startMusic = () => {
+      if (!music || !music.paused) return;
+      music.play().catch(() => {});
+    };
+
     const pos = (el, p) => {
       el.style.left=p.left; el.style.top=p.top; el.style.width=p.width; el.style.height=p.height;
     };
@@ -151,6 +168,7 @@
     video.muted = cfg.mode === 'gif';
 
     tap.addEventListener('click', async () => {
+      startMusic();
       tap.style.display='none';
       showLoading(true);
       const frame=waitFrame();
@@ -184,8 +202,36 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { if (!video.paused) video.pause(); return; }
-      if (cfg.mode === 'gif' && cover.classList.contains('hide')) video.play().catch(()=>{});
+      if (document.hidden) {
+        if (!video.paused) video.pause();
+
+        resumeMusicAfterVisibility = Boolean(
+          music && !music.paused,
+        );
+
+        if (music && !music.paused) {
+          music.pause();
+        }
+
+        return;
+      }
+
+      if (
+        resumeMusicAfterVisibility
+        && music
+        && cover.classList.contains('hide')
+      ) {
+        music.play().catch(() => {});
+      }
+
+      resumeMusicAfterVisibility = false;
+
+      if (
+        cfg.mode === 'gif'
+        && cover.classList.contains('hide')
+      ) {
+        video.play().catch(() => {});
+      }
     });
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('dragstart', e => e.preventDefault());

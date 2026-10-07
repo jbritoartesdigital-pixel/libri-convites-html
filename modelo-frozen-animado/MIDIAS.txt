@@ -16,3 +16,12 @@ capa -> toque -> abertura.mp4 -> card final interativo
 
 A abertura deve terminar visualmente no card final.
 O código faz o handoff para a imagem final e mantém os hotspots ativos após a abertura.
+
+
+MÚSICA COMPARTILHADA NO R2:
+- demo-helena-frozen/musica.mp3
+
+URL:
+https://midia.libriconvites.com.br/demo-helena-frozen/musica.mp3
+
+A música começa no primeiro clique da capa e continua durante o convite.

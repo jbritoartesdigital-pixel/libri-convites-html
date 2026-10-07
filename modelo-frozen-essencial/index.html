@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n  <link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>\n  <link rel="dns-prefetch" href="//midia.libriconvites.com.br">
   <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
   <meta name="theme-color" content="#183f68">
   <title>Helena 5 anos • Interativo Essencial</title>
@@ -100,6 +100,23 @@
         1,
         Math.max(0, Number(cfg.musicVolume ?? 0.35)),
       );
+
+      // Warm the audio while the cover is still on screen.
+      // Nothing plays before the user's click; this only buffers the file.
+      music.load();
+
+      const warmMusic = () => {
+        try {
+          music.preload = 'auto';
+          music.load();
+        } catch (_) {}
+      };
+
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(warmMusic, { timeout: 500 });
+      } else {
+        setTimeout(warmMusic, 120);
+      }
     }
 
     const startMusic = () => {

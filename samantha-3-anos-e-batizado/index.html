@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- LIBRI | Samantha | Interativo Essencial | Capa -> Imagem principal | Sem vídeo -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#F8F0E9">
+<link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+<title>Samantha | 3 anos e Meu Batizado</title>
+<meta name="description" content="Samantha celebra seus 3 anos e seu Batizado. Abra o convite e confirme sua presença.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Samantha | 3 anos e Meu Batizado">
+<meta property="og:description" content="Um dia especial para Samantha: Batizado e comemoração dos seus 3 anos.">
+<meta property="og:url" content="https://libriconvites.com.br/samantha-3-anos-e-batizado/">
+<meta property="og:image" content="https://libriconvites.com.br/samantha-3-anos-e-batizado/imagens/preview-otimizada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Samantha | 3 anos e Meu Batizado">
+<meta name="twitter:description" content="Samantha celebra seu Batizado e seus 3 anos.">
+<meta name="twitter:image" content="https://libriconvites.com.br/samantha-3-anos-e-batizado/imagens/preview-otimizada.jpg">
+<style>
+:root{--claro:#F8F0E9;--superficie:#FFF9F2;--texto:#684A4A;--principal:#B86D79;--escuro:#725756;--acento:#A5B09B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--claro)}
+body{position:fixed;inset:0;color:var(--texto);font-family:Georgia,"Times New Roman",serif}
+img{display:block;user-select:none;-webkit-user-drag:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;font:inherit}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--claro)}
+.stage{position:relative;flex:none;width:max(100vw,calc(100vh * 9 / 16));height:max(100vh,calc(100vw * 16 / 9));overflow:hidden;background:var(--claro)}
+@supports(height:100dvh){.stage{width:max(100vw,calc(100dvh * 9 / 16));height:max(100dvh,calc(100vw * 16 / 9))}}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#finalScreen{z-index:10;visibility:hidden}
+#finalScreen.ready{visibility:visible}
+#coverScreen{z-index:20;opacity:1;visibility:visible;transition:opacity 320ms ease,visibility 320ms ease}
+#coverScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
+#open{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;touch-action:manipulation}
+.hotspot{position:absolute;z-index:3;border:0;padding:0;background:transparent;border-radius:15px;touch-action:manipulation}
+.hotspot:active{background:rgba(255,255,255,.20)}
+.hotspot:focus-visible,#open:focus-visible,.modal a:focus-visible,.modal button:focus-visible{outline:3px solid var(--principal);outline-offset:2px}
+#sound{position:fixed;z-index:30;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border:1px solid #cebbb5;background:rgba(255,249,242,.94);color:var(--escuro);border-radius:50%;font:22px Arial;display:none;align-items:center;justify-content:center;box-shadow:0 2px 12px #0002}
+#sound.show{display:flex}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(49,34,35,.58);backdrop-filter:blur(5px)}
+.modal.open{display:flex}
+.sheet{position:relative;width:min(96vw,490px);max-height:min(90dvh,750px);overflow-y:auto;border:1px solid #dbc8bd;border-radius:23px;background:var(--superficie);box-shadow:0 20px 60px #0003;padding:20px 15px 16px}
+.close{position:sticky;float:right;top:0;z-index:5;width:38px;height:38px;border:1px solid #ddcbc1;border-radius:50%;background:white;color:var(--escuro);font:26px/1 Arial}
+.sheet h2{margin:13px 42px 5px;text-align:center;color:var(--escuro);font:normal 26px/1.2 Georgia}
+.sheet .sub{text-align:center;font:13px/1.5 Arial;color:#79625e;margin:0 0 15px}
+.destination{padding:14px 12px;margin:12px 0;border:1px solid #e2d4c7;border-radius:17px;background:#fffdfa}
+.destination h3{font:normal 21px/1.2 Georgia;color:var(--escuro);margin:0 0 6px}
+.when{display:inline-block;margin:0 0 10px;padding:5px 11px;border-radius:15px;background:#edf0e9;color:#526752;font:600 12px Arial}
+.venue{margin:0 0 5px;font:600 15px/1.4 Georgia}
+.address{margin:0 0 12px;font:13px/1.5 Arial;color:#685c59;user-select:text}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.links a{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 3px;min-height:45px;border-radius:10px;border:1px solid #c6d0bf;background:#eef1ec;color:#485846;text-decoration:none;font:600 12px/1.2 Arial}
+.links .maps{background:var(--principal);border-color:var(--principal);color:white}
+.links .uber{background:#171717;border-color:#171717;color:white}
+.links a:active{transform:scale(.97);filter:brightness(.88)}
+#status{position:fixed;inset:auto 16px 18px;z-index:45;display:none;justify-content:center;text-align:center;max-width:480px;margin:auto;padding:14px;border:1px solid #dbcec5;border-radius:12px;background:var(--superficie);color:var(--escuro);font:14px/1.45 Arial}
+#status.show{display:flex}
+@media(max-width:380px){.sheet{padding:17px 10px}.destination{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){#coverScreen{transition:none}}
+</style>
+</head>
+<body>
+<section class="screen" id="finalScreen" aria-label="Convite de Samantha">
+  <div class="stage">
+    <img class="art" id="finalImage" alt="Convite de Samantha, 3 anos e Meu Batizado" draggable="false">
+    <a class="hotspot" id="confirm" target="_blank" rel="noopener noreferrer" aria-label="Confirmar presença no Libri RSVP"></a>
+    <button class="hotspot" id="location" type="button" aria-label="Ver locais do Batizado e da Celebração"></button>
+  </div>
+</section>
+<section class="screen" id="coverScreen" aria-label="Envelope do convite">
+  <div class="stage">
+    <img class="art" id="coverImage" alt="Envelope de Samantha com selo S" draggable="false">
+    <button id="open" type="button" aria-label="Clique para abrir o convite"></button>
+  </div>
+</section>
+<button id="sound" type="button" aria-label="Silenciar música" title="Ativar ou silenciar música">♫</button>
+<div id="locationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <button type="button" id="closeModal" class="close" aria-label="Fechar">×</button>
+    <h2 id="modalTitle">Onde vamos celebrar?</h2>
+    <p class="sub">Dois momentos especiais no mesmo dia 🌷</p>
+    <div id="destinations"></div>
+  </div>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<audio id="music" preload="none" loop></audio>
+<script>
+(async function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const status=$('status');
+  const notify=message=>{status.textContent=message;status.classList.add('show');};
+  let C;
+  try{
+    const response=await fetch('./config.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('config.json');
+    C=await response.json();
+  }catch(error){console.error(error);notify('Não foi possível carregar a configuração do convite.');return;}
+  const cssVars={escuro:'--escuro',principal:'--principal',claro:'--claro',acento:'--acento',superficie:'--superficie',texto:'--texto'};
+  Object.keys(cssVars).forEach(key=>{if(C.tema&&C.tema[key])document.documentElement.style.setProperty(cssVars[key],C.tema[key]);});
+  const formats=['.jpg','.jpeg','.png','.webp','.avif'];
+  const version=encodeURIComponent(String(C.versaoArquivos||'1'));
+  function choices(base){
+    const path=String(base||'').trim();
+    if(!path)return [];
+    const candidates=/\.(jpg|jpeg|png|webp|avif)$/i.test(path)?[path]:formats.map(ext=>path+ext);
+    return candidates.map(p=>p+(p.includes('?')?'&':'?')+'v='+version);
+  }
+  function probe(url){
+    return new Promise((resolve,reject)=>{
+      const image=new Image();
+      image.onload=()=>image.naturalWidth?resolve(url):reject(new Error('Imagem vazia'));
+      image.onerror=()=>reject(new Error('Imagem indisponível: '+url));
+      image.src=url;
+    });
+  }
+  async function resolveImage(base){
+    for(const candidate of choices(base)){
+      try{return await probe(candidate);}catch(_){}
+    }
+    throw new Error('Não foi encontrada imagem para '+base);
+  }
+  const cover=$('coverImage'), final=$('finalImage');
+  const coverPromise=resolveImage(C.capaArquivo).then(url=>{cover.src=url;return url;}).catch(err=>{notify('Envelope ainda não disponível. Confira imagens/capa no GitHub.');console.warn(err);return null;});
+  const finalPromise=resolveImage(C.finalArquivo).then(url=>{final.src=url;return url;}).catch(err=>{console.warn(err);return null;});
+  function position(element,coordinates){
+    if(!coordinates){element.style.display='none';return;}
+    for(const property of ['left','top','width','height']){
+      if(coordinates[property])element.style[property]=coordinates[property];
+    }
+  }
+  position($('confirm'),C.hotspotsFinal&&C.hotspotsFinal.confirmacao);
+  position($('location'),C.hotspotsFinal&&C.hotspotsFinal.localizacao);
+  const rsvp=String(C.linkRsvp||'');
+  if(/^https:\/\//i.test(rsvp))$('confirm').href=rsvp;
+  else{$('confirm').removeAttribute('href');$('confirm').onclick=e=>{e.preventDefault();notify('Confirmação de presença em preparação.');};}
+  const music=$('music'),sound=$('sound');
+  const track=String(C.musicaArquivo||'').trim();
+  if(track){
+    const base=String(C.hostMidia||'https://midia.libriconvites.com.br').replace(/\/$/,'');
+    music.src=/^https?:\/\//i.test(track)?track:base+'/'+encodeURIComponent(C.pastaCliente)+'/'+track.split('/').map(encodeURIComponent).join('/')+'?v='+encodeURIComponent(C.versaoMidia||'1');
+    music.volume=Math.min(1,Math.max(0,Number(C.volumeMusica??0.5)));
+    music.preload='auto';
+    music.load();
+    music.addEventListener('error',()=>sound.classList.remove('show'));
+    sound.onclick=()=>{music.muted=!music.muted;sound.textContent=music.muted?'♪':'♫';sound.setAttribute('aria-label',music.muted?'Ativar música':'Silenciar música');};
+  }
+  let opened=false, resume=false;
+  $('open').onclick=async()=>{
+    if(opened)return;
+    opened=true;
+    // Important: audio.play() must be called directly from the user's tap (iOS).
+    if(track){
+      try{music.currentTime=Math.max(0,Number(C.inicioMusica??0.2));}catch(_){}
+      music.play().then(()=>sound.classList.add('show')).catch(()=>sound.classList.remove('show'));
+    }
+    const finalUrl=await finalPromise;
+    if(!finalUrl){
+      opened=false;
+      music.pause();
+      notify('Imagem principal ainda não disponível. Confira imagens/final no GitHub.');
+      return;
+    }
+    $('finalScreen').classList.add('ready');
+    $('coverScreen').classList.add('hide');
+  };
+  function address(d){return [d.endereco,d.bairro,d.cidadeUf,d.cep].filter(Boolean).join(', ');}
+  function maps(d){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((d.nome||'')+', '+address(d));}
+  function waze(d){return 'https://waze.com/ul?q='+encodeURIComponent(address(d))+'&navigate=yes';}
+  function uber(d){
+    const drop={addressLine1:String(d.nome||''),addressLine2:address(d)};
+    const params=new URLSearchParams();
+    params.set('pickup','my_location');
+    params.set('drop[0]',JSON.stringify(drop));
+    return 'https://m.uber.com/looking?'+params.toString();
+  }
+  for(const d of C.localizacoes||[]){
+    const section=document.createElement('section');section.className='destination';
+    const title=document.createElement('h3');title.textContent=d.titulo||'';section.append(title);
+    const hour=document.createElement('span');hour.className='when';hour.textContent=d.horario||'';section.append(hour);
+    const name=document.createElement('p');name.className='venue';name.textContent=d.nome||'';section.append(name);
+    const addr=document.createElement('p');addr.className='address';addr.textContent=address(d);section.append(addr);
+    const links=document.createElement('div');links.className='links';
+    for(const [label,url,klass] of [['Google Maps',maps(d),'maps'],['Waze',waze(d),'waze'],['Uber',uber(d),'uber']]){
+      const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className=klass;a.setAttribute('aria-label',label+' para '+(d.nome||'o local'));links.append(a);
+    }
+    section.append(links);$('destinations').append(section);
+  }
+  const modal=$('locationModal');
+  function close(){modal.classList.remove('open');$('location').focus();}
+  $('location').onclick=()=>{modal.classList.add('open');$('closeModal').focus();};
+  $('closeModal').onclick=close;
+  modal.onclick=e=>{if(e.target===modal)close();};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      resume=Boolean(track&&!music.paused);
+      if(track&&!music.paused)music.pause();
+    }else if(resume&&opened&&track){
+      music.play().catch(()=>{});resume=false;
+    }
+  });
+  document.addEventListener('contextmenu',e=>{if(e.target instanceof HTMLImageElement)e.preventDefault();});
+  await coverPromise;
+})().catch(error=>{console.error(error);document.getElementById('status').textContent='Não foi possível iniciar o convite.';document.getElementById('status').classList.add('show');});
+</script>
+</body>
+</html>

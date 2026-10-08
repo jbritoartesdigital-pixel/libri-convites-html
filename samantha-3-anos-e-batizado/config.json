@@ -1,0 +1,59 @@
+{
+  "tituloPagina": "Samantha | 3 anos e Meu Batizado",
+  "pastaCliente": "samantha-3-anos-e-batizado",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "modoEssencial": true,
+  "capaArquivo": "imagens/capa",
+  "finalArquivo": "imagens/final",
+  "videoArquivo": "",
+  "musicaArquivo": "musica.mp3",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "preloadInteligente": true,
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "linkRsvp": "https://confirmacao.libriconvites.com.br/e/samantha-3-anos-meu-batizado",
+  "localizacoes": [
+    {
+      "titulo": "Meu Batizado",
+      "horario": "11h00",
+      "nome": "Paróquia Nossa Senhora da Saúde",
+      "endereco": "Rua Domingos de Morais, 2387",
+      "bairro": "Vila Mariana",
+      "cidadeUf": "São Paulo - SP",
+      "cep": "04035-000"
+    },
+    {
+      "titulo": "Minha Celebração",
+      "horario": "18h30",
+      "nome": "Buffet Megauê Ipiranga",
+      "endereco": "Rua Bom Pastor, 2350",
+      "bairro": "Ipiranga",
+      "cidadeUf": "São Paulo - SP",
+      "cep": "04203-002"
+    }
+  ],
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "56.1%",
+      "top": "82.1%",
+      "width": "41.0%",
+      "height": "4.9%"
+    },
+    "localizacao": {
+      "left": "56.1%",
+      "top": "87.0%",
+      "width": "41.0%",
+      "height": "4.9%"
+    }
+  },
+  "tema": {
+    "escuro": "#725756",
+    "principal": "#B86D79",
+    "claro": "#F8F0E9",
+    "acento": "#A5B09B",
+    "superficie": "#FFF9F2",
+    "texto": "#684A4A"
+  }
+}

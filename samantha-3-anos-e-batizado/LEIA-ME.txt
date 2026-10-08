@@ -1,0 +1,35 @@
+SAMANTHA | INTERATIVO ESSENCIAL | ARQUIVOS PENDENTES
+
+Pasta: samantha-3-anos-e-batizado/
+Link previsto: https://libriconvites.com.br/samantha-3-anos-e-batizado/
+
+SUBIR AO GITHUB (dentro de imagens/):
+- capa.jpg OU capa.jpeg OU capa.png OU capa.webp OU capa.avif
+- final.jpg OU final.jpeg OU final.png OU final.webp OU final.avif
+
+Os nomes-base DEVEM ser "capa" e "final" (em minúsculas).
+O config.json usa imagens/capa e imagens/final SEM EXTENSÃO.
+O index procura jpg, jpeg, png, webp e avif nessa ordem. Não duplique nomes-base.
+
+PREVIEW SOCIAL:
+Para a miniatura do WhatsApp, envie uma arte de preview 16:9 aprovada como
+imagens/preview.jpg, imagens/preview.png ou imagens/preview.jpeg.
+O workflow "Publicar Libri Convites" gera preview-otimizada.jpg.
+Se não enviar preview, o convite abre, mas a miniatura poderá ficar sem imagem.
+
+MÚSICA NO R2:
+https://midia.libriconvites.com.br/samantha-3-anos-e-batizado/musica.mp3
+Faça o upload com nome EXATO musica.mp3. Nenhuma alteração no index será necessária.
+
+HOSPEDAGEM:
+Primeiro confirme as imagens no GitHub.
+Depois execute manualmente Actions -> Publicar Libri Convites -> Run workflow.
+O commit dos códigos sozinho NÃO publica o site.
+
+CONFERÊNCIA APÓS A PUBLICAÇÃO:
+- envelope aparece e clique abre a imagem principal
+- hotspots de Confirmar agora e Localização coincidem com os botões da imagem
+- confirmação abre RSVP de Samantha
+- popup apresenta dois endereços e seis links Maps, Waze, Uber
+- música toca após clique quando musica.mp3 estiver no R2
+- conferir em celular real

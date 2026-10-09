@@ -83,3 +83,6 @@
 @media(max-width:370px){.message-ornament{width:550px}.message-text{max-width:232px;margin-top:205px}.message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:16px}}
 @media(min-width:680px){.message-ornament{width:615px}.message-text{max-width:285px;margin-top:190px}.message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:19px}.message-section{padding-bottom:50px}}
 @media(prefers-reduced-motion:reduce){.scroll-guide-arrow{animation:none}}
+
+/* A faixa musical é opaca para o texto nunca atravessá-la durante a rolagem. */
+.music-control.visible{background:#f7f0e5fa;border-bottom:1px solid #d4c2a540}

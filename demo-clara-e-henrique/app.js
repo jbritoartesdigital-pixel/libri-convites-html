@@ -106,8 +106,8 @@ function setupScrollGuide(){
  window.addEventListener('scroll',()=>{if(window.scrollY>38)dismiss()},{passive:true});
  return {show(){if(dismissed || window.scrollY>38)return;guide.classList.add('visible');guide.setAttribute('aria-hidden','false');}};
 }
-function setupIntro(music,guide){const intro=$('intro');let opened=false;function open(){if(opened)return;opened=true;music.startFromGesture();window.scrollTo({top:0,left:0,behavior:'instant'});intro.classList.add('opening');setTimeout(()=>{intro.classList.add('done');document.body.classList.remove('intro-lock');$('musicControl').classList.add('visible');guide.show();$('coupleVideo').play().catch(()=>{});},1450)}
- $('openEnvelope').addEventListener('click',open);}
+function setupIntro(music,guide){const intro=$('intro');let opened=false;function open(){if(opened||intro.classList.contains('opening')||intro.classList.contains('done'))return;opened=true;try{music.startFromGesture();}catch(_){}try{window.scrollTo(0,0)}catch(_){}intro.classList.add('opening');setTimeout(()=>{intro.classList.add('done');document.body.classList.remove('intro-lock');$('musicControl').classList.add('visible');guide.show();const video=$('coupleVideo');if(video){const p=video.play();if(p&&p.catch)p.catch(()=>{});}},1500)}
+ window.__libriOpenInvitation=open;}
 async function main(){
  // A abertura não depende mais da resposta da rede/configuração.
  const guide=setupScrollGuide();

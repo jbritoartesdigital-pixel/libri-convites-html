@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="styles.css?v=20261009-abertura2"/>
 </head>
 <body class="intro-lock">
-  <div class="intro" id="intro" role="dialog" aria-label="Envelope de abertura do convite">
+  <div class="intro" id="intro" role="dialog" aria-label="Toque em qualquer lugar do envelope para abrir o convite" tabindex="0">
     <div class="envelope-piece top"></div>
     <div class="envelope-piece right"></div>
     <div class="envelope-piece bottom"></div>
@@ -160,6 +160,55 @@
       <small>Convite demonstrativo · <span>@libriconvites</span></small>
     </footer>
   </main>
-  <script src="app.js?v=20261009-abertura2" defer></script>
+
+  <script>
+  /* Abertura resiliente: a capa inteira responde, mesmo sem app.js ou config.json. */
+  (function () {
+    var intro = document.getElementById('intro');
+    if (!intro) return;
+    var fallbackOpened = false;
+    function openEnvelopeAnywhere() {
+      if (intro.classList.contains('opening') || intro.classList.contains('done')) return;
+      if (typeof window.__libriOpenInvitation === 'function') {
+        window.__libriOpenInvitation();
+        return;
+      }
+      if (fallbackOpened) return;
+      fallbackOpened = true;
+      try {
+        var audio = document.getElementById('musicAudio');
+        if (audio) {
+          if (!audio.getAttribute('src')) audio.src = 'https://midia.libriconvites.com.br/demo-clara-e-henrique/musica.mp3?v=1';
+          audio.volume = 0.5;
+          var attempt = audio.play();
+          if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+        }
+      } catch (_) {}
+      try { window.scrollTo(0, 0); } catch (_) {}
+      intro.classList.add('opening');
+      window.setTimeout(function () {
+        intro.classList.add('done');
+        document.body.classList.remove('intro-lock');
+        var music = document.getElementById('musicControl');
+        if (music) music.classList.add('visible');
+        var guide = document.getElementById('scrollGuide');
+        if (guide && window.scrollY < 38) {guide.classList.add('visible');guide.setAttribute('aria-hidden','false');}
+        var couple = document.getElementById('coupleVideo');
+        if (couple) {var p = couple.play();if (p && p.catch) p.catch(function () {});}
+        if (typeof window.__libriOpenInvitation !== 'function') {
+          document.querySelectorAll('.reveal').forEach(function (el) {el.classList.add('in-view');});
+        }
+      }, 1500);
+    }
+    intro.addEventListener('click', openEnvelopeAnywhere);
+    intro.addEventListener('keydown', function (event) {
+      if (event.target === intro && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openEnvelopeAnywhere();
+      }
+    });
+  })();
+  </script>
+  <script src="app.js?v=20261009-tapall1" defer></script>
 </body>
 </html>

@@ -78,35 +78,28 @@ button{cursor:pointer;font:inherit}
 #status.show{display:flex}
 @media(max-width:380px){.sheet{padding:17px 10px}.destination{padding:12px 10px}}
 
-/* ABERTURA 3D | recorte fiel ao envelope aprovado, sem video ou imagem nova.
-   Aba: nasce nas laterais a 19% da altura e encontra a ponta a 44.5%. */
-#coverScreen .stage{perspective:1400px;transform-style:preserve-3d}
-#coverScreen #coverImage{z-index:0}
-.envelope-motion{position:absolute;inset:0;z-index:2;visibility:hidden;pointer-events:none;transform-style:preserve-3d;perspective:1400px}
-.envelope-piece{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
-.envelope-top{z-index:1;clip-path:polygon(0 0,100% 0,100% 19%,0 19%);-webkit-clip-path:polygon(0 0,100% 0,100% 19%,0 19%)}
-.envelope-front{z-index:2;clip-path:polygon(0 18.9%,50% 44.4%,100% 18.9%,100% 100%,0 100%);-webkit-clip-path:polygon(0 18.9%,50% 44.4%,100% 18.9%,100% 100%,0 100%);-webkit-mask-image:radial-gradient(ellipse 17.5% 8.8% at 50% 50.5%,transparent 94%,#000 100%);mask-image:radial-gradient(ellipse 17.5% 8.8% at 50% 50.5%,transparent 94%,#000 100%)}
-.envelope-flap{z-index:3;clip-path:polygon(0 18.8%,100% 18.8%,50% 44.6%);-webkit-clip-path:polygon(0 18.8%,100% 18.8%,50% 44.6%);transform-origin:50% 19%;-webkit-transform-origin:50% 19%}
-.envelope-wax{z-index:4;clip-path:ellipse(17.5% 8.8% at 50% 50.5%);-webkit-clip-path:ellipse(17.5% 8.8% at 50% 50.5%)}
-#coverScreen #open{z-index:5}
-#coverScreen.opening #coverImage{visibility:hidden}
-#coverScreen.opening .envelope-motion{visibility:visible;animation:envelope-out .46s 1.15s ease-in forwards}
-#coverScreen.opening .envelope-wax{animation:wax-release .68s cubic-bezier(.18,.64,.42,1) forwards}
-#coverScreen.opening .envelope-flap{animation:paper-flap 1.02s .25s cubic-bezier(.29,.08,.2,1) forwards}
-#coverScreen.opening .envelope-front{animation:paper-drop .66s .87s cubic-bezier(.55,.07,.77,.28) forwards}
-#coverScreen.opening .envelope-top{animation:paper-top .55s 1.05s ease-in forwards}
-@keyframes wax-release{0%,24%{transform:translateZ(0) scale(1);opacity:1}52%{transform:translateY(-.35%) scale(1.06);opacity:1}100%{transform:translateY(-3%) scale(.93);opacity:0}}
-@keyframes paper-flap{0%{transform:rotateX(0deg)}45%{transform:rotateX(-43deg)}100%{transform:rotateX(-105deg);opacity:0}}
-@keyframes paper-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(7%);opacity:0}}
-@keyframes paper-top{to{transform:translateY(-3%);opacity:0}}
-@keyframes envelope-out{0%,37%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){
- #coverScreen.opening .envelope-motion,#coverScreen.opening .envelope-piece{animation:none!important}
- #coverScreen.opening .envelope-motion{visibility:hidden}
- #coverScreen.opening #coverImage{visibility:visible}
+/* TRANSIÇÃO DELICADA | o envelope original permanece inteiramente intacto. */
+#coverScreen{
+  transition:opacity 920ms cubic-bezier(.34,.05,.20,1),visibility 920ms;
 }
-
-@media(prefers-reduced-motion:reduce){#coverScreen{transition:none}}
+#coverScreen #coverImage{
+  transform:scale(1);
+  transform-origin:50% 50%;
+  transition:transform 920ms cubic-bezier(.22,.60,.28,1),filter 920ms ease;
+}
+#coverScreen.revealing{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+#coverScreen.revealing #coverImage{
+  transform:scale(1.018);
+  filter:brightness(1.035);
+}
+@media(prefers-reduced-motion:reduce){
+  #coverScreen,#coverScreen #coverImage{transition:none!important}
+  #coverScreen.revealing #coverImage{transform:none;filter:none}
+}
 </style>
 </head>
 <body>
@@ -120,13 +113,7 @@ button{cursor:pointer;font:inherit}
 <section class="screen" id="coverScreen" aria-label="Envelope do convite">
   <div class="stage">
     <img class="art" id="coverImage" alt="Envelope de Samantha com selo S" draggable="false">
-    <!-- Fragmentos sincronizados da MESMA imagem aprovada, montados somente durante o clique -->
-    <div class="envelope-motion" id="envelopeMotion" aria-hidden="true">
-      <img class="envelope-piece envelope-top" id="envelopeTop" alt="" draggable="false">
-      <img class="envelope-piece envelope-front" id="envelopeFront" alt="" draggable="false">
-      <img class="envelope-piece envelope-flap" id="envelopeFlap" alt="" draggable="false">
-      <img class="envelope-piece envelope-wax" id="envelopeWax" alt="" draggable="false">
-    </div>
+
     <button id="open" type="button" aria-label="Clique para abrir o convite"></button>
   </div>
 </section>
@@ -186,18 +173,13 @@ button{cursor:pointer;font:inherit}
   }
   const cover=$('coverImage'), final=$('finalImage');
   const coverPromise=resolveImage(C.capaArquivo).then(url=>{cover.src=url;return url;}).catch(err=>{notify('Envelope ainda não disponível. Confira imagens/capa no GitHub.');console.warn(err);return null;});
-  const finalPromise=resolveImage(C.finalArquivo).then(url=>{final.src=url;return url;}).catch(err=>{console.warn(err);return null;});
-  // Every cutout uses exactly the same image URL and intrinsic frame as the approved envelope.
-  // Decode ahead of the tap so the opening never flashes blank or shows unfinished layers.
-  const motionPieces=['envelopeTop','envelopeFront','envelopeFlap','envelopeWax'].map($);
-  const envelopeReady=coverPromise.then(async url=>{
-    if(!url)return false;
-    await Promise.all(motionPieces.map(async image=>{
-      image.src=url;
-      try{if(image.decode)await image.decode();}catch(_){/* cover fallback stays available */}
-    }));
-    return true;
-  });
+  const finalPromise=resolveImage(C.finalArquivo).then(async url=>{
+    final.src=url;
+    // The main invitation is fully decoded BEFORE the envelope fades.
+    try{if(final.decode)await final.decode();}catch(_){/* preloaded image remains available */}
+    return url;
+  }).catch(err=>{console.warn(err);return null;});
+
   function position(element,coordinates){
     if(!coordinates){element.style.display='none';return;}
     for(const property of ['left','top','width','height']){
@@ -277,24 +259,26 @@ button{cursor:pointer;font:inherit}
       try{music.currentTime=Math.max(0,Number(C.inicioMusica??0.2));}catch(_){}
       music.play().then(()=>sound.classList.add('show')).catch(()=>sound.classList.remove('show'));
     }
-    // Keep the approved closed envelope visible until the card and the pieces are ready.
-    const [finalUrl,ready]=await Promise.all([finalPromise,envelopeReady]);
+    // The main art and the envelope stay untouched: subtle depth + crossfade only.
+    const [finalUrl,coverUrl]=await Promise.all([finalPromise,coverPromise]);
     if(!finalUrl){
       opened=false;
-      music.pause();
+      if(track)music.pause();
       notify('Imagem principal ainda não disponível. Confira imagens/final no GitHub.');
       return;
     }
     $('finalScreen').classList.add('ready');
     $('open').disabled=true;
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!ready||reduced){
+    // Respect reduced-motion preferences, with an immediate and reliable fallback.
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!coverUrl||reduced){
       $('coverScreen').classList.add('hide');
       return;
     }
-    $('coverScreen').classList.add('opening');
-    // Final reveal is independent of animationend, including Safari and slow devices.
-    setTimeout(()=>$('coverScreen').classList.add('hide'),1570);
+    // Trigger style calculation to ensure the first transition frame is committed.
+    void $('coverScreen').offsetWidth;
+    $('coverScreen').classList.add('revealing');
+    setTimeout(()=>$('coverScreen').classList.add('hide'),1000);
   };
   function address(d){return [d.endereco,d.bairro,d.cidadeUf,d.cep].filter(Boolean).join(', ');}
   function maps(d){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((d.nome||'')+', '+address(d));}

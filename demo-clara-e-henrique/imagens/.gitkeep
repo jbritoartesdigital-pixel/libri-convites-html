@@ -1,0 +1,3 @@
+Pasta reservada para o preview de compartilhamento de Clara & Henrique.
+Envie a arte aprovada como preview.png nesta mesma pasta.
+O workflow .github/workflows/deploy.yml gerará preview-otimizada.jpg.

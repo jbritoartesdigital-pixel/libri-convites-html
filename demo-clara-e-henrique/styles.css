@@ -34,81 +34,52 @@
 .message-signature{font-size:32px;margin-top:22px}
 @media(max-width:370px){.message-text{max-width:270px}.message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:17px}}
 
-
-/* ── Libri | Revisão de legibilidade, proporções, fluxo de scroll e acabamento ── */
-/* CTA permanece legível sobre o envelope marfim, inclusive sob luz solar. */
+/* REVISÃO DE COMPOSIÇÃO V3 | sem molduras novas nem mídia alterada */
+/* Legibilidade real no CTA da capa; não recriar o desenho do envelope. */
 .open-btn{font-size:15px;font-weight:700;letter-spacing:.025em;min-height:51px;padding:15px 23px;color:#423426;background:#fffaf3;border:1.5px solid #9d7a50;box-shadow:0 4px 0 #89694522,0 8px 30px #43342550;text-shadow:none}
-.intro-subtitle{color:#594532;text-shadow:0 1px 2px #fffaf8}
-/* O aviso aparece assim que termina a abertura, sem exigir o primeiro scroll. */
-.scroll-guide{position:fixed;left:50%;bottom:calc(17px + env(safe-area-inset-bottom));z-index:190;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:203px;padding:11px 18px 7px;border:1px solid #c4aa84;border-radius:28px;background:#fdf6ebe8;color:#725739;box-shadow:0 6px 24px #876b4833;transform:translate(-50%,14px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s,transform .32s,visibility .32s;backdrop-filter:blur(5px)}
-.scroll-guide.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.scroll-guide>span:first-child{font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
-.scroll-guide-arrow{font:30px/0.7 var(--fancy);animation:down 1.7s ease-in-out infinite}
-/* Controle musical longe da raspadinha e dos trajes. */
-.music-control{top:calc(14px + env(safe-area-inset-top));right:calc(13px + env(safe-area-inset-right));bottom:auto;transform:translateY(-8px)}
-.music-control.visible{transform:translateY(0)}
-.music-control button{width:43px;height:43px;border:1.5px solid #b69568;background:#fff9f0f4;color:#85633e;box-shadow:0 4px 16px #5c49363b}
-/* Menos rolagem vazia, mantendo o papel contínuo entre as seções. */
-.section-pad{padding:72px 18px 66px}
-.hero{min-height:0;padding:60px 16px 39px}
-.hero-kicker{margin:8px auto 16px}
-.names-plaque{margin-bottom:9px}
-.portrait-block{margin-top:6px}
-.hero-footer{margin:20px auto 0}
-.hero-footer p{margin-bottom:0}
-.gold-leaf-divider{height:50px;font-size:30px}
-.gold-leaf-divider.small{height:30px;font-size:21px}
-.date-section{padding-top:65px;padding-bottom:53px}
-.timeline-section{padding-top:70px;padding-bottom:58px}
-.countdown-section{padding-top:68px;padding-bottom:58px}
-.location-section{padding-top:68px;padding-bottom:60px}
-.dress-section{padding-top:68px;padding-bottom:73px}
-.footer{padding-top:44px;padding-bottom:calc(65px + env(safe-area-inset-bottom))}
-.section-subtitle{color:#706256;margin-bottom:25px}
-/* Raspadinha: após revelar tudo, deixa a data em destaque sem etiqueta extra. */
+/* Sequência editorial compacta no mesmo papel contínuo. */
+.section-pad{padding:38px 18px 34px}
+.gold-leaf-divider{height:28px;font-size:24px}.gold-leaf-divider.small{height:20px;font-size:17px}
+.hero{min-height:calc(100dvh - 42px);padding:36px 16px 23px;align-items:flex-start}
+.hero-kicker{margin:5px auto 12px}.hero-footer{margin:12px auto 0}.hero-footer p{font-size:19px;margin-bottom:0}
+.date-section{padding:39px 18px 34px}.scratch-grid{margin-top:21px}
+.scratch-hint{font:italic 17px/1.25 var(--fancy);max-width:295px;margin:16px auto 3px;color:#785d40;text-align:center}
+.scratch-hint[hidden]{display:none}
 .scratch-plate{border-color:#ab8a61;box-shadow:0 5px 16px #b8a07b26,inset 0 0 0 5px #f4e7d3}
 .scratch-value{color:#755537}
 .scratch-grid.all-revealed .scratch-plate{background:linear-gradient(140deg,#fffaf1,#f4e8d4)}
-.scratch-grid.all-revealed .scratch-value{text-shadow:0 1px 1px #fff}
-.scratch-hint{color:#796045;margin-top:23px}
-.scratch-hint[hidden],#revealDates[hidden]{display:none!important}
-/* O arco é decorativo; todo o texto permanece no espaço interior seguro. */
-.message-section{min-height:720px;padding:138px 18px 93px;display:grid;place-items:center}
-.message-ornament{top:0;width:min(153vw,635px);max-width:none;height:auto;object-fit:contain}
-.message-text{position:relative;z-index:1;max-width:245px;width:100%;margin:18px auto 0;padding:12px 6px;background:radial-gradient(ellipse at center,#f8f2e7d6 7%,#f8f2e78b 57%,transparent 85%);text-align:center}
-.message-text .eyebrow{font-size:9px;letter-spacing:.12em;margin-bottom:14px}
-.message-text .section-title{font-size:clamp(33px,9vw,42px);line-height:1.02;margin-bottom:14px}
-.message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:17px;line-height:1.38;margin-bottom:14px;color:#625246}
-.message-signature{font-size:30px;margin:18px 0 5px}
-.message-date{font-size:16px;color:#735e4e}
-/* Contraste de texto e linha ativa da programação em telas pequenas. */
-.timeline{margin-top:30px}
+.section-subtitle{margin-bottom:21px;color:#706256}
+.timeline-section,.countdown-section,.location-section,.dress-section{padding:39px 18px 36px}
+.timeline{margin-top:22px}.timeline-event{min-height:128px;padding-bottom:4px}.timeline-image{min-height:116px}
 .timeline-track{width:3px;background:linear-gradient(#bca27e,#d7c4a5)}
 .timeline-progress{background:linear-gradient(#916b40,#ac8250);box-shadow:0 0 0 1px #98734722}
-.timeline-dot{width:13px;height:13px;border:2px solid #8a6b46;box-shadow:0 0 0 4px #f7f0e5}
+.timeline-dot{width:13px;height:13px;border:2px solid #8a6b46}
 .timeline-event.active .timeline-dot{background:#8d683c;border-color:#8d683c}
-.timeline-event{min-height:145px;padding-bottom:12px}
-.timeline-info strong{font-size:25px;color:#76542e}
-.timeline-info h3{color:#52473e}
+.timeline-info strong{font-size:25px;color:#76542e}.timeline-info h3{color:#52473e}
 .timeline-info p{font-size:13px;line-height:1.42;color:#6f6153}
-.venue-location{font-size:17px;color:#695748}
-.demo-note{font-size:12px;color:#736356;line-height:1.5}
-/* Fechamento com floreio botânico discreto, reaproveitando um elemento floral aprovado. */
-.footer-flourish{width:min(78vw,270px);height:70px;margin:0 auto -5px;background:url('assets/hero-florals.webp') no-repeat center top;background-size:100% auto;font-size:0}
-@media(max-width:370px){
- .hero{min-height:0;padding-top:46px}
- .message-section{padding-top:129px;padding-bottom:91px;min-height:715px}
- .message-text{max-width:220px;margin-top:17px}
- .message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:16px;line-height:1.35}
- .timeline-info p{font-size:12px}
-}
-@media(min-width:680px){
- .hero{min-height:0;padding-top:80px;padding-bottom:55px}
- .section-pad{padding-top:80px;padding-bottom:78px}
- .message-section{min-height:775px;padding-top:160px;padding-bottom:90px}
- .message-ornament{width:630px}
- .message-text{max-width:310px;margin-top:50px}
- .message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:20px;line-height:1.45}
- .date-section,.countdown-section,.timeline-section,.location-section,.dress-section{padding-top:80px;padding-bottom:70px}
-}
-@media(prefers-reduced-motion:reduce){.scroll-guide-arrow{animation:none!important}}
+.venue-illustration{min-height:0;margin:10px auto 1px}.venue-illustration img{max-height:185px}
+.venue-location{font-size:17px;color:#695748}.demo-note{font-size:12px;color:#736356;line-height:1.5}
+.outfits{margin-top:16px}.dress-section{padding-bottom:40px}
+.footer{padding:23px 18px calc(36px + env(safe-area-inset-bottom))}
+.footer-flourish{font-size:30px}
+/* Arco ornamentado fica como uma peça inteira. O texto vive em coluna estreita dentro do vão transparente. */
+.message-section{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;min-height:0;padding:0 12px 30px;overflow:hidden}
+.message-ornament{position:absolute;top:0;left:50%;width:clamp(550px,143vw,615px);height:auto;max-width:none;z-index:-1;object-fit:contain;pointer-events:none}
+.message-text{position:relative;z-index:1;width:100%;max-width:252px;margin:210px auto 65px;padding:0 9px;background:none;text-align:center}
+.message-text .eyebrow{font-size:8px;letter-spacing:.12em;margin-bottom:10px;color:#866742}
+.message-text .section-title{font-size:34px;line-height:1;margin-bottom:14px}
+.message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:17px;line-height:1.28;margin-bottom:13px;color:#625246}
+.message-signature{font-size:28px;margin:12px 0 4px}.message-date{font-size:15px;margin-bottom:0;color:#735e4e}
+/* Retorna a indicação original e minimalista. O JavaScript mostra logo após o envelope e oculta ao rolar. */
+.scroll-guide{position:fixed;bottom:calc(13px + env(safe-area-inset-bottom));left:50%;z-index:190;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;box-shadow:none;color:#856747;text-shadow:0 1px 1px #fffaf5,0 2px 6px #fffaf5;transform:translate(-50%,10px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s}
+.scroll-guide.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.scroll-guide>span:first-child{font:500 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.scroll-guide-arrow{font:36px/.8 var(--fancy);animation:down 2s ease-in-out infinite}
+/* O áudio agora tem uma faixa estreita na margem superior, fora do conteúdo em fluxo. */
+.music-control{position:sticky;top:0;right:auto;bottom:auto;display:flex;justify-content:flex-end;width:100%;height:0;max-height:0;z-index:250;transform:none;opacity:0;pointer-events:none;transition:opacity .3s}
+.music-control.visible{height:42px;max-height:42px;padding:3px 8px 0;background:linear-gradient(180deg,#f7f0e5fa 72%,#f7f0e5ee 100%);opacity:1;pointer-events:auto;transform:none}
+.music-control button{width:36px;height:36px;box-shadow:none;border:1px solid #c6ae8d;background:#fff8eb;color:#85633e}
+.music-control svg{width:16px;height:16px}
+@media(max-width:370px){.message-ornament{width:550px}.message-text{max-width:232px;margin-top:205px}.message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:16px}}
+@media(min-width:680px){.message-ornament{width:615px}.message-text{max-width:285px;margin-top:190px}.message-text>p:not(.eyebrow):not(.message-signature):not(.message-date){font-size:19px}.message-section{padding-bottom:50px}}
+@media(prefers-reduced-motion:reduce){.scroll-guide-arrow{animation:none}}

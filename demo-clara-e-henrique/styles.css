@@ -86,3 +86,7 @@
 
 /* A faixa musical é opaca para o texto nunca atravessá-la durante a rolagem. */
 .music-control.visible{background:#f7f0e5fa;border-bottom:1px solid #d4c2a540}
+
+/* Toda a tela do envelope é área de toque, não apenas o CTA. */
+.intro:not(.done){cursor:pointer;touch-action:manipulation}
+.intro:focus-visible{outline:3px solid #9b7d52;outline-offset:-3px}

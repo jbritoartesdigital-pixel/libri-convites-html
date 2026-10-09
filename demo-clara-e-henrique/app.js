@@ -43,7 +43,7 @@ function setupScratch(){
  function setupCard(card,i){const canvas=card.querySelector('canvas');const ctx=canvas.getContext('2d',{willReadFrequently:true});let erased=false,last=null,strokeLength=0;
  function paint(){if(card.classList.contains('revealed'))return;const rect=card.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(!rect.width||!rect.height)return;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#d6bb83';ctx.fillRect(0,0,rect.width,rect.height);if(cover.complete&&cover.naturalWidth){ctx.drawImage(cover,0,0,rect.width,rect.height)}else{const gradient=ctx.createLinearGradient(0,0,rect.width,rect.height);gradient.addColorStop(0,'#efdfb1');gradient.addColorStop(.5,'#ba9864');gradient.addColorStop(1,'#e8d3a5');ctx.fillStyle=gradient;ctx.fillRect(0,0,rect.width,rect.height)}ctx.fillStyle='#927249';ctx.font=`italic ${Math.round(Math.min(rect.width*.18,20))}px Georgia`;ctx.textAlign='center';ctx.fillText('✦ Revele ✦',rect.width/2,rect.height/2+3)}
  function erase(x,y){const radius=Math.max(15,canvas.getBoundingClientRect().width*.16);ctx.globalCompositeOperation='destination-out';ctx.lineWidth=radius*2;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();if(last){ctx.moveTo(last.x,last.y);ctx.lineTo(x,y);strokeLength+=Math.hypot(x-last.x,y-last.y)}else{ctx.arc(x,y,radius,0,Math.PI*2);strokeLength+=radius*2}ctx.stroke();ctx.globalCompositeOperation='source-over';last={x,y};const b=canvas.getBoundingClientRect();if(strokeLength>b.width*2.0){reveal()}}
- function reveal(){card.classList.add('revealed');revealed.add(i);if(revealed.size===3){$('revealDates').textContent='Data revelada ✦';$('revealDates').disabled=true;}}
+ function reveal(){if(card.classList.contains('revealed'))return;card.classList.add('revealed');revealed.add(i);if(revealed.size===3){$('revealDates').hidden=true;$('scratchHint').hidden=true;$('scratchGrid').classList.add('all-revealed');}}
  function xy(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
  canvas.addEventListener('pointerdown',e=>{if(card.classList.contains('revealed'))return;e.preventDefault();canvas.setPointerCapture(e.pointerId);erased=true;last=null;const p=xy(e);erase(p.x,p.y)})
  canvas.addEventListener('pointermove',e=>{if(!erased)return;e.preventDefault();const p=xy(e);erase(p.x,p.y)})
@@ -51,7 +51,7 @@ function setupScratch(){
  paint();return {paint,reveal};
  }
  let instantiated=false;let handles=[];function init(){if(instantiated)return;instantiated=true;handles=cards.map(setupCard)}
- cover.onload=()=>{if(!instantiated)init();else handles.forEach(x=>x.paint())};cover.onerror=init;setTimeout(init,200);
+ cover.onload=()=>{if(!instantiated)init();};cover.onerror=init;setTimeout(init,200);
  $('revealDates').addEventListener('click',()=>handles.forEach(x=>x.reveal()));
  window.addEventListener('resize',()=>{if(instantiated)handles.forEach(x=>x.paint())},{passive:true});
 }
@@ -78,6 +78,12 @@ function setupMusic(){
  }
  if(src)audio.addEventListener('loadedmetadata',applyInitialOffset,{once:true});
  function updateButton(){const playing=!audio.paused;button.classList.toggle('playing',playing);button.setAttribute('aria-pressed',String(playing));}
+ function pauseOnExit(){if(!audio.paused)audio.pause();updateButton();}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pauseOnExit();});
+ window.addEventListener('pagehide',pauseOnExit);
+ window.addEventListener('blur',pauseOnExit);
+ document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link)return;try{const dest=new URL(link.href,location.href);if(dest.origin!==location.origin || link.target==='_blank')pauseOnExit();}catch(_){}});
+
  audio.addEventListener('play',updateButton);
  audio.addEventListener('pause',updateButton);
  function startFromGesture(){
@@ -95,8 +101,14 @@ function setupMusic(){
  });
  return {startFromGesture};
 }
-function setupIntro(music){const intro=$('intro');let opened=false;function open(){if(opened)return;opened=true;music.startFromGesture();window.scrollTo({top:0,left:0,behavior:'instant'});intro.classList.add('opening');setTimeout(()=>{intro.classList.add('done');document.body.classList.remove('intro-lock');$('musicControl').classList.add('visible');$('coupleVideo').play().catch(()=>{});},1450)}
+function setupScrollGuide(){
+ const guide=$('scrollGuide');let dismissed=false;
+ function dismiss(){if(dismissed)return;dismissed=true;guide.classList.remove('visible');guide.setAttribute('aria-hidden','true');}
+ window.addEventListener('scroll',()=>{if(window.scrollY>38)dismiss()},{passive:true});
+ return {show(){if(dismissed || window.scrollY>38)return;guide.classList.add('visible');guide.setAttribute('aria-hidden','false');}};
+}
+function setupIntro(music,guide){const intro=$('intro');let opened=false;function open(){if(opened)return;opened=true;music.startFromGesture();window.scrollTo({top:0,left:0,behavior:'instant'});intro.classList.add('opening');setTimeout(()=>{intro.classList.add('done');document.body.classList.remove('intro-lock');$('musicControl').classList.add('visible');guide.show();$('coupleVideo').play().catch(()=>{});},1450)}
  $('openEnvelope').addEventListener('click',open);}
-async function main(){await loadConfig();setText();buildTimeline();setupReveals();setupTimeline();setupScratch();setupCountdown();setupVideo();const music=setupMusic();setupIntro(music)}
+async function main(){await loadConfig();setText();buildTimeline();setupReveals();setupTimeline();setupScratch();setupCountdown();setupVideo();const music=setupMusic();const guide=setupScrollGuide();setupIntro(music,guide)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',main,{once:true});else main();
 })();

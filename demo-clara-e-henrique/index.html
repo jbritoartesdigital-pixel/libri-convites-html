@@ -45,6 +45,7 @@
     <audio id="musicAudio" preload="none" loop></audio>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="scroll-guide" id="scrollGuide" aria-hidden="true"><span>Deslize para descobrir</span><span class="scroll-guide-arrow" aria-hidden="true">⌄</span></div>
 
   <main id="mainContent">
     <section class="hero" id="inicio" aria-labelledby="heroTitle">
@@ -55,14 +56,12 @@
           <img src="assets/name-cartouche.webp" alt="" />
           <h1 id="heroTitle" data-noivos>Clara <span class="ampersand">&</span> Henrique</h1>
         </div>
-        <p class="hero-date reveal" data-data-extenso>22 de maio de 2027</p>
         <div class="portrait-block reveal" aria-label="Vídeo do casal">
           <video class="couple-video" id="coupleVideo" muted playsinline loop autoplay preload="metadata" poster="assets/couple-poster.jpg"><source src="assets/couple.mp4" type="video/mp4" /></video>
           <img class="portrait-frame" src="assets/photo-frame.webp" alt="Moldura champagne" />
         </div>
         <div class="hero-footer reveal">
           <p>Juntos, damos início ao nosso para sempre.</p>
-          <div class="scroll-prompt" aria-hidden="true"><span>Deslize para descobrir</span><span class="scroll-arrow">⌄</span></div>
         </div>
       </div>
     </section>
@@ -78,7 +77,7 @@
         <div class="scratch-card"><div class="scratch-plate"><div class="scratch-value" id="dateMonth">MAIO</div><canvas id="scratchMonth" aria-label="Raspe para revelar o mês"></canvas></div><p>Mês</p></div>
         <div class="scratch-card"><div class="scratch-plate"><div class="scratch-value" id="dateYear">2027</div><canvas id="scratchYear" aria-label="Raspe para revelar o ano"></canvas></div><p>Ano</p></div>
       </div>
-      <p class="scratch-hint reveal">✧ Passe o dedo sobre os três cartões ✧</p>
+      <p class="scratch-hint reveal" id="scratchHint">✧ Passe o dedo sobre os três cartões ✧</p>
       <button class="text-link reveal" type="button" id="revealDates">Revelar a data sem raspar</button>
     </section>
 

@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="theme-color" content="#F8F0E9">
 <link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+<link rel="preconnect" href="https://confirmacao.libriconvites.com.br" crossorigin>
 <title>Samantha | 3 anos e Meu Batizado</title>
 <meta name="description" content="Samantha celebra seus 3 anos e seu Batizado. Abra o convite e confirme sua presença.">
 <meta property="og:type" content="website">
@@ -53,11 +54,26 @@ button{cursor:pointer;font:inherit}
 .when{display:inline-block;margin:0 0 10px;padding:5px 11px;border-radius:15px;background:#edf0e9;color:#526752;font:600 12px Arial}
 .venue{margin:0 0 5px;font:600 15px/1.4 Georgia}
 .address{margin:0 0 12px;font:13px/1.5 Arial;color:#685c59;user-select:text}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.links a{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 3px;min-height:45px;border-radius:10px;border:1px solid #c6d0bf;background:#eef1ec;color:#485846;text-decoration:none;font:600 12px/1.2 Arial}
-.links .maps{background:var(--principal);border-color:var(--principal);color:white}
-.links .uber{background:#171717;border-color:#171717;color:white}
-.links a:active{transform:scale(.97);filter:brightness(.88)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.links a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:70px;padding:9px 3px;border:1px solid #dfd3ca;border-radius:15px;background:linear-gradient(160deg,#fffdfa,#f8f3ed);color:var(--escuro);text-align:center;text-decoration:none;font:600 11.5px/1.15 Arial,Helvetica,sans-serif;box-shadow:0 3px 11px rgba(114,87,86,.055),inset 0 1px 0 rgba(255,255,255,.9);transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease}
+.links .glyph{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(80,50,45,.07)}
+.links .glyph svg{display:block;width:17px;height:17px}
+.links a.maps{border-color:#e5c9ce;background:linear-gradient(160deg,#fffaf7,#f6e7e9);color:#9d596b}
+.links a.waze{border-color:#d5decf;background:linear-gradient(160deg,#fbfdf9,#edf2e9);color:#61745b}
+.links a.uber{border-color:#e3d7c7;background:linear-gradient(160deg,#fffdf9,#f2ece3);color:#66534c}
+.links a:active{transform:scale(.96);filter:brightness(.97);box-shadow:inset 0 1px 5px rgba(114,87,86,.1)}
+.rsvp-modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(48,32,36,.67);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rsvp-modal.open{display:flex}
+.rsvp-shell{position:relative;width:min(98vw,660px);height:min(94vh,900px);height:min(94dvh,900px);max-height:calc(100dvh - 16px);border:1px solid #dfccc5;border-radius:23px;background:#fffdf9;overflow:hidden;box-shadow:0 23px 70px rgba(40,24,26,.28)}
+#rsvpFrame{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;border:0;background:#fffdf9;opacity:0;transition:opacity 180ms ease}
+#rsvpFrame.ready{opacity:1}
+#rsvpLoading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;text-align:center;background:var(--superficie);color:var(--escuro);font:14px/1.45 Arial,Helvetica,sans-serif}
+#rsvpLoading.hidden{display:none}
+.rsvp-spinner{width:30px;height:30px;border:3px solid #eddfd8;border-top-color:var(--principal);border-radius:50%;animation:rsvp-spin .85s linear infinite}
+@keyframes rsvp-spin{to{transform:rotate(360deg)}}
+#closeConfirm{position:absolute;top:12px;right:12px;z-index:5;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(173,136,137,.45);border-radius:50%;background:rgba(255,250,247,.98);color:var(--escuro);font:29px/1 Arial,Helvetica,sans-serif;box-shadow:0 2px 10px rgba(55,35,35,.10)}
+#closeConfirm:focus-visible{outline:3px solid var(--principal);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.rsvp-spinner{animation:none}#rsvpFrame{transition:none}}
 #status{position:fixed;inset:auto 16px 18px;z-index:45;display:none;justify-content:center;text-align:center;max-width:480px;margin:auto;padding:14px;border:1px solid #dbcec5;border-radius:12px;background:var(--superficie);color:var(--escuro);font:14px/1.45 Arial}
 #status.show{display:flex}
 @media(max-width:380px){.sheet{padding:17px 10px}.destination{padding:12px 10px}}
@@ -68,7 +84,7 @@ button{cursor:pointer;font:inherit}
 <section class="screen" id="finalScreen" aria-label="Convite de Samantha">
   <div class="stage">
     <img class="art" id="finalImage" alt="Convite de Samantha, 3 anos e Meu Batizado" draggable="false">
-    <a class="hotspot" id="confirm" target="_blank" rel="noopener noreferrer" aria-label="Confirmar presença no Libri RSVP"></a>
+    <button class="hotspot" id="confirm" type="button" aria-label="Confirmar presença dentro do convite"></button>
     <button class="hotspot" id="location" type="button" aria-label="Ver locais do Batizado e da Celebração"></button>
   </div>
 </section>
@@ -85,6 +101,13 @@ button{cursor:pointer;font:inherit}
     <h2 id="modalTitle">Onde vamos celebrar?</h2>
     <p class="sub">Dois momentos especiais no mesmo dia 🌷</p>
     <div id="destinations"></div>
+  </div>
+</div>
+<div id="confirmModal" class="rsvp-modal" role="dialog" aria-modal="true" aria-label="Confirmação de presença da Samantha" aria-hidden="true">
+  <div class="rsvp-shell">
+    <div id="rsvpLoading" role="status" aria-live="polite"><span class="rsvp-spinner" aria-hidden="true"></span><span id="rsvpLoadText">Carregando confirmação de presença...</span></div>
+    <iframe id="rsvpFrame" title="Confirmar presença | Samantha" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>
+    <button id="closeConfirm" type="button" aria-label="Fechar confirmação de presença">×</button>
   </div>
 </div>
 <div id="status" role="status" aria-live="polite"></div>
@@ -136,9 +159,57 @@ button{cursor:pointer;font:inherit}
   }
   position($('confirm'),C.hotspotsFinal&&C.hotspotsFinal.confirmacao);
   position($('location'),C.hotspotsFinal&&C.hotspotsFinal.localizacao);
-  const rsvp=String(C.linkRsvp||'');
-  if(/^https:\/\//i.test(rsvp))$('confirm').href=rsvp;
-  else{$('confirm').removeAttribute('href');$('confirm').onclick=e=>{e.preventDefault();notify('Confirmação de presença em preparação.');};}
+  // Libri RSVP already supports ?embed=1 for libriconvites.com.br.
+  // The form itself is shown inside the popup: no intermediate button or new tab.
+  const rsvp=String(C.linkRsvp||'').trim();
+  const confirmModal=$('confirmModal');
+  const confirmFrame=$('rsvpFrame');
+  const rsvpLoading=$('rsvpLoading');
+  const rsvpText=$('rsvpLoadText');
+  let rsvpSlowTimer=null;
+  function rsvpEmbedUrl(){
+    const url=new URL(rsvp);
+    if(url.protocol!=='https:' || url.hostname!=='confirmacao.libriconvites.com.br')return '';
+    url.searchParams.set('embed','1');
+    return url.toString();
+  }
+  function showRsvpReady(){
+    if(!confirmModal.classList.contains('open'))return;
+    rsvpLoading.classList.add('hidden');
+    confirmFrame.classList.add('ready');
+    if(rsvpSlowTimer){clearTimeout(rsvpSlowTimer);rsvpSlowTimer=null;}
+  }
+  confirmFrame.addEventListener('load',()=>{
+    if(confirmFrame.getAttribute('src') && confirmFrame.getAttribute('src')!=='about:blank')showRsvpReady();
+  });
+  function openConfirm(){
+    const src=rsvpEmbedUrl();
+    if(!src){notify('Confirmação de presença em preparação.');return;}
+    if(rsvpSlowTimer)clearTimeout(rsvpSlowTimer);
+    rsvpText.textContent='Carregando confirmação de presença...';
+    rsvpLoading.classList.remove('hidden');
+    confirmFrame.classList.remove('ready');
+    confirmModal.classList.add('open');
+    confirmModal.setAttribute('aria-hidden','false');
+    $('closeConfirm').focus();
+    requestAnimationFrame(()=>{if(confirmModal.classList.contains('open'))confirmFrame.src=src;});
+    rsvpSlowTimer=setTimeout(()=>{
+      if(confirmModal.classList.contains('open')&&!confirmFrame.classList.contains('ready'))
+        rsvpText.textContent='A confirmação está demorando para carregar. Aguarde um instante ou feche e tente novamente.';
+    },12000);
+  }
+  function closeConfirm(){
+    confirmModal.classList.remove('open');
+    confirmModal.setAttribute('aria-hidden','true');
+    if(rsvpSlowTimer){clearTimeout(rsvpSlowTimer);rsvpSlowTimer=null;}
+    confirmFrame.src='about:blank';
+    confirmFrame.classList.remove('ready');
+    rsvpLoading.classList.remove('hidden');
+    $('confirm').focus();
+  }
+  $('confirm').addEventListener('click',openConfirm);
+  $('closeConfirm').addEventListener('click',closeConfirm);
+  confirmModal.addEventListener('click',event=>{if(event.target===confirmModal)closeConfirm();});
   const music=$('music'),sound=$('sound');
   const track=String(C.musicaArquivo||'').trim();
   if(track){
@@ -186,8 +257,18 @@ button{cursor:pointer;font:inherit}
     const name=document.createElement('p');name.className='venue';name.textContent=d.nome||'';section.append(name);
     const addr=document.createElement('p');addr.className='address';addr.textContent=address(d);section.append(addr);
     const links=document.createElement('div');links.className='links';
+    const glyphs={
+      maps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+      waze:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-10 5 5 7-9"/><path d="M15 3h6v6"/><circle cx="5" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>',
+      uber:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17-1 2H2v-5l2.5-7h15L22 14v5h-2l-1-2Z"/><path d="M2 14h20"/><circle cx="6.5" cy="17.5" r=".7"/><circle cx="17.5" cy="17.5" r=".7"/></svg>'
+    };
     for(const [label,url,klass] of [['Google Maps',maps(d),'maps'],['Waze',waze(d),'waze'],['Uber',uber(d),'uber']]){
-      const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className=klass;a.setAttribute('aria-label',label+' para '+(d.nome||'o local'));links.append(a);
+      const a=document.createElement('a');
+      a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className=klass;
+      a.setAttribute('aria-label',label+' para '+(d.nome||'o local'));
+      const symbol=document.createElement('span');symbol.className='glyph';symbol.innerHTML=glyphs[klass];
+      const name=document.createElement('span');name.textContent=label;
+      a.append(symbol,name);links.append(a);
     }
     section.append(links);$('destinations').append(section);
   }
@@ -196,7 +277,11 @@ button{cursor:pointer;font:inherit}
   $('location').onclick=()=>{modal.classList.add('open');$('closeModal').focus();};
   $('closeModal').onclick=close;
   modal.onclick=e=>{if(e.target===modal)close();};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    if(confirmModal.classList.contains('open'))closeConfirm();
+    else if(modal.classList.contains('open'))close();
+  });
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){
       resume=Boolean(track&&!music.paused);

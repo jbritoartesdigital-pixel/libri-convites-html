@@ -69,7 +69,7 @@ function setupMusic(){
  const src=(host && folder && filename) ? `${host}/${folder}/${filename}?v=${encodeURIComponent(version)}` : '';
  audio.volume=Math.min(1,Math.max(0,Number(config.volumeMusica??.5)));
  const offset=Math.max(0,Number(config.inicioMusica??.2));
- if(src){audio.src=src;audio.preload='metadata';}
+ if(src && audio.getAttribute('src')!==src){audio.src=src;audio.preload='metadata';}
  let initialSeekDone=false;
  function applyInitialOffset(){
   if(initialSeekDone || !src || !Number.isFinite(audio.duration))return;
@@ -108,6 +108,30 @@ function setupScrollGuide(){
 }
 function setupIntro(music,guide){const intro=$('intro');let opened=false;function open(){if(opened)return;opened=true;music.startFromGesture();window.scrollTo({top:0,left:0,behavior:'instant'});intro.classList.add('opening');setTimeout(()=>{intro.classList.add('done');document.body.classList.remove('intro-lock');$('musicControl').classList.add('visible');guide.show();$('coupleVideo').play().catch(()=>{});},1450)}
  $('openEnvelope').addEventListener('click',open);}
-async function main(){await loadConfig();setText();buildTimeline();setupReveals();setupTimeline();setupScratch();setupCountdown();setupVideo();const music=setupMusic();const guide=setupScrollGuide();setupIntro(music,guide)}
+async function main(){
+ // A abertura não depende mais da resposta da rede/configuração.
+ const guide=setupScrollGuide();
+ let music=null;
+ const earlyMusic={
+  startFromGesture(){
+   if(music){music.startFromGesture();return;}
+   try {
+    const audio=$('musicAudio');
+    const host=defaults.hostMidia.endsWith('/')?defaults.hostMidia.slice(0,-1):defaults.hostMidia;
+    const url=host+'/'+defaults.pastaCliente+'/'+defaults.musicaArquivo+'?v='+encodeURIComponent(defaults.versaoMidia);
+    if(audio.getAttribute('src')!==url)audio.src=url;
+    audio.volume=defaults.volumeMusica;
+    const play=audio.play();
+    if(play && typeof play.catch==='function')play.catch(()=>{});
+   }catch(_){}
+  }
+ };
+ setupIntro(earlyMusic,guide);
+ try {
+  await loadConfig();
+  setText();buildTimeline();setupReveals();setupTimeline();setupScratch();setupCountdown();setupVideo();
+  music=setupMusic();
+ }catch(e){console.error('Falha ao inicializar complementos. Abertura independente preservada.',e)}
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',main,{once:true});else main();
 })();

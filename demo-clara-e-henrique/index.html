@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=20261009-abertura2"/>
+  <link rel="stylesheet" href="styles.css?v=20261009-estavel4"/>
 </head>
 <body class="intro-lock">
   <div class="intro" id="intro" role="dialog" aria-label="Toque em qualquer lugar do envelope para abrir o convite" tabindex="0">
@@ -192,13 +192,13 @@
         var music = document.getElementById('musicControl');
         if (music) music.classList.add('visible');
         var guide = document.getElementById('scrollGuide');
-        if (guide && window.scrollY < 38) {guide.classList.add('visible');guide.setAttribute('aria-hidden','false');}
+        if (guide) {guide.classList.add('visible');guide.setAttribute('aria-hidden','false');}
         var couple = document.getElementById('coupleVideo');
         if (couple) {var p = couple.play();if (p && p.catch) p.catch(function () {});}
         if (typeof window.__libriOpenInvitation !== 'function') {
           document.querySelectorAll('.reveal').forEach(function (el) {el.classList.add('in-view');});
         }
-      }, 1500);
+      }, 2100);
     }
     intro.addEventListener('click', openEnvelopeAnywhere);
     intro.addEventListener('keydown', function (event) {
@@ -209,6 +209,6 @@
     });
   })();
   </script>
-  <script src="app.js?v=20261009-tapall1" defer></script>
+  <script src="app.js?v=20261009-estavel4" defer></script>
 </body>
 </html>

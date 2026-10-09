@@ -77,6 +77,35 @@ button{cursor:pointer;font:inherit}
 #status{position:fixed;inset:auto 16px 18px;z-index:45;display:none;justify-content:center;text-align:center;max-width:480px;margin:auto;padding:14px;border:1px solid #dbcec5;border-radius:12px;background:var(--superficie);color:var(--escuro);font:14px/1.45 Arial}
 #status.show{display:flex}
 @media(max-width:380px){.sheet{padding:17px 10px}.destination{padding:12px 10px}}
+
+/* ABERTURA 3D | recorte fiel ao envelope aprovado, sem video ou imagem nova.
+   Aba: nasce nas laterais a 19% da altura e encontra a ponta a 44.5%. */
+#coverScreen .stage{perspective:1400px;transform-style:preserve-3d}
+#coverScreen #coverImage{z-index:0}
+.envelope-motion{position:absolute;inset:0;z-index:2;visibility:hidden;pointer-events:none;transform-style:preserve-3d;perspective:1400px}
+.envelope-piece{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
+.envelope-top{z-index:1;clip-path:polygon(0 0,100% 0,100% 19%,0 19%);-webkit-clip-path:polygon(0 0,100% 0,100% 19%,0 19%)}
+.envelope-front{z-index:2;clip-path:polygon(0 18.9%,50% 44.4%,100% 18.9%,100% 100%,0 100%);-webkit-clip-path:polygon(0 18.9%,50% 44.4%,100% 18.9%,100% 100%,0 100%)}
+.envelope-flap{z-index:3;clip-path:polygon(0 18.8%,100% 18.8%,50% 44.6%);-webkit-clip-path:polygon(0 18.8%,100% 18.8%,50% 44.6%);transform-origin:50% 19%;-webkit-transform-origin:50% 19%}
+.envelope-wax{z-index:4;clip-path:ellipse(17.5% 8.8% at 50% 50.5%);-webkit-clip-path:ellipse(17.5% 8.8% at 50% 50.5%)}
+#coverScreen #open{z-index:5}
+#coverScreen.opening #coverImage{visibility:hidden}
+#coverScreen.opening .envelope-motion{visibility:visible;animation:envelope-out .46s 1.15s ease-in forwards}
+#coverScreen.opening .envelope-wax{animation:wax-release .68s cubic-bezier(.18,.64,.42,1) forwards}
+#coverScreen.opening .envelope-flap{animation:paper-flap 1.02s .25s cubic-bezier(.29,.08,.2,1) forwards}
+#coverScreen.opening .envelope-front{animation:paper-drop .66s .87s cubic-bezier(.55,.07,.77,.28) forwards}
+#coverScreen.opening .envelope-top{animation:paper-top .55s 1.05s ease-in forwards}
+@keyframes wax-release{0%,24%{transform:translateZ(0) scale(1);opacity:1}52%{transform:translateY(-.35%) scale(1.06);opacity:1}100%{transform:translateY(-3%) scale(.93);opacity:0}}
+@keyframes paper-flap{0%{transform:rotateX(0deg)}45%{transform:rotateX(-43deg)}100%{transform:rotateX(-105deg);opacity:0}}
+@keyframes paper-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(7%);opacity:0}}
+@keyframes paper-top{to{transform:translateY(-3%);opacity:0}}
+@keyframes envelope-out{0%,37%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #coverScreen.opening .envelope-motion,#coverScreen.opening .envelope-piece{animation:none!important}
+ #coverScreen.opening .envelope-motion{visibility:hidden}
+ #coverScreen.opening #coverImage{visibility:visible}
+}
+
 @media(prefers-reduced-motion:reduce){#coverScreen{transition:none}}
 </style>
 </head>
@@ -91,6 +120,13 @@ button{cursor:pointer;font:inherit}
 <section class="screen" id="coverScreen" aria-label="Envelope do convite">
   <div class="stage">
     <img class="art" id="coverImage" alt="Envelope de Samantha com selo S" draggable="false">
+    <!-- Fragmentos sincronizados da MESMA imagem aprovada, montados somente durante o clique -->
+    <div class="envelope-motion" id="envelopeMotion" aria-hidden="true">
+      <img class="envelope-piece envelope-top" id="envelopeTop" alt="" draggable="false">
+      <img class="envelope-piece envelope-front" id="envelopeFront" alt="" draggable="false">
+      <img class="envelope-piece envelope-flap" id="envelopeFlap" alt="" draggable="false">
+      <img class="envelope-piece envelope-wax" id="envelopeWax" alt="" draggable="false">
+    </div>
     <button id="open" type="button" aria-label="Clique para abrir o convite"></button>
   </div>
 </section>
@@ -151,6 +187,17 @@ button{cursor:pointer;font:inherit}
   const cover=$('coverImage'), final=$('finalImage');
   const coverPromise=resolveImage(C.capaArquivo).then(url=>{cover.src=url;return url;}).catch(err=>{notify('Envelope ainda não disponível. Confira imagens/capa no GitHub.');console.warn(err);return null;});
   const finalPromise=resolveImage(C.finalArquivo).then(url=>{final.src=url;return url;}).catch(err=>{console.warn(err);return null;});
+  // Every cutout uses exactly the same image URL and intrinsic frame as the approved envelope.
+  // Decode ahead of the tap so the opening never flashes blank or shows unfinished layers.
+  const motionPieces=['envelopeTop','envelopeFront','envelopeFlap','envelopeWax'].map($);
+  const envelopeReady=coverPromise.then(async url=>{
+    if(!url)return false;
+    await Promise.all(motionPieces.map(async image=>{
+      image.src=url;
+      try{if(image.decode)await image.decode();}catch(_){/* cover fallback stays available */}
+    }));
+    return true;
+  });
   function position(element,coordinates){
     if(!coordinates){element.style.display='none';return;}
     for(const property of ['left','top','width','height']){
@@ -230,7 +277,8 @@ button{cursor:pointer;font:inherit}
       try{music.currentTime=Math.max(0,Number(C.inicioMusica??0.2));}catch(_){}
       music.play().then(()=>sound.classList.add('show')).catch(()=>sound.classList.remove('show'));
     }
-    const finalUrl=await finalPromise;
+    // Keep the approved closed envelope visible until the card and the pieces are ready.
+    const [finalUrl,ready]=await Promise.all([finalPromise,envelopeReady]);
     if(!finalUrl){
       opened=false;
       music.pause();
@@ -238,7 +286,15 @@ button{cursor:pointer;font:inherit}
       return;
     }
     $('finalScreen').classList.add('ready');
-    $('coverScreen').classList.add('hide');
+    $('open').disabled=true;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!ready||reduced){
+      $('coverScreen').classList.add('hide');
+      return;
+    }
+    $('coverScreen').classList.add('opening');
+    // Final reveal is independent of animationend, including Safari and slow devices.
+    setTimeout(()=>$('coverScreen').classList.add('hide'),1570);
   };
   function address(d){return [d.endereco,d.bairro,d.cidadeUf,d.cep].filter(Boolean).join(', ');}
   function maps(d){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((d.nome||'')+', '+address(d));}

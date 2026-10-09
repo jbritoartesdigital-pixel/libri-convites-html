@@ -1,0 +1,58 @@
+{
+  "projeto": "Clara & Henrique | Convite demonstrativo",
+  "pastaCliente": "demo-clara-e-henrique",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "musicaArquivo": "musica.mp3",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "volumeMusica": 0.5,
+  "noivos": "Clara & Henrique",
+  "data": "2027-05-22T16:30:00-03:00",
+  "dataPorExtenso": "22 de maio de 2027",
+  "horario": "16h30",
+  "local": {
+    "nome": "Villa Giardini Ecoparque",
+    "cidade": "Brasília, DF",
+    "demonstrativo": true,
+    "fotoArquivo": "",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Villa+Giardini+Ecoparque+Brasilia"
+  },
+  "programacao": [
+    {
+      "hora": "16h00",
+      "titulo": "Recepção dos convidados",
+      "texto": "Chegada e boas-vindas",
+      "ilustracao": "arrival.webp"
+    },
+    {
+      "hora": "16h30",
+      "titulo": "Cerimônia",
+      "texto": "A celebração do nosso amor",
+      "ilustracao": "ceremony.webp"
+    },
+    {
+      "hora": "17h30",
+      "titulo": "Fotos e coquetel",
+      "texto": "Encontros para recordar",
+      "ilustracao": "cocktail.webp"
+    },
+    {
+      "hora": "19h00",
+      "titulo": "Jantar",
+      "texto": "Compartilhando a mesa",
+      "ilustracao": "dinner.webp"
+    },
+    {
+      "hora": "20h30",
+      "titulo": "Primeira dança",
+      "texto": "O início de uma nova história",
+      "ilustracao": "dance.webp"
+    },
+    {
+      "hora": "22h00",
+      "titulo": "Celebração",
+      "texto": "Uma noite para brindar",
+      "ilustracao": "celebration.webp"
+    }
+  ]
+}

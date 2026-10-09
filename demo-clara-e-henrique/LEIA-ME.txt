@@ -1,0 +1,60 @@
+LIBRI CONVITES | CLARA & HENRIQUE | MODELO INTERATIVO DE CASAMENTO
+
+PASTA DE PUBLICAÇÃO PREVISTA:
+demo-clara-e-henrique
+
+LINK PREVISTO (AINDA NÃO PUBLICADO):
+https://libriconvites.com.br/demo-clara-e-henrique/
+
+ESTRUTURA
+- index.html: convite contínuo, responsivo, com toda a navegação.
+- styles.css: estilo clássico romântico aquarelado, envelopamento e animações.
+- app.js: abertura, raspadinha, rolagem, timeline, countdown e vídeo.
+- config.json: dados e conteúdo demonstrativo do evento.
+- assets/: artes aprovadas, mini-ilustrações derivadas da prancha, vídeo do casal otimizado e poster.
+
+FUNCIONALIDADES IMPLEMENTADAS
+- Envelope de tela cheia em quatro abas com abertura por toque e lacre.
+- Conteúdo em rolagem única sobre papel marfim, sem empilhamento de páginas.
+- Vídeo de Clara & Henrique dentro da moldura na capa (muted, loop, playsinline); foto fallback.
+- Data raspável em três cartões via mouse/toque; alternativa acessível de revelar.
+- Aparecimento progressivo de títulos, mensagens e ornamentos.
+- Timeline com linha que preenche e recua conforme o scroll, marcadores de progresso e seis ilustrações.
+- Contagem regressiva real para 22/05/2027 às 16h30, Brasília.
+- Seção de localização com link Google Maps.
+- Dress Code com duas aquarelas independentes.
+- Trilha sonora iniciada diretamente no toque de abertura (desde que a mídia exista na pasta padrão do R2), com botão de pausar/continuar.
+
+PENDÊNCIAS ANTES DE PUBLICAR AO PÚBLICO
+1. TRILHA SONORA R2: URL formada a partir dos campos padrão Libri (hostMidia + pastaCliente + musicaArquivo): https://midia.libriconvites.com.br/demo-clara-e-henrique/musica.mp3?v=1 . O áudio inicia no clique de abrir o envelope e pode ser pausado/retomado pelo botão musical. Verificar a resposta HTTP deste MP3 no ambiente publicado; neste ambiente de geração não foi possível consultar o host R2.
+2. FOTO DO LOCAL: não foi fornecida foto autorizada do espaço escolhido. A seção mostra uma ilustração decorativa corretamente identificada, sem apresentá-la como fotografia real. Para usar fotografia verdadeira, salve em assets/foto-local.webp e preencha local.fotoArquivo no config.json.
+3. LINKS REAIS: o local e o evento são demonstrativos. Confirme endereço e URL definitivos antes da publicação fora do portfólio.
+4. TESTES EM DISPOSITIVO REAL: auditoria estrutural e sintática + renderização automatizada da página com assets incorporados executadas com sucesso; validar também Safari/iPhone e Android/Chrome reais antes do deploy.
+
+OBSERVAÇÃO SOBRE O ENVELOPE
+As quatro abas reutilizam como textura a imagem final aprovada do envelope.
+O movimento em 3D é uma simulação por recortes CSS, não uma modelagem tridimensional ou vídeo dedicado.
+Recomenda-se validar especialmente a qualidade das dobras em iPhone/Safari e Android/Chrome antes de publicar.
+
+PARA USAR
+1. Extraia o ZIP preservando estrutura e nomes de arquivos.
+2. Abra com servidor local simples (por exemplo: python -m http.server 8000) ou publique via Cloudflare Pages.
+3. Acesse index.html pelo domínio HTTPS. Não remova config.json.
+4. Não precisa de servidor pago ou banco de dados para este modelo.
+5. Faça um único deploy após revisar/tratar os itens pendentes.
+
+ARQUIVOS DE REFERÊNCIA REJEITADOS
+A imagem inicial horizontal do envelope foi intencionalmente excluída.
+Também foi excluída a capa 9:16 independente para evitar recortes na rolagem.
+
+PROJETO DEMONSTRATIVO, NÃO UMA CERIMÔNIA REAL.
+
+CONFIGURAÇÃO R2 ATUALIZADA
+Música: https://midia.libriconvites.com.br/demo-clara-e-henrique/musica.mp3?v=1
+Vídeo dos noivos: assets/couple.mp4 (incluído na pasta publicada; não requer upload ao R2).
+A URL segue o padrão de armazenamento informado para os convites Libri: hostMidia/pastaCliente/musica.mp3?v=1.
+
+
+PADRÃO R2, IGUAL AOS OUTROS CONVITES
+Em config.json: pastaCliente=demo-clara-e-henrique, hostMidia=https://midia.libriconvites.com.br, musicaArquivo=musica.mp3, versaoMidia=1.
+A URL é composta pelo JavaScript a partir desses campos, sem URL direta hardcoded.

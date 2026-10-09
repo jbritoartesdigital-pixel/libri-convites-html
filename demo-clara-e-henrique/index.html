@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f0e5"/>
+  <meta name="description" content="Clara & Henrique convidam você para celebrar o amor. Convite demonstrativo Libri Convites." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Clara & Henrique | Convite de Casamento" />
+  <meta property="og:description" content="Uma celebração do amor • 22 de maio de 2027" />
+  <meta property="og:image" content="assets/envelope.webp" />
+  <meta name="color-scheme" content="light" />
+  <title>Clara & Henrique | Nosso Casamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="intro-lock">
+  <div class="intro" id="intro" role="dialog" aria-label="Envelope de abertura do convite">
+    <div class="envelope-piece top"></div>
+    <div class="envelope-piece right"></div>
+    <div class="envelope-piece bottom"></div>
+    <div class="envelope-piece left"></div>
+    <img class="envelope-seal" src="assets/seal.webp" alt="Monograma C e H no lacre" />
+    <div class="intro-controls">
+      <button class="open-btn" id="openEnvelope" type="button"><span class="tap-symbol">✦</span> Toque para abrir <span class="tap-symbol">✦</span></button>
+      <span class="intro-subtitle">Um convite feito com amor</span>
+    </div>
+  </div>
+
+  <div class="music-control" id="musicControl">
+    <button id="musicToggle" type="button" aria-label="Música do convite" aria-pressed="false" title="Música do convite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 2-2.5 3.5-5 3.5S0 20.5 0 18s2.5-3.5 5-3.5S9 16 9 18Zm12-2c0 2-2.5 3.5-5 3.5S11 18.5 11 16s2.5-3.5 5-3.5S21 14 21 16Z" transform="translate(1 0) scale(.92)"/></svg>
+    </button>
+    <audio id="musicAudio" preload="none" loop></audio>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main id="mainContent">
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <img src="assets/hero-florals.webp" class="hero-arch" alt="" />
+      <div class="hero-inner">
+        <div class="hero-kicker reveal">A CELEBRAÇÃO DO NOSSO AMOR</div>
+        <div class="names-plaque reveal">
+          <img src="assets/name-cartouche.webp" alt="" />
+          <h1 id="heroTitle" data-noivos>Clara <span class="ampersand">&</span> Henrique</h1>
+        </div>
+        <p class="hero-date reveal" data-data-extenso>22 de maio de 2027</p>
+        <div class="portrait-block reveal" aria-label="Vídeo do casal">
+          <video class="couple-video" id="coupleVideo" muted playsinline loop autoplay preload="metadata" poster="assets/couple-poster.jpg"><source src="assets/couple.mp4" type="video/mp4" /></video>
+          <img class="portrait-frame" src="assets/photo-frame.webp" alt="Moldura champagne" />
+        </div>
+        <div class="hero-footer reveal">
+          <p>Juntos, damos início ao nosso para sempre.</p>
+          <div class="scroll-prompt" aria-hidden="true"><span>Deslize para descobrir</span><span class="scroll-arrow">⌄</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-leaf-divider" aria-hidden="true"><span>❦</span></div>
+
+    <section class="date-section section-pad" id="data" aria-labelledby="dateTitle">
+      <p class="eyebrow reveal">RESERVE ESSE DIA</p>
+      <h2 id="dateTitle" class="section-title reveal">Uma data especial</h2>
+      <p class="section-subtitle reveal">Há momentos que merecem ser revelados com carinho</p>
+      <div class="scratch-grid reveal" id="scratchGrid">
+        <div class="scratch-card"><div class="scratch-plate"><div class="scratch-value" id="dateDay">22</div><canvas id="scratchDay" aria-label="Raspe para revelar o dia"></canvas></div><p>Dia</p></div>
+        <div class="scratch-card"><div class="scratch-plate"><div class="scratch-value" id="dateMonth">MAIO</div><canvas id="scratchMonth" aria-label="Raspe para revelar o mês"></canvas></div><p>Mês</p></div>
+        <div class="scratch-card"><div class="scratch-plate"><div class="scratch-value" id="dateYear">2027</div><canvas id="scratchYear" aria-label="Raspe para revelar o ano"></canvas></div><p>Ano</p></div>
+      </div>
+      <p class="scratch-hint reveal">✧ Passe o dedo sobre os três cartões ✧</p>
+      <button class="text-link reveal" type="button" id="revealDates">Revelar a data sem raspar</button>
+    </section>
+
+    <div class="gold-leaf-divider small" aria-hidden="true"><span>✣</span></div>
+
+    <section class="message-section section-pad" aria-labelledby="messageTitle">
+      <img class="message-ornament reveal" src="assets/message-arch.webp" alt="" />
+      <div class="message-text">
+        <p class="eyebrow reveal">UM CONVITE ESPECIAL</p>
+        <h2 id="messageTitle" class="section-title reveal">De coração aberto</h2>
+        <p class="reveal">Com o coração cheio de amor e gratidão, convidamos você para celebrar conosco o início de um novo capítulo da nossa história.</p>
+        <p class="reveal">Será uma alegria compartilhar esse momento tão especial com aqueles que fazem parte da nossa vida.</p>
+        <p class="message-signature reveal" data-noivos>Clara & Henrique</p>
+        <p class="message-date reveal" data-data-extenso>22 de maio de 2027</p>
+      </div>
+    </section>
+
+    <div class="gold-leaf-divider" aria-hidden="true"><span>❦</span></div>
+
+    <section class="timeline-section section-pad" id="programacao" aria-labelledby="timelineTitle">
+      <p class="eyebrow reveal">CADA MOMENTO TEM SUA MAGIA</p>
+      <h2 class="section-title reveal" id="timelineTitle">O nosso grande dia</h2>
+      <p class="section-subtitle reveal">Acompanhe os momentos dessa celebração</p>
+      <div class="timeline" id="timeline">
+        <div class="timeline-track" aria-hidden="true"><div class="timeline-progress" id="timelineProgress"></div></div>
+        <div id="timelineEvents"></div>
+      </div>
+    </section>
+
+    <div class="gold-leaf-divider small" aria-hidden="true"><span>✣</span></div>
+
+    <section class="countdown-section section-pad" id="contador" aria-labelledby="countTitle">
+      <p class="eyebrow reveal">CONTANDO OS DIAS</p>
+      <h2 class="section-title reveal" id="countTitle">O grande dia está chegando</h2>
+      <p class="section-subtitle reveal">O nosso para sempre começa em</p>
+      <div class="countdown reveal" id="countdown">
+        <div class="count-cell"><strong id="days">--</strong><span>DIAS</span></div>
+        <div class="count-cell"><strong id="hours">--</strong><span>HORAS</span></div>
+        <div class="count-cell"><strong id="minutes">--</strong><span>MIN</span></div>
+        <div class="count-cell"><strong id="seconds">--</strong><span>SEG</span></div>
+      </div>
+      <p class="count-finished" id="countFinished" hidden>Hoje é o grande dia!</p>
+      <p class="count-caption reveal">Para celebrarmos o nosso amor</p>
+    </section>
+
+    <div class="gold-leaf-divider" aria-hidden="true"><span>❦</span></div>
+
+    <section class="location-section section-pad" id="local" aria-labelledby="locationTitle">
+      <p class="eyebrow reveal">O LUGAR DO NOSSO SIM</p>
+      <h2 class="section-title reveal" id="locationTitle">Onde celebraremos</h2>
+      <div class="venue-illustration reveal" aria-label="Ilustração ornamental de jardim de casamento">
+        <img src="assets/arrival.webp" alt="Ilustração em aquarela de entrada de casamento, não fotografia do local" />
+      </div>
+      <h3 class="venue-name reveal" id="venueName">Villa Giardini Ecoparque</h3>
+      <p class="venue-location reveal" id="venueCity">Brasília, DF</p>
+      <p class="demo-note reveal" id="demoNote">Local demonstrativo. Ilustração decorativa, não fotografia do espaço.</p>
+      <a class="gold-button reveal" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=Villa+Giardini+Ecoparque+Brasilia" rel="noopener noreferrer" target="_blank">✧ &nbsp; Ver localização &nbsp; ✧</a>
+    </section>
+
+    <div class="gold-leaf-divider small" aria-hidden="true"><span>✣</span></div>
+
+    <section class="dress-section section-pad" id="dress-code" aria-labelledby="dressTitle">
+      <p class="eyebrow reveal">PARA CELEBRAR COM ELEGÂNCIA</p>
+      <h2 class="section-title reveal" id="dressTitle">Dress Code</h2>
+      <h3 class="dress-type reveal">Passeio completo</h3>
+      <p class="section-subtitle reveal">Trajes formais, com liberdade para escolher as cores que mais combinam com você.</p>
+      <div class="outfits">
+        <div class="outfit left reveal"><img src="assets/dress.webp" alt="Vestido longo verde sálvia em aquarela" /></div>
+        <div class="outfit right reveal"><img src="assets/suit.webp" alt="Terno clássico grafite em aquarela" /></div>
+      </div>
+      <p class="palette-label reveal">Inspiração de cores</p>
+      <div class="palette reveal" role="img" aria-label="Sugestões de cores: verde sálvia, rosé, azul acinzentado, areia, champanhe e grafite">
+        <span style="--swatch:#a7b29f"></span><span style="--swatch:#c9aca9"></span><span style="--swatch:#92a6b1"></span><span style="--swatch:#cbbda5"></span><span style="--swatch:#dacba8"></span><span style="--swatch:#56575a"></span>
+      </div>
+      <p class="dress-footnote reveal">A paleta é apenas uma inspiração, não uma exigência.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-flourish" aria-hidden="true">❦</div>
+      <p class="footer-heading" data-noivos>Clara & Henrique</p>
+      <p data-data-extenso>22 de maio de 2027</p>
+      <p class="footer-thanks">Esperamos você para celebrar conosco.</p>
+      <small>Convite demonstrativo · <span>@libriconvites</span></small>
+    </footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

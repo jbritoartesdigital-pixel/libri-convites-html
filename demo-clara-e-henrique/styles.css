@@ -90,3 +90,21 @@
 /* Toda a tela do envelope é área de toque, não apenas o CTA. */
 .intro:not(.done){cursor:pointer;touch-action:manipulation}
 .intro:focus-visible{outline:3px solid #9b7d52;outline-offset:-3px}
+
+
+/* LIBRI CLARA/HENRIQUE | ajustes comprovados em mobile 360/393/430 */
+/* A faixa de áudio reserva espaço antes e depois do toque: zero layout shift. */
+.music-control{height:42px;max-height:42px;min-height:42px;transform:none}
+.music-control.visible{height:42px;max-height:42px;min-height:42px;transform:none}
+/* Stable small viewport units avoid browser-toolbar jumps while scrolling. */
+.hero{min-height:calc(100vh - 42px);padding-top:68px}
+@supports(height:100svh){.hero{min-height:calc(100svh - 42px)}}
+/* The decorative kicker previously crossed the golden topper. Main name stays. */
+.hero-kicker{display:none}
+/* Restore the source illustration: its two halves must have zero gap. */
+.outfits{gap:0;max-width:480px}
+.outfit{width:50%;max-width:none}
+/* Preserve the original understated "Deslize para descobrir" look. */
+.scroll-guide{bottom:calc(24px + env(safe-area-inset-bottom));z-index:400}
+/* Hide envelope only once all four flap animations have finished. */
+.intro.done{display:none;transition:none}

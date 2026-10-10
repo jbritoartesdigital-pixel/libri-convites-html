@@ -5,35 +5,48 @@ import {chromium} from 'playwright';
 
 const html=readFileSync('painel-desempenho/index.html');
 const enhancements=readFileSync('painel-desempenho/analytics-enhancements.js');
+const insights=readFileSync('painel-desempenho/insights-v3.js');
 const passkeys=readFileSync('painel-desempenho/admin-passkeys.js');
 const MB=1024*1024;
 const invites=[
- {title:'Convite menor',path:'/menor/',visits:30,requests:70,bytes:10*MB,mbPerVisit:0.3,consumption:{key:'light',label:'Leve'}},
- {title:'=HYPERLINK("https://teste.invalid","x")',path:'/maior/',visits:10,requests:90,bytes:100*MB,mbPerVisit:42,consumption:{key:'very-heavy',label:'Muito pesado'}},
+ {slug:'menor',title:'Convite menor',path:'/menor/',visits:30,requests:70,bytes:10*MB,mbPerVisit:0.3,consumption:{key:'light',label:'Leve'}},
+ {slug:'maior',title:'=HYPERLINK("https://teste.invalid","x")',path:'/maior/',visits:10,requests:90,bytes:100*MB,mbPerVisit:42,consumption:{key:'very-heavy',label:'Muito pesado'},media:[{path:'/maior/imagens/preview.jpg',bytes:72*MB,requests:20},{path:'/maior/abertura.mp4',bytes:24*MB,requests:6}]},
  {title:'Sem destino confiável',path:'https://externo.invalid/',visits:4,requests:9,bytes:7*MB,mbPerVisit:22,consumption:{key:'heavy',label:'Pesado'}}
 ];
 const payload=period=>({
  period,updatedAt:new Date().toISOString(),
  totals:{visits:period==='1d'?10:period==='7d'?70:220,bytes:period==='1d'?50*MB:period==='7d'?350*MB:900*MB,requests:120,activeInvites:3},
- highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20}},
+ highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20},spikes:[{slug:'maior',path:'/maior/',title:'Convite maior',visits:45,baseline:9,multiple:5,date:'2026-10-09'}]},
  timeline:Array.from({length:39},(_,i)=>({date:new Date(Date.UTC(2026,8,1+i)).toISOString().slice(0,10),visits:(i%8)+1})),
  invites
 });
-let logged=false;const apiHits=[];
+let logged=false;const apiHits=[];let storedSettings={alertMb:20,criticalMb:35,eventDates:{}};
 const server=createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost:8852');
  const reply=(code,data)=>{res.writeHead(code,{'content-type':'application/json'});res.end(JSON.stringify(data));};
  if(path.pathname==='/api/desempenho/sessao')return reply(logged?200:401,logged?{authenticated:true}:{error:'Não autenticada'});
  if(path.pathname==='/api/desempenho/login'&&req.method==='POST'){logged=true;return reply(200,{authenticated:true});}
+ if(path.pathname==='/api/desempenho/config'){
+   if(!logged)return reply(401,{error:'Sessão não autenticada'});
+   if(req.method==='GET')return reply(200,{settings:storedSettings});
+   if(req.method==='PUT'){
+     let data='';req.on('data',part=>data+=part);req.on('end',()=>{
+       storedSettings=JSON.parse(data);return reply(200,{settings:storedSettings,updated:true});
+     });return;
+   }
+ }
  if(path.pathname==='/api/desempenho/resumo'){
   const period=path.searchParams.get('periodo');apiHits.push(period);
   return ['1d','7d','30d'].includes(period)?reply(200,payload(period)):reply(400,{error:'Período inválido'});
  }
  if(path.pathname==='/painel-desempenho/convites-validos.json'){
-  return reply(200,{version:1,slugs:['maior','menor']});
+  return reply(200,{version:1,slugs:['maior','menor'],eventDates:{menor:'2026-10-01'}});
  }
  if(path.pathname==='/painel-desempenho/analytics-enhancements.js'){
   res.writeHead(200,{'content-type':'text/javascript'});return res.end(enhancements);
+ }
+ if(path.pathname==='/painel-desempenho/insights-v3.js'){
+  res.writeHead(200,{'content-type':'text/javascript'});return res.end(insights);
  }
  if(path.pathname==='/painel-desempenho/admin-passkeys.js'){
   res.writeHead(200,{'content-type':'text/javascript'});return res.end(passkeys);
@@ -56,6 +69,24 @@ try {
  assert.equal(await page.locator('#diagnosticButton').isVisible(),true);
  assert.equal(await page.locator('#digitalRegisterButton').isVisible(),true);
  assert.equal(await page.locator('#alertsList').getByText(/Maior tráfego/).count(),1);
+ await page.locator('#advancedInsights').evaluate(el=>el.open=true);
+ await page.locator('#mediaInvite').selectOption('maior');
+ await page.getByText('preview.jpg',{exact:true}).waitFor();
+ await page.getByText('5× a média dos 3 dias anteriores').waitFor();
+ assert.equal(await page.locator('#pastEventsList .insight-entry').count(),1);
+ const oldCount=await page.locator('#pastEventsList .insight-entry').first().textContent();
+ assert.ok(oldCount.includes('Convite menor'));
+ await page.locator('#alertMb').fill('12');
+ await page.locator('#criticalMb').fill('30');
+ await page.locator('#saveLimits').click();
+ await page.getByText('Configurações salvas na sua conta.').waitFor();
+ assert.equal(storedSettings.alertMb,12);
+ assert.equal(storedSettings.criticalMb,30);
+ await page.locator('#eventInvite').selectOption('maior');
+ await page.locator('#eventDate').fill('2026-09-19');
+ await page.locator('#saveEventDate').click();
+ await page.getByText('Configurações salvas na sua conta.').waitFor();
+ assert.equal(storedSettings.eventDates.maior,'2026-09-19');
  const link=page.locator('#tableBody a.invite-link[href="/maior/"]');
  assert.equal(await page.locator('#tableBody tr').count(),2,'somente convites reais');
  assert.equal(await link.count(),1);

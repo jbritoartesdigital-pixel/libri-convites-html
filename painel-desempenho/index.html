@@ -806,6 +806,32 @@
       .chart {gap:4px;}
       .chart-bar-wrap {min-width:14px;flex-basis:14px;}
     }
+
+    /* Seções avançadas permanecem recolhidas por padrão. */
+    .insights-details {padding:16px 20px;margin:0 0 14px;min-width:0;}
+    .insights-details>summary {cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+      justify-content:space-between;font-weight:800;font-size:13px;color:var(--accent-dark);min-height:28px;}
+    .insights-details>summary::-webkit-details-marker{display:none}
+    .insights-details>summary::after{content:"Mostrar";font-size:10px;font-weight:600;color:var(--muted);}
+    .insights-details[open]>summary::after{content:"Ocultar";}
+    .investigation-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+    .investigation-block{background:var(--surface-soft);border:1px solid var(--border);padding:14px;border-radius:14px;min-width:0;}
+    .investigation-block h3{margin:0 0 5px;font-size:12px;color:var(--text);}
+    .investigation-block .insight-quiet{margin:4px 0 10px;}
+    .investigation-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+    .investigation-row select,.investigation-row input,.investigation-row button{min-height:36px;min-width:0;
+      border:1px solid var(--border);border-radius:9px;padding:7px 9px;font:inherit;font-size:12px;
+      background:var(--surface);color:var(--text);}
+    .investigation-row select{max-width:100%;flex:1 1 170px;}
+    .investigation-row input[type=number]{width:82px;flex:1 1 74px;}
+    .investigation-row input[type=date]{flex:1 1 140px;max-width:100%;}
+    .investigation-row button{cursor:pointer;background:var(--accent-soft);color:var(--accent-dark);font-weight:750;}
+    .investigation-items{display:grid;gap:6px;max-height:225px;overflow:auto;margin-top:9px;}
+    .investigation-items .insight-entry{gap:7px;}
+    .investigation-items .insight-sub{overflow-wrap:anywhere;}
+    .settings-feedback{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px;}
+    @media(max-width:760px){.investigation-body{grid-template-columns:minmax(0,1fr);}
+      .insights-details{padding:14px;}.investigation-block{padding:12px;}}
   </style>
 </head>
 
@@ -1005,6 +1031,49 @@
       </section>
 
 
+
+      <details id="advancedInsights" class="panel insights-details">
+        <summary>Investigar consumo e datas das festas</summary>
+        <div class="investigation-body">
+          <section class="investigation-block" aria-labelledby="heavyMediaTitle">
+            <h3 id="heavyMediaTitle">Arquivos que mais transferem dados</h3>
+            <p class="insight-quiet">Tráfego acumulado por arquivo no período. Não é o tamanho original da mídia.</p>
+            <div class="investigation-row"><select id="mediaInvite" aria-label="Escolher convite para analisar arquivos"></select></div>
+            <div id="mediaList" class="investigation-items"></div>
+          </section>
+          <section class="investigation-block" aria-labelledby="pastEventsTitle">
+            <h3 id="pastEventsTitle">Festas passadas com visitas</h3>
+            <p class="insight-quiet">Aviso informativo, nunca retira convites do ar automaticamente.</p>
+            <div id="pastEventsList" class="investigation-items"></div>
+            <p class="insight-quiet">Defina a data de uma festa. Datas explícitas no convite são sugeridas automaticamente.</p>
+            <div class="investigation-row">
+              <select id="eventInvite" aria-label="Escolher convite para cadastrar data"></select>
+              <input id="eventDate" type="date" aria-label="Data da festa">
+              <button id="saveEventDate" type="button">Salvar data</button>
+              <button id="clearEventDate" type="button">Limpar data</button>
+            </div>
+          </section>
+          <section class="investigation-block" aria-labelledby="limitsTitle">
+            <h3 id="limitsTitle">Limites personalizados de MB por visita</h3>
+            <p class="insight-quiet">Os avisos usam estes valores. Não representam cobranças do Cloudflare.</p>
+            <div class="investigation-row">
+              <label for="alertMb">Pesado a partir de</label>
+              <input id="alertMb" type="number" min="1" max="200" step="0.5" value="20">
+              <label for="criticalMb">Muito pesado a partir de</label>
+              <input id="criticalMb" type="number" min="2" max="500" step="0.5" value="35">
+              <button id="saveLimits" type="button">Salvar limites</button>
+            </div>
+            <p id="settingsFeedback" class="settings-feedback" role="status"></p>
+          </section>
+          <section class="investigation-block" aria-labelledby="spikesTitle">
+            <h3 id="spikesTitle">Picos por convite</h3>
+            <p class="insight-quiet">Compara as visitas de ontem à média dos três dias completos anteriores.</p>
+            <div id="spikesList" class="investigation-items"></div>
+          </section>
+        </div>
+      </details>
+
+
       <section class="main-grid">
 
         <article class="panel chart-card">
@@ -1156,6 +1225,7 @@
   </dialog>
 
   <script src="/painel-desempenho/analytics-enhancements.js?v=1"></script>
+  <script src="/painel-desempenho/insights-v3.js?v=1"></script>
   <script>
     (() => {
       "use strict";

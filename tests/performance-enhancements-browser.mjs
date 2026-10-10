@@ -29,6 +29,9 @@ const server=createServer((req,res)=>{
   const period=path.searchParams.get('periodo');apiHits.push(period);
   return ['1d','7d','30d'].includes(period)?reply(200,payload(period)):reply(400,{error:'Período inválido'});
  }
+ if(path.pathname==='/painel-desempenho/convites-validos.json'){
+  return reply(200,{version:1,slugs:['maior','menor']});
+ }
  if(path.pathname==='/painel-desempenho/analytics-enhancements.js'){
   res.writeHead(200,{'content-type':'text/javascript'});return res.end(enhancements);
  }
@@ -54,10 +57,18 @@ try {
  assert.equal(await page.locator('#digitalRegisterButton').isVisible(),true);
  assert.equal(await page.locator('#alertsList').getByText(/Maior tráfego/).count(),1);
  const link=page.locator('#tableBody a.invite-link[href="/maior/"]');
+ assert.equal(await page.locator('#tableBody tr').count(),2,'somente convites reais');
  assert.equal(await link.count(),1);
  assert.equal(await page.locator('#tableBody a[href*="externo"]').count(),0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ const tooWide=await page.evaluate(()=>{
+   const width=innerWidth;
+   return [...document.querySelectorAll('.page,.main-grid,.insights-grid,.chart-card,.summary-card,.table-card')]
+     .filter(el=>el.getBoundingClientRect().right>width+1).map(el=>el.className);
+ });
+ assert.deepEqual(tooWide,[]);
 
+ // Longas séries (30 dias) não podem ampliar o layout além da viewport.
  await page.locator('#sortSelect').selectOption('bytes');
  assert.ok((await page.locator('#tableBody tr').first().textContent()).includes('HYPERLINK'));
  const newPagePromise=context.waitForEvent('page');

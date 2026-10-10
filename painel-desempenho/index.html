@@ -869,7 +869,7 @@
     .advanced-insights summary::after {content:"⌄";font-size:16px;color:var(--muted);}
     .advanced-insights details[open] summary::after{content:"⌃";}
     .advanced-body {padding:0 15px 15px;min-width:0;}
-    .advanced-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0;}
+    .advanced-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0;}
     .advanced-fields label{display:grid;gap:5px;font-size:11px;font-weight:600;color:var(--muted);min-width:0;}
     .advanced-fields input,.advanced-fields select,.advanced-select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;
       background:var(--surface-soft);color:var(--accent-dark);border:1px solid var(--border);border-radius:9px;
@@ -1090,14 +1090,13 @@
               <option value="">Todos os convites</option>
             </select>
             <div id="mediaList" class="insight-list" aria-live="polite"></div>
-            <p class="advanced-note">Mostra bytes transferidos observados pelo Cloudflare, não o tamanho do arquivo armazenado.
-              Arquivos servidos por domínios não monitorados podem não aparecer.</p>
+            <p class="advanced-note">Dados por URL do Cloudflare Analytics (edgeResponseBytes, com amostragem adaptativa). Não são o tamanho original do arquivo nem valor cobrado. Mídias em domínios não monitorados não aparecem.</p>
           </div>
         </details>
         <details id="expiredDetails">
           <summary>Festas passadas com visitas <span class="insight-sub">controle de convites antigos</span></summary>
           <div class="advanced-body">
-            <p class="advanced-note">Cadastre a data de cada festa para identificar convites ainda acessados depois do evento. Não retiramos nenhum convite do ar automaticamente.</p>
+            <p class="advanced-note">Cadastre a data manualmente. Não há vínculo verificado com o Libri Pedidos. O painel mostra visitas de dias posteriores à festa e nunca desativa links; casamentos e Save the Date podem precisar continuar online.</p>
             <div class="advanced-fields">
               <label>Convite
                 <select id="eventInvite" aria-label="Selecionar convite para definir a data"></select>
@@ -1114,8 +1113,11 @@
         <details id="limitsDetails">
           <summary>Limites de consumo <span class="insight-sub">ajustar alertas</span></summary>
           <div class="advanced-body">
-            <p class="advanced-note">Você escolhe quantos MB por visita merecem atenção. Os limites são de monitoramento, não representam cobrança do Cloudflare.</p>
+            <p class="advanced-note">Até o primeiro limite: leve. Até o alerta: moderado. Até o crítico: pesado. Acima: muito pesado. Com menos de 5 visitas, amostra pequena. Não representa cobrança.</p>
             <div class="advanced-fields">
+              <label>Limite leve (MB/visita)
+                <input type="number" id="lightLimit" min="0.1" max="199" step="0.5" value="8"/>
+              </label>
               <label>Alerta (MB/visita)
                 <input type="number" id="alertLimit" min="1" max="200" step="0.5" value="20"/>
               </label>
@@ -1282,7 +1284,7 @@
       <button id="diagClose" type="button">Fechar</button></div>
   </dialog>
 
-  <script src="/painel-desempenho/analytics-enhancements.js?v=1"></script>
+  <script src="/painel-desempenho/analytics-enhancements.js?v=2"></script>
   <script>
     (() => {
       "use strict";
@@ -1334,6 +1336,7 @@
       const eventSave = document.getElementById("eventSave");
       const eventStatus = document.getElementById("eventStatus");
       const expiredList = document.getElementById("expiredList");
+      const lightLimit = document.getElementById("lightLimit");
       const alertLimit = document.getElementById("alertLimit");
       const criticalLimit = document.getElementById("criticalLimit");
       const limitsSave = document.getElementById("limitsSave");
@@ -1648,6 +1651,7 @@
 
       function inviteStatus(invite) {
         const reading=tools.inviteWeight(invite,performanceSettings);
+        if(reading.key==="sample")return {className:"warn",label:reading.label};
         if(reading.key==="critical")return {className:"danger",label:reading.label};
         if(reading.key==="alert")return {className:"heavy",label:reading.label};
         if(reading.key==="moderate")return {className:"warn",label:reading.label};
@@ -1679,7 +1683,7 @@
         }
         alertsList.innerHTML = alerts.map(item =>
           '<div class="insight-entry"><div class="insight-detail">' +
-          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : item.kind === "spike" ? "Pico de dados · " : "Atenção · ") +
+          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : item.kind === "spike" ? "Pico de dados · " : item.kind === "visit-spike" ? "Pico de visitas · " : "Atenção · ") +
           esc(item.title) + '</span>' +
           '<span class="insight-sub">' + esc(item.description) + '</span></div>' +
           inviteLink(item) + '</div>'
@@ -1693,6 +1697,7 @@
           configPromise = api("/config").then(response => {
             performanceSettings = tools.normalizedSettings(response.settings);
             configLoaded = true;
+            lightLimit.value = String(performanceSettings.lightMaxMb);
             alertLimit.value = String(performanceSettings.alertMb);
             criticalLimit.value = String(performanceSettings.criticalMb);
             renderTable(); renderAlerts(); renderAdvanced();
@@ -1724,19 +1729,19 @@
         const media=tools.topMedia(currentData.invites,mediaInvite.value);
         mediaList.innerHTML=media.length?media.slice(0,8).map(item=>
           '<div class="insight-entry"><div class="insight-detail"><span class="insight-name">'+
-          esc(item.name)+'</span><span class="insight-sub">'+esc(item.title)+
+          esc(item.name)+'</span><span class="insight-sub">'+esc(item.title)+(item.host?' · '+esc(item.host):'')+
           ' · '+esc(formatNumber(item.requests))+' requisições</span></div>'+
           '<strong class="comparison-value">'+esc(formatBytes(item.bytes))+'</strong></div>'
         ).join(""):'<p class="insight-quiet">Sem dados de arquivos individuais neste período. A métrica de consumo total continua disponível.</p>';
 
-        const expired=tools.expiredInvites(currentData.invites,performanceSettings);
+        const expired=tools.expiredInvites(currentData.invites,performanceSettings,undefined,currentData.dailyInviteVisits);
         expiredList.innerHTML=expired.length?expired.slice(0,12).map(item=>
           '<div class="insight-entry"><div class="insight-detail"><span class="insight-name">'+
           esc(item.title||item.path)+'</span><span class="insight-sub">Festa: '+
-          esc(shortDate(item.eventDate))+' · '+esc(formatNumber(item.visits))+
-          ' visitas no período · '+esc(formatBytes(item.bytes))+'</span></div>'+
+          esc(shortDate(item.eventDate))+' · '+esc(formatNumber(item.postEventVisits))+
+          ' visitas após a festa · '+esc(formatBytes(item.bytes))+' transferidos no período total'+'</span></div>'+
           inviteLink(item)+'</div>'
-        ).join(""):'<p class="insight-quiet">Nenhuma festa com data cadastrada e visitas posteriores neste período.</p>';
+        ).join(""):'<p class="insight-quiet">Nenhuma visita posterior à data cadastrada foi identificada neste período. Convites sem data não são classificados.</p>';
 
         eventDate.value=performanceSettings.eventDates[selectedEventSlug()]||"";
       }
@@ -2018,7 +2023,7 @@
       exportCsvButton.addEventListener("click", () => {
         const selected = visibleInvites();
         if (!selected.length) return;
-        tools.downloadCsv(selected,currentPeriod);
+        tools.downloadCsv(selected,currentPeriod,performanceSettings);
       });
 
 
@@ -2029,22 +2034,24 @@
       });
       eventSave.addEventListener("click",async()=>{
         const slug=selectedEventSlug();
-        if(!slug||!eventDate.value) {
-          eventStatus.textContent="Selecione o convite e a data da festa.";return;
+        if(!slug) {
+          eventStatus.textContent="Selecione um convite.";return;
         }
         if(!tools.safeInvitePath("/"+slug+"/")) {
           eventStatus.textContent="Convite não reconhecido no catálogo.";return;
         }
-        const mapping={...performanceSettings.eventDates,[slug]:eventDate.value};
+        const mapping={...performanceSettings.eventDates};
+        if(eventDate.value)mapping[slug]=eventDate.value;
+        else delete mapping[slug];
         await savePerformanceConfig({...performanceSettings,eventDates:mapping},eventStatus);
       });
       limitsSave.addEventListener("click",async()=>{
-        const alert=Number(alertLimit.value),critical=Number(criticalLimit.value);
-        if(!Number.isFinite(alert)||alert<1||alert>200||!Number.isFinite(critical)||critical<=alert||critical>500){
-          limitsStatus.textContent="O crítico deve superar o alerta. Alerta entre 1 e 200, crítico até 500.";
+        const light=Number(lightLimit.value),alert=Number(alertLimit.value),critical=Number(criticalLimit.value);
+        if(!Number.isFinite(light)||light<0.1||light>=alert||!Number.isFinite(alert)||alert<1||alert>200||!Number.isFinite(critical)||critical<=alert||critical>500){
+          limitsStatus.textContent="Defina limites crescentes: leve menor que alerta, alerta menor que crítico.";
           return;
         }
-        await savePerformanceConfig({...performanceSettings,alertMb:alert,criticalMb:critical},limitsStatus);
+        await savePerformanceConfig({...performanceSettings,lightMaxMb:light,alertMb:alert,criticalMb:critical},limitsStatus);
       });
 
       checkSession();

@@ -26,7 +26,7 @@ jobs:
           for(const required of ['invite.mbPerVisit','<th>MB/visita</th>','data-period="7d"','id="diagnosticButton"','id="diagSend"','id="diagReport"']) {
             if(!s.includes(required))throw Error('Funcionalidade ausente: '+required);
           }
-          if(s.includes('data-period="30d"'))throw Error('Layout regressou para versão antiga');
+          // 30 dias agora é uma melhoria intencional e tem validação própria.
           console.log('Sintaxe, métricas e diagnóstico aprovados');
           NODE
       - name: Instalar navegador de teste
@@ -39,6 +39,8 @@ jobs:
           const {createServer}=require('node:http');
           const {chromium}=require('playwright');
           const html=readFileSync('painel-desempenho/index.html');
+          const analytics=readFileSync('painel-desempenho/analytics-enhancements.js');
+          const passkeys=readFileSync('painel-desempenho/admin-passkeys.js');
           let logged=false, fail=false;
           const server=createServer((req,res)=>{
             const json=(status,obj)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(obj));};
@@ -48,6 +50,12 @@ jobs:
               if(req.url.startsWith('/api/desempenho/resumo'))return fail?json(502,{error:'Falha simulada'}):json(200,{totals:{visits:3,requests:12,bytes:12345},invites:[],timeline:[],topInvites:[],period:'7d'});
               if(req.url.startsWith('/api/desempenho/logout')){logged=false;return json(200,{authenticated:false});}
               return json(404,{error:'Não encontrado'});
+            }
+            if(req.url.startsWith('/painel-desempenho/analytics-enhancements.js')){
+              res.writeHead(200,{'content-type':'text/javascript'});return res.end(analytics);
+            }
+            if(req.url.startsWith('/painel-desempenho/admin-passkeys.js')){
+              res.writeHead(200,{'content-type':'text/javascript'});return res.end(passkeys);
             }
             res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html);
           });

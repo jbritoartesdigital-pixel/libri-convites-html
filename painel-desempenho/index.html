@@ -806,6 +806,58 @@
       .chart {gap:4px;}
       .chart-bar-wrap {min-width:14px;flex-basis:14px;}
     }
+
+    /* Mobile real: isolamento do gráfico, inclusive séries de 39+ dias.
+       A página NÃO ganha largura; só o gráfico pode rolar lateralmente. */
+    html,body {max-width:100%;overflow-x:clip;}
+    .page,.hero,.hero-copy,.stats-grid,.main-grid,.insights-grid,
+    .panel,.panel-header,.panel-header>div,.chart-card,.summary-card,
+    .table-card,.summary-item,.summary-name,.summary-value,
+    .insight-entry,.insight-detail,.insight-name,.insight-sub,
+    .insight-quiet,.panel-description,.stat-detail {
+      min-width:0;
+      max-width:100%;
+    }
+    .hero-copy,.hero-copy p,.panel-description,.stat-detail,
+    .insight-name,.insight-sub,.insight-quiet,.summary-name,
+    .summary-value,.investigation-block,.investigation-block p {
+      overflow-wrap:anywhere;
+      word-break:normal;
+      white-space:normal;
+    }
+    .chart-card {overflow:hidden;}
+    .chart-viewport {
+      display:block;
+      width:100%;
+      min-width:0;
+      max-width:100%;
+      overflow-x:auto;
+      overflow-y:hidden;
+      overscroll-behavior-x:contain;
+      -webkit-overflow-scrolling:touch;
+      contain:inline-size;
+    }
+    .chart {
+      display:grid;
+      grid-template-columns:repeat(var(--chart-days,7),minmax(18px,1fr));
+      gap:5px;
+      width:max(100%, calc(var(--chart-days,7) * 22px));
+      min-width:0;
+      max-width:none;
+      overflow:visible;
+      align-items:end;
+    }
+    .chart-bar-wrap {width:auto;min-width:0;flex:none;}
+    .chart-label {font-size:8px;max-width:100%;}
+    @media(max-width:680px) {
+      .hero-copy,.hero-copy p{width:100%;}
+      .main-grid,.insights-grid,.stats-grid{min-width:0;}
+      .main-grid,.insights-grid{grid-template-columns:minmax(0,1fr);}
+      .panel-description,.insight-sub,.insight-quiet{line-height:1.55;}
+      .chart {gap:4px;width:max(100%, calc(var(--chart-days,7) * 20px));}
+      .chart-bar-wrap {min-width:0;flex:initial;}
+    }
+
   </style>
 </head>
 
@@ -1020,8 +1072,10 @@
 
           </div>
 
-          <div id="chart" class="chart">
-            <div class="empty-chart">Carregando gráfico…</div>
+          <div class="chart-viewport" role="region" aria-label="Gráfico de visitas por dia. Deslize horizontalmente para ver os demais dias." tabindex="0">
+            <div id="chart" class="chart">
+              <div class="empty-chart">Carregando gráfico…</div>
+            </div>
           </div>
 
         </article>
@@ -1459,6 +1513,7 @@
 
       function renderChart(items) {
         const series = Array.isArray(items) ? items : [];
+        chart.style.setProperty("--chart-days", String(Math.max(1, series.length)));
 
         if (!series.length) {
           chart.innerHTML = `

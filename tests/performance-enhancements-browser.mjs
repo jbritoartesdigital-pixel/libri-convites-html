@@ -16,7 +16,7 @@ const payload=period=>({
  period,updatedAt:new Date().toISOString(),
  totals:{visits:period==='1d'?10:period==='7d'?70:220,bytes:period==='1d'?50*MB:period==='7d'?350*MB:900*MB,requests:120,activeInvites:3},
  highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20}},
- timeline:Array.from({length:30},(_,i)=>({date:'2026-09-'+String(i+1).padStart(2,'0'),visits:(i%8)+1})),
+ timeline:Array.from({length:39},(_,i)=>({date:new Date(Date.UTC(2026,8,1+i)).toISOString().slice(0,10),visits:(i%8)+1})),
  invites
 });
 let logged=false;const apiHits=[];
@@ -82,6 +82,37 @@ try {
  await page.waitForFunction(()=>document.querySelector('button[data-period="30d"]').classList.contains('active'));
  await page.waitForFunction(()=>document.querySelector('#statVisits')?.textContent==='220');
  assert.ok(apiHits.includes('30d'));
+ // Inspecionar quatro tamanhos reais, sem depender de overflow-x:clip no body.
+ for (const width of [320,360,390,412]) {
+   await page.setViewportSize({width,height:844});
+   const metrics=await page.evaluate(()=>{
+     const bounds=selector=>[...document.querySelectorAll(selector)]
+       .filter(el=>el.getClientRects().length)
+       .map(el=>({name:el.className||el.tagName,left:el.getBoundingClientRect().left,
+         right:el.getBoundingClientRect().right, scroll:el.scrollWidth,client:el.clientWidth}));
+     const viewport=document.querySelector('.chart-viewport');
+     return {viewport:innerWidth,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth,
+       window:viewport.getBoundingClientRect().toJSON(),
+       chartInner:document.getElementById('chart').getBoundingClientRect().toJSON(),
+       chartScroll:viewport.scrollWidth,chartClient:viewport.clientWidth,
+       panels:bounds('.page,.main-grid,.insights-grid,.chart-card,.summary-card,.table-card,.panel-header,.panel-description,.insight-sub,.insight-quiet,.hero-copy')};
+   });
+   assert.equal(metrics.doc<=width+1,true,JSON.stringify(metrics));
+   assert.equal(metrics.body<=width+1,true,JSON.stringify(metrics));
+   assert.equal(metrics.panels.every(x=>x.left>=-1&&x.right<=width+1),true,JSON.stringify(metrics));
+   assert.equal(metrics.window.right<=width+1,true,JSON.stringify(metrics));
+   assert.ok(metrics.chartScroll>metrics.chartClient+80,'O gráfico longo deve rolar DENTRO do próprio cartão');
+   await page.locator('.chart-viewport').evaluate(el=>el.scrollLeft=120);
+   assert.ok(await page.locator('.chart-viewport').evaluate(el=>el.scrollLeft)>0);
+ }
+ // Testar descrições muito longas e sem espaços no celular estreito.
+ await page.setViewportSize({width:320,height:844});
+ await page.locator('.panel-description').first().evaluate(el=>{
+   el.textContent='Descrição'+ 'palavramuitolonga'.repeat(24);
+ });
+ const descriptionBounds=await page.locator('.panel-description').first().boundingBox();
+ assert.ok(descriptionBounds.x>=0&&descriptionBounds.x+descriptionBounds.width<=321,'Descrição escapou do cartão');
+ await page.setViewportSize({width:390,height:844});
  const layout=await page.evaluate(()=>({
    viewport:innerWidth,doc:document.documentElement.scrollWidth,
    chart:document.querySelector('.chart-card').getBoundingClientRect().right,

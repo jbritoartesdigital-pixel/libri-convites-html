@@ -1618,67 +1618,13 @@
 
 
       function inviteStatus(invite) {
-        const reading = invite?.consumption || {};
-        const key = String(reading.key || "");
-        const label = String(reading.label || "");
-
-        if (key === "light") {
-          return {
-            className: "good",
-            label: label || "Leve"
-          };
-        }
-
-        if (key === "moderate") {
-          return {
-            className: "warn",
-            label: label || "Moderado"
-          };
-        }
-
-        if (key === "heavy") {
-          return {
-            className: "heavy",
-            label: label || "Pesado"
-          };
-        }
-
-        if (key === "very-heavy") {
-          return {
-            className: "danger",
-            label: label || "Muito pesado"
-          };
-        }
-
-        const mbPerVisit = Number(invite?.mbPerVisit || 0);
-
-        if (mbPerVisit <= 8) {
-          return {
-            className: "good",
-            label: "Leve"
-          };
-        }
-
-        if (mbPerVisit <= 20) {
-          return {
-            className: "warn",
-            label: "Moderado"
-          };
-        }
-
-        if (mbPerVisit <= 35) {
-          return {
-            className: "heavy",
-            label: "Pesado"
-          };
-        }
-
-        return {
-          className: "danger",
-          label: "Muito pesado"
-        };
+        const mb=Number(invite?.mbPerVisit||0);
+        const alert=Number(settings.alertMb)||20,critical=Number(settings.criticalMb)||35;
+        if(mb>critical)return {className:"danger",label:"Muito pesado"};
+        if(mb>alert)return {className:"heavy",label:"Pesado"};
+        if(mb>8)return {className:"warn",label:"Moderado"};
+        return {className:"good",label:"Leve"};
       }
-
 
       function visibleInvites() {
         return tools.sortInvites(
@@ -1697,18 +1643,26 @@
       }
 
       function renderAlerts() {
-        const alerts = tools.classifyAlerts(currentData?.invites);
-        if (!alerts.length) {
-          alertsList.innerHTML = '<p class="insight-quiet">Nenhum convite sinalizado. Continue acompanhando o consumo por visita.</p>';
+        const listed=Array.isArray(currentData?.invites)?currentData.invites:[];
+        const heavy=listed.filter(item=>Number(item.visits)>0&&Number(item.mbPerVisit)>Number(settings.alertMb))
+          .sort((a,b)=>Number(b.mbPerVisit)-Number(a.mbPerVisit)).slice(0,3);
+        const traffic=[...listed].sort((a,b)=>Number(b.bytes||0)-Number(a.bytes||0))[0];
+        const alerts=heavy.map(item=>({kind:"weight",title:item.title||item.path,path:item.path,
+          description:Number(item.mbPerVisit).toLocaleString("pt-BR",{maximumFractionDigits:1})+
+          " MB por visita · "+(Number(item.visits)<3?"amostra pequena":"verificar mídias")}));
+        if(traffic&&Number(traffic.bytes)>0)alerts.push({
+          kind:"traffic",title:traffic.title||traffic.path,path:traffic.path,
+          description:"Maior volume de dados no período"
+        });
+        if(!alerts.length){
+          alertsList.innerHTML='<p class="insight-quiet">Sem convites acima dos limites configurados.</p>';
           return;
         }
-        alertsList.innerHTML = alerts.map(item =>
-          '<div class="insight-entry"><div class="insight-detail">' +
-          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : "Atenção · ") +
-          esc(item.title) + '</span>' +
-          '<span class="insight-sub">' + esc(item.description) + '</span></div>' +
-          inviteLink(item) + '</div>'
-        ).join("");
+        alertsList.innerHTML=alerts.map(item=>
+          '<div class="insight-entry"><div class="insight-detail">'+
+          '<span class="insight-name">'+esc(item.kind==="traffic"?"Maior tráfego · ":"Atenção · ")+
+          esc(item.title)+'</span><span class="insight-sub">'+esc(item.description)+
+          '</span></div>'+inviteLink(item)+'</div>').join("");
       }
 
       function renderComparison() {
@@ -1761,7 +1715,7 @@
           '<div class="insight-entry"><div class="insight-detail">'+
           '<strong class="insight-name">'+esc(item.title)+'</strong><span class="insight-sub">'+
           esc(item.date)+' · '+esc(formatNumber(item.visits))+
-          ' visitas após a data da festa, no período selecionado</span></div>'+
+          ' visitas no período selecionado; festa já realizada</span></div>'+
           inviteLink(item)+'</div>').join("")
           :'<p class="insight-quiet">Nenhum convite com festa passada e visitas identificado. Datas desconhecidas não são classificadas.</p>';
         const week=compareCache["7d"]?.data|| (currentPeriod==="7d"?currentData:null);
@@ -1996,7 +1950,7 @@
       });
       document.getElementById("saveEventDate").addEventListener("click",async()=>{
         const slug=eventInvite.value,date=eventDate.value;
-        if(!slug||!/^20\\d{2}-\\d{2}-\\d{2}$/.test(date)) {
+        if(!slug||!/^20\d{2}-\d{2}-\d{2}$/.test(date)) {
           settingsFeedback.textContent="Selecione um convite e uma data válida.";return;
         }
         settingsFeedback.textContent="Salvando…";

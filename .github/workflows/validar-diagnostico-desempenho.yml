@@ -1,0 +1,83 @@
+name: Testar diagnóstico do Desempenho
+on:
+  pull_request:
+    paths:
+      - 'painel-desempenho/index.html'
+      - '.github/workflows/validar-diagnostico-desempenho.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Conferir JavaScript e preservar métricas atuais
+        run: |
+          node <<'NODE'
+          const {readFileSync}=require('node:fs');
+          const s=readFileSync('painel-desempenho/index.html','utf8');
+          const js=s.includes('<script>')?[null,s.split('<script>')[1].split('</script>')[0]]:null;
+          if(!js)throw Error('Script principal não encontrado');
+          new Function(js[1]);
+          for(const required of ['invite.mbPerVisit','<th>MB/visita</th>','data-period="7d"','id="diagnosticButton"','id="diagSend"','id="diagReport"']) {
+            if(!s.includes(required))throw Error('Funcionalidade ausente: '+required);
+          }
+          if(s.includes('data-period="30d"'))throw Error('Layout regressou para versão antiga');
+          console.log('Sintaxe, métricas e diagnóstico aprovados');
+          NODE
+      - name: Instalar navegador de teste
+        run: npm install --no-save --no-audit --no-fund playwright@1.55.0
+      - name: Simular login e diagnóstico no Chrome Android
+        run: |
+          node <<'NODE'
+          const assert=require('node:assert/strict');
+          const {readFileSync}=require('node:fs');
+          const {createServer}=require('node:http');
+          const {chromium}=require('playwright');
+          const html=readFileSync('painel-desempenho/index.html');
+          let logged=false, fail=false;
+          const server=createServer((req,res)=>{
+            const json=(status,obj)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(obj));};
+            if(req.url.startsWith('/api/desempenho/')){
+              if(req.url.startsWith('/api/desempenho/login')){logged=true;return json(200,{authenticated:true});}
+              if(req.url.startsWith('/api/desempenho/sessao'))return json(logged?200:401,logged?{authenticated:true}:{error:'Sessão não autenticada.'});
+              if(req.url.startsWith('/api/desempenho/resumo'))return fail?json(502,{error:'Falha simulada'}):json(200,{totals:{visits:3,requests:12,bytes:12345},invites:[],timeline:[],topInvites:[],period:'7d'});
+              if(req.url.startsWith('/api/desempenho/logout')){logged=false;return json(200,{authenticated:false});}
+              return json(404,{error:'Não encontrado'});
+            }
+            res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html);
+          });
+          (async()=>{
+            await new Promise(resolve=>server.listen(8822,'127.0.0.1',resolve));
+            let browser;
+            try{
+              browser=await chromium.launch({headless:true,channel:'chrome'});
+              const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.goto('http://127.0.0.1:8822/painel-desempenho/',{waitUntil:'domcontentloaded'});
+              await page.locator('#loginView:not(.hidden)').waitFor();
+              assert.equal(await page.locator('#diagnosticButton').isVisible(),false,'Ícone visível antes do login');
+              await page.locator('#password').fill('senha-ficticia');
+              await page.locator('#loginButton').click();
+              await page.locator('#dashboardView:not(.hidden)').waitFor();
+              const button=page.getByRole('button',{name:'Ver diagnóstico técnico'});
+              assert.equal(await button.isVisible(),true);
+              const bounds=await button.boundingBox();assert.ok(bounds&&bounds.x>=0&&bounds.x+bounds.width<=390);
+              await button.click();const modal=page.locator('#diagnosticDialog[open]');await modal.waitFor();
+              assert.ok((await modal.locator('#diagReport').inputValue()).includes('LIBRI DESEMPENHO'));
+              assert.equal(await modal.getByRole('button',{name:'Enviar ao ChatGPT'}).count(),1);
+              await modal.locator('#diagClose').click();
+              fail=true;await page.locator('#refreshButton').click();
+              await page.locator('#errorBox:not(.hidden)').waitFor();
+              await button.click();assert.match(await modal.locator('#diagReport').inputValue(),/HTTP 502/);
+              await modal.locator('#diagClose').click();
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Rolagem horizontal na tela');
+              assert.deepEqual(errors,[],'Erros inesperados de JavaScript');
+              console.log('✅ Login, bug no cabeçalho, modal, HTTP 502 e mobile aprovados');
+            }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE

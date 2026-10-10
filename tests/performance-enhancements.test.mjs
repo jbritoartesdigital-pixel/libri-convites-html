@@ -60,3 +60,36 @@ test('CSV com BOM, seleção de período, vírgulas decimais e proteção contra
  assert.ok(csv.includes('";"'));
  assert.equal(csv.trim().split('\r\n').length,4);
 });
+
+test('limites configurados mudam a classificação sem alterar o total de bytes',()=>{
+ const invite={visits:5,bytes:400000000,mbPerVisit:30};
+ assert.equal(tools.inviteWeight(invite,{alertMb:15,criticalMb:25}).key,'critical');
+ assert.equal(tools.inviteWeight(invite,{alertMb:35,criticalMb:50}).key,'moderate');
+ assert.equal(tools.normalizedSettings({alertMb:0,criticalMb:0}).alertMb,20);
+});
+test('picos reais de bytes aparecem com aviso do domínio medido',()=>{
+ const spikes=[{title:'Convite maior',path:'/maior/',multiple:2.5,bytes:90000000}];
+ const results=tools.mergeAlerts(fake,{bandwidthSpikes:spikes},{alertMb:25,criticalMb:35});
+ assert.ok(results.some(x=>x.kind==='spike'&&x.description.includes('domínio principal')));
+ assert.ok(results.some(x=>x.kind==='weight'));
+ assert.equal(results.some(x=>x.description.includes('R$')),false);
+});
+test('lista mídias por bytes transferidos, não por tamanho armazenado',()=>{
+ const items=[{title:'Um',path:'/maior/',media:[
+  {path:'/maior/video.mp4',bytes:4000,requests:3},
+  {path:'/maior/capa.webp',bytes:2000,requests:2},
+  {path:'https://other.invalid/secret.mp4',bytes:9999999,requests:20}
+ ]}];
+ const files=tools.topMedia(items);
+ assert.equal(files.length,2);
+ assert.equal(files[0].name,'video.mp4');
+ assert.equal(files[0].bytes,4000);
+ assert.equal(tools.topMedia(items,'/menor/').length,0);
+});
+test('festas passadas só são sinalizadas com datas conhecidas e visitas',()=>{
+ const dates={maior:'2026-10-01',menor:'2026-10-22'};
+ let expired=tools.expiredInvites(fake,{eventDates:dates,alertMb:20,criticalMb:35},'2026-10-10');
+ assert.equal(expired.length,1);
+ assert.equal(expired[0].slug,'maior');
+ assert.equal(tools.expiredInvites(fake,{eventDates:{},alertMb:20,criticalMb:35},'2026-10-10').length,0);
+});

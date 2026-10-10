@@ -1284,7 +1284,7 @@
       <button id="diagClose" type="button">Fechar</button></div>
   </dialog>
 
-  <script src="/painel-desempenho/analytics-enhancements.js?v=2"></script>
+  <script src="/painel-desempenho/analytics-enhancements.js?v=3"></script>
   <script>
     (() => {
       "use strict";
@@ -1683,7 +1683,7 @@
         }
         alertsList.innerHTML = alerts.map(item =>
           '<div class="insight-entry"><div class="insight-detail">' +
-          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : item.kind === "spike" ? "Pico de dados · " : item.kind === "visit-spike" ? "Pico de visitas · " : "Atenção · ") +
+          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : item.kind === "spike" ? "Pico de dados · " : item.kind === "visit-spike" ? "Pico de visitas · " : item.kind === "hour-spike" ? "Pico de 1h · " : "Atenção · ") +
           esc(item.title) + '</span>' +
           '<span class="insight-sub">' + esc(item.description) + '</span></div>' +
           inviteLink(item) + '</div>'

@@ -16,7 +16,9 @@ const payload=period=>({
  period,updatedAt:new Date().toISOString(),
  totals:{visits:period==='1d'?10:period==='7d'?70:220,bytes:period==='1d'?50*MB:period==='7d'?350*MB:900*MB,requests:120,activeInvites:3},
  highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20},
-   bandwidthSpikes:[{title:'Convite maior',path:'/maior/',multiple:2.4,bytes:90*MB}]},
+   bandwidthSpikes:[{title:'Convite maior',path:'/maior/',multiple:2.4,bytes:90*MB}],
+   hourlySpikes:[{title:'Convite maior',path:'/maior/',visits:45,multiple:15,previousHours:6,
+     hourStart:'2026-10-10T11:00:00.000Z',hourEnd:'2026-10-10T12:00:00.000Z'}]},
  dailyInviteVisits:[{path:'/maior/',days:[{date:'2026-10-02',visits:8}]}],
  timeline:Array.from({length:39},(_,i)=>({date:new Date(Date.UTC(2026,8,1+i)).toISOString().slice(0,10),visits:(i%8)+1})),
  invites
@@ -68,6 +70,7 @@ try {
  await page.waitForFunction(()=>document.querySelector('#alertLimit')?.value==='20');
  assert.equal(await page.locator('details#mediaDetails').getAttribute('open'),null);
  assert.equal(await page.locator('#alertsList').getByText(/Pico de dados/).count(),1);
+ assert.equal(await page.locator('#alertsList').getByText(/Pico de 1h/).count(),1);
  await page.locator('#mediaDetails > summary').click();
  await page.locator('#mediaInvite').selectOption('/maior/');
  assert.ok((await page.locator('#mediaList').innerText()).includes('abertura.mp4'));

@@ -113,3 +113,17 @@ test('picos de visita mostram período de referência e não confundem cobrança
  assert.match(alerts[0].description,/3 dias completos anteriores/);
  assert.doesNotMatch(alerts[0].description,/R\$/);
 });
+
+test('pico de uma hora usa o intervalo completo em São Paulo, nunca cobrança',()=>{
+ const spike={path:'/maior/',title:'Convite maior',visits:45,multiple:15,
+  previousHours:6,hourStart:'2026-10-10T11:00:00.000Z',hourEnd:'2026-10-10T12:00:00.000Z'};
+ const alerts=tools.mergeAlerts(fake,{hourlySpikes:[spike]}, {alertMb:20,criticalMb:35});
+ const item=alerts.find(row=>row.kind==='hour-spike');
+ assert.equal(item.path,'/maior/');
+ assert.match(item.description,/45 visitas/);
+ assert.match(item.description,/08:00/);
+ assert.match(item.description,/09:00/);
+ assert.match(item.description,/6 horas anteriores/);
+ assert.doesNotMatch(item.description,/R\$/);
+ assert.equal(tools.mergeAlerts(fake,{hourlySpikes:[{...spike,path:'/nao-cadastrado/'}]},{}).some(x=>x.kind==='hour-spike'),false);
+});

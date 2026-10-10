@@ -142,6 +142,23 @@
       description:safeNumber(item.mbPerVisit).toLocaleString("pt-BR",{maximumFractionDigits:1})+
        " MB/visita · "+(safeNumber(item.mbPerVisit)>limits.criticalMb?"acima do limite crítico":"acima do limite")
     });
+    const hourly=Array.isArray(highlights?.hourlySpikes)?highlights.hourlySpikes:[];
+    for(const spike of hourly.slice(0,2)) {
+      const path=safeInvitePath(spike.path);
+      if(!path||!Number.isFinite(Number(spike.visits))||Number(spike.visits)<0)continue;
+      const start=new Date(spike.hourStart),end=new Date(spike.hourEnd);
+      const valid=Number.isFinite(start.getTime())&&Number.isFinite(end.getTime())&&end>start;
+      const timeFormat=new Intl.DateTimeFormat("pt-BR",{
+        timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",
+        hour:"2-digit",minute:"2-digit"
+      });
+      const interval=valid?timeFormat.format(start)+" até "+
+        timeFormat.format(end):"última hora completa";
+      results.push({kind:"hour-spike",title:String(spike.title||spike.path),
+        path,description:String(Math.round(Number(spike.visits)))+" visitas · "+interval+
+        " · "+Number(spike.multiple).toLocaleString("pt-BR",{maximumFractionDigits:1})+
+        "× a média das "+String(spike.previousHours||6)+" horas anteriores"});
+    }
     const visitSpikes=Array.isArray(highlights?.spikes)?highlights.spikes:[];
     for(const spike of visitSpikes.slice(0,2)){
       if(!safeInvitePath(spike.path))continue;

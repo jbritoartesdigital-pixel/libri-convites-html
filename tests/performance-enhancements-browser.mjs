@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createServer} from 'node:http';
+import {chromium} from 'playwright';
+
+const html=readFileSync('painel-desempenho/index.html');
+const enhancements=readFileSync('painel-desempenho/analytics-enhancements.js');
+const passkeys=readFileSync('painel-desempenho/admin-passkeys.js');
+const MB=1024*1024;
+const invites=[
+ {title:'Convite menor',path:'/menor/',visits:30,requests:70,bytes:10*MB,mbPerVisit:0.3,consumption:{key:'light',label:'Leve'}},
+ {title:'=HYPERLINK("https://teste.invalid","x")',path:'/maior/',visits:10,requests:90,bytes:100*MB,mbPerVisit:42,consumption:{key:'very-heavy',label:'Muito pesado'}},
+ {title:'Sem destino confiável',path:'https://externo.invalid/',visits:4,requests:9,bytes:7*MB,mbPerVisit:22,consumption:{key:'heavy',label:'Pesado'}}
+];
+const payload=period=>({
+ period,updatedAt:new Date().toISOString(),
+ totals:{visits:period==='1d'?10:period==='7d'?70:220,bytes:period==='1d'?50*MB:period==='7d'?350*MB:900*MB,requests:120,activeInvites:3},
+ highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20}},
+ timeline:[{date:'2026-10-08',visits:20},{date:'2026-10-09',visits:10}],
+ invites
+});
+let logged=false;const apiHits=[];
+const server=createServer((req,res)=>{
+ const path=new URL(req.url,'http://localhost:8852');
+ const reply=(code,data)=>{res.writeHead(code,{'content-type':'application/json'});res.end(JSON.stringify(data));};
+ if(path.pathname==='/api/desempenho/sessao')return reply(logged?200:401,logged?{authenticated:true}:{error:'Não autenticada'});
+ if(path.pathname==='/api/desempenho/login'&&req.method==='POST'){logged=true;return reply(200,{authenticated:true});}
+ if(path.pathname==='/api/desempenho/resumo'){
+  const period=path.searchParams.get('periodo');apiHits.push(period);
+  return ['1d','7d','30d'].includes(period)?reply(200,payload(period)):reply(400,{error:'Período inválido'});
+ }
+ if(path.pathname==='/painel-desempenho/analytics-enhancements.js'){
+  res.writeHead(200,{'content-type':'text/javascript'});return res.end(enhancements);
+ }
+ if(path.pathname==='/painel-desempenho/admin-passkeys.js'){
+  res.writeHead(200,{'content-type':'text/javascript'});return res.end(passkeys);
+ }
+ res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html);
+});
+let browser;
+try {
+ await new Promise(done=>server.listen(8852,'127.0.0.1',done));
+ browser=await chromium.launch({headless:true,channel:'chrome'});
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true});
+ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8852/painel-desempenho/',{waitUntil:'domcontentloaded'});
+ await page.locator('#loginView:not(.hidden)').waitFor();
+ assert.equal(await page.locator('#alertsList').isVisible(),false);
+ await page.locator('#password').fill('senha-ficticia');
+ await page.locator('#loginButton').click();
+ await page.locator('#dashboardView:not(.hidden)').waitFor();
+ await page.waitForFunction(()=>document.querySelector('#comparisonList')?.textContent.includes('Visitas hoje'));
+ assert.equal(await page.locator('#diagnosticButton').isVisible(),true);
+ assert.equal(await page.locator('#digitalRegisterButton').isVisible(),true);
+ assert.equal(await page.locator('#alertsList').getByText(/Maior tráfego/).count(),1);
+ const link=page.locator('#tableBody a.invite-link[href="/maior/"]');
+ assert.equal(await link.count(),1);
+ assert.equal(await page.locator('#tableBody a[href*="externo"]').count(),0);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+
+ await page.locator('#sortSelect').selectOption('bytes');
+ assert.ok((await page.locator('#tableBody tr').first().textContent()).includes('HYPERLINK'));
+ const newPagePromise=context.waitForEvent('page');
+ await link.click();
+ const opened=await newPagePromise;
+ await opened.waitForLoadState('domcontentloaded');
+ assert.equal(new URL(opened.url()).pathname,'/maior/');
+ await opened.close();
+
+ await page.locator('button[data-period="30d"]').click();
+ await page.waitForFunction(()=>document.querySelector('button[data-period="30d"]').classList.contains('active'));
+ await page.waitForFunction(()=>document.querySelector('#statVisits')?.textContent==='220');
+ assert.ok(apiHits.includes('30d'));
+
+ await page.locator('#searchInput').fill('HYPERLINK');
+ assert.equal(await page.locator('#tableBody tr').count(),1);
+ const downloadPromise=page.waitForEvent('download');
+ await page.locator('#exportCsvButton').click();
+ const download=await downloadPromise;
+ assert.equal(download.suggestedFilename(),'libri-desempenho-30d.csv');
+ const csv=readFileSync(await download.path(),'utf8');
+ assert.ok(csv.includes('"\'=HYPERLINK('));
+ assert.ok(csv.includes('30d'));
+ assert.equal(csv.trim().split('\r\n').length,2,'CSV deve conter apenas a linha filtrada');
+ assert.deepEqual(errors,[]);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ console.log('✓ Login, digital, 🐞, alertas, comparação, links, 30 dias, CSV e mobile sem overflow');
+} finally {await browser?.close();await new Promise(done=>server.close(done));}

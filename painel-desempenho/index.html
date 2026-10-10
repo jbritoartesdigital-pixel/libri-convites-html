@@ -1647,6 +1647,9 @@
 
 
       function inviteStatus(invite) {
+        const adjusted = tools.inviteWeight(invite,performanceSettings);
+        if (adjusted.key === "critical") return {className:"danger",label:adjusted.label};
+        if (adjusted.key === "alert") return {className:"heavy",label:adjusted.label};
         const reading = invite?.consumption || {};
         const key = String(reading.key || "");
         const label = String(reading.label || "");
@@ -1726,14 +1729,14 @@
       }
 
       function renderAlerts() {
-        const alerts = tools.classifyAlerts(currentData?.invites);
+        const alerts = tools.mergeAlerts(currentData?.invites,currentData?.highlights,performanceSettings);
         if (!alerts.length) {
           alertsList.innerHTML = '<p class="insight-quiet">Nenhum convite sinalizado. Continue acompanhando o consumo por visita.</p>';
           return;
         }
         alertsList.innerHTML = alerts.map(item =>
           '<div class="insight-entry"><div class="insight-detail">' +
-          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : "Atenção · ") +
+          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : item.kind === "spike" ? "Pico de dados · " : "Atenção · ") +
           esc(item.title) + '</span>' +
           '<span class="insight-sub">' + esc(item.description) + '</span></div>' +
           inviteLink(item) + '</div>'
@@ -1908,6 +1911,8 @@
         renderTable();
         renderAlerts();
         renderComparison();
+        inviteOptions();
+        renderAdvanced();
       }
 
 
@@ -1932,6 +1937,7 @@
           showDashboard();
           const visibleData = {...data, invites: tools.onlyPublishedInvites(data.invites)};
           render(visibleData);
+          void ensurePerformanceConfig();
           if (catalogError) {
             alertsList.innerHTML = '<p class="insight-quiet">Não foi possível validar os convites publicados. Tente Atualizar.</p>';
             tableBody.innerHTML = '<tr><td colspan="6"><div class="loading-overlay">Lista de convites temporariamente indisponível.</div></td></tr>';

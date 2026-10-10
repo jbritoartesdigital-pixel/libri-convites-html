@@ -16,7 +16,7 @@ const payload=period=>({
  period,updatedAt:new Date().toISOString(),
  totals:{visits:period==='1d'?10:period==='7d'?70:220,bytes:period==='1d'?50*MB:period==='7d'?350*MB:900*MB,requests:120,activeInvites:3},
  highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20}},
- timeline:[{date:'2026-10-08',visits:20},{date:'2026-10-09',visits:10}],
+ timeline:Array.from({length:30},(_,i)=>({date:'2026-09-'+String(i+1).padStart(2,'0'),visits:(i%8)+1})),
  invites
 });
 let logged=false;const apiHits=[];
@@ -82,6 +82,16 @@ try {
  await page.waitForFunction(()=>document.querySelector('button[data-period="30d"]').classList.contains('active'));
  await page.waitForFunction(()=>document.querySelector('#statVisits')?.textContent==='220');
  assert.ok(apiHits.includes('30d'));
+ const layout=await page.evaluate(()=>({
+   viewport:innerWidth,doc:document.documentElement.scrollWidth,
+   chart:document.querySelector('.chart-card').getBoundingClientRect().right,
+   summary:document.querySelector('.summary-card').getBoundingClientRect().right,
+   list:document.querySelector('.table-card').getBoundingClientRect().right,
+ }));
+ assert.equal(layout.doc<=layout.viewport,true,JSON.stringify(layout));
+ assert.equal(layout.chart<=layout.viewport+1,true,JSON.stringify(layout));
+ assert.equal(layout.summary<=layout.viewport+1,true,JSON.stringify(layout));
+ assert.equal(layout.list<=layout.viewport+1,true,JSON.stringify(layout));
 
  await page.locator('#searchInput').fill('HYPERLINK');
  assert.equal(await page.locator('#tableBody tr').count(),1);

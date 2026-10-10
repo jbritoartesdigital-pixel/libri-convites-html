@@ -1200,6 +1200,25 @@
       const alertsList = document.getElementById("alertsList");
       const comparisonList = document.getElementById("comparisonList");
       const tools = window.LibriDesempenhoTools;
+      let catalogLoaded = false;
+      let catalogPromise = null;
+      async function ensureInviteCatalog() {
+        if (catalogLoaded) return;
+        if (!catalogPromise) {
+          catalogPromise = fetch("/painel-desempenho/convites-validos.json", {
+            credentials:"same-origin",cache:"no-store"
+          }).then(async response => {
+            if (!response.ok) throw Error("Não consegui carregar a lista de convites publicados.");
+            const catalog = await response.json();
+            if (catalog?.version !== 1 || !Array.isArray(catalog.slugs) || !catalog.slugs.length)
+              throw Error("Lista de convites indisponível.");
+            tools.setPublishedInvites(catalog.slugs);
+            catalogLoaded = true;
+          }).catch(error => { catalogPromise = null; throw error; });
+        }
+        await catalogPromise;
+      }
+
 
       let currentPeriod = "7d";
       let currentData = null;
@@ -1690,12 +1709,20 @@
         try {
           // Mostra o período escolhido primeiro. Erro de comparação não derruba o painel.
           const data = await fetchPeriod(period);
+          let catalogError = "";
+          try { await ensureInviteCatalog(); }
+          catch(error) { catalogError = error.message || "Lista de convites indisponível."; }
           if (version !== loadVersion) return;
           if (period === "1d" || period === "7d") {
             compareCache[period] = {data,at:Date.now()};
           }
           showDashboard();
-          render(data);
+          const visibleData = {...data, invites: tools.onlyPublishedInvites(data.invites)};
+          render(visibleData);
+          if (catalogError) {
+            alertsList.innerHTML = '<p class="insight-quiet">Não foi possível validar os convites publicados. Tente Atualizar.</p>';
+            tableBody.innerHTML = '<tr><td colspan="6"><div class="loading-overlay">Lista de convites temporariamente indisponível.</div></td></tr>';
+          }
           const missing = ["1d","7d"].filter(key =>
             !compareCache[key] || (Date.now() - compareCache[key].at > 90000)
           );

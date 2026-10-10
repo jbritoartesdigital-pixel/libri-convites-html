@@ -784,6 +784,28 @@
       .table-select,.export-button{flex:1 1 auto;min-width:0;}.table-tools>.search{flex:1 1 100%;}
       .comparison-line{align-items:flex-start;}}
 
+
+    /* Garantir que séries longas não alarguem a viewport. */
+    .page,.stats-grid,.insights-grid,.main-grid,.panel,.chart-card,.summary-card,.table-card {min-width:0;max-width:100%;}
+    .main-grid > *, .insights-grid > * {min-width:0;max-width:100%;}
+    .chart-card {overflow:hidden;}
+    .chart {box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;}
+    .chart-bar-wrap {min-width:12px;flex:1 0 12px;}
+    .summary-name,.summary-value {min-width:0;overflow-wrap:anywhere;}
+    .table-wrap {max-width:100%;overscroll-behavior-x:contain;}
+    @media(max-width:960px){
+      .main-grid,.insights-grid {grid-template-columns:minmax(0,1fr);}
+    }
+    @media(max-width:680px){
+      .page {min-width:0;max-width:calc(100% - 20px);}
+      .topbar {max-width:100%;min-width:0;}
+      .top-actions {gap:3px;min-width:0;flex-shrink:0;}
+      .top-actions .icon-button {width:34px;height:36px;flex:0 0 34px;}
+      .top-actions .text-button {padding:0 8px;height:36px;}
+      .brand-copy {min-width:0;max-width:118px;}
+      .chart {gap:4px;}
+      .chart-bar-wrap {min-width:14px;flex-basis:14px;}
+    }
   </style>
 </head>
 

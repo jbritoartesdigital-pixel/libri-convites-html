@@ -16,7 +16,7 @@ const payload=period=>({
  period,updatedAt:new Date().toISOString(),
  totals:{visits:period==='1d'?10:period==='7d'?70:220,bytes:period==='1d'?50*MB:period==='7d'?350*MB:900*MB,requests:120,activeInvites:3},
  highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20}},
- timeline:[{date:'2026-10-08',visits:20},{date:'2026-10-09',visits:10}],
+ timeline:Array.from({length:30},(_,i)=>({date:'2026-09-'+String(i+1).padStart(2,'0'),visits:(i%8)+1})),
  invites
 });
 let logged=false;const apiHits=[];
@@ -28,6 +28,9 @@ const server=createServer((req,res)=>{
  if(path.pathname==='/api/desempenho/resumo'){
   const period=path.searchParams.get('periodo');apiHits.push(period);
   return ['1d','7d','30d'].includes(period)?reply(200,payload(period)):reply(400,{error:'Período inválido'});
+ }
+ if(path.pathname==='/painel-desempenho/convites-validos.json'){
+  return reply(200,{version:1,slugs:['maior','menor']});
  }
  if(path.pathname==='/painel-desempenho/analytics-enhancements.js'){
   res.writeHead(200,{'content-type':'text/javascript'});return res.end(enhancements);
@@ -54,10 +57,18 @@ try {
  assert.equal(await page.locator('#digitalRegisterButton').isVisible(),true);
  assert.equal(await page.locator('#alertsList').getByText(/Maior tráfego/).count(),1);
  const link=page.locator('#tableBody a.invite-link[href="/maior/"]');
+ assert.equal(await page.locator('#tableBody tr').count(),2,'somente convites reais');
  assert.equal(await link.count(),1);
  assert.equal(await page.locator('#tableBody a[href*="externo"]').count(),0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ const tooWide=await page.evaluate(()=>{
+   const width=innerWidth;
+   return [...document.querySelectorAll('.page,.main-grid,.insights-grid,.chart-card,.summary-card,.table-card')]
+     .filter(el=>el.getBoundingClientRect().right>width+1).map(el=>el.className);
+ });
+ assert.deepEqual(tooWide,[]);
 
+ // Longas séries (30 dias) não podem ampliar o layout além da viewport.
  await page.locator('#sortSelect').selectOption('bytes');
  assert.ok((await page.locator('#tableBody tr').first().textContent()).includes('HYPERLINK'));
  const newPagePromise=context.waitForEvent('page');
@@ -71,6 +82,16 @@ try {
  await page.waitForFunction(()=>document.querySelector('button[data-period="30d"]').classList.contains('active'));
  await page.waitForFunction(()=>document.querySelector('#statVisits')?.textContent==='220');
  assert.ok(apiHits.includes('30d'));
+ const layout=await page.evaluate(()=>({
+   viewport:innerWidth,doc:document.documentElement.scrollWidth,
+   chart:document.querySelector('.chart-card').getBoundingClientRect().right,
+   summary:document.querySelector('.summary-card').getBoundingClientRect().right,
+   list:document.querySelector('.table-card').getBoundingClientRect().right,
+ }));
+ assert.equal(layout.doc<=layout.viewport,true,JSON.stringify(layout));
+ assert.equal(layout.chart<=layout.viewport+1,true,JSON.stringify(layout));
+ assert.equal(layout.summary<=layout.viewport+1,true,JSON.stringify(layout));
+ assert.equal(layout.list<=layout.viewport+1,true,JSON.stringify(layout));
 
  await page.locator('#searchInput').fill('HYPERLINK');
  assert.equal(await page.locator('#tableBody tr').count(),1);

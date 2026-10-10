@@ -2,6 +2,10 @@ name: Publicar Libri Convites
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'painel-desempenho/index.html'
 
 jobs:
   publicar:
@@ -29,6 +33,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pillow
+
+      # Catálogo gerado em cada deploy; acompanha convites novos e removidos.
+      - name: Atualizar catálogo de convites publicados
+        run: |
+          node scripts/generate-invite-catalog.mjs
+          node -e "const c=require('./painel-desempenho/convites-validos.json');if(!Array.isArray(c.slugs)||!c.slugs.length)process.exit(1)"
 
       # ==================================================
       # 4. OTIMIZAR TODAS AS PREVIEWS

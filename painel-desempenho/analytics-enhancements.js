@@ -11,10 +11,29 @@
     bytes: safeNumber(invite?.bytes),
     mbPerVisit: safeNumber(invite?.mbPerVisit)
   });
+  let publishedSlugs = new Set();
+  function setPublishedInvites(slugs) {
+    const next = new Set();
+    if (!Array.isArray(slugs) || slugs.length > 1000) throw new Error('Catálogo inválido.');
+    for (const slug of slugs) {
+      if (typeof slug === 'string' && /^[a-z0-9][a-z0-9-]{0,119}$/.test(slug)) next.add(slug);
+    }
+    publishedSlugs = next;
+    return next.size;
+  }
+  function onlyPublishedInvites(invites) {
+    return (Array.isArray(invites) ? invites : []).filter(item => {
+      const path = String(item?.path || '');
+      const match = /^\/([a-z0-9][a-z0-9-]{0,119})\/?$/.exec(path);
+      return Boolean(match && publishedSlugs.has(match[1]));
+    });
+  }
   function safeInvitePath(value) {
     // O backend emite exatamente /slug/. Nunca seguir links externos nem rotas internas.
     const path = String(value || "").trim();
     if (!/^\/[a-z0-9][a-z0-9_-]{0,119}\/?$/i.test(path)) return "";
+    const slugCheck = path.replace(/^\//,'').replace(/\/$/,'').toLowerCase();
+    if (!publishedSlugs.has(slugCheck)) return "";
     const slug = path.split("/")[1]?.toLowerCase();
     if (["api","admin","login","painel-desempenho","editor","motor","cdn-cgi","wp-admin"].includes(slug))
       return "";
@@ -99,6 +118,6 @@
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   window.LibriDesempenhoTools=Object.freeze({
-    safeInvitePath,sortInvites,classifyAlerts,comparison,csvText,downloadCsv
+    setPublishedInvites,onlyPublishedInvites,safeInvitePath,sortInvites,classifyAlerts,comparison,csvText,downloadCsv
   });
 })();

@@ -6,6 +6,7 @@ import {runInNewContext} from 'node:vm';
 const sandbox={window:{}};
 runInNewContext(readFileSync('painel-desempenho/analytics-enhancements.js','utf8'),sandbox);
 const tools=sandbox.window.LibriDesempenhoTools;
+tools.setPublishedInvites(['menor','maior']);
 const fake=[
  {title:'Convite menor',path:'/menor/',visits:3,requests:8,bytes:1024,mbPerVisit:0.1,consumption:{key:'light'}},
  {title:'=HYPERLINK("https://x.test","TESTE")',path:'/maior/',visits:10,requests:30,bytes:1000000,mbPerVisit:40,consumption:{key:'very-heavy'}},
@@ -14,6 +15,7 @@ const fake=[
 
 test('somente slugs locais e rotas permitidas abrem convites',()=>{
  assert.equal(tools.safeInvitePath('/menor/'),'/menor/');
+ assert.equal(tools.safeInvitePath('/nao-cadastrado/'),'');
  for(const candidate of ['https://dominio-falso.com/','//dominio-falso.com','/api/','/admin/','/painel-desempenho/','/a/b/','/../','javascript:alert(1)']){
   assert.equal(tools.safeInvitePath(candidate),'',candidate);
  }
@@ -27,6 +29,7 @@ test('ordenar e filtrar sem alterar a ordem da resposta do servidor',()=>{
  assert.equal(tools.sortInvites(fake,'bytes','menor').length,1);
  assert.equal(tools.sortInvites(fake,'bytes','nao existe').length,0);
  assert.deepEqual(fake,old);
+ assert.equal(tools.onlyPublishedInvites(fake).length,2);
 });
 
 test('atenção prioriza peso e mostra o maior tráfego, sem inventar cobrança',()=>{

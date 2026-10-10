@@ -2,6 +2,10 @@ name: Publicar Libri Convites
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'painel-desempenho/index.html'
 
 jobs:
   publicar:

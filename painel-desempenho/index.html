@@ -858,6 +858,29 @@
       .chart-bar-wrap {min-width:0;flex:initial;}
     }
 
+
+    /* Controles avançados ficam fechados por padrão para preservar o mobile. */
+    .advanced-insights {display:grid;gap:8px;margin-bottom:16px;min-width:0;}
+    .advanced-insights details {border:1px solid var(--border);border-radius:13px;background:var(--surface);
+      min-width:0;overflow:hidden;}
+    .advanced-insights summary {cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;
+      gap:10px;padding:13px 15px;font-size:12px;font-weight:750;color:var(--accent-dark);}
+    .advanced-insights summary::-webkit-details-marker{display:none;}
+    .advanced-insights summary::after {content:"⌄";font-size:16px;color:var(--muted);}
+    .advanced-insights details[open] summary::after{content:"⌃";}
+    .advanced-body {padding:0 15px 15px;min-width:0;}
+    .advanced-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0;}
+    .advanced-fields label{display:grid;gap:5px;font-size:11px;font-weight:600;color:var(--muted);min-width:0;}
+    .advanced-fields input,.advanced-fields select,.advanced-select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+      background:var(--surface-soft);color:var(--accent-dark);border:1px solid var(--border);border-radius:9px;
+      min-height:40px;padding:6px 9px;font-size:12px;}
+    .advanced-button{border:1px solid var(--border);background:var(--surface-soft);color:var(--accent-dark);
+      font:700 12px system-ui,sans-serif;border-radius:9px;padding:10px 14px;min-height:39px;cursor:pointer;}
+    .advanced-body .insight-list{margin-top:11px;}
+    .advanced-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px;}
+    .advanced-detail{overflow-wrap:anywhere;min-width:0;}
+    @media(max-width:680px){.advanced-fields{grid-template-columns:minmax(0,1fr);}
+      .advanced-insights summary{padding:13px 12px;}.advanced-body{padding:0 12px 12px;}}
   </style>
 </head>
 
@@ -1054,6 +1077,56 @@
           </div>
           <div class="insight-sub" style="margin-top:10px">São estimativas de tráfego, não valores cobrados em reais.</div>
         </article>
+      </section>
+
+
+
+      <section class="advanced-insights" aria-label="Análise detalhada">
+        <details id="mediaDetails">
+          <summary>Arquivos que mais consomem dados <span class="insight-sub">vídeos, imagens e outros</span></summary>
+          <div class="advanced-body">
+            <label class="insight-sub" for="mediaInvite">Convite</label>
+            <select id="mediaInvite" class="advanced-select" aria-label="Selecionar convite para análise dos arquivos">
+              <option value="">Todos os convites</option>
+            </select>
+            <div id="mediaList" class="insight-list" aria-live="polite"></div>
+            <p class="advanced-note">Mostra bytes transferidos observados pelo Cloudflare, não o tamanho do arquivo armazenado.
+              Arquivos servidos por domínios não monitorados podem não aparecer.</p>
+          </div>
+        </details>
+        <details id="expiredDetails">
+          <summary>Festas passadas com visitas <span class="insight-sub">controle de convites antigos</span></summary>
+          <div class="advanced-body">
+            <p class="advanced-note">Cadastre a data de cada festa para identificar convites ainda acessados depois do evento. Não retiramos nenhum convite do ar automaticamente.</p>
+            <div class="advanced-fields">
+              <label>Convite
+                <select id="eventInvite" aria-label="Selecionar convite para definir a data"></select>
+              </label>
+              <label>Data da festa
+                <input type="date" id="eventDate" aria-label="Data da festa"/>
+              </label>
+            </div>
+            <button id="eventSave" class="advanced-button" type="button">Salvar data</button>
+            <span id="eventStatus" class="insight-sub" role="status"></span>
+            <div id="expiredList" class="insight-list" aria-live="polite"></div>
+          </div>
+        </details>
+        <details id="limitsDetails">
+          <summary>Limites de consumo <span class="insight-sub">ajustar alertas</span></summary>
+          <div class="advanced-body">
+            <p class="advanced-note">Você escolhe quantos MB por visita merecem atenção. Os limites são de monitoramento, não representam cobrança do Cloudflare.</p>
+            <div class="advanced-fields">
+              <label>Alerta (MB/visita)
+                <input type="number" id="alertLimit" min="1" max="200" step="0.5" value="20"/>
+              </label>
+              <label>Crítico (MB/visita)
+                <input type="number" id="criticalLimit" min="2" max="500" step="0.5" value="35"/>
+              </label>
+            </div>
+            <button id="limitsSave" class="advanced-button" type="button">Salvar limites</button>
+            <span id="limitsStatus" class="insight-sub" role="status"></span>
+          </div>
+        </details>
       </section>
 
 
@@ -1254,6 +1327,21 @@
       const alertsList = document.getElementById("alertsList");
       const comparisonList = document.getElementById("comparisonList");
       const tools = window.LibriDesempenhoTools;
+      const mediaInvite = document.getElementById("mediaInvite");
+      const mediaList = document.getElementById("mediaList");
+      const eventInvite = document.getElementById("eventInvite");
+      const eventDate = document.getElementById("eventDate");
+      const eventSave = document.getElementById("eventSave");
+      const eventStatus = document.getElementById("eventStatus");
+      const expiredList = document.getElementById("expiredList");
+      const alertLimit = document.getElementById("alertLimit");
+      const criticalLimit = document.getElementById("criticalLimit");
+      const limitsSave = document.getElementById("limitsSave");
+      const limitsStatus = document.getElementById("limitsStatus");
+      let performanceSettings = tools.normalizedSettings({});
+      let configLoaded = false;
+      let configPromise = null;
+
       let catalogLoaded = false;
       let catalogPromise = null;
       async function ensureInviteCatalog() {

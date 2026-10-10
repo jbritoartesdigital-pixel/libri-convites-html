@@ -40,6 +40,7 @@ jobs:
           const {chromium}=require('playwright');
           const html=readFileSync('painel-desempenho/index.html');
           const analytics=readFileSync('painel-desempenho/analytics-enhancements.js');
+          const insights=readFileSync('painel-desempenho/insights-v3.js');
           const passkeys=readFileSync('painel-desempenho/admin-passkeys.js');
           let logged=false, fail=false;
           const server=createServer((req,res)=>{
@@ -53,6 +54,12 @@ jobs:
             }
             if(req.url.startsWith('/painel-desempenho/analytics-enhancements.js')){
               res.writeHead(200,{'content-type':'text/javascript'});return res.end(analytics);
+            }
+            if(req.url.startsWith('/painel-desempenho/insights-v3.js')){
+              res.writeHead(200,{'content-type':'text/javascript'});return res.end(insights);
+            }
+            if(req.url.startsWith('/api/desempenho/config')){
+              return json(200,{settings:{alertMb:20,criticalMb:35,eventDates:{}}});
             }
             if(req.url.startsWith('/painel-desempenho/admin-passkeys.js')){
               res.writeHead(200,{'content-type':'text/javascript'});return res.end(passkeys);

@@ -728,6 +728,28 @@
         grid-template-columns: 1fr;
       }
     }
+    /* Diagnóstico disponível somente dentro do painel autenticado. */
+    .libri-diag-icon { opacity: .70; font-size: 19px; background: transparent; border-color: transparent; }
+    .libri-diag-icon:hover, .libri-diag-icon:focus-visible { opacity: 1; background: var(--accent-soft); }
+    .libri-diag-modal {
+      width: min(500px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+      padding: 0; border: 1px solid var(--border); border-radius: 18px;
+      background: #fffcfa; color: var(--text); box-shadow: 0 25px 80px rgba(30, 20, 16, .20);
+      font-family: inherit;
+    }
+    .libri-diag-modal::backdrop { background: rgba(25, 20, 21, .45); }
+    .libri-diag-modal * { box-sizing: border-box; }
+    .libri-diag-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 16px 8px; }
+    .libri-diag-head h2 { margin: 0 0 5px; font-size: 20px; }
+    .libri-diag-head p { margin: 0; font-size: 12px; color: var(--muted); }
+    .libri-diag-modal button { border-radius: 11px; border: 1px solid var(--border); padding: 9px 13px; background: #fff; color: var(--accent-dark); font: 600 12px/1.4 system-ui, sans-serif; cursor: pointer; }
+    .libri-diag-head .libri-diag-x { flex: 0 0 36px; width: 36px; height: 36px; min-height: 36px; padding: 0; font-size: 26px; border: 0; background: transparent; }
+    .libri-diag-main { padding: 8px 16px 0; }
+    .libri-diag-main textarea { box-sizing: border-box; display: block; width: 100%; height: min(310px, 44dvh); min-height: 150px; padding: 12px; border-radius: 11px; border: 1px solid var(--border); background: #fff; color: var(--text); font: 12px/1.55 ui-monospace, Consolas, monospace; resize: vertical; }
+    .libri-diag-feedback { min-height: 18px; margin: 7px 0 0; font-size: 12px; color: var(--muted); }
+    .libri-diag-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; padding: 8px 16px 16px; }
+    .libri-diag-actions .libri-diag-send { background: var(--accent-dark); color: #fff; }
+
   </style>
 </head>
 
@@ -794,6 +816,10 @@
       </div>
 
       <div class="top-actions">
+
+        <button id="diagnosticButton" class="icon-button libri-diag-icon"
+          type="button" aria-label="Ver diagnóstico técnico" title="Ver diagnóstico técnico"
+          aria-haspopup="dialog">🐞</button>
 
         <button
           id="refreshButton"
@@ -1021,6 +1047,17 @@
   </div>
 
 
+  <dialog id="diagnosticDialog" class="libri-diag-modal" aria-labelledby="diagTitle">
+    <div class="libri-diag-head"><div><h2 id="diagTitle">🐞 Diagnóstico</h2>
+      <p>Informações técnicas desta aba, sem dados dos convites.</p></div>
+      <button id="diagX" class="libri-diag-x" type="button" aria-label="Fechar">×</button></div>
+    <div class="libri-diag-main"><textarea id="diagReport" aria-label="Relatório técnico" readonly spellcheck="false"></textarea>
+      <p id="diagFeedback" class="libri-diag-feedback" role="status"></p></div>
+    <div class="libri-diag-actions"><button class="libri-diag-send" id="diagSend" type="button">Enviar ao ChatGPT</button>
+      <button id="diagCopy" type="button">Copiar relatório</button>
+      <button id="diagClose" type="button">Fechar</button></div>
+  </dialog>
+
   <script>
     (() => {
       "use strict";
@@ -1061,6 +1098,76 @@
 
       let currentPeriod = "7d";
       let currentData = null;
+
+
+      const diagErrors = [];
+      const diagnosticButton = document.getElementById("diagnosticButton");
+      const diagnosticDialog = document.getElementById("diagnosticDialog");
+      const diagReport = document.getElementById("diagReport");
+      const diagFeedback = document.getElementById("diagFeedback");
+      const diagnosticOn = () => !dashboardView.classList.contains("hidden");
+      const safeDiagPath = (path) => {
+        // Apenas nomes fixos; sem query, senha, URL completa ou outros identificadores.
+        const base = String(path || "").split("?")[0];
+        return ["/resumo", "/sessao", "/logout"].includes(base) ? base : "(API)";
+      };
+      function recordDiag(type, path, method = "GET", status = 0) {
+        if (!diagnosticOn()) return;
+        diagErrors.push({ time: new Date().toISOString(), type,
+          path: safeDiagPath(path), method: ["GET", "POST"].includes(method) ? method : "OUTRO",
+          status: Number.isInteger(status) && status >= 400 && status <= 599 ? status : 0 });
+        if (diagErrors.length > 8) diagErrors.shift();
+      }
+      window.addEventListener("error", (e) => {
+        if (diagnosticOn()) recordDiag("JS", "(API)");
+      });
+      window.addEventListener("unhandledrejection", (e) => {
+        if (diagnosticOn()) recordDiag("PROMISE", "(API)");
+      });
+      function diagText() {
+        const ua = navigator.userAgent;
+        const platform = /android/i.test(ua) ? "Android" : /iphone|ipad/i.test(ua) ? "iPhone/iPad"
+          : /windows/i.test(ua) ? "Windows" : /mac os/i.test(ua) ? "macOS" : "Outro";
+        const lines = ["LIBRI DESEMPENHO | DIAGNÓSTICO", "Data: " + new Date().toISOString(),
+          "Dispositivo: " + platform, "Área: Painel administrativo",
+          "Viewport: " + innerWidth + " x " + innerHeight, "Últimas falhas:"];
+        if (!diagErrors.length) lines.push("Nenhuma falha registrada nesta sessão.");
+        for (const error of diagErrors) lines.push(error.time + " | " + error.type + " | " +
+          error.method + " " + error.path + (error.status ? " | HTTP " + error.status : ""));
+        lines.push("", "Sem senha, cookies, nomes, URLs privadas ou dados dos convites.",
+          "Nada foi enviado automaticamente.");
+        return lines.join("\n");
+      }
+      async function copyDiag(value) {
+        if (!navigator.clipboard?.writeText) return false;
+        try { await navigator.clipboard.writeText(value); return true; } catch { return false; }
+      }
+      diagnosticButton.addEventListener("click", () => {
+        if (!diagnosticOn()) return;
+        diagReport.value = diagText(); diagFeedback.textContent = "";
+        diagnosticDialog.showModal();
+      });
+      for (const id of ["diagClose", "diagX"])
+        document.getElementById(id).addEventListener("click", () => diagnosticDialog.close());
+      diagnosticDialog.addEventListener("click", (e) => { if (e.target === diagnosticDialog) diagnosticDialog.close(); });
+      document.getElementById("diagCopy").addEventListener("click", async () => {
+        if (await copyDiag(diagReport.value)) diagFeedback.textContent = "Copiado! Cole na conversa.";
+        else { diagFeedback.textContent = "Selecione o texto e copie manualmente."; diagReport.focus(); diagReport.select(); }
+      });
+      document.getElementById("diagSend").addEventListener("click", async () => {
+        if (typeof navigator.share === "function") {
+          try {
+            await navigator.share({ title: "Libri Desempenho | Diagnóstico", text: diagReport.value });
+            diagFeedback.textContent = "Relatório compartilhado."; return;
+          } catch (e) {
+            if (e?.name === "AbortError") { diagFeedback.textContent = "Compartilhamento cancelado."; return; }
+          }
+        }
+        if (await copyDiag(diagReport.value)) {
+          diagFeedback.textContent = "Copiado! Abra o ChatGPT e cole na conversa.";
+          window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer");
+        } else { diagFeedback.textContent = "Selecione o relatório e copie para enviar ao ChatGPT."; diagReport.focus(); diagReport.select(); }
+      });
 
 
       function esc(value) {
@@ -1149,15 +1256,21 @@
 
 
       async function api(path, options = {}) {
-        const response = await fetch(`${API_BASE}${path}`, {
-          credentials: "include",
-          cache: "no-store",
-          ...options,
-          headers: {
-            "Content-Type": "application/json",
-            ...(options.headers || {})
-          }
-        });
+        let response;
+        try {
+          response = await fetch(`${API_BASE}${path}`, {
+            credentials: "include",
+            cache: "no-store",
+            ...options,
+            headers: {
+              "Content-Type": "application/json",
+              ...(options.headers || {})
+            }
+          });
+        } catch (error) {
+          recordDiag("REDE", path, options.method || "GET");
+          throw error;
+        }
 
         let payload = {};
 
@@ -1173,6 +1286,7 @@
         }
 
         if (!response.ok) {
+          recordDiag("HTTP", path, options.method || "GET", response.status);
           throw new Error(
             payload.error ||
             "Não foi possível consultar os dados agora."

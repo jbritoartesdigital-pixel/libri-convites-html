@@ -2,6 +2,12 @@ name: Publicar Libri Convites
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'painel-desempenho/index.html'
+      - 'painel-desempenho/analytics-enhancements.js'
+      - '.github/workflows/deploy.yml'
 
 jobs:
   publicar:

@@ -17,6 +17,7 @@ const payload=period=>({
  totals:{visits:period==='1d'?10:period==='7d'?70:220,bytes:period==='1d'?50*MB:period==='7d'?350*MB:900*MB,requests:120,activeInvites:3},
  highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20},
    bandwidthSpikes:[{title:'Convite maior',path:'/maior/',multiple:2.4,bytes:90*MB}]},
+ dailyInviteVisits:[{path:'/maior/',days:[{date:'2026-10-02',visits:8}]}],
  timeline:Array.from({length:39},(_,i)=>({date:new Date(Date.UTC(2026,8,1+i)).toISOString().slice(0,10),visits:(i%8)+1})),
  invites
 });
@@ -72,10 +73,12 @@ try {
  assert.ok((await page.locator('#mediaList').innerText()).includes('abertura.mp4'));
  assert.ok((await page.locator('#mediaList').innerText()).includes('90 MB'));
  await page.locator('#limitsDetails > summary').click();
+ await page.locator('#lightLimit').fill('4');
  await page.locator('#alertLimit').fill('50');
  await page.locator('#criticalLimit').fill('70');
  await page.locator('#limitsSave').click();
  await page.getByText('Salvo.',{exact:true}).first().waitFor();
+ assert.equal(settings.lightMaxMb,4);
  assert.equal(settings.alertMb,50);
  assert.equal(settings.criticalMb,70);
  assert.ok((await page.locator('#tableBody tr').filter({hasText:'HYPERLINK'}).innerText()).includes('Moderado'));
@@ -85,6 +88,7 @@ try {
  await page.locator('#eventSave').click();
  await page.locator('#expiredList').getByText(/Festa: 01\/10/).waitFor();
  assert.equal(settings.eventDates.maior,'2026-10-01');
+ assert.ok((await page.locator('#expiredList').innerText()).includes('8 visitas após a festa'));
   assert.equal(await page.locator('#diagnosticButton').isVisible(),true);
  assert.equal(await page.locator('#digitalRegisterButton').isVisible(),true);
  assert.equal(await page.locator('#alertsList').getByText(/Maior tráfego/).count(),1);

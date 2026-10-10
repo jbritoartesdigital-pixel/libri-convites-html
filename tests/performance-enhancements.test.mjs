@@ -66,6 +66,7 @@ test('limites configurados mudam a classificação sem alterar o total de bytes'
  assert.equal(tools.inviteWeight(invite,{alertMb:15,criticalMb:25}).key,'critical');
  assert.equal(tools.inviteWeight(invite,{alertMb:35,criticalMb:50}).key,'moderate');
  assert.equal(tools.normalizedSettings({alertMb:0,criticalMb:0}).alertMb,20);
+ assert.equal(tools.inviteWeight(invite,{lightMaxMb:45,alertMb:35,criticalMb:50}).key,'moderate');
 });
 test('picos reais de bytes aparecem com aviso do domínio medido',()=>{
  const spikes=[{title:'Convite maior',path:'/maior/',multiple:2.5,bytes:90000000}];
@@ -88,8 +89,27 @@ test('lista mídias por bytes transferidos, não por tamanho armazenado',()=>{
 });
 test('festas passadas só são sinalizadas com datas conhecidas e visitas',()=>{
  const dates={maior:'2026-10-01',menor:'2026-10-22'};
- let expired=tools.expiredInvites(fake,{eventDates:dates,alertMb:20,criticalMb:35},'2026-10-10');
+ const days=[{path:'/maior/',days:[{date:'2026-09-30',visits:40},{date:'2026-10-02',visits:3}]}];
+ let expired=tools.expiredInvites(fake,{eventDates:dates,alertMb:20,criticalMb:35},'2026-10-10',days);
  assert.equal(expired.length,1);
  assert.equal(expired[0].slug,'maior');
- assert.equal(tools.expiredInvites(fake,{eventDates:{},alertMb:20,criticalMb:35},'2026-10-10').length,0);
+ assert.equal(expired[0].postEventVisits,3);
+ assert.equal(tools.expiredInvites(fake,{eventDates:{},alertMb:20,criticalMb:35},'2026-10-10',days).length,0);
+ assert.equal(tools.expiredInvites(fake,{eventDates:dates,alertMb:20,criticalMb:35},'2026-10-10',[]).length,0);
+});
+
+test('faixas personalizadas e baixa amostragem não geram alerta indevido',()=>{
+ const sample={path:'/maior/',visits:1,mbPerVisit:400};
+ assert.equal(tools.inviteWeight(sample,{lightMaxMb:4,alertMb:12,criticalMb:23}).key,'sample');
+ assert.equal(tools.inviteWeight({visits:12,mbPerVisit:6},{lightMaxMb:4,alertMb:12,criticalMb:23}).label,'Moderado');
+ const found=tools.mergeAlerts([sample],{}, {lightMaxMb:4,alertMb:12,criticalMb:23});
+ assert.equal(found.some(row=>row.kind==='weight'),false);
+ const csv=tools.csvText([sample],'7d',{lightMaxMb:4,alertMb:12,criticalMb:23});
+ assert.ok(csv.includes('Amostra pequena'));
+});
+test('picos de visita mostram período de referência e não confundem cobrança',()=>{
+ const alerts=tools.mergeAlerts([], {spikes:[{path:'/maior/',title:'Convite maior',visits:30,multiple:3,previousDays:3}]}, {});
+ assert.equal(alerts[0].kind,'visit-spike');
+ assert.match(alerts[0].description,/3 dias completos anteriores/);
+ assert.doesNotMatch(alerts[0].description,/R\$/);
 });

@@ -1,0 +1,17 @@
+name: Validar interface biometrica
+on:
+  pull_request:
+    paths:
+      - 'painel-desempenho/index.html'
+      - 'painel-desempenho/admin-passkeys.js'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check painel-desempenho/admin-passkeys.js

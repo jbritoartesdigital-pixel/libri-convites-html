@@ -1647,68 +1647,11 @@
 
 
       function inviteStatus(invite) {
-        const adjusted = tools.inviteWeight(invite,performanceSettings);
-        if (adjusted.key === "critical") return {className:"danger",label:adjusted.label};
-        if (adjusted.key === "alert") return {className:"heavy",label:adjusted.label};
-        const reading = invite?.consumption || {};
-        const key = String(reading.key || "");
-        const label = String(reading.label || "");
-
-        if (key === "light") {
-          return {
-            className: "good",
-            label: label || "Leve"
-          };
-        }
-
-        if (key === "moderate") {
-          return {
-            className: "warn",
-            label: label || "Moderado"
-          };
-        }
-
-        if (key === "heavy") {
-          return {
-            className: "heavy",
-            label: label || "Pesado"
-          };
-        }
-
-        if (key === "very-heavy") {
-          return {
-            className: "danger",
-            label: label || "Muito pesado"
-          };
-        }
-
-        const mbPerVisit = Number(invite?.mbPerVisit || 0);
-
-        if (mbPerVisit <= 8) {
-          return {
-            className: "good",
-            label: "Leve"
-          };
-        }
-
-        if (mbPerVisit <= 20) {
-          return {
-            className: "warn",
-            label: "Moderado"
-          };
-        }
-
-        if (mbPerVisit <= 35) {
-          return {
-            className: "heavy",
-            label: "Pesado"
-          };
-        }
-
-        return {
-          className: "danger",
-          label: "Muito pesado"
-        };
+        const reading=tools.inviteWeight(invite,performanceSettings);
+        if(reading.key==="critical")return {className:"danger",label:reading.label};
+        if(reading.key==="alert")return {className:"heavy",label:reading.label};
+        if(reading.key==="moderate")return {className:"warn",label:reading.label};
+        return {className:"good",label:reading.label};
       }
 
 

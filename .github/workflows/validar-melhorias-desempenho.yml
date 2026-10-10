@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'painel-desempenho/index.html'
+      - 'painel-desempenho/insights-v3.js'
+      - 'tests/insights-v3.test.mjs'
+      - 'scripts/generate-invite-catalog.mjs'
       - 'painel-desempenho/analytics-enhancements.js'
       - 'tests/performance-enhancements.test.mjs'
       - 'tests/performance-enhancements-browser.mjs'
@@ -28,6 +31,8 @@ jobs:
           node --check tests/performance-enhancements.test.mjs
           node --check tests/performance-enhancements-browser.mjs
           node --test tests/performance-enhancements.test.mjs
+          node --check painel-desempenho/insights-v3.js
+          node --test tests/insights-v3.test.mjs
       - name: Instalar Playwright sem publicar
         run: npm install --no-save --no-audit --no-fund playwright@1.55.0
       - name: Exercitar painel em Chrome Android simulado

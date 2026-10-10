@@ -7,6 +7,7 @@ on:
       - 'tests/performance-enhancements.test.mjs'
       - 'tests/performance-enhancements-browser.mjs'
       - '.github/workflows/validar-melhorias-desempenho.yml'
+      - '.github/workflows/deploy.yml'
 permissions:
   contents: read
 jobs:

@@ -807,6 +807,31 @@
       .chart-bar-wrap {min-width:14px;flex-basis:14px;}
     }
 
+    /* Seções avançadas permanecem recolhidas por padrão. */
+    .insights-details {padding:16px 20px;margin:0 0 14px;min-width:0;}
+    .insights-details>summary {cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+      justify-content:space-between;font-weight:800;font-size:13px;color:var(--accent-dark);min-height:28px;}
+    .insights-details>summary::-webkit-details-marker{display:none}
+    .insights-details>summary::after{content:"Mostrar";font-size:10px;font-weight:600;color:var(--muted);}
+    .insights-details[open]>summary::after{content:"Ocultar";}
+    .investigation-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+    .investigation-block{background:var(--surface-soft);border:1px solid var(--border);padding:14px;border-radius:14px;min-width:0;}
+    .investigation-block h3{margin:0 0 5px;font-size:12px;color:var(--text);}
+    .investigation-block .insight-quiet{margin:4px 0 10px;}
+    .investigation-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+    .investigation-row select,.investigation-row input,.investigation-row button{min-height:36px;min-width:0;
+      border:1px solid var(--border);border-radius:9px;padding:7px 9px;font:inherit;font-size:12px;
+      background:var(--surface);color:var(--text);}
+    .investigation-row select{max-width:100%;flex:1 1 170px;}
+    .investigation-row input[type=number]{width:82px;flex:1 1 74px;}
+    .investigation-row input[type=date]{flex:1 1 140px;max-width:100%;}
+    .investigation-row button{cursor:pointer;background:var(--accent-soft);color:var(--accent-dark);font-weight:750;}
+    .investigation-items{display:grid;gap:6px;max-height:225px;overflow:auto;margin-top:9px;}
+    .investigation-items .insight-entry{gap:7px;}
+    .investigation-items .insight-sub{overflow-wrap:anywhere;}
+    .settings-feedback{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px;}
+    @media(max-width:760px){.investigation-body{grid-template-columns:minmax(0,1fr);}
+      .insights-details{padding:14px;}.investigation-block{padding:12px;}}
     /* Mobile real: isolamento do gráfico, inclusive séries de 39+ dias.
        A página NÃO ganha largura; só o gráfico pode rolar lateralmente. */
     html,body {max-width:100%;overflow-x:clip;}
@@ -1057,6 +1082,49 @@
       </section>
 
 
+
+      <details id="advancedInsights" class="panel insights-details">
+        <summary>Investigar consumo e datas das festas</summary>
+        <div class="investigation-body">
+          <section class="investigation-block" aria-labelledby="heavyMediaTitle">
+            <h3 id="heavyMediaTitle">Arquivos que mais transferem dados</h3>
+            <p class="insight-quiet">Tráfego acumulado por arquivo no período. Não é o tamanho original da mídia.</p>
+            <div class="investigation-row"><select id="mediaInvite" aria-label="Escolher convite para analisar arquivos"></select></div>
+            <div id="mediaList" class="investigation-items"></div>
+          </section>
+          <section class="investigation-block" aria-labelledby="pastEventsTitle">
+            <h3 id="pastEventsTitle">Festas passadas com visitas</h3>
+            <p class="insight-quiet">Aviso informativo, nunca retira convites do ar automaticamente.</p>
+            <div id="pastEventsList" class="investigation-items"></div>
+            <p class="insight-quiet">Defina a data de uma festa. Datas explícitas no convite são sugeridas automaticamente.</p>
+            <div class="investigation-row">
+              <select id="eventInvite" aria-label="Escolher convite para cadastrar data"></select>
+              <input id="eventDate" type="date" aria-label="Data da festa">
+              <button id="saveEventDate" type="button">Salvar data</button>
+              <button id="clearEventDate" type="button">Limpar data</button>
+            </div>
+          </section>
+          <section class="investigation-block" aria-labelledby="limitsTitle">
+            <h3 id="limitsTitle">Limites personalizados de MB por visita</h3>
+            <p class="insight-quiet">Os avisos usam estes valores. Não representam cobranças do Cloudflare.</p>
+            <div class="investigation-row">
+              <label for="alertMb">Pesado a partir de</label>
+              <input id="alertMb" type="number" min="1" max="200" step="0.5" value="20">
+              <label for="criticalMb">Muito pesado a partir de</label>
+              <input id="criticalMb" type="number" min="2" max="500" step="0.5" value="35">
+              <button id="saveLimits" type="button">Salvar limites</button>
+            </div>
+            <p id="settingsFeedback" class="settings-feedback" role="status"></p>
+          </section>
+          <section class="investigation-block" aria-labelledby="spikesTitle">
+            <h3 id="spikesTitle">Picos por convite</h3>
+            <p class="insight-quiet">Compara as visitas de ontem à média dos três dias completos anteriores.</p>
+            <div id="spikesList" class="investigation-items"></div>
+          </section>
+        </div>
+      </details>
+
+
       <section class="main-grid">
 
         <article class="panel chart-card">
@@ -1210,6 +1278,7 @@
   </dialog>
 
   <script src="/painel-desempenho/analytics-enhancements.js?v=1"></script>
+  <script src="/painel-desempenho/insights-v3.js?v=1"></script>
   <script>
     (() => {
       "use strict";
@@ -1254,6 +1323,49 @@
       const alertsList = document.getElementById("alertsList");
       const comparisonList = document.getElementById("comparisonList");
       const tools = window.LibriDesempenhoTools;
+      const insights = window.LibriPerformanceInsights;
+      const mediaInvite = document.getElementById("mediaInvite");
+      const mediaList = document.getElementById("mediaList");
+      const eventInvite = document.getElementById("eventInvite");
+      const eventDate = document.getElementById("eventDate");
+      const pastEventsList = document.getElementById("pastEventsList");
+      const spikesList = document.getElementById("spikesList");
+      const alertMbInput = document.getElementById("alertMb");
+      const criticalMbInput = document.getElementById("criticalMb");
+      const settingsFeedback = document.getElementById("settingsFeedback");
+      let settings = {alertMb:20,criticalMb:35,eventDates:{}};
+      let settingsLoaded = false;
+      let catalogDates = {};
+      const mergedDates = () => ({...catalogDates,...settings.eventDates});
+      async function loadAdminSettings() {
+        if (settingsLoaded) return;
+        const response = await api("/config");
+        const value = response?.settings;
+        if (insights.settingsValid(value)) {
+          settings = {...value,eventDates:value.eventDates||{}};
+          alertMbInput.value=String(settings.alertMb);
+          criticalMbInput.value=String(settings.criticalMb);
+        }
+        settingsLoaded = true;
+      }
+      async function saveAdminSettings(next) {
+        if (!insights.settingsValid(next)) throw Error("O limite crítico deve ser maior que o de alerta.");
+        const response=await api("/config",{method:"PUT",body:JSON.stringify(next)});
+        settings={...response.settings,eventDates:response.settings.eventDates||{}};
+        settingsLoaded=true;
+        settingsFeedback.textContent="Configurações salvas na sua conta.";
+        renderAdvanced();
+        renderAlerts();
+        renderTable();
+      }
+      const brasilToday=()=>{
+        const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",
+          year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+        const value=key=>parts.find(p=>p.type===key)?.value||"";
+        return value("year")+"-"+value("month")+"-"+value("day");
+      };
+
+
       let catalogLoaded = false;
       let catalogPromise = null;
       async function ensureInviteCatalog() {
@@ -1267,6 +1379,7 @@
             if (catalog?.version !== 1 || !Array.isArray(catalog.slugs) || !catalog.slugs.length)
               throw Error("Lista de convites indisponível.");
             tools.setPublishedInvites(catalog.slugs);
+            catalogDates = catalog.eventDates && typeof catalog.eventDates==="object" ? catalog.eventDates : {};
             catalogLoaded = true;
           }).catch(error => { catalogPromise = null; throw error; });
         }
@@ -1559,67 +1672,13 @@
 
 
       function inviteStatus(invite) {
-        const reading = invite?.consumption || {};
-        const key = String(reading.key || "");
-        const label = String(reading.label || "");
-
-        if (key === "light") {
-          return {
-            className: "good",
-            label: label || "Leve"
-          };
-        }
-
-        if (key === "moderate") {
-          return {
-            className: "warn",
-            label: label || "Moderado"
-          };
-        }
-
-        if (key === "heavy") {
-          return {
-            className: "heavy",
-            label: label || "Pesado"
-          };
-        }
-
-        if (key === "very-heavy") {
-          return {
-            className: "danger",
-            label: label || "Muito pesado"
-          };
-        }
-
-        const mbPerVisit = Number(invite?.mbPerVisit || 0);
-
-        if (mbPerVisit <= 8) {
-          return {
-            className: "good",
-            label: "Leve"
-          };
-        }
-
-        if (mbPerVisit <= 20) {
-          return {
-            className: "warn",
-            label: "Moderado"
-          };
-        }
-
-        if (mbPerVisit <= 35) {
-          return {
-            className: "heavy",
-            label: "Pesado"
-          };
-        }
-
-        return {
-          className: "danger",
-          label: "Muito pesado"
-        };
+        const mb=Number(invite?.mbPerVisit||0);
+        const alert=Number(settings.alertMb)||20,critical=Number(settings.criticalMb)||35;
+        if(mb>critical)return {className:"danger",label:"Muito pesado"};
+        if(mb>alert)return {className:"heavy",label:"Pesado"};
+        if(mb>8)return {className:"warn",label:"Moderado"};
+        return {className:"good",label:"Leve"};
       }
-
 
       function visibleInvites() {
         return tools.sortInvites(
@@ -1638,18 +1697,26 @@
       }
 
       function renderAlerts() {
-        const alerts = tools.classifyAlerts(currentData?.invites);
-        if (!alerts.length) {
-          alertsList.innerHTML = '<p class="insight-quiet">Nenhum convite sinalizado. Continue acompanhando o consumo por visita.</p>';
+        const listed=Array.isArray(currentData?.invites)?currentData.invites:[];
+        const heavy=listed.filter(item=>Number(item.visits)>0&&Number(item.mbPerVisit)>Number(settings.alertMb))
+          .sort((a,b)=>Number(b.mbPerVisit)-Number(a.mbPerVisit)).slice(0,3);
+        const traffic=[...listed].sort((a,b)=>Number(b.bytes||0)-Number(a.bytes||0))[0];
+        const alerts=heavy.map(item=>({kind:"weight",title:item.title||item.path,path:item.path,
+          description:Number(item.mbPerVisit).toLocaleString("pt-BR",{maximumFractionDigits:1})+
+          " MB por visita · "+(Number(item.visits)<3?"amostra pequena":"verificar mídias")}));
+        if(traffic&&Number(traffic.bytes)>0)alerts.push({
+          kind:"traffic",title:traffic.title||traffic.path,path:traffic.path,
+          description:"Maior volume de dados no período"
+        });
+        if(!alerts.length){
+          alertsList.innerHTML='<p class="insight-quiet">Sem convites acima dos limites configurados.</p>';
           return;
         }
-        alertsList.innerHTML = alerts.map(item =>
-          '<div class="insight-entry"><div class="insight-detail">' +
-          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : "Atenção · ") +
-          esc(item.title) + '</span>' +
-          '<span class="insight-sub">' + esc(item.description) + '</span></div>' +
-          inviteLink(item) + '</div>'
-        ).join("");
+        alertsList.innerHTML=alerts.map(item=>
+          '<div class="insight-entry"><div class="insight-detail">'+
+          '<span class="insight-name">'+esc(item.kind==="traffic"?"Maior tráfego · ":"Atenção · ")+
+          esc(item.title)+'</span><span class="insight-sub">'+esc(item.description)+
+          '</span></div>'+inviteLink(item)+'</div>').join("");
       }
 
       function renderComparison() {
@@ -1673,6 +1740,46 @@
           '<p class="insight-quiet">Média dos 6 dias anteriores: ' +
           esc(data.visits.previousAverage.toLocaleString("pt-BR",{maximumFractionDigits:1})) +
           ' visitas/dia e ' + esc(formatBytes(data.bytes.previousAverage)) + '/dia.</p>';
+      }
+
+
+      function renderAdvanced(){
+        const current=Array.isArray(currentData?.invites)?currentData.invites:[];
+        const options=current.map(item=>({slug:String(item.slug||""),
+          label:String(item.title||item.path||"Convite")}))
+          .filter(item=>item.slug&&tools.safeInvitePath("/"+item.slug+"/"));
+        const chosenMedia=mediaInvite.value,chosenEvent=eventInvite.value;
+        const html=options.map(item=>'<option value="'+esc(item.slug)+'">'+esc(item.label)+'</option>').join("");
+        mediaInvite.innerHTML=html;
+        eventInvite.innerHTML=html;
+        if(options.some(x=>x.slug===chosenMedia))mediaInvite.value=chosenMedia;
+        if(options.some(x=>x.slug===chosenEvent))eventInvite.value=chosenEvent;
+        const selected=current.find(x=>x.slug===mediaInvite.value);
+        const media=insights.mediaByInvite(selected);
+        mediaList.innerHTML=media.length?media.map(item=>
+          '<div class="insight-entry"><div class="insight-detail">'+
+          '<strong class="insight-name">'+esc(item.path.split("/").pop())+'</strong>'+
+          '<span class="insight-sub">'+esc(item.path)+' · '+esc(formatNumber(item.requests))+
+          ' requisições</span></div><strong class="comparison-value">'+
+          esc(formatBytes(item.bytes))+'</strong></div>').join("")
+          :'<p class="insight-quiet">Sem arquivos de mídia identificados nesse período.</p>';
+        eventDate.value=mergedDates()[eventInvite.value]||"";
+        const old=insights.pastEvents(current,mergedDates(),brasilToday());
+        pastEventsList.innerHTML=old.length?old.map(item=>
+          '<div class="insight-entry"><div class="insight-detail">'+
+          '<strong class="insight-name">'+esc(item.title)+'</strong><span class="insight-sub">'+
+          esc(item.date)+' · '+esc(formatNumber(item.visits))+
+          ' visitas no período selecionado; festa já realizada</span></div>'+
+          inviteLink(item)+'</div>').join("")
+          :'<p class="insight-quiet">Nenhum convite com festa passada e visitas identificado. Datas desconhecidas não são classificadas.</p>';
+        const week=compareCache["7d"]?.data|| (currentPeriod==="7d"?currentData:null);
+        const spikes=insights.spikes7d(week);
+        spikesList.innerHTML=spikes.length?spikes.map(item=>
+          '<div class="insight-entry"><div class="insight-detail"><strong class="insight-name">'+
+          esc(item.title)+'</strong><span class="insight-sub">'+esc(formatNumber(item.visits))+
+          ' visitas ontem · '+esc(item.multiple.toLocaleString("pt-BR",{maximumFractionDigits:1}))+
+          '× a média dos 3 dias anteriores</span></div>'+inviteLink(item)+'</div>').join("")
+          :'<p class="insight-quiet">Nenhum aumento expressivo confirmado nos últimos dias.</p>';
       }
 
       function renderTable() {
@@ -1750,6 +1857,7 @@
         renderTable();
         renderAlerts();
         renderComparison();
+        renderAdvanced();
       }
 
 
@@ -1767,6 +1875,8 @@
           let catalogError = "";
           try { await ensureInviteCatalog(); }
           catch(error) { catalogError = error.message || "Lista de convites indisponível."; }
+          try{await loadAdminSettings();}
+          catch(error){settingsFeedback.textContent="Não foi possível ler as preferências da conta.";}
           if (version !== loadVersion) return;
           if (period === "1d" || period === "7d") {
             compareCache[period] = {data,at:Date.now()};
@@ -1781,7 +1891,7 @@
           const missing = ["1d","7d"].filter(key =>
             !compareCache[key] || (Date.now() - compareCache[key].at > 90000)
           );
-          if (!missing.length) { renderComparison(); return; }
+          if (!missing.length) { renderComparison(); renderAdvanced(); return; }
           const results = await Promise.allSettled(missing.map(fetchPeriod));
           if (version !== loadVersion) return;
           results.forEach((result,index) => {
@@ -1790,6 +1900,7 @@
             }
           });
           renderComparison();
+          renderAdvanced();
         } catch (error) {
           if (version === loadVersion && !dashboardView.classList.contains("hidden")) {
             showError(error.message);
@@ -1882,6 +1993,32 @@
         showLogin();
       });
 
+
+      mediaInvite.addEventListener("change",renderAdvanced);
+      eventInvite.addEventListener("change",()=>{eventDate.value=mergedDates()[eventInvite.value]||"";});
+      document.getElementById("saveLimits").addEventListener("click",async()=>{
+        settingsFeedback.textContent="Salvando…";
+        try{await saveAdminSettings({...settings,alertMb:Number(alertMbInput.value),
+          criticalMb:Number(criticalMbInput.value)});}
+        catch(error){settingsFeedback.textContent=error.message||"Não foi possível salvar os limites.";}
+      });
+      document.getElementById("saveEventDate").addEventListener("click",async()=>{
+        const slug=eventInvite.value,date=eventDate.value;
+        if(!slug||!/^20\d{2}-\d{2}-\d{2}$/.test(date)) {
+          settingsFeedback.textContent="Selecione um convite e uma data válida.";return;
+        }
+        settingsFeedback.textContent="Salvando…";
+        try{await saveAdminSettings({...settings,eventDates:{...settings.eventDates,[slug]:date}});}
+        catch(error){settingsFeedback.textContent=error.message||"Não foi possível salvar a data.";}
+      });
+      document.getElementById("clearEventDate").addEventListener("click",async()=>{
+        const slug=eventInvite.value;
+        if(!slug)return;
+        const eventDates={...settings.eventDates};delete eventDates[slug];
+        settingsFeedback.textContent="Salvando…";
+        try{await saveAdminSettings({...settings,eventDates});eventDate.value=mergedDates()[slug]||"";}
+        catch(error){settingsFeedback.textContent=error.message||"Não foi possível limpar a data.";}
+      });
 
       refreshButton.addEventListener("click", () => {
         compareCache["1d"] = null;

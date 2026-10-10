@@ -272,6 +272,23 @@ jobs:
             --save-exact \
             wrangler@4.129.0
 
+      # Etapa 2: prevenir regressão antes de publicar páginas de clientes.
+      # Browser usa fixtures locais, nunca solicita convites ou credenciais reais.
+      - name: Verificar catálogo e painel antes de publicar
+        run: |
+          node --test tests/invite-catalog-build.test.mjs
+          node --check painel-desempenho/analytics-enhancements.js
+          node --test tests/performance-enhancements.test.mjs
+
+      - name: Preparar Playwright isolado
+        run: |
+          npm install --prefix "${{ runner.temp }}/libri-browser" --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          mkdir -p node_modules
+          ln -s "${{ runner.temp }}/libri-browser/node_modules/playwright" node_modules/playwright
+
+      - name: Bloquear deploy se painel Android e diagnóstico falharem
+        run: node tests/performance-enhancements-browser.mjs
+
       # ==================================================
       # 6. PUBLICAR NO CLOUDFLARE PAGES
       # ==================================================

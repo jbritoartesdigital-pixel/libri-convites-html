@@ -2079,6 +2079,31 @@
       });
 
 
+
+      mediaInvite.addEventListener("change",renderAdvanced);
+      eventInvite.addEventListener("change",()=>{
+        eventDate.value=performanceSettings.eventDates[selectedEventSlug()]||"";
+      });
+      eventSave.addEventListener("click",async()=>{
+        const slug=selectedEventSlug();
+        if(!slug||!eventDate.value) {
+          eventStatus.textContent="Selecione o convite e a data da festa.";return;
+        }
+        if(!tools.safeInvitePath("/"+slug+"/")) {
+          eventStatus.textContent="Convite não reconhecido no catálogo.";return;
+        }
+        const mapping={...performanceSettings.eventDates,[slug]:eventDate.value};
+        await savePerformanceConfig({...performanceSettings,eventDates:mapping},eventStatus);
+      });
+      limitsSave.addEventListener("click",async()=>{
+        const alert=Number(alertLimit.value),critical=Number(criticalLimit.value);
+        if(!Number.isFinite(alert)||alert<1||alert>200||!Number.isFinite(critical)||critical<=alert||critical>500){
+          limitsStatus.textContent="O crítico deve superar o alerta. Alerta entre 1 e 200, crítico até 500.";
+          return;
+        }
+        await savePerformanceConfig({...performanceSettings,alertMb:alert,criticalMb:critical},limitsStatus);
+      });
+
       checkSession();
 
     })();

@@ -750,6 +750,8 @@
     .libri-diag-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; padding: 8px 16px 16px; }
     .libri-diag-actions .libri-diag-send { background: var(--accent-dark); color: #fff; }
 
+    #digitalRegisterButton {font-size:17px;opacity:.70}
+    #digitalRegisterButton:hover,#digitalRegisterButton:focus-visible {opacity:1;background:var(--accent-soft)}
   </style>
 </head>
 
@@ -790,6 +792,10 @@
         <button id="loginButton" class="login-button" type="submit">
           Entrar
         </button>
+        <button id="digitalLoginButton" class="login-button" type="button"
+          style="margin-top:8px;background:var(--surface-strong);color:var(--accent-dark);border:1px solid var(--border)">
+          🔐 Entrar com digital
+        </button>
 
         <div id="loginError" class="login-error hidden"></div>
       </form>
@@ -820,6 +826,8 @@
         <button id="diagnosticButton" class="icon-button libri-diag-icon"
           type="button" aria-label="Ver diagnóstico técnico" title="Ver diagnóstico técnico"
           aria-haspopup="dialog">🐞</button>
+        <button id="digitalRegisterButton" class="icon-button libri-diag-icon"
+          type="button" aria-label="Cadastrar digital neste aparelho" title="Cadastrar digital">🔐</button>
 
         <button
           id="refreshButton"
@@ -1070,6 +1078,8 @@
       const loginForm = document.getElementById("loginForm");
       const passwordInput = document.getElementById("password");
       const loginButton = document.getElementById("loginButton");
+      const digitalLoginButton = document.getElementById("digitalLoginButton");
+      const digitalRegisterButton = document.getElementById("digitalRegisterButton");
       const loginError = document.getElementById("loginError");
 
       const refreshButton = document.getElementById("refreshButton");
@@ -1597,6 +1607,30 @@
       }
 
 
+      digitalLoginButton.addEventListener("click", async () => {
+        digitalLoginButton.disabled = true;
+        loginError.classList.add("hidden");
+        try {
+          if (!window.LibriDesempenhoPasskeys) throw Error("Aguarde o carregamento da digital.");
+          await window.LibriDesempenhoPasskeys.enterWithDigital();
+          showDashboard();
+          await loadData();
+        } catch(error) {
+          loginError.textContent = error.message || "A digital não foi validada.";
+          loginError.classList.remove("hidden");
+        } finally { digitalLoginButton.disabled = false; }
+      });
+
+      digitalRegisterButton.addEventListener("click", async () => {
+        digitalRegisterButton.disabled = true;
+        try {
+          if (!window.LibriDesempenhoPasskeys) throw Error("Aguarde o carregamento da digital.");
+          await window.LibriDesempenhoPasskeys.enableDigital();
+          alert("Digital cadastrada! Você poderá usá-la no próximo acesso.");
+        } catch(error) { alert(error.message || "Não foi possível cadastrar a digital."); }
+        finally { digitalRegisterButton.disabled = false; }
+      });
+
       loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
@@ -1671,6 +1705,6 @@
 
     })();
   </script>
-
+  <script type="module" src="/painel-desempenho/admin-passkeys.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+name: Validar interface biometrica
+on:
+  pull_request:
+    paths:
+      - 'painel-desempenho/index.html'
+      - 'painel-desempenho/admin-passkeys.js'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check painel-desempenho/admin-passkeys.js
+      - name: Conferir WebAuthn na API pública sem cadastro
+        run: |
+          set -euo pipefail
+          uri="https://libriconvites.com.br/api/desempenho/passkeys/login/options"
+          status=$(curl -sS --max-time 20 -o /tmp/passkey-public.json -w '%{http_code}'             -H 'Content-Type: application/json' --data '{}' "$uri")
+          echo "Passkey API HTTP $status"
+          if [ "$status" = "404" ]; then
+            jq -e '(.error // "") | contains("Nenhuma digital")' /tmp/passkey-public.json > /dev/null
+          elif [ "$status" = "200" ]; then
+            jq -e '(.options.challenge | type=="string")' /tmp/passkey-public.json >/dev/null
+          else
+            echo "Rota WebAuthn não está operacional. Não publicar o frontend."
+            exit 1
+          fi

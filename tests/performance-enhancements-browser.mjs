@@ -63,7 +63,7 @@ try {
  const newPagePromise=context.waitForEvent('page');
  await link.click();
  const opened=await newPagePromise;
- await opened.waitForLoadState('domcontentloaded');
+ await opened.waitForURL('**/maior/',{timeout:10000});
  assert.equal(new URL(opened.url()).pathname,'/maior/');
  await opened.close();
 

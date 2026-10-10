@@ -20,7 +20,7 @@ jobs:
           node <<'NODE'
           const {readFileSync}=require('node:fs');
           const s=readFileSync('painel-desempenho/index.html','utf8');
-          const js=s.match(/<script>([\\s\\S]*?)<\\/script>/);
+          const js=s.includes('<script>')?[null,s.split('<script>')[1].split('</script>')[0]]:null;
           if(!js)throw Error('Script principal não encontrado');
           new Function(js[1]);
           for(const required of ['invite.mbPerVisit','<th>MB/visita</th>','data-period="7d"','id="diagnosticButton"','id="diagSend"','id="diagReport"']) {

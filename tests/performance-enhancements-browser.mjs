@@ -9,22 +9,33 @@ const passkeys=readFileSync('painel-desempenho/admin-passkeys.js');
 const MB=1024*1024;
 const invites=[
  {title:'Convite menor',path:'/menor/',visits:30,requests:70,bytes:10*MB,mbPerVisit:0.3,consumption:{key:'light',label:'Leve'}},
- {title:'=HYPERLINK("https://teste.invalid","x")',path:'/maior/',visits:10,requests:90,bytes:100*MB,mbPerVisit:42,consumption:{key:'very-heavy',label:'Muito pesado'}},
+ {title:'=HYPERLINK("https://teste.invalid","x")',path:'/maior/',visits:10,requests:90,bytes:100*MB,mbPerVisit:42,consumption:{key:'very-heavy',label:'Muito pesado'},media:[{path:'/maior/abertura.mp4',bytes:90*MB,requests:45},{path:'/maior/capa.webp',bytes:3*MB,requests:8}]},
  {title:'Sem destino confiável',path:'https://externo.invalid/',visits:4,requests:9,bytes:7*MB,mbPerVisit:22,consumption:{key:'heavy',label:'Pesado'}}
 ];
 const payload=period=>({
  period,updatedAt:new Date().toISOString(),
  totals:{visits:period==='1d'?10:period==='7d'?70:220,bytes:period==='1d'?50*MB:period==='7d'?350*MB:900*MB,requests:120,activeInvites:3},
- highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20}},
+ highlights:{topInvite:invites[0],topBandwidth:invites[1],peakDay:{date:'2026-10-08',visits:20},
+   bandwidthSpikes:[{title:'Convite maior',path:'/maior/',multiple:2.4,bytes:90*MB}]},
  timeline:Array.from({length:39},(_,i)=>({date:new Date(Date.UTC(2026,8,1+i)).toISOString().slice(0,10),visits:(i%8)+1})),
  invites
 });
 let logged=false;const apiHits=[];
-const server=createServer((req,res)=>{
+let settings={alertMb:20,criticalMb:35,eventDates:{}};
+const server=createServer(async(req,res)=>{
  const path=new URL(req.url,'http://localhost:8852');
  const reply=(code,data)=>{res.writeHead(code,{'content-type':'application/json'});res.end(JSON.stringify(data));};
  if(path.pathname==='/api/desempenho/sessao')return reply(logged?200:401,logged?{authenticated:true}:{error:'Não autenticada'});
  if(path.pathname==='/api/desempenho/login'&&req.method==='POST'){logged=true;return reply(200,{authenticated:true});}
+ if(path.pathname==='/api/desempenho/config'){
+  if(!logged)return reply(401,{error:'Sessão não autenticada'});
+  if(req.method==='GET')return reply(200,{settings});
+  if(req.method==='PUT'){
+   let raw='';for await(const chunk of req)raw+=chunk;
+   settings=JSON.parse(raw);
+   return reply(200,{settings,updated:true});
+  }
+ }
  if(path.pathname==='/api/desempenho/resumo'){
   const period=path.searchParams.get('periodo');apiHits.push(period);
   return ['1d','7d','30d'].includes(period)?reply(200,payload(period)):reply(400,{error:'Período inválido'});
@@ -53,7 +64,28 @@ try {
  await page.locator('#loginButton').click();
  await page.locator('#dashboardView:not(.hidden)').waitFor();
  await page.waitForFunction(()=>document.querySelector('#comparisonList')?.textContent.includes('Visitas hoje'));
- assert.equal(await page.locator('#diagnosticButton').isVisible(),true);
+ await page.waitForFunction(()=>document.querySelector('#alertLimit')?.value==='20');
+ assert.equal(await page.locator('details#mediaDetails').getAttribute('open'),null);
+ assert.equal(await page.locator('#alertsList').getByText(/Pico de dados/).count(),1);
+ await page.locator('#mediaDetails > summary').click();
+ await page.locator('#mediaInvite').selectOption('/maior/');
+ assert.ok((await page.locator('#mediaList').innerText()).includes('abertura.mp4'));
+ assert.ok((await page.locator('#mediaList').innerText()).includes('90 MB'));
+ await page.locator('#limitsDetails > summary').click();
+ await page.locator('#alertLimit').fill('50');
+ await page.locator('#criticalLimit').fill('70');
+ await page.locator('#limitsSave').click();
+ await page.getByText('Salvo.',{exact:true}).first().waitFor();
+ assert.equal(settings.alertMb,50);
+ assert.equal(settings.criticalMb,70);
+ assert.ok((await page.locator('#tableBody tr').filter({hasText:'HYPERLINK'}).innerText()).includes('Moderado'));
+ await page.locator('#expiredDetails > summary').click();
+ await page.locator('#eventInvite').selectOption('/maior/');
+ await page.locator('#eventDate').fill('2026-10-01');
+ await page.locator('#eventSave').click();
+ await page.locator('#expiredList').getByText(/Festa: 01\/10/).waitFor();
+ assert.equal(settings.eventDates.maior,'2026-10-01');
+  assert.equal(await page.locator('#diagnosticButton').isVisible(),true);
  assert.equal(await page.locator('#digitalRegisterButton').isVisible(),true);
  assert.equal(await page.locator('#alertsList').getByText(/Maior tráfego/).count(),1);
  const link=page.locator('#tableBody a.invite-link[href="/maior/"]');

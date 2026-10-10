@@ -1181,6 +1181,8 @@
 
       let currentPeriod = "7d";
       let currentData = null;
+      let loadVersion = 0;
+      const compareCache = { "1d": null, "7d": null };
 
 
       const diagErrors = [];
@@ -1381,6 +1383,8 @@
 
 
       function setLoading() {
+        alertsList.innerHTML = '<p class="insight-quiet">Avaliando os convites…</p>';
+        comparisonList.innerHTML = '<p class="insight-quiet">Calculando a comparação…</p>';
         statVisits.textContent = "…";
         statInvites.textContent = "…";
         statRequests.textContent = "…";
@@ -1521,86 +1525,87 @@
       }
 
 
-      function renderTable() {
-        const source = Array.isArray(currentData?.invites)
-          ? currentData.invites
-          : [];
+      function visibleInvites() {
+        return tools.sortInvites(
+          currentData?.invites,
+          sortSelect.value,
+          searchInput.value
+        );
+      }
 
-        const term = searchInput.value
-          .trim()
-          .toLowerCase();
+      function inviteLink(invite, label = "Abrir ↗") {
+        const path = tools.safeInvitePath(invite?.path);
+        return path
+          ? '<a class="insight-link" href="' + esc(path) +
+            '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>'
+          : "";
+      }
 
-        const filtered = source.filter((invite) => {
-          const haystack =
-            `${invite.title || ""} ${invite.path || ""}`
-              .toLowerCase();
-
-          return !term || haystack.includes(term);
-        });
-
-        if (!filtered.length) {
-          tableBody.innerHTML = `
-            <tr>
-              <td colspan="6">
-                <div class="loading-overlay">
-                  Nenhum convite encontrado.
-                </div>
-              </td>
-            </tr>
-          `;
+      function renderAlerts() {
+        const alerts = tools.classifyAlerts(currentData?.invites);
+        if (!alerts.length) {
+          alertsList.innerHTML = '<p class="insight-quiet">Nenhum convite sinalizado. Continue acompanhando o consumo por visita.</p>';
           return;
         }
+        alertsList.innerHTML = alerts.map(item =>
+          '<div class="insight-entry"><div class="insight-detail">' +
+          '<span class="insight-name">' + esc(item.kind === "traffic" ? "Maior tráfego · " : "Atenção · ") +
+          esc(item.title) + '</span>' +
+          '<span class="insight-sub">' + esc(item.description) + '</span></div>' +
+          inviteLink(item) + '</div>'
+        ).join("");
+      }
 
-        tableBody.innerHTML = filtered
-          .map((invite) => {
-            const status = inviteStatus(invite);
+      function renderComparison() {
+        const data = tools.comparison(compareCache["1d"]?.data, compareCache["7d"]?.data);
+        if (!data) {
+          comparisonList.innerHTML = '<p class="insight-quiet">Comparação indisponível agora. Os indicadores do período selecionado continuam válidos.</p>';
+          return;
+        }
+        const detail = (value, format) => {
+          const percent = value.delta === null ? "Sem referência anterior" :
+            (value.delta > 0 ? "+" : "") +
+              value.delta.toLocaleString("pt-BR", {maximumFractionDigits:0}) + "% vs. média diária";
+          return '<strong class="comparison-value">' + esc(format(value.today)) +
+            '<small>' + esc(percent) + '</small></strong>';
+        };
+        comparisonList.innerHTML =
+          '<div class="comparison-line"><span class="insight-name">Visitas hoje</span>' +
+          detail(data.visits, formatNumber) + '</div>' +
+          '<div class="comparison-line"><span class="insight-name">Dados hoje</span>' +
+          detail(data.bytes, formatBytes) + '</div>' +
+          '<p class="insight-quiet">Média dos 6 dias anteriores: ' +
+          esc(data.visits.previousAverage.toLocaleString("pt-BR",{maximumFractionDigits:1})) +
+          ' visitas/dia e ' + esc(formatBytes(data.bytes.previousAverage)) + '/dia.</p>';
+      }
 
-            return `
-              <tr>
-
-                <td>
-                  <div class="invite-name">
-                    <span class="invite-title">
-                      ${esc(invite.title || invite.path || "Convite")}
-                    </span>
-
-                    <span class="invite-path">
-                      ${esc(invite.path || "")}
-                    </span>
-                  </div>
-                </td>
-
-                <td class="number">
-                  ${esc(formatNumber(invite.visits))}
-                </td>
-
-                <td class="number">
-                  ${esc(formatNumber(invite.requests))}
-                </td>
-
-                <td class="number">
-                  ${esc(formatBytes(invite.bytes))}
-                </td>
-
-                <td class="number">
-                  ${esc(
-                    Number(invite.mbPerVisit || 0).toLocaleString("pt-BR", {
-                      minimumFractionDigits: 1,
-                      maximumFractionDigits: 1
-                    })
-                  )} MB
-                </td>
-
-                <td>
-                  <span class="badge ${esc(status.className)}">
-                    ${esc(status.label)}
-                  </span>
-                </td>
-
-              </tr>
-            `;
-          })
-          .join("");
+      function renderTable() {
+        const filtered = visibleInvites();
+        if (!filtered.length) {
+          tableBody.innerHTML = '<tr><td colspan="6"><div class="loading-overlay">Nenhum convite encontrado.</div></td></tr>';
+          return;
+        }
+        tableBody.innerHTML = filtered.map(invite => {
+          const status = inviteStatus(invite);
+          const path = tools.safeInvitePath(invite.path);
+          const title = esc(invite.title || invite.path || "Convite");
+          const titleHtml = path
+            ? '<a class="invite-link" href="' + esc(path) +
+              '" target="_blank" rel="noopener noreferrer" aria-label="Abrir convite ' +
+              title + '">' + title + '</a>'
+            : title;
+          const mb = Number(invite.mbPerVisit || 0).toLocaleString("pt-BR",
+            {minimumFractionDigits:1,maximumFractionDigits:1});
+          return '<tr><td><div class="invite-name">' +
+            '<span class="invite-title">' + titleHtml + '</span>' +
+            '<span class="invite-path">' + esc(invite.path || "") + '</span></div></td>' +
+            '<td class="number">' + esc(formatNumber(invite.visits)) + '</td>' +
+            '<td class="number">' + esc(formatNumber(invite.requests)) + '</td>' +
+            '<td class="number">' + esc(formatBytes(invite.bytes)) + '</td>' +
+            '<td class="number">' + esc(mb) + ' MB</td>' +
+            '<td><span class="badge ' + esc(status.className) + '">' +
+            esc(status.label) + '</span></td></tr>';
+        }).join("");
       }
 
 
@@ -1647,23 +1652,45 @@
 
         renderChart(data.timeline);
         renderTable();
+        renderAlerts();
+        renderComparison();
       }
 
 
       async function loadData() {
+        const version = ++loadVersion;
         clearError();
         setLoading();
-
+        const period = currentPeriod;
+        const fetchPeriod = async value => api(
+          "/resumo?periodo=" + encodeURIComponent(value)
+        );
         try {
-          const data = await api(
-            `/resumo?periodo=${encodeURIComponent(currentPeriod)}`
-          );
-
+          // Mostra o período escolhido primeiro. Erro de comparação não derruba o painel.
+          const data = await fetchPeriod(period);
+          if (version !== loadVersion) return;
+          if (period === "1d" || period === "7d") {
+            compareCache[period] = {data,at:Date.now()};
+          }
           showDashboard();
           render(data);
+          const missing = ["1d","7d"].filter(key =>
+            !compareCache[key] || (Date.now() - compareCache[key].at > 90000)
+          );
+          if (!missing.length) { renderComparison(); return; }
+          const results = await Promise.allSettled(missing.map(fetchPeriod));
+          if (version !== loadVersion) return;
+          results.forEach((result,index) => {
+            if (result.status === "fulfilled") {
+              compareCache[missing[index]] = {data:result.value,at:Date.now()};
+            }
+          });
+          renderComparison();
         } catch (error) {
-          if (!dashboardView.classList.contains("hidden")) {
+          if (version === loadVersion && !dashboardView.classList.contains("hidden")) {
             showError(error.message);
+            alertsList.innerHTML = '<p class="insight-quiet">Não foi possível atualizar os alertas.</p>';
+            comparisonList.innerHTML = '<p class="insight-quiet">Não foi possível atualizar a comparação.</p>';
           }
         }
       }
@@ -1752,7 +1779,11 @@
       });
 
 
-      refreshButton.addEventListener("click", loadData);
+      refreshButton.addEventListener("click", () => {
+        compareCache["1d"] = null;
+        compareCache["7d"] = null;
+        loadData();
+      });
 
 
       periodButtons.forEach((button) => {
@@ -1772,6 +1803,12 @@
 
 
       searchInput.addEventListener("input", renderTable);
+      sortSelect.addEventListener("change", renderTable);
+      exportCsvButton.addEventListener("click", () => {
+        const selected = visibleInvites();
+        if (!selected.length) return;
+        tools.downloadCsv(selected,currentPeriod);
+      });
 
 
       checkSession();

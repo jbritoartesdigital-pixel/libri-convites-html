@@ -77,6 +77,76 @@
     }
     return results;
   }
+
+  function normalizedSettings(config) {
+    const alert=Number(config?.alertMb),critical=Number(config?.criticalMb);
+    return {
+      alertMb:Number.isFinite(alert)&&alert>=1&&alert<=200?alert:20,
+      criticalMb:Number.isFinite(critical)&&critical>0&&critical<=500?critical:35,
+      eventDates:config?.eventDates&&typeof config.eventDates==='object'&&!Array.isArray(config.eventDates)
+        ? {...config.eventDates}:{}
+    };
+  }
+  function inviteWeight(invite,settings) {
+    const limits=normalizedSettings(settings);
+    const mb=safeNumber(invite?.mbPerVisit);
+    if(mb>limits.criticalMb)return {key:"critical",label:"Muito pesado"};
+    if(mb>limits.alertMb)return {key:"alert",label:"Pesado"};
+    if(mb>8)return {key:"moderate",label:"Moderado"};
+    return {key:"normal",label:"Leve"};
+  }
+  function expiredInvites(invites,settings,today) {
+    const date=String(today||new Intl.DateTimeFormat("en-CA",{
+      timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"
+    }).format(new Date()));
+    const mapping=normalizedSettings(settings).eventDates;
+    return (Array.isArray(invites)?invites:[]).filter(item=>{
+      const slug=String(item?.path||"").replace(/^\/|\/$/g,"");
+      const event=mapping[slug];
+      return typeof event==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(event)
+        &&event<date&&safeNumber(item?.visits)>0;
+    }).map(item=>({
+      ...item,slug:String(item.path).replace(/^\/|\/$/g,""),
+      eventDate:mapping[String(item.path).replace(/^\/|\/$/g,"")]
+    })).sort((a,b)=>safeNumber(b.bytes)-safeNumber(a.bytes));
+  }
+  function topMedia(invites,selected) {
+    const published=Array.isArray(invites)?invites:[];
+    const matches=selected?published.filter(x=>x.path===selected):published;
+    return matches.flatMap(invite=>(Array.isArray(invite.media)?invite.media:[])
+      .filter(item=>/^\/[a-z0-9][a-z0-9-]{0,119}\/.+\.(mp4|webm|mov|m4v|mp3|m4a|aac|ogg|wav|png|jpg|jpeg|webp|avif|gif|svg|pdf)$/i.test(item.path||""))
+      .map(item=>({
+        title:String(invite.title||invite.path||"Convite"),
+        path:String(item.path),
+        bytes:safeNumber(item.bytes),requests:safeNumber(item.requests),
+        name:String(item.path).split('/').pop().slice(0,85)
+      }))).sort((a,b)=>b.bytes-a.bytes).slice(0,12);
+  }
+  function mergeAlerts(invites,highlights,settings) {
+    const results=[];
+    const limits=normalizedSettings(settings);
+    const high=(Array.isArray(invites)?invites:[])
+      .filter(item=>safeNumber(item?.visits)>0 && safeNumber(item?.mbPerVisit)>limits.alertMb)
+      .sort((a,b)=>safeNumber(b.mbPerVisit)-safeNumber(a.mbPerVisit)).slice(0,3);
+    for(const item of high)results.push({kind:"weight",
+      title:String(item.title||item.path||"Convite"),path:safeInvitePath(item.path),
+      description:safeNumber(item.mbPerVisit).toLocaleString("pt-BR",{maximumFractionDigits:1})+
+       " MB/visita · "+(safeNumber(item.mbPerVisit)>limits.criticalMb?"acima do limite crítico":"acima do limite")
+    });
+    const spikes=Array.isArray(highlights?.bandwidthSpikes)?highlights.bandwidthSpikes:[];
+    for(const spike of spikes.slice(0,2)){
+      if(!safeInvitePath(spike.path))continue;
+      results.push({kind:"spike",title:String(spike.title||spike.path),
+        path:safeInvitePath(spike.path),
+        description:"Dados no domínio principal ontem: "+Number(spike.multiple).toLocaleString("pt-BR",{maximumFractionDigits:1})+
+          "× a média dos 3 dias anteriores"});
+    }
+    const traffic=(Array.isArray(invites)?invites:[]).sort((a,b)=>safeNumber(b.bytes)-safeNumber(a.bytes))[0];
+    if(traffic&&safeNumber(traffic.bytes)>0)results.push({kind:"traffic",
+      title:String(traffic.title||traffic.path),path:safeInvitePath(traffic.path),
+      description:"Maior volume de dados do período"});
+    return results;
+  }
   function comparison(today,week) {
     if (!today?.totals || !week?.totals) return null;
     const metric = key => {
@@ -118,6 +188,7 @@
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   window.LibriDesempenhoTools=Object.freeze({
-    setPublishedInvites,onlyPublishedInvites,safeInvitePath,sortInvites,classifyAlerts,comparison,csvText,downloadCsv
+    setPublishedInvites,onlyPublishedInvites,safeInvitePath,sortInvites,classifyAlerts,comparison,csvText,downloadCsv,
+    normalizedSettings,inviteWeight,expiredInvites,topMedia,mergeAlerts
   });
 })();

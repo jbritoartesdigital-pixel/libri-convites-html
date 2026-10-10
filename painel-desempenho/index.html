@@ -1740,6 +1740,76 @@
         ).join("");
       }
 
+
+      async function ensurePerformanceConfig() {
+        if (configLoaded) return;
+        if (!configPromise) {
+          configPromise = api("/config").then(response => {
+            performanceSettings = tools.normalizedSettings(response.settings);
+            configLoaded = true;
+            alertLimit.value = String(performanceSettings.alertMb);
+            criticalLimit.value = String(performanceSettings.criticalMb);
+            renderTable(); renderAlerts(); renderAdvanced();
+          }).catch(error => {
+            configPromise = null;
+            limitsStatus.textContent = "Preferências indisponíveis. Os padrões continuam válidos.";
+          });
+        }
+        await configPromise;
+      }
+
+      function inviteOptions() {
+        const current=tools.sortInvites(currentData?.invites,"title");
+        const options=current.map(item=>'<option value="'+esc(item.path)+'">'+
+          esc(item.title||item.path||"Convite")+'</option>').join("");
+        const prev=eventInvite.value, mediaPrev=mediaInvite.value;
+        eventInvite.innerHTML='<option value="">Escolha um convite</option>'+options;
+        mediaInvite.innerHTML='<option value="">Todos os convites</option>'+options;
+        if(current.some(item=>item.path===prev))eventInvite.value=prev;
+        if(current.some(item=>item.path===mediaPrev))mediaInvite.value=mediaPrev;
+      }
+
+      function selectedEventSlug() {
+        return String(eventInvite.value).split("/").filter(Boolean)[0]||"";
+      }
+
+      function renderAdvanced() {
+        if (!currentData) return;
+        const media=tools.topMedia(currentData.invites,mediaInvite.value);
+        mediaList.innerHTML=media.length?media.slice(0,8).map(item=>
+          '<div class="insight-entry"><div class="insight-detail"><span class="insight-name">'+
+          esc(item.name)+'</span><span class="insight-sub">'+esc(item.title)+
+          ' · '+esc(formatNumber(item.requests))+' requisições</span></div>'+
+          '<strong class="comparison-value">'+esc(formatBytes(item.bytes))+'</strong></div>'
+        ).join(""):'<p class="insight-quiet">Sem dados de arquivos individuais neste período. A métrica de consumo total continua disponível.</p>';
+
+        const expired=tools.expiredInvites(currentData.invites,performanceSettings);
+        expiredList.innerHTML=expired.length?expired.slice(0,12).map(item=>
+          '<div class="insight-entry"><div class="insight-detail"><span class="insight-name">'+
+          esc(item.title||item.path)+'</span><span class="insight-sub">Festa: '+
+          esc(shortDate(item.eventDate))+' · '+esc(formatNumber(item.visits))+
+          ' visitas no período · '+esc(formatBytes(item.bytes))+'</span></div>'+
+          inviteLink(item)+'</div>'
+        ).join(""):'<p class="insight-quiet">Nenhuma festa com data cadastrada e visitas posteriores neste período.</p>';
+
+        eventDate.value=performanceSettings.eventDates[selectedEventSlug()]||"";
+      }
+
+      async function savePerformanceConfig(settings,statusNode) {
+        statusNode.textContent="Salvando…";
+        try {
+          const response=await api("/config",{method:"PUT",body:JSON.stringify(settings)});
+          performanceSettings=tools.normalizedSettings(response.settings);
+          configLoaded=true;
+          statusNode.textContent="Salvo.";
+          renderTable();renderAlerts();renderAdvanced();
+          return true;
+        } catch(error) {
+          statusNode.textContent=error.message||"Não foi possível salvar.";
+          return false;
+        }
+      }
+
       function renderComparison() {
         const data = tools.comparison(compareCache["1d"]?.data, compareCache["7d"]?.data);
         if (!data) {

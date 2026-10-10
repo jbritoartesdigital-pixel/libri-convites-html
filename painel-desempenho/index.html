@@ -1270,6 +1270,49 @@
       const alertsList = document.getElementById("alertsList");
       const comparisonList = document.getElementById("comparisonList");
       const tools = window.LibriDesempenhoTools;
+      const insights = window.LibriPerformanceInsights;
+      const mediaInvite = document.getElementById("mediaInvite");
+      const mediaList = document.getElementById("mediaList");
+      const eventInvite = document.getElementById("eventInvite");
+      const eventDate = document.getElementById("eventDate");
+      const pastEventsList = document.getElementById("pastEventsList");
+      const spikesList = document.getElementById("spikesList");
+      const alertMbInput = document.getElementById("alertMb");
+      const criticalMbInput = document.getElementById("criticalMb");
+      const settingsFeedback = document.getElementById("settingsFeedback");
+      let settings = {alertMb:20,criticalMb:35,eventDates:{}};
+      let settingsLoaded = false;
+      let catalogDates = {};
+      const mergedDates = () => ({...catalogDates,...settings.eventDates});
+      async function loadAdminSettings() {
+        if (settingsLoaded) return;
+        const response = await api("/config");
+        const value = response?.settings;
+        if (insights.settingsValid(value)) {
+          settings = {...value,eventDates:value.eventDates||{}};
+          alertMbInput.value=String(settings.alertMb);
+          criticalMbInput.value=String(settings.criticalMb);
+        }
+        settingsLoaded = true;
+      }
+      async function saveAdminSettings(next) {
+        if (!insights.settingsValid(next)) throw Error("O limite crítico deve ser maior que o de alerta.");
+        const response=await api("/config",{method:"PUT",body:JSON.stringify(next)});
+        settings={...response.settings,eventDates:response.settings.eventDates||{}};
+        settingsLoaded=true;
+        settingsFeedback.textContent="Configurações salvas na sua conta.";
+        renderAdvanced();
+        renderAlerts();
+        renderTable();
+      }
+      const brasilToday=()=>{
+        const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",
+          year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+        const value=key=>parts.find(p=>p.type===key)?.value||"";
+        return value("year")+"-"+value("month")+"-"+value("day");
+      };
+
+
       let catalogLoaded = false;
       let catalogPromise = null;
       async function ensureInviteCatalog() {
@@ -1283,6 +1326,7 @@
             if (catalog?.version !== 1 || !Array.isArray(catalog.slugs) || !catalog.slugs.length)
               throw Error("Lista de convites indisponível.");
             tools.setPublishedInvites(catalog.slugs);
+            catalogDates = catalog.eventDates && typeof catalog.eventDates==="object" ? catalog.eventDates : {};
             catalogLoaded = true;
           }).catch(error => { catalogPromise = null; throw error; });
         }
@@ -1690,6 +1734,46 @@
           ' visitas/dia e ' + esc(formatBytes(data.bytes.previousAverage)) + '/dia.</p>';
       }
 
+
+      function renderAdvanced(){
+        const current=Array.isArray(currentData?.invites)?currentData.invites:[];
+        const options=current.map(item=>({slug:String(item.slug||""),
+          label:String(item.title||item.path||"Convite")}))
+          .filter(item=>item.slug&&tools.safeInvitePath("/"+item.slug+"/"));
+        const chosenMedia=mediaInvite.value,chosenEvent=eventInvite.value;
+        const html=options.map(item=>'<option value="'+esc(item.slug)+'">'+esc(item.label)+'</option>').join("");
+        mediaInvite.innerHTML=html;
+        eventInvite.innerHTML=html;
+        if(options.some(x=>x.slug===chosenMedia))mediaInvite.value=chosenMedia;
+        if(options.some(x=>x.slug===chosenEvent))eventInvite.value=chosenEvent;
+        const selected=current.find(x=>x.slug===mediaInvite.value);
+        const media=insights.mediaByInvite(selected);
+        mediaList.innerHTML=media.length?media.map(item=>
+          '<div class="insight-entry"><div class="insight-detail">'+
+          '<strong class="insight-name">'+esc(item.path.split("/").pop())+'</strong>'+
+          '<span class="insight-sub">'+esc(item.path)+' · '+esc(formatNumber(item.requests))+
+          ' requisições</span></div><strong class="comparison-value">'+
+          esc(formatBytes(item.bytes))+'</strong></div>').join("")
+          :'<p class="insight-quiet">Sem arquivos de mídia identificados nesse período.</p>';
+        eventDate.value=mergedDates()[eventInvite.value]||"";
+        const old=insights.pastEvents(current,mergedDates(),brasilToday());
+        pastEventsList.innerHTML=old.length?old.map(item=>
+          '<div class="insight-entry"><div class="insight-detail">'+
+          '<strong class="insight-name">'+esc(item.title)+'</strong><span class="insight-sub">'+
+          esc(item.date)+' · '+esc(formatNumber(item.visits))+
+          ' visitas após a data da festa, no período selecionado</span></div>'+
+          inviteLink(item)+'</div>').join("")
+          :'<p class="insight-quiet">Nenhum convite com festa passada e visitas identificado. Datas desconhecidas não são classificadas.</p>';
+        const week=compareCache["7d"]?.data|| (currentPeriod==="7d"?currentData:null);
+        const spikes=insights.spikes7d(week);
+        spikesList.innerHTML=spikes.length?spikes.map(item=>
+          '<div class="insight-entry"><div class="insight-detail"><strong class="insight-name">'+
+          esc(item.title)+'</strong><span class="insight-sub">'+esc(formatNumber(item.visits))+
+          ' visitas ontem · '+esc(item.multiple.toLocaleString("pt-BR",{maximumFractionDigits:1}))+
+          '× a média dos 3 dias anteriores</span></div>'+inviteLink(item)+'</div>').join("")
+          :'<p class="insight-quiet">Nenhum aumento expressivo confirmado nos últimos dias.</p>';
+      }
+
       function renderTable() {
         const filtered = visibleInvites();
         if (!filtered.length) {
@@ -1765,6 +1849,7 @@
         renderTable();
         renderAlerts();
         renderComparison();
+        renderAdvanced();
       }
 
 
@@ -1782,6 +1867,8 @@
           let catalogError = "";
           try { await ensureInviteCatalog(); }
           catch(error) { catalogError = error.message || "Lista de convites indisponível."; }
+          try{await loadAdminSettings();}
+          catch(error){settingsFeedback.textContent="Não foi possível ler as preferências da conta.";}
           if (version !== loadVersion) return;
           if (period === "1d" || period === "7d") {
             compareCache[period] = {data,at:Date.now()};
@@ -1796,7 +1883,7 @@
           const missing = ["1d","7d"].filter(key =>
             !compareCache[key] || (Date.now() - compareCache[key].at > 90000)
           );
-          if (!missing.length) { renderComparison(); return; }
+          if (!missing.length) { renderComparison(); renderAdvanced(); return; }
           const results = await Promise.allSettled(missing.map(fetchPeriod));
           if (version !== loadVersion) return;
           results.forEach((result,index) => {
@@ -1805,6 +1892,7 @@
             }
           });
           renderComparison();
+          renderAdvanced();
         } catch (error) {
           if (version === loadVersion && !dashboardView.classList.contains("hidden")) {
             showError(error.message);
@@ -1897,6 +1985,32 @@
         showLogin();
       });
 
+
+      mediaInvite.addEventListener("change",renderAdvanced);
+      eventInvite.addEventListener("change",()=>{eventDate.value=mergedDates()[eventInvite.value]||"";});
+      document.getElementById("saveLimits").addEventListener("click",async()=>{
+        settingsFeedback.textContent="Salvando…";
+        try{await saveAdminSettings({...settings,alertMb:Number(alertMbInput.value),
+          criticalMb:Number(criticalMbInput.value)});}
+        catch(error){settingsFeedback.textContent=error.message||"Não foi possível salvar os limites.";}
+      });
+      document.getElementById("saveEventDate").addEventListener("click",async()=>{
+        const slug=eventInvite.value,date=eventDate.value;
+        if(!slug||!/^20\\d{2}-\\d{2}-\\d{2}$/.test(date)) {
+          settingsFeedback.textContent="Selecione um convite e uma data válida.";return;
+        }
+        settingsFeedback.textContent="Salvando…";
+        try{await saveAdminSettings({...settings,eventDates:{...settings.eventDates,[slug]:date}});}
+        catch(error){settingsFeedback.textContent=error.message||"Não foi possível salvar a data.";}
+      });
+      document.getElementById("clearEventDate").addEventListener("click",async()=>{
+        const slug=eventInvite.value;
+        if(!slug)return;
+        const eventDates={...settings.eventDates};delete eventDates[slug];
+        settingsFeedback.textContent="Salvando…";
+        try{await saveAdminSettings({...settings,eventDates});eventDate.value=mergedDates()[slug]||"";}
+        catch(error){settingsFeedback.textContent=error.message||"Não foi possível limpar a data.";}
+      });
 
       refreshButton.addEventListener("click", () => {
         compareCache["1d"] = null;

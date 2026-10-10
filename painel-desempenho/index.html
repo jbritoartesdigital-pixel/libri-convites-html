@@ -752,6 +752,38 @@
 
     #digitalRegisterButton {font-size:17px;opacity:.70}
     #digitalRegisterButton:hover,#digitalRegisterButton:focus-visible {opacity:1;background:var(--accent-soft)}
+
+    /* Extensões de análise: tipografia compacta, sem blocos chamativos. */
+    .insights-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px; }
+    .insight-panel { padding:20px 24px;min-width:0; }
+    .insight-list { display:grid;gap:10px; }
+    .insight-entry { display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:10px 0;border-bottom:1px solid var(--border); }
+    .insight-entry:last-child {border-bottom:0;padding-bottom:0;}
+    .insight-detail {display:grid;gap:4px;min-width:0;}
+    .insight-name {font-size:12px;font-weight:800;overflow-wrap:anywhere;}
+    .insight-sub {font-size:10px;color:var(--muted);line-height:1.5;}
+    .insight-quiet {font-size:11px;color:var(--muted);line-height:1.55;}
+    .insight-link {flex:0 0 auto;font-size:11px;font-weight:800;text-decoration:none;
+      color:var(--accent-dark);border:1px solid var(--border);padding:7px 10px;border-radius:10px;}
+    .insight-link:hover,.insight-link:focus-visible {background:var(--accent-soft);}
+    .comparison-line {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;}
+    .comparison-line + .comparison-line {border-top:1px solid var(--border);}
+    .comparison-value {font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;}
+    .comparison-value small {display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:3px;}
+    .table-tools {flex-wrap:wrap;}
+    .table-select,.export-button {height:39px;padding:0 10px;border:1px solid var(--border);
+      border-radius:11px;background:var(--surface-soft);color:var(--accent-dark);font-size:11px;font-weight:650;}
+    .export-button {white-space:nowrap;cursor:pointer;}
+    .table-select:focus-visible,.export-button:focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+    .invite-link {color:var(--accent-dark);text-decoration:underline;text-decoration-color:#c5b7ad;
+      text-underline-offset:3px;}
+    .invite-link:hover {text-decoration-color:var(--accent-dark);}
+    @media(max-width:960px){.insights-grid{grid-template-columns:1fr;}}
+    @media(max-width:680px){.insights-grid{gap:10px;}.insight-panel{padding:18px;border-radius:22px;}
+      .table-select,.export-button{flex:1 1 auto;min-width:0;}.table-tools>.search{flex:1 1 100%;}
+      .comparison-line{align-items:flex-start;}}
+
   </style>
 </head>
 
@@ -887,6 +919,10 @@
             7 dias
           </button>
 
+          <button class="period-button" type="button" data-period="30d">
+            30 dias
+          </button>
+
         </div>
 
       </section>
@@ -921,6 +957,29 @@
           <div class="stat-detail">Ajuda a localizar picos e convites pesados</div>
         </article>
 
+      </section>
+
+
+      <section class="insights-grid" aria-label="Atenção e comparação">
+        <article class="panel insight-panel" aria-labelledby="alertsTitle">
+          <div class="panel-header">
+            <div><h2 id="alertsTitle" class="panel-title">Pontos de atenção</h2>
+              <div class="panel-description">Convites que merecem uma conferida neste período.</div></div>
+          </div>
+          <div id="alertsList" class="insight-list" aria-live="polite">
+            <div class="insight-quiet">Carregando leitura de consumo…</div>
+          </div>
+        </article>
+        <article class="panel insight-panel" aria-labelledby="comparisonTitle">
+          <div class="panel-header">
+            <div><h2 id="comparisonTitle" class="panel-title">Hoje x últimos 7 dias</h2>
+              <div class="panel-description">Hoje (parcial) comparado à média diária dos 6 dias anteriores.</div></div>
+          </div>
+          <div id="comparisonList" class="insight-list" aria-live="polite">
+            <div class="insight-quiet">Calculando a comparação…</div>
+          </div>
+          <div class="insight-sub" style="margin-top:10px">São estimativas de tráfego, não valores cobrados em reais.</div>
+        </article>
       </section>
 
 
@@ -1003,6 +1062,14 @@
 
 
           <div class="table-tools">
+            <select id="sortSelect" class="table-select" aria-label="Ordenar convites">
+              <option value="visits">Mais visitas</option>
+              <option value="bytes">Mais dados</option>
+              <option value="mbPerVisit">Mais MB/visita</option>
+              <option value="requests">Mais requisições</option>
+              <option value="title">Nome A–Z</option>
+            </select>
+            <button id="exportCsvButton" class="export-button" type="button">Exportar CSV</button>
             <input
               id="searchInput"
               class="search"
@@ -1066,6 +1133,7 @@
       <button id="diagClose" type="button">Fechar</button></div>
   </dialog>
 
+  <script src="/painel-desempenho/analytics-enhancements.js?v=1"></script>
   <script>
     (() => {
       "use strict";
@@ -1105,6 +1173,11 @@
 
       const searchInput = document.getElementById("searchInput");
       const tableBody = document.getElementById("tableBody");
+      const sortSelect = document.getElementById("sortSelect");
+      const exportCsvButton = document.getElementById("exportCsvButton");
+      const alertsList = document.getElementById("alertsList");
+      const comparisonList = document.getElementById("comparisonList");
+      const tools = window.LibriDesempenhoTools;
 
       let currentPeriod = "7d";
       let currentData = null;

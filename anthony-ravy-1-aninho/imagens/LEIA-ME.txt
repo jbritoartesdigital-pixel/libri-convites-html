@@ -1,0 +1,2 @@
+Coloque as artes do Anthony Ravy nesta pasta: capa.png, final.png, presentes.png e preview.png.
+Nao remova nem renomeie o index.html/config.json da pasta acima.

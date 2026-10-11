@@ -7,6 +7,17 @@ on:
     paths:
       - 'painel-desempenho/index.html'
       - 'painel-desempenho/analytics-enhancements.js'
+      # Libri Flow publishes exact indexed final images. One approved git push
+      # triggers the existing Pages workflow, never a second publisher.
+      - '**/imagens/**'
+      - '**/pagina-*.png'
+      - '**/pagina-*.webp'
+      - '**/popup-*.png'
+      - '**/popup-*.webp'
+      - '**/capa.png'
+      - '**/capa.webp'
+      - '**/preview.png'
+      - '**/preview.webp'
       - '.github/workflows/deploy.yml'
 
 jobs:

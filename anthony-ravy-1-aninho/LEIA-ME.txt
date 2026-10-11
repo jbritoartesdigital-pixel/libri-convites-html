@@ -1,0 +1,42 @@
+LIBRI CONVITES | ANTHONY RAVY | 1 ANINHO | BOLOFOFOS
+
+STATUS: CÓDIGO PREPARADO. AINDA NÃO PUBLICAR COMO CONVITE FINAL.
+
+PASTA GITHUB:
+anthony-ravy-1-aninho/
+
+LINK PREVISTO:
+https://libriconvites.com.br/anthony-ravy-1-aninho/
+
+ARQUIVOS DE IMAGEM A ADICIONAR NO GITHUB:
+anthony-ravy-1-aninho/imagens/capa.png (ou .jpg/.jpeg/.webp/.avif)
+anthony-ravy-1-aninho/imagens/final.png (ou extensão de imagem aceita)
+anthony-ravy-1-aninho/imagens/preview.png (prévia social 16:9)
+
+OPCIONAIS APENAS SE FAZEM PARTE DO CONVITE APROVADO:
+anthony-ravy-1-aninho/imagens/presentes.png (ou outra extensão aceita)
+anthony-ravy-1-aninho/imagens/local.jpg (foto REAL do Espaço Espanha, não imagem gerada)
+
+MIDIAS PESADAS: Cloudflare R2 / host midia.libriconvites.com.br
+anthony-ravy-1-aninho/abertura.mp4
+anthony-ravy-1-aninho/musica.mp3
+
+NÃO COLOCAR MP4/MP3 PESADOS NO REPOSITÓRIO GITHUB:
+O motor usa hostMidia no R2 para carregar vídeo e música.
+
+DADOS A CONFERIR ANTES DA PUBLICAÇÃO:
+- WhatsApp de confirmação ainda NÃO informado (numeroWhatsapp vazio).
+- Endereço completo e links reais de Google Maps/Waze/Uber ainda NÃO informados.
+- HotspotsFinal estão em 0%; medir SOMENTE sobre a arte final real.
+- Hotspot Pix desativado (0%) e chavePix vazia.
+- A área de Presentes só será habilitada se existir na arte aprovada e tiver hotspot real.
+- Cores de tema provisórias para as superfícies de pop-up, conferir com as artes.
+- Verificar a trilha de áudio: evitar música em duplicidade no MP4 e no MP3.
+
+PREVIEW:
+O workflow oficial gera imagens/preview-otimizada.jpg a partir de imagens/preview.png, .jpg ou .jpeg.
+
+PUBLICAÇÃO:
+O código não inclui mídia nem gera assets falsos.
+Adição de imagens na pasta pode disparar o workflow Cloudflare Pages já existente.
+Antes de enviar o convite aos convidados, conferir visual/mobile, mídia, links, hotspots e áudio.

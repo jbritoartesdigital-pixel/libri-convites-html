@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "Anthony Ravy | 1 aninho",
+  "pastaCliente": "anthony-ravy-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "Olá! Quero confirmar minha presença no aniversário de 1 aninho do Anthony Ravy.",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Espaço Espanha",
+    "linha1": "",
+    "linha2": "",
+    "linha3": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "",
+  "linkWaze": "",
+  "linkUber": "",
+  "uberDestinoNome": "Espaço Espanha",
+  "uberDestinoEndereco": "",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    },
+    "confirmacao": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#314E65",
+    "principal": "#6E9BB9",
+    "claro": "#FFF3DC",
+    "acento": "#EBC374",
+    "superficie": "#FFFCF5",
+    "texto": "#2E475B"
+  }
+}

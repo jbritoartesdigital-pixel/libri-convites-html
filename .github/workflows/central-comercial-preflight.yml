@@ -1,0 +1,52 @@
+name: Central Libri - verificar midias (staging)
+on:
+  push:
+    branches: [central-comercial-staging]
+    paths:
+      - '.github/workflows/central-comercial-preflight.yml'
+      - 'central-comercial/**'
+  workflow_dispatch:
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout staging
+        uses: actions/checkout@v4
+      - name: Validar estrutura e JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f central-comercial/index.html
+          test -f central-comercial/config.js
+          test -f central-comercial/styles.css
+          test -f central-comercial/app.js
+          node --check central-comercial/config.js
+          node --check central-comercial/app.js
+          grep -q 'og:image' central-comercial/index.html
+          grep -q 'twitter:card' central-comercial/index.html
+      - name: Verificar os cinco arquivos publicados no R2
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://midia.libriconvites.com.br/central-comercial'
+          files=(
+            'arte-central-libri.webp'
+            'preview-central-libri.jpg'
+            'lv_0_20261011214938.mp4'
+            'lv_0_20261011221337.mp4'
+            'lv_0_20261011224331.mp4'
+          )
+          for file in "${files[@]}"; do
+            echo "::group::$file"
+            code="$(curl --silent --show-error --location --retry 2 --retry-delay 1 --max-time 20 --range 0-0 --output /dev/null --write-out '%{http_code}' "$base/$file")"
+            echo "HTTP $code | $file"
+            if [ "$code" != "200" ] && [ "$code" != "206" ]; then
+              echo "::error::Arquivo R2 nao acessivel: $file (HTTP $code)"
+              exit 1
+            fi
+            echo "::endgroup::"
+          done
+          echo 'Todos os cinco arquivos respondem via HTTPS.'

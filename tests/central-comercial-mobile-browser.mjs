@@ -40,6 +40,27 @@ try {
 
  for(const [width,height] of [[320,568],[360,640],[390,844],[430,932]]) {
   await page.setViewportSize({width,height});
+  // O rodapé substitui a faixa vazia e encerra a página sem rolagem vertical.
+  const social=await page.evaluate(()=>{
+    const rect=e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height}};
+    const f=document.querySelector('.social-footer');
+    const w=document.querySelector('.social-whatsapp');
+    const ig=document.querySelector('.social-instagram');
+    return {docHeight:document.documentElement.scrollHeight,viewport:innerHeight,
+      y:scrollY,footer:rect(f),art:rect(document.querySelector('.art')),
+      wa:rect(w),ig:rect(ig),waHref:w.href,igHref:ig.href};
+  });
+  assert.ok(social.docHeight<=height+2,'sem rolagem vertical em '+width+'x'+height+': '+social.docHeight);
+  assert.ok(social.footer.bottom<=height+1,'rodape nao pode cortar no celular');
+  assert.ok(social.footer.top>=social.art.bottom-1,'rodape deve iniciar logo apos a arte');
+  assert.ok(social.wa.height>=44 && social.ig.height>=44,'botoes sociais confortaveis para toque');
+  assert.ok(social.wa.right<=width+1 && social.ig.right<=width+1,'botoes sem overflow horizontal');
+  assert.equal(new URL(social.waHref).hostname,'wa.me');
+  assert.equal(new URL(social.waHref).pathname,'/5561995705621');
+  assert.equal(new URL(social.igHref).pathname,'/libriconvites/');
+  assert.equal(new URL(social.igHref).hostname,'www.instagram.com');
+  await page.evaluate(()=>window.scrollTo(0,9999));
+  assert.equal(await page.evaluate(()=>scrollY),0,'arrastar nao deve rolar a pagina');
   await page.locator('button[data-video="modelos"]').click();
   await page.locator('#modal').waitFor({state:'visible'});
   const checks=await page.evaluate(()=>{
@@ -88,7 +109,7 @@ try {
  assert.equal(await page.locator('#modal').isVisible(),false);
  assert.deepEqual(errors,[],'sem erros JS no browser');
  await browser.close(); browser=null;
- console.log('PASSOU | Central Comercial mobile 320/360/390/430, modal, CTA, troca, pedido e SEO');
+ console.log('PASSOU | Central Comercial sem rolagem, links WhatsApp/Instagram, mobile 320/360/390/430, modal, CTA, troca, pedido e SEO');
 } finally {
  if(browser)await browser.close();
  await new Promise(resolve=>server.close(resolve));

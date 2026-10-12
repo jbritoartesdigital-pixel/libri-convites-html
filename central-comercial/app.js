@@ -13,6 +13,8 @@
   const video = q("video");
   const videoArea = q("videoArea");
   const orderArea = q("orderArea");
+  const priceArea = q("priceArea");
+  const pricesButton = q("prices");
   const discovery = q("discovery");
   const fallback = q("playAgain");
   const error = q("videoError");
@@ -26,6 +28,7 @@
   ]);
   let current = ids[0];
   let trigger = null;
+  let orderOrigin = "video";
 
   function resetVideo() {
     video.pause();
@@ -48,7 +51,9 @@
     if (!ids.includes(id)) return;
     current = id;
     orderArea.hidden = true;
+    priceArea.hidden = true;
     videoArea.hidden = false;
+    pricesButton.hidden = id !== "modelos";
     fallback.hidden = true;
     error.hidden = true;
     selector.value = "";
@@ -111,18 +116,48 @@
     startVideo(ids[nextIndex]);
   });
 
-  q("order").addEventListener("click", () => {
+  function openOrder(slug = "", from = "video") {
+    orderOrigin = from;
     video.pause();
     videoArea.hidden = true;
+    priceArea.hidden = true;
     orderArea.hidden = false;
     q("extras").hidden = current !== "adicionais";
-    selector.focus();
+    selector.value = slugs.has(slug) ? slug : "";
+    submit.disabled = !slugs.has(selector.value);
+    selector.focus({preventScroll: true});
+  }
+
+  pricesButton.addEventListener("click", () => {
+    if (current !== "modelos") return;
+    video.pause();
+    videoArea.hidden = true;
+    orderArea.hidden = true;
+    priceArea.hidden = false;
+    q("priceScroll").scrollTop = 0;
   });
+
+  q("priceBack").addEventListener("click", () => {
+    priceArea.hidden = true;
+    videoArea.hidden = false;
+    updateText(video.ended);
+  });
+
+  q("priceOrder").addEventListener("click", () => openOrder("", "prices"));
+  priceArea.querySelectorAll("[data-price-product]").forEach(button => {
+    button.addEventListener("click", () => openOrder(button.dataset.priceProduct, "prices"));
+  });
+
+  q("order").addEventListener("click", () => openOrder("", "video"));
 
   q("back").addEventListener("click", () => {
     orderArea.hidden = true;
-    videoArea.hidden = false;
-    updateText(video.ended);
+    if (orderOrigin === "prices") {
+      priceArea.hidden = false;
+    } else {
+      videoArea.hidden = false;
+      updateText(video.ended);
+    }
   });
 
   selector.addEventListener("change", () => {

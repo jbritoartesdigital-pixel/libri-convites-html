@@ -36,7 +36,7 @@ try {
  const meta=await page.locator('meta[property="og:image"]').getAttribute('content');
  assert.match(meta,/preview-central-libri\.jpg$/);
  assert.equal(await page.locator('button[data-video]').count(),3);
- assert.ok((await page.locator('.intro').innerText()).includes('Assista aos vídeos'));
+ assert.ok((await page.locator('.intro').innerText()).includes('assista ao vídeo'));
 
  for(const [width,height] of [[320,568],[360,640],[390,844],[430,932]]) {
   await page.setViewportSize({width,height});
@@ -85,9 +85,36 @@ try {
   assert.ok(checks.modal.top>=-1 && checks.modal.bottom<=height+1,'modal deve caber na viewport');
   assert.ok(await page.locator('#next').isVisible());
   assert.ok(await page.locator('#order').isVisible());
+  assert.ok(await page.locator('#prices').isVisible(), 'terceiro botao somente no video 1');
+  const third=await page.locator('#prices').boundingBox();
+  assert.ok(third && third.y>=-1 && third.y+third.height<=height+1,'botao de precos visivel na tela '+width);
+  assert.ok((await page.locator('.race .label').innerText()).includes('VALORES'));
+  assert.ok((await page.locator('.mouse .label').innerText()).includes('COMO PEDIR'));
+  assert.ok((await page.locator('.ice .label').innerText()).includes('EXTRAS'));
+
+  await page.locator('#prices').click();
+  assert.equal(await page.locator('#priceArea').isVisible(),true);
+  assert.equal(await page.locator('.price-table tbody tr').count(),8);
+  assert.match(await page.locator('.price-table tbody').innerText(),/5\s+R\$ 110\s+R\$ 155/);
+  assert.match(await page.locator('.price-table tbody').innerText(),/8\s+R\$ 185\s+R\$ 250/);
+  assert.equal(await page.locator('.format-row').count(),5);
+  assert.ok((await page.locator('#priceArea').innerText()).includes('botões aprovados'));
+  const pricesBounds=await page.locator('#priceArea').boundingBox();
+  assert.ok(pricesBounds && pricesBounds.y>=0 && pricesBounds.y+pricesBounds.height<=height+1,'tabela deve caber no modal');
+  await page.locator('button[data-price-product="livro"]').click();
+  assert.equal(await page.locator('#orderArea').isVisible(),true);
+  assert.equal(await page.locator('#product').inputValue(),'livro');
+  await page.locator('#back').click();
+  assert.equal(await page.locator('#priceArea').isVisible(),true,'retornar tabela ao escolher formato');
+  await page.locator('#priceBack').click();
+  assert.equal(await page.locator('#videoArea').isVisible(),true);
+
+  // Próximo vídeo permanece no mesmo modal, sem tabela de preços.
+
   await page.locator('#next').click();
   assert.ok((await page.locator('#discovery').innerText()).includes('pedido'));
   assert.equal(await page.locator('#video').getAttribute('src'),'https://midia.libriconvites.com.br/central-comercial/lv_0_20261011221337.mp4?v=1');
+  assert.equal(await page.locator('#prices').isVisible(),false,'tabela exclusiva do video 1');
   await page.locator('#video').evaluate(el=>el.dispatchEvent(new Event('ended')));
   assert.ok((await page.locator('#discovery').innerText()).includes('Vídeo concluído'));
   await page.locator('#order').click();
@@ -109,7 +136,7 @@ try {
  assert.equal(await page.locator('#modal').isVisible(),false);
  assert.deepEqual(errors,[],'sem erros JS no browser');
  await browser.close(); browser=null;
- console.log('PASSOU | Central Comercial sem rolagem, links WhatsApp/Instagram, mobile 320/360/390/430, modal, CTA, troca, pedido e SEO');
+ console.log('PASSOU | Central Libri preços 8 cenas/5 formatos, escolhas, CTAs 3 caminhos, 320/360/390/430 mobile, modal, rodapé e SEO');
 } finally {
  if(browser)await browser.close();
  await new Promise(resolve=>server.close(resolve));

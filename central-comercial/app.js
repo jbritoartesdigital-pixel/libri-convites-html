@@ -137,7 +137,7 @@
     const remaining = priceScroll.scrollHeight - priceScroll.clientHeight - priceScroll.scrollTop;
     const otherVisible = otherFormats.getBoundingClientRect().top < priceScroll.getBoundingClientRect().bottom - 44;
     scrollCue.hidden = remaining < 24;
-    scrollCueText.textContent = otherVisible ? "Deslize para ver as explicações" : "Deslize para ver os outros formatos";
+    scrollCueText.textContent = (priceScroll.scrollTop > 30 && otherVisible) ? "Deslize para ver as explicações" : "Deslize para ver os outros formatos";
   }
 
   priceScroll.addEventListener("scroll", updateScrollCue, { passive: true });

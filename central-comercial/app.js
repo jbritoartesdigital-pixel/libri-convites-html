@@ -1,28 +1,135 @@
-(()=>{"use strict";
-const cfg=window.LIBRI_CENTRAL_CONFIG,ids=["modelos","encomendar","adicionais"];
-const q=id=>document.getElementById(id),dlg=q("modal"),v=q("video"),videoArea=q("videoArea"),orderArea=q("orderArea"),actions=q("actions"),fallback=q("playAgain"),err=q("videoError"),selector=q("product"),go=q("goOrder");
-let current="modelos",lastButton=null;
-const valid=new Set(["cinematografico-video","cinematografico-interativo","interativo","interativo-gif","interativo-animado","livro","infinito"]);
-function stop(){v.pause();v.removeAttribute("src");v.load();fallback.hidden=true;err.hidden=true}
-function afterVideo(){actions.hidden=false;q("next").textContent=current==="adicionais"?"Ver modelos e valores →":"Próximo vídeo →"}
-function play(which){
- if(!ids.includes(which))return;current=which;videoArea.hidden=false;orderArea.hidden=true;actions.hidden=true;fallback.hidden=true;err.hidden=true;selector.value="";go.disabled=true;
- v.pause();v.src=cfg.media[which];v.load();v.muted=false;
- const attempt=v.play();if(attempt?.catch)attempt.catch(()=>{if(dlg.open && !videoArea.hidden && err.hidden)fallback.hidden=false});
-}
-document.querySelectorAll("[data-video]").forEach(btn=>btn.addEventListener("click",()=>{
- lastButton=btn;if(!dlg.open)dlg.showModal();play(btn.dataset.video)
-}));
-q("close").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener("close",()=>{stop();actions.hidden=true;lastButton?.focus({preventScroll:true})});
-v.addEventListener("ended",afterVideo);
-v.addEventListener("error",()=>{if(!v.getAttribute("src")||!dlg.open)return;err.hidden=false;fallback.hidden=true});
-v.addEventListener("playing",()=>{fallback.hidden=true;err.hidden=true});
-fallback.addEventListener("click",()=>v.play().then(()=>fallback.hidden=true).catch(()=>fallback.hidden=false));
-q("next").addEventListener("click",()=>play(ids[(ids.indexOf(current)+1)%ids.length]));
-q("order").addEventListener("click",()=>{v.pause();videoArea.hidden=true;orderArea.hidden=false;q("extras").hidden=current!=="adicionais";selector.focus()});
-q("back").addEventListener("click",()=>{orderArea.hidden=true;videoArea.hidden=false;afterVideo()});
-selector.addEventListener("change",()=>go.disabled=!valid.has(selector.value));
-go.addEventListener("click",()=>{if(valid.has(selector.value))window.location.assign(cfg.pedidosBase+"/pedido/"+selector.value)});
+(() => {
+  "use strict";
+
+  const cfg = window.LIBRI_CENTRAL_CONFIG;
+  const ids = ["modelos", "encomendar", "adicionais"];
+  const copy = {
+    modelos: "Assista ao vídeo e descubra os modelos e valores da Libri.",
+    encomendar: "Assista ao vídeo e entenda como fazer seu pedido.",
+    adicionais: "Assista ao vídeo e conheça os adicionais para sua festa."
+  };
+  const q = id => document.getElementById(id);
+  const dlg = q("modal");
+  const video = q("video");
+  const videoArea = q("videoArea");
+  const orderArea = q("orderArea");
+  const discovery = q("discovery");
+  const fallback = q("playAgain");
+  const error = q("videoError");
+  const selector = q("product");
+  const submit = q("goOrder");
+  const next = q("next");
+  const slugs = new Set([
+    "cinematografico-video", "cinematografico-interativo",
+    "interativo", "interativo-gif", "interativo-animado",
+    "livro", "infinito"
+  ]);
+  let current = ids[0];
+  let trigger = null;
+
+  function resetVideo() {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    fallback.hidden = true;
+    error.hidden = true;
+  }
+
+  function updateText(completed = false) {
+    discovery.textContent = completed
+      ? "Vídeo concluído! Que tal conhecer o próximo ou encomendar?"
+      : copy[current];
+    next.textContent = current === "adicionais"
+      ? "Voltar ao 1º vídeo →"
+      : "Próximo vídeo →";
+  }
+
+  function startVideo(id) {
+    if (!ids.includes(id)) return;
+    current = id;
+    orderArea.hidden = true;
+    videoArea.hidden = false;
+    fallback.hidden = true;
+    error.hidden = true;
+    selector.value = "";
+    submit.disabled = true;
+    updateText(false);
+    video.pause();
+    video.src = cfg.media[id];
+    video.muted = false;
+    video.load();
+
+    // Autoplay iniciado pelo toque que abre ou troca o vídeo.
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch(() => {
+        if (dlg.open && !videoArea.hidden && error.hidden) {
+          fallback.hidden = false;
+        }
+      });
+    }
+  }
+
+  document.querySelectorAll("[data-video]").forEach(button => {
+    button.addEventListener("click", () => {
+      trigger = button;
+      if (!dlg.open) dlg.showModal();
+      startVideo(button.dataset.video);
+    });
+  });
+
+  q("close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", event => {
+    if (event.target === dlg) dlg.close();
+  });
+  dlg.addEventListener("close", () => {
+    resetVideo();
+    trigger?.focus({ preventScroll: true });
+  });
+
+  video.addEventListener("ended", () => updateText(true));
+  video.addEventListener("playing", () => {
+    fallback.hidden = true;
+    error.hidden = true;
+  });
+  video.addEventListener("error", () => {
+    if (!video.getAttribute("src") || !dlg.open) return;
+    error.hidden = false;
+    fallback.hidden = true;
+  });
+
+  fallback.addEventListener("click", () => {
+    const attempt = video.play();
+    if (attempt && typeof attempt.then === "function") {
+      attempt.then(() => { fallback.hidden = true; })
+        .catch(() => { fallback.hidden = false; });
+    }
+  });
+
+  next.addEventListener("click", () => {
+    const nextIndex = (ids.indexOf(current) + 1) % ids.length;
+    startVideo(ids[nextIndex]);
+  });
+
+  q("order").addEventListener("click", () => {
+    video.pause();
+    videoArea.hidden = true;
+    orderArea.hidden = false;
+    q("extras").hidden = current !== "adicionais";
+    selector.focus();
+  });
+
+  q("back").addEventListener("click", () => {
+    orderArea.hidden = true;
+    videoArea.hidden = false;
+    updateText(video.ended);
+  });
+
+  selector.addEventListener("change", () => {
+    submit.disabled = !slugs.has(selector.value);
+  });
+  submit.addEventListener("click", () => {
+    if (!slugs.has(selector.value)) return;
+    window.location.assign(cfg.pedidosBase + "/pedido/" + selector.value);
+  });
 })();

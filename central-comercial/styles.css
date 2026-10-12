@@ -353,3 +353,110 @@ button:focus-visible,select:focus-visible { outline: 3px solid #ffcc83; outline-
   .price-area { gap: 5px; }
   .prices-trigger { min-height: 35px; padding-block: 6px; }
 }
+
+/* Copy refinada: micro-etiquetas discretas e CTA explícito, sem tom de interrogatório */
+.world-card .label {
+  font-size: clamp(9px,1.85vw,11px);
+  letter-spacing: .14em;
+  font-weight: 760;
+  line-height: 1.16;
+}
+.intro p { font-weight: 570; line-height: 1.42; font-size: clamp(10px,2.38vw,13px); }
+.world-card .watch {
+  white-space: normal;
+  min-height: 43px;
+  padding: 7px 5px;
+  gap: 7px;
+}
+.watch-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(9px,2.15vw,11px);
+  font-weight: 850;
+  text-transform: none;
+  letter-spacing: -.01em;
+  line-height: 1.13;
+  text-align: center;
+  text-wrap: balance;
+}
+.world-card .play-icon { flex-shrink: 0; }
+@media(max-width:380px) {
+  .world-card .label { font-size: 9px; }
+  .world-card .watch { min-height: 39px; gap: 3px; padding: 5px 3px; }
+  .watch-copy { font-size: 8.6px; }
+}
+
+/* Pista de rolagem sempre dentro do modal. Os CTAs continuam fixos fora da lista. */
+.price-scroll-shell {
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  border-radius: 13px;
+  background: #fffaf6;
+}
+.price-scroll-shell .price-scroll {
+  height: 100%;
+  min-height: 0;
+  border-radius: 13px;
+  scroll-behavior: smooth;
+  padding-bottom: 72px;
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  width: 100%;
+  min-height: 73px;
+  padding: 22px 9px 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #fffaf600 0%, #fffaf6e8 38%,#fffaf6 100%);
+  cursor: pointer;
+  text-align: center;
+}
+.scroll-cue span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: calc(100% - 38px);
+  min-height: 34px;
+  border-radius: 100px;
+  background: #634879;
+  padding: 7px 12px;
+  box-shadow: 0 3px 12px #3a275a40;
+  font-weight: 800;
+  font-size: clamp(10px,2.65vw,13px);
+  line-height: 1.16;
+}
+.scroll-cue .cue-arrow {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 34px;
+  border-radius: 100px;
+  display: inline-grid;
+  place-items: center;
+  background: #634879;
+  box-shadow: 0 3px 12px #3a275a40;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  animation: cue-bob 1.85s ease-in-out infinite;
+}
+@keyframes cue-bob {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scroll-cue .cue-arrow { animation: none; }
+  .price-scroll-shell .price-scroll { scroll-behavior: auto; }
+}
+@media(max-height:640px) {
+  .scroll-cue { min-height: 61px; padding: 13px 6px 6px; }
+  .scroll-cue span:first-child { min-height: 30px; padding: 5px 8px; }
+}

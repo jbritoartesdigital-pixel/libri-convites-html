@@ -398,7 +398,7 @@ button:focus-visible,select:focus-visible { outline: 3px solid #ffcc83; outline-
   height: 100%;
   min-height: 0;
   border-radius: 13px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   padding-bottom: 72px;
 }
 .scroll-cue {

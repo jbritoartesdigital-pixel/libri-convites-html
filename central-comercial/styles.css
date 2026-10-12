@@ -460,3 +460,25 @@ button:focus-visible,select:focus-visible { outline: 3px solid #ffcc83; outline-
   .scroll-cue { min-height: 61px; padding: 13px 6px 6px; }
   .scroll-cue span:first-child { min-height: 30px; padding: 5px 8px; }
 }
+
+/* Telas muito estreitas: manter três cards separados e áreas de toque completas */
+@media(max-width:380px), (max-height:610px) {
+  .world-card {
+    min-height: 0;
+    gap: 3px;
+    padding: 6px 8px;
+  }
+  .world-card .label { font-size: 8.5px; }
+  .world-card strong { font-size: 16px; line-height: 1; }
+  .world-card .watch {
+    min-height: 35px;
+    padding: 4px 3px;
+    margin-top: 2px;
+    gap: 4px;
+  }
+  .world-card .play-icon {
+    width: 19px; height: 19px; flex-basis: 19px;
+    font-size: 9px;
+  }
+  .world-card .watch-copy { font-size: 8.4px; line-height: 1.08; }
+}

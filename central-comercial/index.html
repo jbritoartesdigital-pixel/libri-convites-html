@@ -26,42 +26,77 @@
 <script src="./config.js" defer></script><script src="./app.js" defer></script>
 </head>
 <body>
-<main class="page">
-  <div class="art">
-    <img class="artwork" src="https://midia.libriconvites.com.br/central-comercial/arte-central-libri.webp" alt="Mundo de corrida, universo do Mickey e reino encantado de Elsa na mesma arte" width="864" height="1536" fetchpriority="high">
-    <header class="intro"><span class="brand">✦ LIBRI CONVITES ✦</span><h1>Descubra a magia da<br>Libri Convites</h1><p>Modelos, encomendas e adicionais<br>em três vídeos especiais.</p></header>
-    <button class="world-card race" data-video="modelos" type="button" aria-label="Assistir Modelos e valores"><span class="label">VÍDEO 01</span><strong>Modelos e<br>valores</strong><span class="watch"><span class="play-icon" aria-hidden="true">▶</span> TOQUE PARA ASSISTIR</span></button>
-    <button class="world-card mouse" data-video="encomendar" type="button" aria-label="Assistir Como encomendar"><span class="label">VÍDEO 02</span><strong>Como<br>encomendar</strong><span class="watch"><span class="play-icon" aria-hidden="true">▶</span> TOQUE PARA ASSISTIR</span></button>
-    <button class="world-card ice" data-video="adicionais" type="button" aria-label="Assistir Adicionais especiais"><span class="label">VÍDEO 03</span><strong>Adicionais<br>especiais</strong><span class="watch"><span class="play-icon" aria-hidden="true">▶</span> TOQUE PARA ASSISTIR</span></button>
-  </div>
+<main class="page" id="topo">
+  <section class="art" aria-labelledby="pageTitle">
+    <img class="artwork" src="https://midia.libriconvites.com.br/central-comercial/arte-central-libri.webp"
+      alt="Três mundos encantados com um carro de corrida, Mickey e Elsa"
+      width="864" height="1536" fetchpriority="high">
+    <header class="intro">
+      <span class="brand">✦ LIBRI CONVITES ✦</span>
+      <h1 id="pageTitle">Descubra a magia da<br>Libri Convites</h1>
+      <p>Assista aos vídeos e descubra<br>modelos, pedidos e adicionais!</p>
+    </header>
+    <button class="world-card race" data-video="modelos" type="button" aria-label="Assistir vídeo 1, modelos e valores">
+      <span class="label">VÍDEO 01</span>
+      <strong>Modelos e<br>valores</strong>
+      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span> ASSISTIR AGORA</span>
+    </button>
+    <button class="world-card mouse" data-video="encomendar" type="button" aria-label="Assistir vídeo 2, como encomendar">
+      <span class="label">VÍDEO 02</span>
+      <strong>Como<br>encomendar</strong>
+      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span> ASSISTIR AGORA</span>
+    </button>
+    <button class="world-card ice" data-video="adicionais" type="button" aria-label="Assistir vídeo 3, adicionais especiais">
+      <span class="label">VÍDEO 03</span>
+      <strong>Adicionais<br>especiais</strong>
+      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span> ASSISTIR AGORA</span>
+    </button>
+  </section>
   <footer>✨ Cada festa merece uma história especial.<small>@libriconvites</small></footer>
 </main>
-<dialog id="modal" aria-label="Apresentação da Libri Convites"><div class="modal-inner">
- <button type="button" class="close" id="close" aria-label="Fechar o vídeo">×</button>
- <section id="videoArea">
-  <div class="player"><video id="video" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Vídeo de apresentação"></video>
-    <button type="button" id="playAgain" class="play-again" hidden>▶ Toque para reproduzir</button>
-    <p id="videoError" class="video-error" hidden>Vídeo indisponível no momento. Confira o envio para o R2.</p>
+
+<dialog id="modal" aria-label="Assistir apresentação da Libri Convites">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <span class="mini-hint"><span aria-hidden="true">✦</span> ASSISTA E DESCUBRA</span>
+      <button type="button" id="close" class="close" aria-label="Fechar o vídeo">×</button>
+    </div>
+
+    <section id="videoArea" class="video-area">
+      <p id="discovery" class="discovery" aria-live="polite">Assista e descubra os modelos e valores da Libri!</p>
+      <div class="player-wrap">
+        <div class="player">
+          <video id="video" controls playsinline preload="none" controlslist="nodownload noplaybackrate"
+            disablepictureinpicture aria-label="Vídeo de apresentação"></video>
+          <button type="button" id="playAgain" class="play-again" hidden>▶ Toque para reproduzir</button>
+          <p id="videoError" class="video-error" hidden>Não foi possível carregar o vídeo. Você pode tentar novamente.</p>
+        </div>
+      </div>
+      <div id="actions" class="actions" role="group" aria-label="Escolha seu próximo passo">
+        <button type="button" id="order" class="primary">Encomendar agora <span aria-hidden="true">↗</span></button>
+        <button type="button" id="next" class="secondary">Próximo vídeo <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="orderArea" class="order-area" hidden>
+      <h2>Qual convite você deseja?</h2>
+      <p>Escolha um modelo e vá direto ao formulário de pedido correspondente.</p>
+      <label for="product">Modelo de convite</label>
+      <select id="product">
+        <option value="" selected disabled>Selecione seu convite</option>
+        <option value="cinematografico-video">Cinematográfico em Vídeo</option>
+        <option value="cinematografico-interativo">Cinematográfico Interativo</option>
+        <option value="interativo">Interativo Essencial</option>
+        <option value="interativo-gif">Interativo GIF</option>
+        <option value="interativo-animado">Interativo Animado</option>
+        <option value="livro">Convite Livro</option>
+        <option value="infinito">Convite Infinito</option>
+      </select>
+      <p id="extras" class="extras" hidden>Os adicionais são selecionados durante a configuração do seu convite.</p>
+      <button type="button" id="goOrder" class="primary" disabled>Continuar para o pedido ↗</button>
+      <button type="button" id="back" class="secondary">Voltar ao vídeo</button>
+    </section>
   </div>
-  <div id="actions" class="actions" hidden><p>Gostou? Seu convite pode começar aqui! ✨</p>
-     <button type="button" id="order" class="primary">Encomendar agora ↗</button>
-     <button type="button" id="next" class="secondary">Próximo vídeo →</button>
-  </div>
- </section>
- <section id="orderArea" hidden><h2>Qual convite você deseja?</h2><p>Escolha um modelo para continuar no Libri Pedidos.</p>
-  <label for="product">Modelo de convite</label>
-  <select id="product">
-   <option value="" selected disabled>Escolha seu convite</option>
-   <option value="cinematografico-video">Cinematográfico em Vídeo</option>
-   <option value="cinematografico-interativo">Cinematográfico Interativo</option>
-   <option value="interativo">Interativo Essencial</option>
-   <option value="interativo-gif">Interativo GIF</option>
-   <option value="interativo-animado">Interativo Animado</option>
-   <option value="livro">Convite Livro</option>
-   <option value="infinito">Convite Infinito</option>
-  </select><p id="extras" class="extras" hidden>Os adicionais são escolhidos durante a configuração do convite.</p>
-  <button type="button" id="goOrder" class="primary" disabled>Continuar para o pedido ↗</button>
-  <button type="button" id="back" class="secondary">Voltar ao vídeo</button>
- </section>
-</div></dialog>
-</body></html>
+</dialog>
+</body>
+</html>

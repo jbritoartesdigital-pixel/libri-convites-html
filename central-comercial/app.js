@@ -15,6 +15,10 @@
   const orderArea = q("orderArea");
   const priceArea = q("priceArea");
   const pricesButton = q("prices");
+  const priceScroll = q("priceScroll");
+  const scrollCue = q("scrollCue");
+  const scrollCueText = q("scrollCueText");
+  const otherFormats = q("otherFormatsHeading");
   const discovery = q("discovery");
   const fallback = q("playAgain");
   const error = q("videoError");
@@ -128,13 +132,30 @@
     selector.focus({preventScroll: true});
   }
 
+  function updateScrollCue() {
+    if (priceArea.hidden) return;
+    const remaining = priceScroll.scrollHeight - priceScroll.clientHeight - priceScroll.scrollTop;
+    const otherVisible = otherFormats.getBoundingClientRect().top < priceScroll.getBoundingClientRect().bottom - 44;
+    scrollCue.hidden = remaining < 24;
+    scrollCueText.textContent = otherVisible ? "Deslize para ver as explicações" : "Deslize para ver os outros formatos";
+  }
+
+  priceScroll.addEventListener("scroll", updateScrollCue, { passive: true });
+  scrollCue.addEventListener("click", () => {
+    if (priceArea.hidden) return;
+    const target = otherFormats.getBoundingClientRect().top - priceScroll.getBoundingClientRect().top + priceScroll.scrollTop - 10;
+    const nextTop = priceScroll.scrollTop < target - 28 ? target : priceScroll.scrollTop + priceScroll.clientHeight * .75;
+    priceScroll.scrollTo({ top: nextTop, behavior: "smooth" });
+  });
+
   pricesButton.addEventListener("click", () => {
     if (current !== "modelos") return;
     video.pause();
     videoArea.hidden = true;
     orderArea.hidden = true;
     priceArea.hidden = false;
-    q("priceScroll").scrollTop = 0;
+    priceScroll.scrollTop = 0;
+    updateScrollCue();
   });
 
   q("priceBack").addEventListener("click", () => {
@@ -154,6 +175,7 @@
     orderArea.hidden = true;
     if (orderOrigin === "prices") {
       priceArea.hidden = false;
+      updateScrollCue();
     } else {
       videoArea.hidden = false;
       updateText(video.ended);

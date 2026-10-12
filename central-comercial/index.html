@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="Conheça nossos modelos e valores, veja como encomendar e descubra os adicionais da Libri Convites em três vídeos encantadores.">
 <meta name="twitter:image" content="https://midia.libriconvites.com.br/central-comercial/preview-central-libri.jpg">
 <title>Descubra a magia da Libri Convites</title>
-<link rel="stylesheet" href="./styles.css?v=20261012prices1">
-<script src="./config.js?v=20261012mobile2" defer></script><script src="./app.js?v=20261012prices1" defer></script>
+<link rel="stylesheet" href="./styles.css?v=20261012refine2">
+<script src="./config.js?v=20261012mobile2" defer></script><script src="./app.js?v=20261012refine2" defer></script>
 </head>
 <body>
 <main class="page" id="topo">
@@ -34,22 +34,22 @@
     <header class="intro">
       <span class="brand">✦ LIBRI CONVITES ✦</span>
       <h1 id="pageTitle">Descubra a magia da<br>Libri Convites</h1>
-      <p>Quer saber preços, como pedir ou os adicionais?<br>Escolha um assunto e assista ao vídeo!</p>
+      <p>Assista aos vídeos e conheça nossos modelos,<br>como encomendar e os adicionais especiais.</p>
     </header>
     <button class="world-card race" data-video="modelos" type="button" aria-label="Assistir vídeo 1, modelos e valores">
-      <span class="label">QUER SABER OS VALORES?</span>
+      <span class="label">VÍDEO 01</span>
       <strong>Modelos e<br>valores</strong>
-      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span> ASSISTIR VÍDEO</span>
+      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span><span class="watch-copy">Clique aqui para assistir</span></span>
     </button>
     <button class="world-card mouse" data-video="encomendar" type="button" aria-label="Assistir vídeo 2, como encomendar">
-      <span class="label">QUER SABER COMO PEDIR?</span>
+      <span class="label">VÍDEO 02</span>
       <strong>Como<br>encomendar</strong>
-      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span> ASSISTIR VÍDEO</span>
+      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span><span class="watch-copy">Clique aqui para assistir</span></span>
     </button>
     <button class="world-card ice" data-video="adicionais" type="button" aria-label="Assistir vídeo 3, adicionais especiais">
-      <span class="label">QUER CONHECER OS EXTRAS?</span>
+      <span class="label">VÍDEO 03</span>
       <strong>Adicionais<br>especiais</strong>
-      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span> ASSISTIR VÍDEO</span>
+      <span class="watch"><span class="play-icon" aria-hidden="true">▶</span><span class="watch-copy">Clique aqui para assistir</span></span>
     </button>
   </section>
   <footer class="social-footer" aria-label="Fale com a Libri e conheça nosso portfólio">
@@ -99,9 +99,10 @@
       <header class="prices-head">
         <span class="prices-kicker">CONSULTA RÁPIDA</span>
         <h2 id="priceHeading">Tabela de valores</h2>
-        <p>Compare os preços sem precisar rever o vídeo.</p>
+        <p>Confira os preços e deslize para conhecer todos os formatos.</p>
       </header>
-      <div class="price-scroll" id="priceScroll">
+      <div class="price-scroll-shell">
+        <div class="price-scroll" id="priceScroll" tabindex="0" role="region" aria-label="Tabela de preços e todos os formatos de convite">
         <h3>Convite Cinematográfico</h3>
         <p class="table-explainer">Cada cena é um momento da história animada. Escolha de 1 a 8 cenas.</p>
         <table class="price-table">
@@ -122,7 +123,7 @@
           <button type="button" data-price-product="cinematografico-video">Escolher vídeo ↗</button>
           <button type="button" data-price-product="cinematografico-interativo">Escolher interativo ↗</button>
         </div>
-        <h3>Outros formatos</h3>
+        <h3 id="otherFormatsHeading">Outros formatos</h3>
         <div class="other-formats">
           <div class="format-row"><span>Essencial</span><strong>R$ 35</strong><button type="button" data-price-product="interativo" aria-label="Encomendar modelo Essencial">Escolher ↗</button></div>
           <div class="format-row"><span>GIF</span><strong>R$ 55</strong><button type="button" data-price-product="interativo-gif" aria-label="Encomendar modelo GIF">Escolher ↗</button></div>
@@ -136,6 +137,10 @@
           <p><strong>Os botões aprovados do modelo interativo não são cobrados separadamente.</strong> Serviços adicionais mais completos são opcionais.</p>
         </div>
         <p class="price-note">Valores apresentados nesta Central. Confira as condições e possíveis adicionais ao concluir o pedido.</p>
+        </div>
+        <button type="button" id="scrollCue" class="scroll-cue" aria-label="Deslizar ou tocar para ver os outros formatos">
+          <span id="scrollCueText">Deslize para ver os outros formatos</span><span class="cue-arrow" aria-hidden="true">↓</span>
+        </button>
       </div>
       <div class="prices-footer">
         <button type="button" id="priceOrder" class="primary">Encomendar agora ↗</button>

@@ -36,7 +36,7 @@ try {
  const meta=await page.locator('meta[property="og:image"]').getAttribute('content');
  assert.match(meta,/preview-central-libri\.jpg$/);
  assert.equal(await page.locator('button[data-video]').count(),3);
- assert.ok((await page.locator('.intro').innerText()).includes('assista ao vídeo'));
+ assert.ok((await page.locator('.intro').innerText()).includes('Assista aos vídeos e conheça nossos modelos'));
 
  for(const [width,height] of [[320,568],[360,640],[390,844],[430,932]]) {
   await page.setViewportSize({width,height});
@@ -88,9 +88,20 @@ try {
   assert.ok(await page.locator('#prices').isVisible(), 'terceiro botao somente no video 1');
   const third=await page.locator('#prices').boundingBox();
   assert.ok(third && third.y>=-1 && third.y+third.height<=height+1,'botao de precos visivel na tela '+width);
-  assert.ok((await page.locator('.race .label').innerText()).includes('VALORES'));
-  assert.ok((await page.locator('.mouse .label').innerText()).includes('COMO PEDIR'));
-  assert.ok((await page.locator('.ice .label').innerText()).includes('EXTRAS'));
+  assert.equal((await page.locator('.race .label').innerText()),'VÍDEO 01');
+  assert.equal((await page.locator('.mouse .label').innerText()),'VÍDEO 02');
+  assert.equal((await page.locator('.ice .label').innerText()),'VÍDEO 03');
+  for(const button of ['.race .watch-copy','.mouse .watch-copy','.ice .watch-copy']){
+    assert.equal((await page.locator(button).innerText()),'Clique aqui para assistir');
+  }
+  // A home continua visualmente alinhada aos três universos e sem sobreposição.
+  const cards=await page.locator('.world-card').evaluateAll(els=>els.map(e=>{
+    const b=e.getBoundingClientRect();
+    return {top:b.top,bottom:b.bottom,left:b.left,right:b.right};
+  }));
+  assert.ok(cards[0].bottom<=cards[1].top+2,'cards 1/2 não devem se sobrepor '+width+'x'+height);
+  assert.ok(cards[1].bottom<=cards[2].top+2,'cards 2/3 não devem se sobrepor '+width+'x'+height);
+  assert.ok(cards.every(b=>b.left>=0 && b.right<=width+1),'cards dentro da home');
 
   await page.locator('#prices').click();
   assert.equal(await page.locator('#priceArea').isVisible(),true);
@@ -98,6 +109,17 @@ try {
   assert.match(await page.locator('.price-table tbody').innerText(),/5\s+R\$ 110\s+R\$ 155/);
   assert.match(await page.locator('.price-table tbody').innerText(),/8\s+R\$ 185\s+R\$ 250/);
   assert.equal(await page.locator('.format-row').count(),5);
+  const cue=page.locator('#scrollCue');
+  assert.ok(await cue.isVisible(),'indicação de rolagem sempre visível ao abrir');
+  assert.ok((await cue.innerText()).includes('outros formatos'));
+  assert.ok(await cue.evaluate(el=>el.getBoundingClientRect().height>=35));
+  await cue.click();
+  await page.waitForFunction(()=>document.getElementById('priceScroll').scrollTop>80);
+  await page.locator('#priceScroll').evaluate(el=>{el.scrollTop=el.scrollHeight;el.dispatchEvent(new Event('scroll'));});
+  await page.waitForFunction(()=>document.getElementById('scrollCue').hidden);
+  assert.ok(!(await cue.isVisible()),'dica some quando termina conteúdo');
+  await page.locator('#priceScroll').evaluate(el=>{el.scrollTop=0;el.dispatchEvent(new Event('scroll'));});
+  assert.ok(await cue.isVisible(),'dica reaparece ao voltar para o começo');
   assert.ok((await page.locator('#priceArea').innerText()).includes('botões aprovados'));
   const pricesBounds=await page.locator('#priceArea').boundingBox();
   assert.ok(pricesBounds && pricesBounds.y>=0 && pricesBounds.y+pricesBounds.height<=height+1,'tabela deve caber no modal');

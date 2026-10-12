@@ -1,7 +1,7 @@
 name: Revisar Central Libri Mobile
 on:
   push:
-    branches: [fix/central-mobile-modal-20261012, fix/central-social-footer-20261012, feat/central-precos-e-home-20261012]
+    branches: [fix/central-mobile-modal-20261012, fix/central-social-footer-20261012, feat/central-precos-e-home-20261012, fix/central-copy-scroll-hint-20261012]
     paths:
       - 'central-comercial/**'
       - 'tests/central-comercial-mobile-browser.mjs'

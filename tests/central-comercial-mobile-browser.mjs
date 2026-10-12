@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createServer} from 'node:http';
+import {chromium} from 'playwright';
+
+const PORT=8766;
+const root='central-comercial';
+const files={
+ '/central-comercial/':'index.html',
+ '/central-comercial/index.html':'index.html',
+ '/central-comercial/styles.css':'styles.css',
+ '/central-comercial/app.js':'app.js',
+ '/central-comercial/config.js':'config.js'
+};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
+const server=createServer((req,res)=>{
+ const path=new URL(req.url,'http://127.0.0.1:'+PORT).pathname;
+ const file=files[path];
+ if(!file){res.writeHead(404);res.end('not found');return;}
+ const bytes=readFileSync(root+'/'+file);
+ const ext=file.slice(file.lastIndexOf('.'));
+ res.writeHead(200,{'content-type':types[ext]});
+ res.end(bytes);
+});
+let browser;
+try {
+ await new Promise(resolve=>server.listen(PORT,'127.0.0.1',resolve));
+ browser=await chromium.launch({headless:true,channel:'chrome'});
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ await context.route('https://midia.libriconvites.com.br/**',route=>route.abort());
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:'+PORT+'/central-comercial/',{waitUntil:'domcontentloaded'});
+ await page.locator('.world-card').first().waitFor();
+
+ const meta=await page.locator('meta[property="og:image"]').getAttribute('content');
+ assert.match(meta,/preview-central-libri\.jpg$/);
+ assert.equal(await page.locator('button[data-video]').count(),3);
+ assert.ok((await page.locator('.intro').innerText()).includes('Assista aos vídeos'));
+
+ for(const [width,height] of [[320,568],[360,640],[390,844],[430,932]]) {
+  await page.setViewportSize({width,height});
+  await page.locator('button[data-video="modelos"]').click();
+  await page.locator('#modal').waitFor({state:'visible'});
+  const checks=await page.evaluate(()=>{
+   const measure=id=>{
+    const b=document.getElementById(id).getBoundingClientRect();
+    return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height};
+   };
+   const modal=measure('modal'),order=measure('order'),next=measure('next'),player=measure('video');
+   return {innerWidth,innerHeight,scrollWidth:document.documentElement.scrollWidth,modal,order,next,player,
+     dialogOpen:document.getElementById('modal').open,
+     actionsVisible:getComputedStyle(document.getElementById('actions')).display!=='none'};
+  });
+  assert.equal(checks.dialogOpen,true);
+  assert.equal(checks.actionsVisible,true);
+  assert.ok(checks.scrollWidth<=width+2,'sem scroll horizontal '+width);
+  for(const key of ['order','next']){
+   const b=checks[key];
+   assert.ok(b.top>=-1 && b.bottom<=height+1, key+' nao pode cortar em '+width+'x'+height+': '+JSON.stringify(b));
+   assert.ok(b.width>90 && b.height>=40,key+' deve ser clicavel');
+  }
+  assert.ok(checks.player.height>220 && checks.player.width>110,'video precisa continuar legivel');
+  assert.ok(checks.modal.top>=-1 && checks.modal.bottom<=height+1,'modal deve caber na viewport');
+  assert.ok(await page.locator('#next').isVisible());
+  assert.ok(await page.locator('#order').isVisible());
+  await page.locator('#next').click();
+  assert.ok((await page.locator('#discovery').innerText()).includes('pedido'));
+  assert.equal(await page.locator('#video').getAttribute('src'),'https://midia.libriconvites.com.br/central-comercial/lv_0_20261011221337.mp4?v=1');
+  await page.locator('#video').evaluate(el=>el.dispatchEvent(new Event('ended')));
+  assert.ok((await page.locator('#discovery').innerText()).includes('Vídeo concluído'));
+  await page.locator('#order').click();
+  assert.ok(await page.locator('#orderArea').isVisible());
+  assert.equal(await page.locator('#goOrder').isDisabled(),true);
+  await page.locator('#product').selectOption('livro');
+  assert.equal(await page.locator('#goOrder').isEnabled(),true);
+  await page.locator('#back').click();
+  assert.ok(await page.locator('#next').isVisible());
+  await page.locator('#close').click();
+  assert.equal(await page.locator('#modal').isVisible(),false);
+ }
+
+ await page.locator('button[data-video="adicionais"]').click();
+ assert.equal(await page.locator('#next').innerText(),'Voltar ao 1º vídeo →');
+ await page.locator('#order').click();
+ assert.equal(await page.locator('#extras').isVisible(),true);
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('#modal').isVisible(),false);
+ assert.deepEqual(errors,[],'sem erros JS no browser');
+ await browser.close(); browser=null;
+ console.log('PASSOU | Central Comercial mobile 320/360/390/430, modal, CTA, troca, pedido e SEO');
+} finally {
+ if(browser)await browser.close();
+ await new Promise(resolve=>server.close(resolve));
+}

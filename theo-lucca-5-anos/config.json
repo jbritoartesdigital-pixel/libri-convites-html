@@ -62,5 +62,12 @@
     "acento": "#FFDC37",
     "superficie": "#FFF8DF",
     "texto": "#10365C"
+  },
+  "avisoPiscina": {
+    "ativo": true,
+    "titulo": "Vai ter piscina! 💦",
+    "mensagem": "A festa do Théo também terá piscina! Não esqueça de levar roupa de banho para aproveitar a diversão. 🌊",
+    "resumo": "💦 Vai ter piscina na festa! Leve roupa de banho.",
+    "botao": "Combinado! 🫧"
   }
 }

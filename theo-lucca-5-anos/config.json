@@ -1,0 +1,67 @@
+{
+  "tituloPagina": "Théo Lucca | 5 anos",
+  "pastaCliente": "theo-lucca-5-anos",
+  "produto": "Interativo Essencial",
+  "modoEssencial": true,
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "finalArquivo": "imagens/final",
+  "localizacaoArquivo": "imagens/localizacao",
+  "presentesArquivo": "imagens/presentes",
+  "previewArquivo": "imagens/preview",
+  "musicaArquivo": "musica.mp3",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "preloadInteligente": true,
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "evento": {
+    "nome": "Théo Lucca",
+    "idade": "5 anos",
+    "data": "29/11/2026",
+    "horario": "14:30",
+    "pais": "Alessandro e Natacha"
+  },
+  "confirmacao": {
+    "tipo": "whatsapp",
+    "numero": "5521979534692",
+    "mensagem": "Olá! Gostaria de confirmar minha presença no aniversário de 5 anos do Théo Lucca, em 29/11/2026."
+  },
+  "local": {
+    "nome": "Mansão Leonor",
+    "endereco": "Rua Leonor, 64",
+    "bairro": "Banco de Areia",
+    "cidadeUf": "Mesquita - RJ",
+    "horario": "14h30"
+  },
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "3.0%",
+      "top": "80.0%",
+      "width": "29.0%",
+      "height": "12.0%"
+    },
+    "localizacao": {
+      "left": "34.0%",
+      "top": "80.0%",
+      "width": "31.0%",
+      "height": "12.0%"
+    },
+    "presentes": {
+      "left": "67.0%",
+      "top": "80.0%",
+      "width": "30.0%",
+      "height": "12.0%"
+    }
+  },
+  "hotspotsProvisorios": true,
+  "tema": {
+    "escuro": "#103C7B",
+    "principal": "#087FBA",
+    "claro": "#D7F9FC",
+    "acento": "#FFDC37",
+    "superficie": "#FFF8DF",
+    "texto": "#10365C"
+  }
+}

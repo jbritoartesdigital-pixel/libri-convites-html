@@ -592,53 +592,71 @@
       }
     }
 
-    /* RSVP Livre do Bernardo: extensão isolada do motor Web oficial */
+    /* LIBRI RSVP | POP-UP PADRAO: sem titulo, sem rodape, somente X */
     .rsvp-modal {
-      position: fixed; inset: 0; z-index: 1400; display: flex;
-      align-items: center; justify-content: center;
-      padding: max(12px, env(safe-area-inset-top))
-        max(10px, env(safe-area-inset-right))
-        max(12px, env(safe-area-inset-bottom))
-        max(10px, env(safe-area-inset-left));
-      background: color-mix(in srgb, var(--tema-escuro) 76%, transparent);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      position: fixed;
+      inset: 0;
+      z-index: 1400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(8px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
+      background: color-mix(in srgb, var(--tema-escuro) 70%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms ease, visibility 180ms ease;
     }
-    .rsvp-modal[hidden] { display: none !important; }
+    .rsvp-modal.aberto {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
     .rsvp-shell {
-      display: flex; flex-direction: column; overflow: hidden;
-      width: min(96vw, 480px); height: min(92dvh, 850px);
-      min-height: min(480px, 80dvh);
-      border: 1px solid color-mix(in srgb, var(--tema-acento) 58%, transparent);
-      border-radius: 24px; box-shadow: 0 20px 65px rgba(0,0,0,.36);
-      background: var(--tema-superficie); color: var(--tema-texto);
+      position: relative;
+      width: min(98vw, 680px);
+      height: min(94dvh, 900px);
+      max-height: calc(100dvh - 16px);
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--tema-principal) 24%, transparent);
+      border-radius: 26px;
+      background: var(--tema-superficie);
+      box-shadow: 0 24px 74px rgba(0, 0, 0, .34);
+      transform: translateY(6px) scale(.995);
+      transition: transform 180ms ease;
     }
-    .rsvp-topo {
-      display: flex; align-items: center; justify-content: space-between;
-      flex: none; min-height: 54px; gap: 10px; padding: 8px 12px 8px 20px;
-      background: var(--tema-claro);
-      border-bottom: 1px solid color-mix(in srgb, var(--tema-principal) 24%, transparent);
+    .rsvp-modal.aberto .rsvp-shell {
+      transform: translateY(0) scale(1);
     }
-    .rsvp-topo strong { font-size: 15px; font-weight: 800; }
-    .rsvp-fechar {
-      flex: none; width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid color-mix(in srgb, var(--tema-principal) 30%, transparent);
-      background: var(--tema-superficie); color: var(--tema-texto);
-      font-size: 27px; line-height: 1; cursor: pointer;
+    .rsvp-shell #fecharRsvp {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 8;
+      width: 42px;
+      height: 42px;
     }
-    .rsvp-fechar:focus-visible, .rsvp-externo:focus-visible {
-      outline: 3px solid var(--tema-acento); outline-offset: 2px;
+    .rsvp-shell #fecharRsvp:focus-visible {
+      outline: 3px solid var(--tema-acento);
+      outline-offset: 2px;
     }
     #rsvpFrame {
-      display: block; flex: 1; min-height: 0; width: 100%;
-      background: #fff; border: 0;
-    }
-    .rsvp-rodape {
-      flex: none; text-align: center; padding: 9px 12px max(12px, env(safe-area-inset-bottom));
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
       background: var(--tema-superficie);
     }
-    .rsvp-externo {
-      color: var(--tema-escuro); font-size: 13px; font-weight: 700;
-      text-decoration: underline; text-underline-offset: 3px;
+    @media (prefers-reduced-motion: reduce) {
+      .rsvp-modal, .rsvp-shell { transition: none; }
     }
 
   </style>
@@ -766,17 +784,11 @@
   </div>
 
 
-  <!-- RSVP Livre integrado: fechar não reinicia o vídeo nem a música -->
-  <div id="modalRsvp" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="tituloRsvp" hidden>
+  <!-- RSVP Livre | pop-up padrao Libri, sem titulo ou links extras -->
+  <div id="modalRsvp" class="rsvp-modal" role="dialog" aria-modal="true" aria-label="Confirmar presença" aria-hidden="true">
     <div class="rsvp-shell">
-      <div class="rsvp-topo">
-        <strong id="tituloRsvp">Confirmação de presença</strong>
-        <button id="fecharRsvp" class="rsvp-fechar" type="button" aria-label="Fechar confirmação de presença">&times;</button>
-      </div>
-      <iframe id="rsvpFrame" title="Confirmação de presença do Bernardo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <div class="rsvp-rodape">
-        <a id="abrirRsvpExterno" class="rsvp-externo" target="_blank" rel="noopener noreferrer">Se não carregar, abrir confirmação no navegador</a>
-      </div>
+      <button id="fecharRsvp" class="modal-fechar" type="button" aria-label="Fechar confirmação de presença">&times;</button>
+      <iframe id="rsvpFrame" title="Confirmação de presença" loading="eager" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
     </div>
   </div>
 
@@ -821,7 +833,6 @@
       const modalRsvp = document.getElementById("modalRsvp");
       const rsvpFrame = document.getElementById("rsvpFrame");
       const fecharRsvp = document.getElementById("fecharRsvp");
-      const abrirRsvpExterno = document.getElementById("abrirRsvpExterno");
       // Presentes não faz parte do produto contratado.
       hotspotPresentes.style.display = "none";
 
@@ -1327,7 +1338,7 @@
       }
 
 
-      // RSVP dentro do convite, sem substituir ou recarregar a timeline/audio.
+      // RSVP integrado no modo embed oficial, sem afetar a musica ou o Card Final.
       function abrirRsvp() {
         const destino = String(CONFIG.rsvpUrl || "").trim();
         let url;
@@ -1338,13 +1349,18 @@
           console.warn("[Libri] URL do RSVP ausente ou nao permitida.");
           return;
         }
-        abrirRsvpExterno.href = destino;
-        if (rsvpFrame.getAttribute("src") !== destino) rsvpFrame.src = destino;
-        modalRsvp.hidden = false;
+        url.searchParams.set("embed", "1");
+        const embedUrl = url.toString();
+        modalRsvp.classList.add("aberto");
+        modalRsvp.setAttribute("aria-hidden", "false");
         fecharRsvp.focus();
+        if (rsvpFrame.getAttribute("src") !== embedUrl) {
+          rsvpFrame.src = embedUrl;
+        }
       }
       function fecharRsvpModal() {
-        modalRsvp.hidden = true;
+        modalRsvp.classList.remove("aberto");
+        modalRsvp.setAttribute("aria-hidden", "true");
         hotspotConfirmacao.focus();
       }
 
@@ -1466,7 +1482,7 @@
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
 
-        if (!modalRsvp.hidden) { fecharRsvpModal(); return; }
+        if (modalRsvp.classList.contains("aberto")) { fecharRsvpModal(); return; }
 
         if (modalPresentes.classList.contains("aberto")) {
           fecharPresentesModal();

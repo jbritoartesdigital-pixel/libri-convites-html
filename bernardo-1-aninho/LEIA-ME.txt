@@ -1,0 +1,52 @@
+LIBRI CONVITES | BERNARDO | PEDIDO LIBRI-1017
+Pasta: bernardo-1-aninho
+Link previsto: https://libriconvites.com.br/bernardo-1-aninho/
+
+IMAGENS A ENVIAR PELO GITHUB
+Envie para esta pasta: bernardo-1-aninho/imagens/
+
+1. capa.png (ou capa.jpg / capa.webp)
+   Portão fechado aprovado, mesma arte de abertura.
+2. final.png (ou final.jpg / final.webp)
+   Final Card DEFINITIVO, com Bernardo e os três personagens em grupo e dois botões.
+3. local.jpg (ou local.png / local.webp)
+   FOTO REAL APROVADA do Emaju Kids Club.
+4. preview-otimizada.jpg
+   Preview horizontal 16:9, especificamente em JPG e com este nome exato para Open Graph.
+
+Apenas UMA extensao para cada nome-base capa, final e local.
+O motor encontra jpg/jpeg/png/webp/avif sem configurar a extensao.
+Nao enviar a arte original sem inserts no lugar do final definitivo.
+
+MIDIA PESADA | R2 LIBRI
+Pasta de mídia remota: bernardo-1-aninho/
+Dominio: https://midia.libriconvites.com.br
+
+Arquivos:
+- abertura.mp4 = video FINAL compilado, da abertura ao Final Card
+- musica.mp3   = trilha sonora final
+
+FUNCIONALIDADES DO CODIGO
+- index.html: motor Web oficial V1.7 com complemento isolado de RSVP em pop-up.
+- config.json: dados do Bernardo, RSVP Livre, destino do Emaju Kids Club e hotspots do Final Card.
+- Confirmar presenca: abre o Libri RSVP dentro do convite, com fechar e fallback externo.
+- Localizacao: foto real + Google Maps, Waze e Uber.
+- Pular abertura: disponivel assim que o video comeca, durante 7 s.
+- Sem Presentes: recurso desativado.
+- Musica nao deve reiniciar ao abrir ou fechar pop-ups.
+
+IMPORTANTE
+A pasta foi preparada SEM MIDIAS. A pagina nao esta pronta para compartilhamento publico ate o envio dos arquivos e validacao real em celular.
+
+AUDITORIA FINAL APOS ENVIAR MIDIAS
+[ ] capa, final e local carregam pelo nome correto
+[ ] preview-otimizada.jpg renderiza no WhatsApp
+[ ] video inicia sem flash preto e termina no Final Card
+[ ] musica.mp3 toca continuamente; controles funcionam
+[ ] Pular abertura visivel logo que o video comeca e desaparece apos 7 s
+[ ] hotspots Confirmar presenca e Localizacao alinhados na imagem real
+[ ] RSVP abre dentro do pop-up, fecha e retorna ao card sem reiniciar audio
+[ ] endereco, Google Maps, Waze e Uber apontam para Emaju Kids Club
+[ ] mobile, safe-area, Esc e fallback RSVP funcionam
+
+Nao alterar outros convites nem os arquivos globais.

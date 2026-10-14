@@ -1,0 +1,16 @@
+LIBRI-1021 | Théo Lucca | 5 anos | Interativo Essencial
+
+COLOQUE NESTA PASTA (imagens/):
+- capa.png (ou .jpg/.jpeg/.webp/.avif) — envelope fechado 9:16
+- final.png (ou .jpg/.jpeg/.webp/.avif) — arte principal 9:16, já com os dois inserts
+- localizacao.png (ou .jpg/.jpeg/.webp/.avif) — pop-up do endereço
+- presentes.png (ou .jpg/.jpeg/.webp/.avif) — pop-up de sugestões de presentes
+- preview.png (ou .jpg/.jpeg) — preview HORIZONTAL 16:9
+
+IMPORTANTE: mantenha a mesma base do nome. Para preview, o workflow manual produz 'preview-otimizada.jpg' quando ocorrer a publicação.
+MÚSICA: enviar musica.mp3 ao R2 em: theo-lucca-5-anos/musica.mp3
+
+Configuração atual: confirmação no WhatsApp 55 21 97953-4692; Maps, Waze e Uber; três hotspots PROVISÓRIOS, que precisam ser revisados sobre o final composto que você enviar.
+
+Link previsto: https://libriconvites.com.br/theo-lucca-5-anos/
+PUBLICAÇÃO: somente quando o workflow 'Publicar Libri Convites' for acionado manualmente.

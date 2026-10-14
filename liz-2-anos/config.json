@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "Liz Faz 2! Uma Festa de Laços e Bolinhas",
+  "pastaCliente": "liz-2-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5584996141699",
+  "mensagemWhatsapp": "Olá! 🎀 Quero confirmar minha presença no aniversário de 2 aninhos da Liz, no dia 08/11, às 16h! ❤️",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Condomínio Mirantes - Green Park",
+    "linha1": "BR-101, Rod. Gov. Mário Covas, KM 77, nº 4224",
+    "linha2": "Jardins",
+    "linha3": "São Gonçalo do Amarante - RN • CEP 59294-390"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/place/Condom%C3%ADnio+Mirantes+-+Green+Park+-+BR-101,+Rod.+Gov.+M%C3%A1rio+Covas,+KM+77+-+n%C2%BA+4224+-+Jardins,+S%C3%A3o+Gon%C3%A7alo+do+Amarante+-+RN,+59294-390/@-5.729121,-35.2924596,17z/data=!4m6!3m5!1s0x7b3ab42d5b6e7ad:0x4b26cd142e1d8fc!8m2!3d-5.729121!4d-35.2924596!16s%252Fg%252F11hzx4yr5d?hl=pt-br&source=lnms&g_ep=Eg1tbF8yMDI2MTAwNl8wIJvbDyoASAJQAg%3D%3D",
+  "linkWaze": "https://www.waze.com/ul?ll=-5.729121%2C-35.2924596&navigate=yes",
+  "linkUber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D=Condom%C3%ADnio%20Mirantes%20-%20Green%20Park&dropoff%5Bformatted_address%5D=BR-101%2C%20Rod.%20Gov.%20M%C3%A1rio%20Covas%2C%20KM%2077%2C%20n%C2%BA%204224%2C%20Jardins%2C%20S%C3%A3o%20Gon%C3%A7alo%20do%20Amarante%20-%20RN%2C%20CEP%2059294-390&dropoff%5Blatitude%5D=-5.729121&dropoff%5Blongitude%5D=-35.2924596",
+  "uberDestinoNome": "Condomínio Mirantes - Green Park",
+  "uberDestinoEndereco": "BR-101, Rod. Gov. Mário Covas, KM 77, nº 4224, Jardins, São Gonçalo do Amarante - RN, CEP 59294-390",
+  "uberDestinoLatitude": -5.729121,
+  "uberDestinoLongitude": -35.2924596,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    },
+    "confirmacao": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#40232D",
+    "principal": "#C9364D",
+    "claro": "#FFF1E9",
+    "acento": "#EBA0B3",
+    "superficie": "#FFF9F4",
+    "texto": "#40232D"
+  }
+}

@@ -1,29 +1,28 @@
-LIBRI CONVITES | LIZ | 2 ANINHOS | PEDIDO LIBRI-1018
+LIBRI CONVITES | LIZ | PEDIDO 1018
+PASTA NO GITHUB: liz-2-anos/imagens/
 
-PASTA DE IMAGENS (GITHUB):
-- capa.png (ou .jpg/.jpeg/.webp/.avif, motor resolve por nome-base)
-- final.png (ou extensao suportada, com os 3 botoes desenhados)
-- presentes.png (ou extensao suportada)
-- preview-otimizada.jpg (EXATAMENTE este nome e extensao para OG/Twitter)
+ARQUIVOS QUE VOCE VAI ENVIAR AQUI:
+- capa.png (ou .jpg/.jpeg/.webp/.avif)
+- final.png (ou .jpg/.jpeg/.webp/.avif) - utilizar o FINAL COMPOSTO aprovado
+- presentes.png (ou .jpg/.jpeg/.webp/.avif)
+- preview.png (ou .jpg/.jpeg) - o workflow gera imagens/preview-otimizada.jpg
 
-NÃO SUBIR:
-- local.png: cliente optou pelo pop-up de Localizacao SEM foto real.
-- nomes aleatorios, arquivos privados do briefing ou fotos pessoais brutas.
+MIDIAS QUE VAO PARA O R2:
+https://midia.libriconvites.com.br/liz-2-anos/abertura.mp4
+https://midia.libriconvites.com.br/liz-2-anos/musica.mp3
 
-MIDIA PESADA NO R2 (https://midia.libriconvites.com.br/liz-2-anos/):
-- abertura.mp4 (video UNICO e completo: abertura -> cena 1 -> cena 2 -> final)
-- musica.mp3 (trilha final escolhida e com permissao de uso)
+CONFIGURACAO:
+- index.html e config.json personalizados na pasta liz-2-anos/
+- Confirmacao: WhatsApp (sem Libri RSVP)
+- Localizacao: Google Maps, Waze e Uber
+- Foto real do local: dispensada; nao e necessario imagens/local
+- Presente: popup sem Pix
+- Hotspots no config.json foram inicialmente posicionados sobre a arte Final original disponivel nesta conversa; conferir alinhamento depois de subir a arte COMPOSTA definitiva antes de divulgar.
+- OG usa imagens/preview-otimizada.jpg, criado automaticamente ao publicar com preview.png/jpg/jpeg.
 
-NA RAIZ DESTA PASTA (GITHUB):
-- index.html e config.json ja personalizados.
+ANTES DE DIVULGAR:
+1. Confirmar que todos os arquivos locais e do R2 foram enviados.
+2. Publicar/testar com celular e verificar os tres botoes, popup, mapas, WhatsApp, musica continua e Pular abertura.
+3. Verificar a miniatura do compartilhamento e o alinhamento dos hotspots na arte final REAL.
 
-ANTES DE COMPARTILHAR:
-- Enviar a arte FINAL COMPOSTA com a figura externa para medir os 3 hotspots reais.
-- Em config.json, hotspotsFinal.localizacao/confirmacao/presentes = 0% por seguranca enquanto nao medidos.
-- Sem esta medicao, os botoes ainda NAO sao clicaveis.
-- Validar links de Google Maps/Waze/Uber, WhatsApp e audio continuo.
-- Conferir o OG /imagens/preview-otimizada.jpg.
-- Testar a abertura, Pular (visivel desde o inicio do video por 7s), final e pop-ups no celular.
-- Conferir que Midia R2 e imagens GitHub existem ANTES de liberar o convite.
-
-Link previsto: https://libriconvites.com.br/liz-2-anos/
+LINK PREVISTO: https://libriconvites.com.br/liz-2-anos/

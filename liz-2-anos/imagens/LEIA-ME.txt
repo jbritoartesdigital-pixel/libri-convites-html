@@ -1,0 +1,29 @@
+LIBRI CONVITES | LIZ | 2 ANINHOS | PEDIDO LIBRI-1018
+
+PASTA DE IMAGENS (GITHUB):
+- capa.png (ou .jpg/.jpeg/.webp/.avif, motor resolve por nome-base)
+- final.png (ou extensao suportada, com os 3 botoes desenhados)
+- presentes.png (ou extensao suportada)
+- preview-otimizada.jpg (EXATAMENTE este nome e extensao para OG/Twitter)
+
+NÃO SUBIR:
+- local.png: cliente optou pelo pop-up de Localizacao SEM foto real.
+- nomes aleatorios, arquivos privados do briefing ou fotos pessoais brutas.
+
+MIDIA PESADA NO R2 (https://midia.libriconvites.com.br/liz-2-anos/):
+- abertura.mp4 (video UNICO e completo: abertura -> cena 1 -> cena 2 -> final)
+- musica.mp3 (trilha final escolhida e com permissao de uso)
+
+NA RAIZ DESTA PASTA (GITHUB):
+- index.html e config.json ja personalizados.
+
+ANTES DE COMPARTILHAR:
+- Enviar a arte FINAL COMPOSTA com a figura externa para medir os 3 hotspots reais.
+- Em config.json, hotspotsFinal.localizacao/confirmacao/presentes = 0% por seguranca enquanto nao medidos.
+- Sem esta medicao, os botoes ainda NAO sao clicaveis.
+- Validar links de Google Maps/Waze/Uber, WhatsApp e audio continuo.
+- Conferir o OG /imagens/preview-otimizada.jpg.
+- Testar a abertura, Pular (visivel desde o inicio do video por 7s), final e pop-ups no celular.
+- Conferir que Midia R2 e imagens GitHub existem ANTES de liberar o convite.
+
+Link previsto: https://libriconvites.com.br/liz-2-anos/

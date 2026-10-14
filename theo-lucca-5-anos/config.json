@@ -6,7 +6,6 @@
   "hostMidia": "https://midia.libriconvites.com.br",
   "capaArquivo": "imagens/capa",
   "finalArquivo": "imagens/final",
-  "localizacaoArquivo": "imagens/localizacao",
   "presentesArquivo": "imagens/presentes",
   "previewArquivo": "imagens/preview",
   "musicaArquivo": "musica.mp3",
@@ -37,25 +36,25 @@
   },
   "hotspotsFinal": {
     "confirmacao": {
-      "left": "3.0%",
-      "top": "80.0%",
-      "width": "29.0%",
-      "height": "12.0%"
+      "left": "2.9%",
+      "top": "80.3%",
+      "width": "30.0%",
+      "height": "12.4%"
     },
     "localizacao": {
-      "left": "34.0%",
-      "top": "80.0%",
-      "width": "31.0%",
-      "height": "12.0%"
+      "left": "34.3%",
+      "top": "80.3%",
+      "width": "31.7%",
+      "height": "12.4%"
     },
     "presentes": {
-      "left": "67.0%",
-      "top": "80.0%",
-      "width": "30.0%",
-      "height": "12.0%"
+      "left": "68.1%",
+      "top": "80.3%",
+      "width": "29.2%",
+      "height": "12.4%"
     }
   },
-  "hotspotsProvisorios": true,
+  "hotspotsProvisorios": false,
   "tema": {
     "escuro": "#103C7B",
     "principal": "#087FBA",

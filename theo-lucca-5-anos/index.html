@@ -77,6 +77,17 @@ button{cursor:pointer}
 .location-links a.uber{color:#fff;background:linear-gradient(160deg,#303947,#131921);border-color:#142633}
 .location-links .nav-icon{font-size:23px;line-height:1}
 @media(max-width:350px){.location-sheet{padding-left:11px;padding-right:11px}.location-links{gap:6px}.location-links a{font-size:11px;min-height:65px}}
+
+/* AVISO DE PISCINA | popup leve integrado ao universo submarino */
+.pool-sheet{position:relative;width:min(92vw,395px);max-height:min(90dvh,600px);overflow:auto;padding:27px 23px 21px;border:2px solid #74D4E9;border-radius:26px;background:radial-gradient(circle at 15% 8%,#DDFBFF 0,transparent 45%),linear-gradient(155deg,#F1FEFF 0%,#FFF9D9 100%);box-shadow:0 18px 60px #001F55A0,inset 0 0 0 4px #FFFFFF80;text-align:center}
+.pool-close{position:absolute;top:10px;right:11px;display:grid;place-items:center;width:39px;height:39px;border:1px solid #98D9E8;border-radius:50%;background:#FFFFFFE8;color:#17527E;font-size:27px;line-height:1}
+.pool-icon{display:grid;place-items:center;width:72px;height:72px;margin:3px auto 12px;border:2px solid #7AD5EA;border-radius:50%;background:linear-gradient(145deg,#C2F8FF,#68D8F2);font-size:39px;box-shadow:0 6px 19px #008BBC24}
+.pool-title{margin:4px 0 11px;font:900 clamp(24px,6.6vw,29px)/1.13 Arial,Helvetica,sans-serif;color:#0B548F}
+.pool-description{margin:0 auto 21px;max-width:320px;font:600 clamp(15px,4vw,17px)/1.5 Arial,Helvetica,sans-serif;color:#234E6D}
+.pool-action{display:block;width:min(100%,240px);min-height:49px;margin:0 auto;padding:10px 20px;border:1px solid #10759A;border-radius:15px;background:linear-gradient(155deg,#18B4D8,#087AAA);color:#fff;font:800 16px/1.2 Arial,Helvetica,sans-serif;box-shadow:0 4px 11px #0072AC30}
+.pool-action:active{transform:scale(.98)}
+.location-pool-note{margin:12px 0 3px;padding:11px 12px;border:1px solid #78CBDB;border-radius:14px;background:#DFF9FF;text-align:center;font:800 13px/1.45 Arial,Helvetica,sans-serif;color:#0A5686}
+@media(max-width:350px){.pool-sheet{padding:23px 16px 17px}.pool-title{font-size:23px}}
 #giftSheet{background:#DBF7FF}
 #giftSheet .popup-art{border-radius:0 0 21px 21px}
 #status{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:12px;right:12px;z-index:100;display:none;max-width:500px;margin:auto;padding:12px 16px;border-radius:14px;background:#FFF9E4;color:#173D68;font-size:14px;line-height:1.45;text-align:center;box-shadow:0 4px 20px #0005}
@@ -111,6 +122,7 @@ button{cursor:pointer}
     </div>
     <h2 id="locationTitle" class="location-title">Localização</h2>
     <div class="location-info" id="locationInfo"></div>
+    <p class="location-pool-note" id="locationPoolNotice" hidden></p>
     <div class="location-rule" aria-hidden="true"><span>✦</span></div>
     <p class="location-helper">Escolha como chegar:</p>
     <div class="nav-links location-links">
@@ -128,6 +140,15 @@ button{cursor:pointer}
     <div class="popup-info" id="giftsFallback" hidden>
       <h2>Para o Théo</h2><p>Roupas: tamanho 5 anos</p><p>Calçados: 29/30</p><p>Brinquedos infantis</p>
     </div>
+  </div>
+</div>
+<div id="poolModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="poolTitle" aria-describedby="poolDescription" aria-hidden="true">
+  <div class="pool-sheet">
+    <button type="button" id="closePool" class="pool-close" aria-label="Fechar aviso de piscina">×</button>
+    <div class="pool-icon" aria-hidden="true">🏊</div>
+    <h2 id="poolTitle" class="pool-title">Vai ter piscina! 💦</h2>
+    <p id="poolDescription" class="pool-description">Não esqueça de levar roupa de banho!</p>
+    <button id="acknowledgePool" class="pool-action" type="button">Combinado! 🫧</button>
   </div>
 </div>
 <div id="status" role="status" aria-live="polite"></div>
@@ -229,9 +250,39 @@ async function init(){
   const locModal=$('locationModal'),giftsModal=$('giftsModal');
   const closeLocation=setupModal($('location'),locModal,'closeLocation');
   const closeGifts=setupModal($('gifts'),giftsModal,'closeGifts');
+  // Aviso pontual solicitado pela família: aparece após a abertura, sem alterar os botões.
+  const pool=C.avisoPiscina||{};
+  const poolModal=$('poolModal');
+  $('poolTitle').textContent=String(pool.titulo||'Vai ter piscina! 💦');
+  $('poolDescription').textContent=String(pool.mensagem||'Não esqueça de levar roupa de banho!');
+  $('acknowledgePool').textContent=String(pool.botao||'Combinado! 🫧');
+  const poolNote=$('locationPoolNotice');
+  if(pool.ativo){
+    poolNote.textContent=String(pool.resumo||'💦 Vai ter piscina! Leve roupa de banho.');
+    poolNote.hidden=false;
+  }
+  function closePoolNotice(){
+    poolModal.classList.remove('open');
+    poolModal.setAttribute('aria-hidden','true');
+    $('location').focus();
+  }
+  function showPoolNotice(){
+    if(!pool.ativo || poolModal.classList.contains('open') ||
+       locModal.classList.contains('open') || giftsModal.classList.contains('open'))return;
+    poolModal.classList.add('open');
+    poolModal.setAttribute('aria-hidden','false');
+    $('acknowledgePool').focus();
+  }
+  function schedulePoolNotice(){
+    if(pool.ativo)setTimeout(showPoolNotice,1200);
+  }
+  $('closePool').addEventListener('click',closePoolNotice);
+  $('acknowledgePool').addEventListener('click',closePoolNotice);
+  poolModal.addEventListener('click',e=>{if(e.target===poolModal)closePoolNotice();});
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
-    if(giftsModal.classList.contains('open'))closeGifts();
+    if(poolModal.classList.contains('open'))closePoolNotice();
+    else if(giftsModal.classList.contains('open'))closeGifts();
     else if(locModal.classList.contains('open'))closeLocation();
   });
   setArt($('giftsArt'),C.presentesArquivo).then(url=>{
@@ -275,10 +326,11 @@ async function init(){
     $('mainScreen').classList.add('ready');
     $('open').disabled=true;
     const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!coverUrl||reduced){$('coverScreen').classList.add('hide');return;}
+    if(!coverUrl||reduced){$('coverScreen').classList.add('hide');schedulePoolNotice();return;}
     void $('coverScreen').offsetWidth;
     $('coverScreen').classList.add('revealing');
     setTimeout(()=>$('coverScreen').classList.add('hide'),1020);
+    schedulePoolNotice();
   });
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){

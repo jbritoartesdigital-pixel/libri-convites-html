@@ -60,6 +60,23 @@ button{cursor:pointer}
 .nav-links a:active{transform:scale(.97);filter:brightness(.96)}
 .nav-links a.uber{background:#141414;border-color:#141414;color:#fff}
 .hint{margin:0;padding:0 14px 18px;color:#395E76;font-size:12px;text-align:center}
+/* LOCALIZAÇÃO: POP-UP 100% HTML/CSS, sem imagem auxiliar */
+.location-sheet{isolation:isolate;padding:17px 16px 20px;overflow-y:auto;border:2px solid #8FE5F5;border-radius:27px;background:radial-gradient(ellipse at 80% 7%,#BFF7FC 0,transparent 38%),linear-gradient(165deg,#F0FEFF 0%,#FFF9E3 83%);box-shadow:0 19px 58px #001D55A0,inset 0 0 0 4px #FFFFFF88}
+.location-sheet::before{content:"";position:absolute;left:12px;top:17px;width:51px;height:51px;border:2px solid #43BCE34D;border-radius:50%;box-shadow:18px 33px 0 -17px #21AEDA70,28px 3px 0 -23px #21AEDA70;pointer-events:none}
+.location-sheet::after{content:"";position:absolute;right:14px;top:21px;width:34px;height:34px;border:2px solid #43BCE34D;border-radius:50%;box-shadow:-18px 27px 0 -12px #21AEDA60;pointer-events:none}
+.location-pin{display:grid;place-items:center;align-self:center;width:66px;height:66px;margin:9px auto 2px;border-radius:50%;background:linear-gradient(145deg,#BAF6FE,#D7F9FF);border:2px solid #8ADEEC;box-shadow:0 5px 17px #0074AE23,inset 0 2px 9px #FFFFFFB8}
+.location-title{margin:9px 0 12px;text-align:center;font:900 clamp(22px,6vw,27px)/1.15 Arial,Helvetica,sans-serif;color:#073F7A}
+.location-info{text-align:center;padding:18px 12px 15px;background:#FFFDF5;border:1px solid #B6DDE7;border-radius:17px;box-shadow:0 3px 9px #004C7012}
+.location-info h2{font:900 clamp(21px,5.5vw,25px)/1.25 Arial,Helvetica,sans-serif;color:#074D83;margin:0 0 11px}
+.location-info p{margin:0;color:#214767;font:600 clamp(14px,3.7vw,16px)/1.5 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+.location-rule{display:flex;align-items:center;justify-content:center;gap:13px;margin:13px 0 6px;color:#0F97BC;font-size:14px}
+.location-rule::before,.location-rule::after{content:"";display:block;height:1px;width:63px;background:#9BDBE6}
+.location-helper{font-size:13px;font-weight:800;color:#154A78;text-align:center;margin:0 0 11px}
+.location-links{padding:0;gap:8px}
+.location-links a{flex-direction:column;min-height:68px;gap:5px;border-color:#8FD2EA;background:linear-gradient(160deg,#FFFFFF,#DDF7FD);border-radius:15px;color:#075587;font-size:12px;line-height:1.2;box-shadow:0 2px 8px #00436615}
+.location-links a.uber{color:#fff;background:linear-gradient(160deg,#303947,#131921);border-color:#142633}
+.location-links .nav-icon{font-size:23px;line-height:1}
+@media(max-width:350px){.location-sheet{padding-left:11px;padding-right:11px}.location-links{gap:6px}.location-links a{font-size:11px;min-height:65px}}
 #giftSheet{background:#DBF7FF}
 #giftSheet .popup-art{border-radius:0 0 21px 21px}
 #status{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:12px;right:12px;z-index:100;display:none;max-width:500px;margin:auto;padding:12px 16px;border-radius:14px;background:#FFF9E4;color:#173D68;font-size:14px;line-height:1.45;text-align:center;box-shadow:0 4px 20px #0005}
@@ -84,15 +101,22 @@ button{cursor:pointer}
 </section>
 <button id="sound" type="button" aria-label="Silenciar música" title="Ativar ou silenciar música">♫</button>
 <div id="locationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="locationTitle" aria-hidden="true">
-  <div class="sheet">
+  <div class="sheet location-sheet">
     <button type="button" id="closeLocation" class="close" aria-label="Fechar localização">×</button>
-    <div id="locationTitle" class="modal-heading">Como chegar? 🫧</div>
-    <img id="locationArt" class="popup-art" alt="Mansão Leonor: Rua Leonor, 64, Banco de Areia, Mesquita, RJ">
-    <div class="popup-info" id="locationInfo"></div>
-    <div class="nav-links">
-      <a id="maps" target="_blank" rel="noopener noreferrer">Google Maps</a>
-      <a id="waze" target="_blank" rel="noopener noreferrer">Waze</a>
-      <a id="uber" class="uber" target="_blank" rel="noopener noreferrer">Chamar Uber</a>
+    <div class="location-pin" aria-hidden="true">
+      <svg viewBox="0 0 32 38" width="31" height="37" fill="none">
+        <path d="M16 2C8.3 2 2 8.3 2 16c0 11 14 20 14 20s14-9 14-20C30 8.3 23.7 2 16 2Z" fill="#FFD63D" stroke="#12609B" stroke-width="2.5"/>
+        <circle cx="16" cy="16" r="5.2" fill="#0A9ACD" stroke="#12609B" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <h2 id="locationTitle" class="location-title">Localização</h2>
+    <div class="location-info" id="locationInfo"></div>
+    <div class="location-rule" aria-hidden="true"><span>✦</span></div>
+    <p class="location-helper">Escolha como chegar:</p>
+    <div class="nav-links location-links">
+      <a id="maps" target="_blank" rel="noopener noreferrer" aria-label="Abrir endereço no Google Maps"><span class="nav-icon" aria-hidden="true">📍</span><span>Google Maps</span></a>
+      <a id="waze" target="_blank" rel="noopener noreferrer" aria-label="Abrir endereço no Waze"><span class="nav-icon" aria-hidden="true">🧭</span><span>Waze</span></a>
+      <a id="uber" class="uber" target="_blank" rel="noopener noreferrer" aria-label="Ir ao local de Uber"><span class="nav-icon" aria-hidden="true">🚘</span><span>Uber</span></a>
     </div>
   </div>
 </div>
@@ -175,7 +199,6 @@ function setupLocation(){
   const info=$('locationInfo');
   const h=document.createElement('h2');h.textContent=l.nome||'Local do evento';info.append(h);
   const a=document.createElement('p');a.textContent=addr();info.append(a);
-  if(l.horario){const p=document.createElement('p');p.textContent='29/11/2026, às '+l.horario;info.append(p);}
 }
 function setupModal(button,modal,closeId){
   button.addEventListener('click',()=>{
@@ -211,7 +234,6 @@ async function init(){
     if(giftsModal.classList.contains('open'))closeGifts();
     else if(locModal.classList.contains('open'))closeLocation();
   });
-  setArt($('locationArt'),C.localizacaoArquivo).then(url=>{if(url)$('locationArt').classList.add('loaded');});
   setArt($('giftsArt'),C.presentesArquivo).then(url=>{
     if(url)$('giftsArt').classList.add('loaded');
     else $('giftsFallback').hidden=false;

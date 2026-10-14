@@ -29,7 +29,7 @@ Arquivos:
 FUNCIONALIDADES DO CODIGO
 - index.html: motor Web oficial V1.7 com complemento isolado de RSVP em pop-up.
 - config.json: dados do Bernardo, RSVP Livre, destino do Emaju Kids Club e hotspots do Final Card.
-- Confirmar presenca: abre o Libri RSVP dentro do convite, com fechar e fallback externo.
+- Confirmar presenca: abre o Libri RSVP em modo embed=1 dentro do pop-up padrao Libri, sem titulo visivel ou link externo; fecha apenas com X ou toque fora.
 - Localizacao: foto real + Google Maps, Waze e Uber.
 - Pular abertura: disponivel assim que o video comeca, durante 7 s.
 - Sem Presentes: recurso desativado.
@@ -44,8 +44,8 @@ AUDITORIA FINAL APOS ENVIAR MIDIAS
 [ ] video inicia sem flash preto e termina no Final Card
 [ ] musica.mp3 toca continuamente; controles funcionam
 [ ] Pular abertura visivel logo que o video comeca e desaparece apos 7 s
-[ ] hotspots Confirmar presenca e Localizacao alinhados na imagem real
-[ ] RSVP abre dentro do pop-up, fecha e retorna ao card sem reiniciar audio
+[ ] hotspots Confirmar presenca e Localizacao alinhados nas placas da imagem real (77.6% da altura)
+[ ] RSVP embed=1 abre em pop-up sem titulo/rodape/link externo, fecha pelo X e retorna ao card sem reiniciar audio
 [ ] endereco, Google Maps, Waze e Uber apontam para Emaju Kids Club
 [ ] mobile, safe-area, Esc e fallback RSVP funcionam
 

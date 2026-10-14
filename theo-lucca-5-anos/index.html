@@ -1,0 +1,275 @@
+<!doctype html>
+<!-- LIBRI-1021 | Théo Lucca | Interativo Essencial | Capa -> Arte única | Sem vídeo -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#08A3D2">
+<link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+<title>Théo Lucca | 5 anos | Convite Especial</title>
+<meta name="description" content="Prepare-se para uma aventura no fundo do mar! Théo Lucca faz 5 anos em 29 de novembro de 2026. Clique para abrir o convite.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Théo Lucca | 5 anos">
+<meta property="og:description" content="Uma aventura no fundo do mar espera por você! Clique para abrir o convite.">
+<meta property="og:url" content="https://libriconvites.com.br/theo-lucca-5-anos/">
+<meta property="og:image" content="https://libriconvites.com.br/theo-lucca-5-anos/imagens/preview-otimizada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Théo Lucca | 5 anos">
+<meta name="twitter:description" content="Prepare-se para uma aventura no fundo do mar!">
+<meta name="twitter:image" content="https://libriconvites.com.br/theo-lucca-5-anos/imagens/preview-otimizada.jpg">
+<style>
+:root{--escuro:#103C7B;--principal:#087FBA;--claro:#D7F9FC;--acento:#FFDC37;--superficie:#FFF8DF;--texto:#10365C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#073A78}
+body{position:fixed;inset:0;font-family:Arial,Helvetica,sans-serif;color:var(--texto)}
+img{display:block;user-select:none;-webkit-user-drag:none}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+.screen{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;background:linear-gradient(160deg,#04C8E9,#0068AA)}
+.stage{position:relative;flex:none;width:max(100vw,calc(100vh * 9 / 16));height:max(100vh,calc(100vw * 16 / 9));overflow:hidden}
+@supports(height:100dvh){.stage{width:max(100vw,calc(100dvh * 9 / 16));height:max(100dvh,calc(100vw * 16 / 9))}}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mainScreen{z-index:10;visibility:hidden}
+#mainScreen.ready{visibility:visible}
+#coverScreen{z-index:20;opacity:1;visibility:visible;transition:opacity 920ms cubic-bezier(.34,.05,.20,1),visibility 920ms}
+#coverImage{transform:scale(1);transition:transform 920ms cubic-bezier(.22,.60,.28,1),filter 920ms ease;transform-origin:center}
+#coverScreen.revealing{opacity:0;visibility:hidden;pointer-events:none}
+#coverScreen.revealing #coverImage{transform:scale(1.018);filter:brightness(1.035)}
+#coverScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
+#open{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;touch-action:manipulation}
+.hotspot{position:absolute;z-index:3;display:block;border:0;padding:0;background:transparent;border-radius:22px;touch-action:manipulation;text-decoration:none}
+.hotspot:active{background:rgba(255,255,255,.15)}
+:focus-visible{outline:3px solid var(--acento)!important;outline-offset:3px}
+#sound{position:fixed;z-index:35;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:42px;height:42px;display:none;align-items:center;justify-content:center;border:1px solid #BCEBFE;background:rgba(255,251,222,.92);color:var(--escuro);border-radius:50%;font-size:20px;box-shadow:0 3px 12px #002A5570;backdrop-filter:blur(4px)}
+#sound.show{display:flex}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:rgba(1,29,72,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.modal.open{display:flex}
+.sheet{position:relative;display:flex;flex-direction:column;width:min(94vw,480px);max-height:min(91dvh,800px);overflow:auto;overscroll-behavior:contain;border:2px solid #A1E6F6;border-radius:24px;background:linear-gradient(145deg,#FFFBE4,#E8FDFE);box-shadow:0 20px 65px #001D55A0}
+.modal-heading{padding:19px 57px 12px;text-align:center;color:var(--escuro);font-weight:900;font-size:22px;line-height:1.17}
+.close{position:sticky;top:9px;align-self:flex-end;margin:9px 10px -48px 0;flex:none;width:40px;height:40px;z-index:5;display:grid;place-items:center;border:2px solid #A7DCF1;border-radius:50%;background:#fffdf4;color:var(--escuro);font-size:28px;line-height:1;box-shadow:0 2px 9px #002B4B35}
+.popup-art{width:100%;height:auto;object-fit:contain;display:none}
+.popup-art.loaded{display:block}
+.popup-info{padding:14px 17px 17px;text-align:center}
+.popup-info h2{margin:0 0 7px;color:var(--escuro);font-size:19px}
+.popup-info p{margin:5px 0;font-size:14px;line-height:1.45}
+.nav-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:5px 13px 18px}
+.nav-links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:9px 4px;border:1px solid #A8D4E6;border-radius:14px;background:#E5FBFF;color:#084C82;font-size:13px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 2px 5px #00436618}
+.nav-links a:active{transform:scale(.97);filter:brightness(.96)}
+.nav-links a.uber{background:#141414;border-color:#141414;color:#fff}
+.hint{margin:0;padding:0 14px 18px;color:#395E76;font-size:12px;text-align:center}
+#giftSheet{background:#DBF7FF}
+#giftSheet .popup-art{border-radius:0 0 21px 21px}
+#status{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:12px;right:12px;z-index:100;display:none;max-width:500px;margin:auto;padding:12px 16px;border-radius:14px;background:#FFF9E4;color:#173D68;font-size:14px;line-height:1.45;text-align:center;box-shadow:0 4px 20px #0005}
+#status.show{display:block}
+@media(prefers-reduced-motion:reduce){#coverScreen,#coverImage{transition:none!important}#coverScreen.revealing #coverImage{transform:none;filter:none}.nav-links a{transition:none}}
+</style>
+</head>
+<body>
+<section class="screen" id="mainScreen" aria-label="Convite de Théo Lucca">
+  <div class="stage">
+    <img class="art" id="finalImage" alt="Théo Lucca, 5 anos: convite de aniversário no fundo do mar" draggable="false">
+    <a class="hotspot" id="confirm" aria-label="Confirmar presença pelo WhatsApp" target="_blank" rel="noopener noreferrer"></a>
+    <button class="hotspot" id="location" type="button" aria-label="Ver localização da Mansão Leonor"></button>
+    <button class="hotspot" id="gifts" type="button" aria-label="Ver sugestões de presentes"></button>
+  </div>
+</section>
+<section class="screen" id="coverScreen" aria-label="Capa fechada do convite">
+  <div class="stage">
+    <img class="art" id="coverImage" alt="Envelope fechado do convite de Théo Lucca" draggable="false">
+    <button id="open" type="button" aria-label="Clique para abrir o convite"></button>
+  </div>
+</section>
+<button id="sound" type="button" aria-label="Silenciar música" title="Ativar ou silenciar música">♫</button>
+<div id="locationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="locationTitle" aria-hidden="true">
+  <div class="sheet">
+    <button type="button" id="closeLocation" class="close" aria-label="Fechar localização">×</button>
+    <div id="locationTitle" class="modal-heading">Como chegar? 🫧</div>
+    <img id="locationArt" class="popup-art" alt="Mansão Leonor: Rua Leonor, 64, Banco de Areia, Mesquita, RJ">
+    <div class="popup-info" id="locationInfo"></div>
+    <div class="nav-links">
+      <a id="maps" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      <a id="waze" target="_blank" rel="noopener noreferrer">Waze</a>
+      <a id="uber" class="uber" target="_blank" rel="noopener noreferrer">Chamar Uber</a>
+    </div>
+  </div>
+</div>
+<div id="giftsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="giftsTitle" aria-hidden="true">
+  <div class="sheet" id="giftSheet">
+    <button type="button" id="closeGifts" class="close" aria-label="Fechar presentes">×</button>
+    <div id="giftsTitle" class="modal-heading">Sugestões de Presentes 🎁</div>
+    <img id="giftsArt" class="popup-art" alt="Presentes: roupas tamanho 5 anos, calçados 29/30 e brinquedos infantis">
+    <div class="popup-info" id="giftsFallback" hidden>
+      <h2>Para o Théo</h2><p>Roupas: tamanho 5 anos</p><p>Calçados: 29/30</p><p>Brinquedos infantis</p>
+    </div>
+  </div>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<audio id="music" preload="none" loop></audio>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const status=$('status');
+let noticeTimer;
+function notify(message){
+  status.textContent=message;
+  status.classList.add('show');
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>status.classList.remove('show'),6500);
+}
+const extensions=['.jpg','.jpeg','.png','.webp','.avif'];
+let C,opening=false,opened=false,resumeMusic=false,previousFocus=null;
+async function loadConfig(){
+  const r=await fetch('./config.json',{cache:'no-store'});
+  if(!r.ok)throw new Error('config.json ausente');
+  return r.json();
+}
+function candidateUrls(path){
+  if(!path)return [];
+  const clean=String(path).trim();
+  const candidates=/\.(jpg|jpeg|png|webp|avif)$/i.test(clean)?[clean]:extensions.map(ext=>clean+ext);
+  return candidates.map(url=>url+(url.includes('?')?'&':'?')+'v='+encodeURIComponent(C.versaoArquivos||'1'));
+}
+async function findImage(path){
+  for(const url of candidateUrls(path)){
+    try{
+      await new Promise((resolve,reject)=>{
+        const im=new Image();
+        im.onload=()=>im.naturalWidth>0?resolve():reject(new Error('Imagem vazia'));
+        im.onerror=reject;
+        im.src=url;
+      });
+      return url;
+    }catch(_){}
+  }
+  return null;
+}
+async function setArt(element,path){
+  const url=await findImage(path);
+  if(!url)return null;
+  element.src=url;
+  try{if(element.decode)await element.decode();}catch(_){}
+  return url;
+}
+function pos(element,rect){
+  if(!rect){element.style.display='none';return;}
+  for(const key of ['left','top','width','height'])if(rect[key])element.style[key]=rect[key];
+}
+function addr(){
+  const l=C.local||{};
+  return [l.endereco,l.bairro,l.cidadeUf].filter(Boolean).join(', ');
+}
+function setupLocation(){
+  const l=C.local||{};
+  const venue=[l.nome,addr()].filter(Boolean).join(', ');
+  $('maps').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue);
+  $('waze').href='https://waze.com/ul?q='+encodeURIComponent(venue)+'&navigate=yes';
+  const drop={addressLine1:l.nome||'',addressLine2:addr()};
+  const params=new URLSearchParams();
+  params.set('pickup','my_location');
+  params.set('drop[0]',JSON.stringify(drop));
+  $('uber').href='https://m.uber.com/looking?'+params.toString();
+  const info=$('locationInfo');
+  const h=document.createElement('h2');h.textContent=l.nome||'Local do evento';info.append(h);
+  const a=document.createElement('p');a.textContent=addr();info.append(a);
+  if(l.horario){const p=document.createElement('p');p.textContent='29/11/2026, às '+l.horario;info.append(p);}
+}
+function setupModal(button,modal,closeId){
+  button.addEventListener('click',()=>{
+    previousFocus=button;
+    modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+    $(closeId).focus();
+  });
+  const close=()=>{
+    modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+    if(previousFocus)previousFocus.focus();
+  };
+  $(closeId).addEventListener('click',close);
+  modal.addEventListener('click',e=>{if(e.target===modal)close();});
+  return close;
+}
+async function init(){
+  C=await loadConfig();
+  const vars={escuro:'--escuro',principal:'--principal',claro:'--claro',acento:'--acento',superficie:'--superficie',texto:'--texto'};
+  Object.keys(vars).forEach(k=>{if(C.tema&&C.tema[k])document.documentElement.style.setProperty(vars[k],C.tema[k]);});
+  pos($('confirm'),C.hotspotsFinal&&C.hotspotsFinal.confirmacao);
+  pos($('location'),C.hotspotsFinal&&C.hotspotsFinal.localizacao);
+  pos($('gifts'),C.hotspotsFinal&&C.hotspotsFinal.presentes);
+  const phone=String(C.confirmacao&&C.confirmacao.numero||'').replace(/\D/g,'');
+  const message=String(C.confirmacao&&C.confirmacao.mensagem||'');
+  if(phone.length>=12)$('confirm').href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+  else $('confirm').addEventListener('click',e=>{e.preventDefault();notify('Contato para confirmação ainda não configurado.');});
+  setupLocation();
+  const locModal=$('locationModal'),giftsModal=$('giftsModal');
+  const closeLocation=setupModal($('location'),locModal,'closeLocation');
+  const closeGifts=setupModal($('gifts'),giftsModal,'closeGifts');
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    if(giftsModal.classList.contains('open'))closeGifts();
+    else if(locModal.classList.contains('open'))closeLocation();
+  });
+  setArt($('locationArt'),C.localizacaoArquivo).then(url=>{if(url)$('locationArt').classList.add('loaded');});
+  setArt($('giftsArt'),C.presentesArquivo).then(url=>{
+    if(url)$('giftsArt').classList.add('loaded');
+    else $('giftsFallback').hidden=false;
+  });
+  const coverPromise=setArt($('coverImage'),C.capaArquivo);
+  const finalPromise=setArt($('finalImage'),C.finalArquivo);
+  const music=$('music'),sound=$('sound');
+  const audio=String(C.musicaArquivo||'').trim();
+  let audioAvailable=Boolean(audio);
+  if(audioAvailable){
+    const cdn=String(C.hostMidia||'https://midia.libriconvites.com.br').replace(/\/$/,'');
+    music.src=/^https?:\/\//i.test(audio)?audio:cdn+'/'+encodeURIComponent(C.pastaCliente)+'/'+audio.split('/').map(encodeURIComponent).join('/')+'?v='+encodeURIComponent(C.versaoMidia||'1');
+    music.volume=Math.max(0,Math.min(1,Number(C.volumeMusica??0.5)));
+    music.preload='auto';
+    music.addEventListener('error',()=>{audioAvailable=false;sound.classList.remove('show');});
+    sound.addEventListener('click',()=>{
+      if(music.paused){music.play().then(()=>sound.textContent='♫').catch(()=>notify('Música ainda não disponível.'));}
+      else{music.muted=!music.muted;sound.textContent=music.muted?'♪':'♫';sound.setAttribute('aria-label',music.muted?'Ativar música':'Silenciar música');}
+    });
+  }
+  const coverUrl=await coverPromise;
+  if(!coverUrl)notify('Capa ainda não enviada. Adicione imagens/capa no GitHub.');
+  $('open').addEventListener('click',async()=>{
+    if(opening||opened)return;
+    opening=true;
+    // The music play call belongs directly to the tap, before awaiting images.
+    if(audioAvailable){
+      try{music.currentTime=Math.max(0,Number(C.inicioMusica??0.2));}catch(_){}
+      music.play().then(()=>sound.classList.add('show')).catch(()=>sound.classList.remove('show'));
+    }
+    const finalUrl=await finalPromise;
+    if(!finalUrl){
+      opening=false;
+      if(audioAvailable)music.pause();
+      notify('Arte principal ainda não enviada. Adicione imagens/final no GitHub.');
+      return;
+    }
+    opened=true;
+    $('mainScreen').classList.add('ready');
+    $('open').disabled=true;
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!coverUrl||reduced){$('coverScreen').classList.add('hide');return;}
+    void $('coverScreen').offsetWidth;
+    $('coverScreen').classList.add('revealing');
+    setTimeout(()=>$('coverScreen').classList.add('hide'),1020);
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      resumeMusic=audioAvailable&&!music.paused;
+      if(resumeMusic)music.pause();
+    }else if(resumeMusic&&opened&&audioAvailable){
+      music.play().catch(()=>{});resumeMusic=false;
+    }
+  });
+  document.addEventListener('contextmenu',e=>{if(e.target instanceof HTMLImageElement)e.preventDefault();});
+}
+init().catch(e=>{console.error(e);notify('Não foi possível carregar o convite. Confira a configuração.');});
+})();
+</script>
+</body>
+</html>

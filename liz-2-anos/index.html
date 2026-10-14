@@ -14,23 +14,23 @@
   <link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
   <link rel="dns-prefetch" href="//midia.libriconvites.com.br">
 
-  <title>Liz Faz 2! Uma Festa de Laços e Bolinhas</title>
-  <meta name="description" content="Um convite especial para celebrar os dois aninhos da Liz. Clique para abrir.">
+  <title>🎀 Liz faz 2 aninhos! | Convite Especial</title>
+  <meta name="description" content="Uma festa cheia de laços, bolinhas e encanto espera por você! Toque para abrir o convite da Liz.">
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <meta name="theme-color" content="#CB2642"> <!-- PERSONALIZAR POR PROJETO -->
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Liz Faz 2! Uma Festa de Laços e Bolinhas">
-  <meta property="og:description" content="Um convite especial para celebrar os dois aninhos da Liz. Clique para abrir.">
+  <meta property="og:title" content="🎀 Liz faz 2 aninhos! | Convite Especial">
+  <meta property="og:description" content="Uma festa cheia de laços, bolinhas e encanto espera por você! Toque para abrir o convite da Liz.">
   <meta property="og:url" content="https://libriconvites.com.br/liz-2-anos/">
   <meta property="og:image" content="https://libriconvites.com.br/liz-2-anos/imagens/preview-otimizada.jpg?v=1">
   <meta property="og:image:secure_url" content="https://libriconvites.com.br/liz-2-anos/imagens/preview-otimizada.jpg?v=1">
   <meta property="og:image:type" content="image/jpeg">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Liz Faz 2! Uma Festa de Laços e Bolinhas">
-  <meta name="twitter:description" content="Um convite especial para celebrar os dois aninhos da Liz. Clique para abrir.">
+  <meta name="twitter:title" content="🎀 Liz faz 2 aninhos! | Convite Especial">
+  <meta name="twitter:description" content="Uma festa cheia de laços, bolinhas e encanto espera por você! Toque para abrir o convite da Liz.">
   <meta name="twitter:image" content="https://libriconvites.com.br/liz-2-anos/imagens/preview-otimizada.jpg?v=1">
 
   <script>
@@ -532,20 +532,28 @@
       filter: brightness(.98);
     }
 
+    /* PRESENTES: o contêiner acompanha as dimensões naturais da arte.
+       Não forçar 9:16 nem colocar fundo branco em imagem 4:5. */
     .presentes-shell {
-      width: min(94vw, 540px);
-      aspect-ratio: 9 / 16;
-      max-height: 94dvh;
-      background: #fff;
+      width: fit-content;
+      max-width: min(94vw, 540px);
+      height: auto;
+      max-height: 92dvh;
+      aspect-ratio: auto;
+      background: transparent;
+      border: 0;
     }
 
     #presentesImagem {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      position: relative;
+      inset: auto;
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(94vw, 540px);
+      max-height: 92dvh;
       object-fit: contain;
-      background: #fff;
+      background: transparent;
     }
 
     #hotspotPix {

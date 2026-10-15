@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+  <link rel="dns-prefetch" href="//midia.libriconvites.com.br">
+  <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+  <meta name="theme-color" content="#9A211E">
+  <title>Luiz Felipe | 3 Anos de Pura Velocidade</title>
+  <meta name="description" content="O campeão Luiz Felipe faz 3 anos! Clique para abrir este convite especial.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Luiz Felipe | 3 Anos de Pura Velocidade">
+  <meta property="og:description" content="O campeão Luiz Felipe faz 3 anos! Clique para abrir este convite especial.">
+  <meta property="og:url" content="https://libriconvites.com.br/luiz-felipe-3-anos/">
+  <meta property="og:image" content="https://libriconvites.com.br/luiz-felipe-3-anos/imagens/preview-otimizada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Luiz Felipe | 3 Anos de Pura Velocidade">
+  <meta name="twitter:description" content="O campeão Luiz Felipe faz 3 anos! Clique para abrir este convite especial.">
+  <meta name="twitter:image" content="https://libriconvites.com.br/luiz-felipe-3-anos/imagens/preview-otimizada.jpg">
+  <style>
+    :root{--bg:#160E0B;--surface:rgba(232,246,255,.96);--text:#522719;--accent:#FFD65A}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Arial,Helvetica,sans-serif}
+    body{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
+    .screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}
+    .stage{position:relative;width:max(100vw,calc(100vh * 9 / 16));height:max(100vh,calc(100vw * 16 / 9));overflow:hidden;background:#160E0B}
+    @supports(height:100dvh){.stage{width:max(100vw,calc(100dvh * 9 / 16));height:max(100dvh,calc(100vw * 16 / 9))}}
+    .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    #final,#video,#cover{transition:opacity .22s ease}
+    #video{opacity:0;visibility:hidden;background:#000}
+    #video.active{opacity:1;visibility:visible}
+    #cover{z-index:30}
+    #cover.hide{opacity:0;pointer-events:none}
+    #tap{position:absolute;inset:0;z-index:40;border:0;background:transparent;cursor:pointer}
+    .hotspot{position:absolute;z-index:50;border:0;background:transparent;padding:0;cursor:pointer;display:none}
+    .hotspot.active{display:block}
+    #skip{position:fixed;right:max(14px,calc(env(safe-area-inset-right) + 14px));bottom:max(18px,calc(env(safe-area-inset-bottom) + 18px));z-index:80;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(0,0,0,.5);color:#fff;padding:9px 13px;font-size:13px;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .16s ease}
+    #skip.show{opacity:1;visibility:visible}
+    .modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:24px;background:rgba(3,16,30,.62);backdrop-filter:blur(8px)}
+    .modal.open{display:grid}
+    .card{position:relative;width:min(92vw,430px);border:1px solid rgba(255,255,255,.72);border-radius:26px;padding:28px 24px 24px;background:linear-gradient(180deg,rgba(255,251,232,.99),rgba(255,231,178,.98));box-shadow:0 24px 70px rgba(0,0,0,.38);color:var(--text);text-align:center}
+    .card h2{margin:0 0 10px;font-family:Georgia,serif;font-size:27px}
+    .card p{margin:0;line-height:1.55;font-size:15px}
+    .card small{display:block;margin-top:14px;opacity:.7;line-height:1.45}
+    .close{position:absolute;right:12px;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(90,30,25,.10);color:var(--text);font-size:24px;cursor:pointer}
+    .loading{position:fixed;left:50%;bottom:max(18px,calc(env(safe-area-inset-bottom) + 18px));transform:translateX(-50%);z-index:90;border-radius:999px;padding:8px 12px;background:rgba(0,0,0,.48);color:#fff;font-size:12px;opacity:0;transition:opacity .16s ease;pointer-events:none}
+    .loading.show{opacity:1}
+
+    .hotspot:active{background:rgba(255,255,255,.15)}
+    .hotspot:focus-visible,#tap:focus-visible,.close:focus-visible,.routes a:focus-visible{outline:3px solid #FFD45B;outline-offset:2px}
+    .card{max-height:90dvh;overflow:auto;border-color:#E5B456}
+    .card h2{color:#9A211E}
+    .card strong{display:block;font-size:20px;color:#8A2220;margin:12px 0}
+    #reference{font-size:13px;color:#7B5544;margin-top:12px}
+    .routes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+    .routes a{display:flex;min-height:46px;align-items:center;justify-content:center;background:#B32124;border:1px solid #E4B64F;border-radius:12px;padding:8px;color:white;text-decoration:none;font:700 13px Arial,sans-serif}
+    .routes a:last-child{grid-column:1/-1;background:#101010;border-color:#101010}
+    .routes a:active{transform:scale(.98)}
+    .card.rsvp-active{width:min(96vw,550px);height:min(90dvh,790px);padding:26px 12px 12px;display:flex;flex-direction:column}
+    .card.rsvp-active #rsvpPanel{flex:1;min-height:0;display:flex;flex-direction:column}
+    #rsvpFrame{border:0;border-radius:12px;width:100%;flex:1;min-height:290px;background:#FFFAED}
+    #rsvpStatus:empty{display:none}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div class="stage" id="stage">
+      <img id="final" class="media" alt="">
+      <video id="video" class="media" playsinline preload="auto"></video>
+      <img id="cover" class="media" alt="">
+      <button id="tap" aria-label="Abrir convite"></button>
+      <button class="hotspot" data-action="confirmacao" aria-label="Confirmar presença"></button>
+      <button class="hotspot" data-action="localizacao" aria-label="Localização"></button>
+      
+    </div>
+  </main>
+  <button id="skip" type="button">Pular abertura</button>
+  <div id="loading" class="loading">Carregando…</div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="card">
+      <button id="close" class="close" type="button" aria-label="Fechar">×</button>
+      <section id="locationPanel" hidden><h2>Onde será a festa?</h2><strong id="venue"></strong><p id="address"></p><p id="reference"></p>
+        <nav class="routes" aria-label="Como chegar"><a id="maps" target="_blank" rel="noopener noreferrer">Google Maps</a><a id="waze" target="_blank" rel="noopener noreferrer">Waze</a><a id="uber" target="_blank" rel="noopener noreferrer">Chamar Uber</a></nav>
+      </section>
+      <section id="rsvpPanel" hidden><h2>Confirmar presença</h2><p id="rsvpStatus"></p><iframe id="rsvpFrame" title="Confirmação de presença" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe></section>
+    </div>
+  </div>
+
+  <script>
+  (async () => {
+    const cfg = await fetch('./config.json', {cache:'no-store'}).then(r => {
+      if (!r.ok) throw new Error('config');
+      return r.json();
+    });
+
+    const finalImg = document.getElementById('final');
+    const cover = document.getElementById('cover');
+    const video = document.getElementById('video');
+    const tap = document.getElementById('tap');
+    const skip = document.getElementById('skip');
+    const loading = document.getElementById('loading');
+    const modal = document.getElementById('modal');
+    const locPanel=document.getElementById('locationPanel');
+    const rsvpPanel=document.getElementById('rsvpPanel');
+    const rsvpFrame=document.getElementById('rsvpFrame');
+    const rsvpStatus=document.getElementById('rsvpStatus');
+    const close = document.getElementById('close');
+    const hotspots = [...document.querySelectorAll('.hotspot')];
+
+    const music = cfg.assets?.music ? new Audio(cfg.assets.music) : null;
+    let resumeMusicAfterVisibility = false;
+
+    if (music) {
+      music.loop = true;
+      music.preload = 'auto';
+      music.volume = Math.min(
+        1,
+        Math.max(0, Number(cfg.musicVolume ?? 0.5)),
+      );
+
+      // Warm the audio while the cover is still on screen.
+      // Nothing plays before the user's click; this only buffers the file.
+      music.load();
+
+      const warmMusic = () => {
+        try {
+          music.preload = 'auto';
+          music.load();
+        } catch (_) {}
+      };
+
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(warmMusic, { timeout: 500 });
+      } else {
+        setTimeout(warmMusic, 120);
+      }
+    }
+
+    const startMusic = () => {
+      if (!music || !music.paused) return;
+      try{music.currentTime=Math.max(0,Number(cfg.musicStartOffset??0.2));}catch(_){}
+      music.play().catch(() => {});
+    };
+
+    const pos = (el, p) => {
+      el.style.left=p.left; el.style.top=p.top; el.style.width=p.width; el.style.height=p.height;
+    };
+    hotspots.forEach(el => {const p=cfg.hotspots?.[el.dataset.action];if(p)pos(el,p);else el.remove();});
+
+    const activateHotspots = on => hotspots.forEach(el => el.classList.toggle('active', on));
+    const showLoading = on => loading.classList.toggle('show', on);
+
+    const loc=cfg.location||{};
+    document.getElementById('venue').textContent=loc.name||'';
+    document.getElementById('address').textContent=[loc.street,loc.neighborhood,loc.city].filter(Boolean).join(' • ');
+    document.getElementById('reference').textContent=loc.reference||'';
+    for(const [id,key] of [['maps','mapsUrl'],['waze','wazeUrl'],['uber','uberUrl']]){
+      const el=document.getElementById(id),url=String(loc[key]||'').trim();
+      if(/^https:\/\//i.test(url))el.href=url;else el.hidden=true;
+    }
+    const openModal=action=>{
+      const isRsvp=action==='confirmacao';
+      locPanel.hidden=isRsvp;rsvpPanel.hidden=!isRsvp;
+      modal.querySelector('.card').classList.toggle('rsvp-active',isRsvp);
+      modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+      if(isRsvp){
+        let url='';
+        try{const u=new URL(String(cfg.rsvpUrl||''));
+          if(u.protocol==='https:'&&u.hostname==='confirmacao.libriconvites.com.br'&&u.pathname.startsWith('/e/')){
+            u.searchParams.set('embed','1');url=u.toString();
+          }
+        }catch(_){}
+        if(url){rsvpFrame.hidden=false;rsvpStatus.textContent='Carregando confirmação...';
+          rsvpFrame.onload=()=>{rsvpStatus.textContent='';};rsvpFrame.src=url;
+        }else{rsvpFrame.hidden=true;rsvpStatus.textContent='A confirmação de presença será disponibilizada em breve.';}
+      }
+      close.focus();
+    };
+    const closeModal=()=>{
+      modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+      rsvpFrame.src='about:blank';rsvpFrame.onload=null;
+    };
+    hotspots.forEach(el=>el.addEventListener('click',()=>openModal(el.dataset.action)));
+    close.addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+    const waitFrame = () => new Promise(resolve => {
+      let done=false;
+      const end=()=>{ if(done)return; done=true; resolve(); };
+      const timer=setTimeout(end,2200);
+      if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(()=>{clearTimeout(timer);end();});
+      else video.addEventListener('loadeddata',()=>{clearTimeout(timer);end();},{once:true});
+    });
+
+    const hideCover = () => {
+      cover.classList.add('hide');
+      setTimeout(()=>cover.style.visibility='hidden',240);
+    };
+
+    let skipTimer=null;
+    const showFinal = () => {
+      if(skipTimer)clearTimeout(skipTimer);
+      video.pause();
+      video.classList.remove('active');
+      video.style.visibility='hidden';
+      finalImg.style.visibility='visible';
+      finalImg.style.opacity='1';
+      skip.classList.remove('show');
+      activateHotspots(true);
+    };
+
+    if (cfg.mode === 'essential') {
+      cover.style.display='none';
+      tap.style.display='none';
+      video.style.display='none';
+      finalImg.src=cfg.assets.final;
+      activateHotspots(true);
+      return;
+    }
+
+    cover.src=cfg.assets.cover;
+    finalImg.src=cfg.assets.final || cfg.assets.cover;
+    video.src=cfg.mode === 'gif' ? cfg.assets.loop : cfg.assets.opening;
+    video.loop = cfg.mode === 'gif';
+    video.muted = cfg.mode === 'gif';
+
+    tap.addEventListener('click', async () => {
+      startMusic();
+      tap.style.display='none';
+      showLoading(true);
+      const frame=waitFrame();
+      try {
+        video.currentTime=0;
+        video.classList.add('active');
+        video.style.visibility='visible';
+        await video.play();
+        await frame;
+        hideCover();
+        showLoading(false);
+
+        if (cfg.mode === 'gif') {
+          finalImg.style.visibility='hidden';
+          activateHotspots(true);
+          return;
+        }
+
+        skip.classList.add('show');
+        skipTimer=setTimeout(()=>skip.classList.remove('show'), Number(cfg.skipMs || 7000));
+      } catch (_) {
+        showLoading(false);
+        hideCover();
+        showFinal();
+      }
+    });
+
+    if (cfg.mode === 'animated') {
+      video.addEventListener('ended', showFinal);
+      skip.addEventListener('click', showFinal);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (!video.paused) video.pause();
+
+        resumeMusicAfterVisibility = Boolean(
+          music && !music.paused,
+        );
+
+        if (music && !music.paused) {
+          music.pause();
+        }
+
+        return;
+      }
+
+      if (
+        resumeMusicAfterVisibility
+        && music
+        && cover.classList.contains('hide')
+      ) {
+        music.play().catch(() => {});
+      }
+
+      resumeMusicAfterVisibility = false;
+
+      if (
+        cfg.mode === 'gif'
+        && cover.classList.contains('hide')
+      ) {
+        video.play().catch(() => {});
+      }
+    });
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('dragstart', e => e.preventDefault());
+  })().catch(() => {
+    document.body.innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;background:#160E0B;color:white;font:16px Arial;padding:24px;text-align:center">Este convite está sendo preparado. Tente novamente mais tarde.</div>';
+  });
+  </script>
+</body>
+</html>

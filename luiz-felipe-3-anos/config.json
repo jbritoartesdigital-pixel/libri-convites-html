@@ -1,0 +1,37 @@
+{
+  "mode": "animated",
+  "skipMs": 7000,
+  "musicVolume": 0.5,
+  "musicStartOffset": 0.2,
+  "assets": {
+    "cover": "imagens/capa.png",
+    "opening": "https://midia.libriconvites.com.br/luiz-felipe-3-anos/abertura.mp4",
+    "final": "imagens/final.png",
+    "music": "https://midia.libriconvites.com.br/luiz-felipe-3-anos/musica.mp3"
+  },
+  "hotspots": {
+    "localizacao": {
+      "left": "4.04%",
+      "top": "83.25%",
+      "width": "44.95%",
+      "height": "7.18%"
+    },
+    "confirmacao": {
+      "left": "51.54%",
+      "top": "83.25%",
+      "width": "45.80%",
+      "height": "7.18%"
+    }
+  },
+  "rsvpUrl": "",
+  "location": {
+    "name": "Ferrara Fest House",
+    "street": "Rua Felicio Schetino Rosa, nº 364",
+    "neighborhood": "Bairro Luvy",
+    "city": "",
+    "reference": "Saída da rua sentido a Barão",
+    "mapsUrl": "https://maps.app.goo.gl/zVxHBm11Pav9RsZF6?g_st=iw",
+    "wazeUrl": "https://waze.com/ul?q=Rua%20Felicio%20Schetino%20Rosa%2C%20364%2C%20Bairro%20Luvy&navigate=yes",
+    "uberUrl": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Ferrara%20Fest%20House%22%2C%22addressLine2%22%3A%22Rua%20Felicio%20Schetino%20Rosa%2C%20364%2C%20Bairro%20Luvy%22%7D"
+  }
+}

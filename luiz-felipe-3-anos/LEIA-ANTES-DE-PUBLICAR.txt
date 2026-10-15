@@ -4,7 +4,7 @@ LINK APÓS PUBLICAÇÃO MANUAL: https://libriconvites.com.br/luiz-felipe-3-anos/
 
 PENDENTE NO GITHUB, enviar as imagens reais para a pasta imagens:
   imagens/capa.png = abertura aprovada com envelope LF fechado
-  imagens/final.png = arte principal FINAL com inserts dos 3 personagens (e botões sem deslocar).
+  imagens/final.jpg = arte principal FINAL com inserts dos 3 personagens (e botões sem deslocar).
   preview 16:9 = opcional/pendente aprovação; metatags temporárias usam a capa.
 Não confundir arte principal com Card Final cinematográfico.
 

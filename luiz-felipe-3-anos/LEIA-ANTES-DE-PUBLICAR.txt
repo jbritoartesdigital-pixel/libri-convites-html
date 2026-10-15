@@ -15,9 +15,10 @@ URLs planejadas (só funcionarão após envio):
   https://midia.libriconvites.com.br/luiz-felipe-3-anos/abertura.mp4
   https://midia.libriconvites.com.br/luiz-felipe-3-anos/musica.mp3
 
-RSVP: modo LIVRE. A URL do evento ainda não foi fornecida/criada nesta conversa.
-Inserir a URL REAL em config.json -> rsvpUrl, no formato https://confirmacao.libriconvites.com.br/e/<slug-real>
-Antes disso o botão abre um aviso de preparação, não uma confirmação funcional.
+RSVP: modo LIVRE. Link real fornecido pela usuária e configurado no config.json:
+  https://confirmacao.libriconvites.com.br/e/luiz-felipe-3-anos-de-pura-velocidade
+O modal de confirmação usa a variante embutida ?embed=1.
+A navegação real no formulário ainda requer teste depois da publicação.
 
 Local: Ferrara Fest House, Rua Felicio Schetino Rosa, nº 364, Bairro Luvy.
 Referência: saída da rua sentido a Barão.

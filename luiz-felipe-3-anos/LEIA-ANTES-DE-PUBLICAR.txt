@@ -38,3 +38,11 @@ Música toca no toque e continua no convite; offset interno 0.2 s; volume 0.50.
 PUBLICAÇÃO NÃO FOI ACIONADA.
 Workflow do GitHub: .github/workflows/deploy.yml usa apenas workflow_dispatch.
 Antes do deploy manual, subir e testar capa, final, abertura, música, URL RSVP, navegação, hotspots e mobile.
+
+AUDITORIA VISUAL 15/10/2026 | PENDENTE DEPLOY MANUAL:
+- Corrigido fullscreen 9:16 sem letterbox (padrão validado em outros convites).
+- RSVP: modal independente, sem título/moldura duplicados; iframe embed=1 + X flutuante.
+- Localização: popup Libri personalizado com Google Maps, Waze, Uber.
+- Preview: OG/Twitter preview.jpg 1792x1008, metadados completos, parâmetro de atualização.
+- Mantidas capa.png, final.jpg, vídeo/música R2, hotspots e URL do RSVP.
+- Não publicar até testar no celular e revalidar preview no WhatsApp após deploy manual.

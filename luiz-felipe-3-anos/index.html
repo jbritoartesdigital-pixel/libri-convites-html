@@ -14,11 +14,11 @@
   <meta property="og:title" content="Luiz Felipe | 3 Anos de Pura Velocidade">
   <meta property="og:description" content="O campeão Luiz Felipe faz 3 anos! Clique para abrir este convite especial.">
   <meta property="og:url" content="https://libriconvites.com.br/luiz-felipe-3-anos/">
-  <meta property="og:image" content="https://libriconvites.com.br/luiz-felipe-3-anos/imagens/preview-otimizada.jpg">
+  <meta property="og:image" content="https://libriconvites.com.br/luiz-felipe-3-anos/imagens/capa.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Luiz Felipe | 3 Anos de Pura Velocidade">
   <meta name="twitter:description" content="O campeão Luiz Felipe faz 3 anos! Clique para abrir este convite especial.">
-  <meta name="twitter:image" content="https://libriconvites.com.br/luiz-felipe-3-anos/imagens/preview-otimizada.jpg">
+  <meta name="twitter:image" content="https://libriconvites.com.br/luiz-felipe-3-anos/imagens/capa.png">
   <style>
     :root{--bg:#160E0B;--surface:rgba(232,246,255,.96);--text:#522719;--accent:#FFD65A}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -191,10 +191,11 @@
 
     const waitFrame = () => new Promise(resolve => {
       let done=false;
-      const end=()=>{ if(done)return; done=true; resolve(); };
-      const timer=setTimeout(end,2200);
-      if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(()=>{clearTimeout(timer);end();});
-      else video.addEventListener('loadeddata',()=>{clearTimeout(timer);end();},{once:true});
+      const end=ok=>{ if(done)return; done=true; clearTimeout(timer); resolve(ok); };
+      const timer=setTimeout(()=>end(false),5000);
+      video.addEventListener('error',()=>end(false),{once:true});
+      if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(()=>end(true));
+      else video.addEventListener('playing',()=>end(video.readyState>=2),{once:true});
     });
 
     const hideCover = () => {
@@ -239,7 +240,8 @@
         video.classList.add('active');
         video.style.visibility='visible';
         await video.play();
-        await frame;
+        const firstFrame=await frame;
+        if(!firstFrame)throw new Error('Primeiro frame indisponível');
         hideCover();
         showLoading(false);
 

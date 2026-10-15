@@ -1,0 +1,77 @@
+{
+  "tituloPagina": "O Grande Prêmio do Gael | 2 Aninhos",
+  "pastaCliente": "gael2anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "rsvpUrl": "https://confirmacao.libriconvites.com.br/e/o-grande-premio-do-gael-2-aninhos",
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Buffet Family Festas",
+    "linha1": "Rua Paulina Ortega, 182",
+    "linha2": "Centro",
+    "linha3": "Taboão da Serra - SP"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/3wrTo6r2cw3gyNiG6?g_st=ic",
+  "linkWaze": "https://waze.com/ul?q=Buffet%20Family%20Festas%2C%20Rua%20Paulina%20Ortega%20182%2C%20Centro%2C%20Tabo%C3%A3o%20da%20Serra%2C%20SP&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Buffet Family Festas",
+  "uberDestinoEndereco": "Buffet Family Festas, Rua Paulina Ortega, 182, Centro, Taboão da Serra - SP",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "8.5%",
+      "top": "80.9%",
+      "width": "39.3%",
+      "height": "8.4%"
+    },
+    "localizacao": {
+      "left": "52.3%",
+      "top": "80.9%",
+      "width": "39.3%",
+      "height": "8.4%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#2A1414",
+    "principal": "#C91C24",
+    "claro": "#FFF1CD",
+    "acento": "#F4C236",
+    "superficie": "#FFF9EA",
+    "texto": "#2F2520"
+  }
+}

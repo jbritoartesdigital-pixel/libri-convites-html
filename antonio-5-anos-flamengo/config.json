@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "Convocação Especial: Antonio 5 Anos | Libri Convites",
+  "pastaCliente": "antonio-5-anos-flamengo",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5533999685279",
+  "mensagemWhatsapp": "Olá! Quero confirmar presença no aniversário de 5 anos do Antonio, dia 01/11/2026, às 17h.",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Minha casa sítio do Brito",
+    "linha1": "BR-367, próximo à Palavra da Vida",
+    "linha2": "",
+    "linha3": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "",
+  "linkWaze": "",
+  "linkUber": "",
+  "uberDestinoNome": "Minha casa sítio do Brito",
+  "uberDestinoEndereco": "BR-367, próximo à Palavra da Vida",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "11.0%",
+      "top": "51.6%",
+      "width": "53.0%",
+      "height": "8.2%"
+    },
+    "confirmacao": {
+      "left": "10.5%",
+      "top": "60.4%",
+      "width": "51.9%",
+      "height": "7.3%"
+    },
+    "presentes": {
+      "left": "10.3%",
+      "top": "68.2%",
+      "width": "51.9%",
+      "height": "8.1%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#141414",
+    "principal": "#C91D2A",
+    "claro": "#FFF8F1",
+    "acento": "#E7B95E",
+    "superficie": "#FFF8F2",
+    "texto": "#231A1D"
+  }
+}

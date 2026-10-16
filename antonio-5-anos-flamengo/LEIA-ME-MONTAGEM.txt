@@ -1,0 +1,48 @@
+LIBRI-1026 | ANTONIO | 5 ANOS | FLAMENGO
+RASCUNHO / NAO PUBLICAR SEM AUDITORIA
+
+Pasta: antonio-5-anos-flamengo/
+Link PREVISTO, nao publicado: https://libriconvites.com.br/antonio-5-anos-flamengo/
+Branch de preparacao: prep/antonio-libri-1026
+Produto: Cinematografico Interativo | 2 cenas
+Motor: index oficial Cinematografico V1.7 + config V1.9
+
+ARQUIVOS A COLOCAR ANTES DA PUBLICACAO
+Na pasta imagens/:
+- capa.png (ou capa.jpg / capa.webp): arte aprovada da abertura.
+- final.png (ou final.jpg / final.webp): CARD FINAL CORRIGIDO, com 3 botoes.
+- presentes.png (ou presentes.jpg / presentes.webp): popup das sugestoes de presentes.
+- preview.jpg (ou preview.png): arte REAL 16:9, nao crop do card.
+- local.jpg (opcional): SOMENTE FOTO REAL DO LOCAL; caso enviada, preencher local.fotoArquivo em config.json.
+
+Midia pesada no host https://midia.libriconvites.com.br/antonio-5-anos-flamengo/:
+- abertura.mp4: video completo montado, da abertura ate a chegada ao Card Final.
+- musica.mp3: trilha com direitos de uso verificados.
+
+DADOS TRAVADOS
+Antonio, 5 anos | 01/11/2026 | 17h
+Minha casa sitio do Brito | BR-367, proximo a Palavra da Vida
+Botoes: Ver Localizacao, Confirmacao de presenca, Sugestoes de presentes
+Card Final atualizado foi fornecido pela usuaria em 155755.jpg.
+Sem adicional Libri RSVP confirmado; o fluxo padrao do motor usa WhatsApp.
+
+PENDENCIAS OBRIGATORIAS ANTES DO DEPLOY
+[ ] Confirmar destino exato do mapa (link validado/pin ou endereco completo, incluindo cidade/UF).
+[ ] Preencher linkMapa, linkWaze e linkUber com links validos e revisar endereco Uber.
+[ ] Confirmar o numero que devera RECEBER as confirmacoes (numeroWhatsapp em formato 55DDDNUMERO).
+[ ] Conferir se o servico usado e WhatsApp ou Libri RSVP; nao assumir RSVP.
+[ ] Anexar arquivos reais; registrar nomes e extensoes finais.
+[ ] Checar se preview e imagem propria 16:9 com CTA Clique para abrir.
+[ ] Conferir area dos tres hotspotsFinal sobre FINAL REAL (medidas iniciais derivadas de 155755.jpg, 866x1536).
+[ ] Validar se a versao final do card foi modificada depois de 155755.jpg; se sim, REMEDIR hotspots.
+[ ] Nenhum Pix no popup de presentes (area zerada).
+[ ] Checar inicio da musica e autorizacao de uso do hino oficial.
+[ ] Confirmar que video e musica estao no host de midia.
+[ ] Executar verificacoes mobile para capa, clique, pular 7 s, som, popups, links e fim do video.
+[ ] Publicar SOMENTE quando a usuaria autorizar explicitamente Run workflow.
+
+IMPORTANTE
+- Este preparo NAO adiciona arquivos de midia nem altera outros convites.
+- Branch separada da main; nao fazer merge ate liberacao expressa.
+- Workflow de deploy.yml lido: SOMENTE workflow_dispatch, sem push automatico.
+- index.html reutiliza motor oficial V1.7 existente, com personalizacao apenas de metatags e tema inicial.

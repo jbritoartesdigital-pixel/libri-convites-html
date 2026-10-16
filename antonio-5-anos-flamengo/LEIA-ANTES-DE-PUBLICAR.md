@@ -1,32 +1,48 @@
-# Antonio • LIBRI-1026 | Pré-montagem (NÃO PUBLICAR)
+# Antonio • LIBRI-1026 | Entrega técnica
 
 **Produto:** Cinematográfico Interativo, duas cenas.
 **Pasta:** `antonio-5-anos-flamengo/`
-**URL prevista (ainda sem publicação):** https://libriconvites.com.br/antonio-5-anos-flamengo/
+**URL prevista:** https://libriconvites.com.br/antonio-5-anos-flamengo/
+**Motor:** Libri Web Cinematográfico, index V1.7 e config V1.9.
+**Publicação:** somente via GitHub Actions > Publicar Libri Convites > Run workflow, após inclusão na main.
 
-Motor oficial Libri Web Cinematográfico: index V1.7 e config V1.9, sem refatoração.
+## Arquivos de imagens
 
-## Enviar para imagens/
-- `capa.jpg` (ou png/webp): abertura com envelope fechado
-- `final.jpg` (ou png/webp): Card Final **atualizado com 3 botões**. Hotspots calibrados provisoriamente sobre arte 866×1536, conferir ao trocar arquivo.
-- `presentes.jpg` (ou png/webp): confirmar arte criada e legibilidade
-- `preview.png` (ou jpg/jpeg): Preview horizontal 16:9 original, com “Clique para abrir”. Ainda não confirmada neste chat. Workflow manual gera `preview-otimizada.jpg`.
-- `local.jpg` apenas se houver foto REAL do lugar. Campo de foto vazio até confirmação.
+Os seguintes arquivos foram encontrados e conferidos visualmente na branch de preparação:
+- `imagens/capa.jpg`: abertura com envelope fechado.
+- `imagens/final.jpg`: Card Final revisado, com três botões.
+- `imagens/presentes.jpg`: três categorias aprovadas.
+- `imagens/preview.jpg`: composição própria 16:9 e CTA de abertura.
 
-## Mídia
-O motor carrega `abertura.mp4` e `musica.mp3` em:
+O workflow manual criará `imagens/preview-otimizada.jpg` ao publicar. A arte original permanece intacta.
+
+## Mídia externa
+
+O index espera buscar `abertura.mp4` e `musica.mp3` em:
 `https://midia.libriconvites.com.br/antonio-5-anos-flamengo/`
-**Não basta colocá-los no GitHub** sem mudar o host e testar. Música escolhida: hino oficial do Flamengo, verificar direito de uso.
 
-## Validações pendentes antes da publicação
-1. **Confirmação:** WhatsApp do cadastro utilizado provisoriamente, validar com família; se for Libri RSVP, adequar implementação real.
-2. **Localização:** BR-367, próximo à Palavra da Vida. Faltam cidade/UF e pin validado: `linkMapa` e `linkWaze` vazios. Não publicar assim; verificar também destino Uber.
-3. **Hotspots:** Ver Localização, Confirmação e Presentes, medidos sobre arte enviada; testar sobre `imagens/final` definitivo.
-4. **Mídias:** vídeo, trilha, capa, final, presentes e preview ainda não enviados à pasta de produção.
-5. **Preview 16:9:** não substituí-la por crop automático do Card Final.
-6. **Foto do local:** apenas fotografia real quando fornecida; nenhuma imagem inventada.
-7. **Sem Pix:** botão Pix desabilitado (hotspot com tamanho zero).
-8. **Áudio:** inicioMusica=0.2 (offset interno), atrasoMusica=0, volumeMusica=0.5; Pular visível no primeiro frame real por 7s.
-9. **Cache e testes:** ajustar versões após mídia final e testar em celular, 3 botões, pop-ups, Maps/Waze/Uber, áudio, fallback, CTA e metatags.
+A cliente informou que o Cloudflare está certo, mas este ambiente não conseguiu confirmar HTTP 200 para os arquivos de mídia. **Testar os dois URLs, playback e áudio antes de compartilhar o convite.** Música escolhida: hino oficial do Flamengo; conferir direitos de uso da gravação.
 
-**Fluxo seguro:** concluir arquivos nesta branch, integrar à main após auditoria e executar `Publicar Libri Convites` somente quando autorizado. Esta preparação NÃO publica.
+## Links e interações
+
+- **WhatsApp de confirmação:** número `5533999685279`, confirmado pela cliente.
+- **Mensagem:** Olá! Quero confirmar presença no aniversário de 5 anos do Antonio, dia 01/11/2026, às 17h.
+- **Google Maps:** https://maps.app.goo.gl/d4dm16EeF1PMhdJS9 (link do pin fornecido diretamente pela cliente).
+- **Waze:** URL padrão de pesquisa pelo nome/endereço; **não** possui coordenadas validadas e pode requerer escolha do destino no app. Não afirmar que é rota exata.
+- **Uber:** deep link por nome/endereço textual, sem coordenadas; confirmar destino antes de solicitar corrida.
+- **Localização:** Minha casa sítio do Brito, BR-367, próximo à Palavra da Vida.
+- **Presentes:** roupas 4 e 6, calçados 26, brinquedos. Pix desativado.
+- **Hotspots:** área de localização, confirmação e presentes medida sobre o Card Final revisado; testar em celular.
+
+## Antes de distribuir o link
+
+1. Integrar este convite na branch main com commit sem conflitos.
+2. Executar a publicação manual, sem ativar push-trigger.
+3. Confirmar HTTP 200 para capa, final, presentes, preview, vídeo e música.
+4. Conferir “Pular abertura” desde o começo real do vídeo por 7 s e depois fade-out.
+5. Testar três hotspots, pop-ups, Maps, Waze (busca), Uber (destino) e WhatsApp.
+6. Testar vídeo e som em Android e iOS.
+7. Confirmar OG de compartilhamento e `preview-otimizada.jpg`.
+8. Conferir direito de uso da gravação musical.
+
+Esta documentação registra verificações e ressalvas. Não significa que o convite esteja publicado.

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#dfe9f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mayara Botelho — Save the Date</title>
+  <style>
+    :root{--ease:cubic-bezier(.2,.72,.2,1)}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dfe9f7;touch-action:none;overscroll-behavior:none;font-family:Georgia,"Times New Roman",serif}
+    body{position:fixed;inset:0}
+    .experience{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:#dfe9f7}
+    .stage{position:absolute;inset:0;overflow:hidden;background:#dfe9f7;isolation:isolate}
+    .media,.video,.magicFx,.sparkles,.loader,.veil{position:absolute;inset:0}
+    .media,.video{width:100%;height:100%;display:block;object-fit:cover}
+    #initial,#onFoot{object-position:62% center}
+    #finalCard{object-position:center center}
+    #initial{z-index:1;opacity:1}
+    #onFoot{z-index:2;opacity:1;clip-path:circle(0% at 81% 71%);-webkit-clip-path:circle(0% at 81% 71%);transition:clip-path .44s var(--ease),-webkit-clip-path .44s var(--ease)}
+    #onFoot.reveal{clip-path:circle(160% at 81% 71%);-webkit-clip-path:circle(160% at 81% 71%)}
+    #finalCard{z-index:3;opacity:0;visibility:hidden;transition:opacity .22s ease}
+    #video{z-index:4;opacity:0;visibility:hidden;pointer-events:none;background:#000;transition:opacity .22s ease}
+    #video.visible{opacity:1;visibility:visible;pointer-events:auto}
+    .shoe{position:absolute;z-index:8;left:5%;top:76%;width:31%;height:auto;pointer-events:auto;touch-action:none;cursor:grab;transform:rotate(-7deg);transform-origin:center;filter:drop-shadow(0 12px 18px rgba(44,68,128,.22)) drop-shadow(0 0 18px rgba(226,239,255,.35));transition:left .24s var(--ease), top .24s var(--ease), transform .18s ease, opacity .16s ease, filter .18s ease;will-change:left,top,transform,opacity}
+    .shoe.dragging{transition:none;cursor:grabbing;filter:drop-shadow(0 14px 22px rgba(44,68,128,.28)) drop-shadow(0 0 25px rgba(226,239,255,.58))}
+    .shoe.absorbed{opacity:0;transform:rotate(-4deg) scale(.92);pointer-events:none;filter:drop-shadow(0 0 24px rgba(240,248,255,.95))}
+    .targetGlow{position:absolute;z-index:6;left:73%;top:65%;width:12%;aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.66) 0%,rgba(222,237,255,.24) 34%,rgba(255,255,255,0) 72%);animation:pulse 1.75s ease-in-out infinite;transition:opacity .15s ease}
+    .targetGlow.hide{opacity:0}
+    @keyframes pulse{0%,100%{transform:scale(.88);opacity:.35}50%{transform:scale(1.12);opacity:.82}}
+    .magicFx{z-index:10;pointer-events:none;opacity:0;transition:opacity .14s ease;background:radial-gradient(circle at 81% 71%,rgba(255,255,255,.98) 0%,rgba(231,241,255,.78) 7%,rgba(183,210,250,.34) 16%,rgba(255,255,255,0) 30%);mix-blend-mode:screen}
+    .magicFx.show{opacity:1}
+    .sparkles{z-index:9;pointer-events:none;opacity:0}
+    .sparkles.show{opacity:1}
+    .spark{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(218,236,255,.94) 36%,rgba(255,255,255,0) 78%);box-shadow:0 0 14px rgba(210,231,255,.85);animation:twinkle .68s ease-out forwards}
+    @keyframes twinkle{0%{transform:scale(.2);opacity:0}26%{opacity:1}100%{transform:translateY(-7px) scale(2.1);opacity:0}}
+    .veil{z-index:12;pointer-events:none;opacity:0;background:linear-gradient(135deg, rgba(231,240,255,.26), rgba(255,255,255,.1));backdrop-filter:blur(8px) brightness(1.06);-webkit-backdrop-filter:blur(8px) brightness(1.06);transition:opacity .12s ease}
+    .veil.show{opacity:1}
+
+    .instruction{position:absolute;left:50%;top:5.6%;transform:translateX(-50%);z-index:11;width:min(82%,500px);padding:13px 18px 14px;border-radius:20px;background:linear-gradient(180deg, rgba(248,251,255,.76) 0%, rgba(233,241,252,.58) 100%);border:1px solid rgba(255,255,255,.58);box-shadow:0 10px 26px rgba(89,114,166,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:center;color:#5f76a1;transition:opacity .22s ease, transform .22s ease;pointer-events:none}
+    .instruction.hide{opacity:0;transform:translateX(-50%) translateY(8px)}
+    .instructionTitle{display:block;font-size:19px;line-height:1.15;font-weight:600;letter-spacing:.01em;color:#6a82ae;margin-bottom:4px}
+    .instructionText{display:block;font-size:13px;line-height:1.35;letter-spacing:.01em;color:#7a8fb4}
+    .instruction strong{font-weight:700;color:#5976aa}
+    .loader{z-index:30;display:grid;place-items:center;background:linear-gradient(180deg,#f5f8ff 0%,#e4ecf8 100%);transition:opacity .34s ease, visibility .34s ease}
+    .loader.hide{opacity:0;visibility:hidden}
+    .loaderBox{text-align:center;color:#7187ad;letter-spacing:.02em}
+    .ring{width:42px;height:42px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(113,135,173,.2);border-top-color:rgba(113,135,173,.92);animation:spin .9s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+<main class="experience" id="experience">
+  <section class="stage" id="stage" aria-label="Save the Date interativo de Mayara Botelho">
+    <img id="initial" class="media" src="assets/fundo-inicial.png" alt="Cenário inicial" draggable="false" />
+    <img id="onFoot" class="media" src="assets/fundo-com-sapatinho.png" alt="Cena com o sapatinho no pé" draggable="false" />
+    <img id="finalCard" class="media" src="assets/save-final.png" alt="Save the Date final" draggable="false" />
+    <video id="video" class="video" src="assets/video-mayara.mp4" playsinline webkit-playsinline preload="auto" muted></video>
+    <audio id="backgroundMusic" src="assets/musica-fundo.mp3" preload="auto" loop></audio>
+
+    <div id="targetGlow" class="targetGlow"></div>
+    <img id="shoe" class="shoe" src="assets/sapatinho.png" alt="Sapatinho de cristal" draggable="false" />
+    <div id="sparkles" class="sparkles"></div>
+
+    <div id="instruction" class="instruction" aria-hidden="true">
+      <span class="instructionTitle">Arraste o sapatinho</span>
+      <span class="instructionText">até o pé e <strong>descubra um convite encantado</strong></span>
+    </div>
+    <div id="magicFx" class="magicFx"></div>
+    <div id="veil" class="veil"></div>
+
+    <div id="loader" class="loader">
+      <div class="loaderBox"><div class="ring"></div><div>Preparando a experiência</div></div>
+    </div>
+  </section>
+</main>
+<script>
+const CONFIG={
+  start:{x:5,y:76,r:-7},
+  target:{x:73.5,y:70.5},
+  activationRadius:13.2,
+  timings:{footReveal:480, footHold:760, finalHold:1600, veilIn:110, veilOut:140}
+};
+const stage=document.getElementById('stage');
+const initial=document.getElementById('initial');
+const onFoot=document.getElementById('onFoot');
+const finalCard=document.getElementById('finalCard');
+const video=document.getElementById('video');
+const backgroundMusic=document.getElementById('backgroundMusic');
+const shoe=document.getElementById('shoe');
+const targetGlow=document.getElementById('targetGlow');
+const sparkles=document.getElementById('sparkles');
+const instruction=document.getElementById('instruction');
+const magicFx=document.getElementById('magicFx');
+const veil=document.getElementById('veil');
+const loader=document.getElementById('loader');
+let dragging=false, activated=false, pointerId=null, dragOffsetX=0, dragOffsetY=0, musicStarted=false;
+
+function setShoeStart(){shoe.style.left=CONFIG.start.x+'%';shoe.style.top=CONFIG.start.y+'%';shoe.style.transform=`rotate(${CONFIG.start.r}deg)`;}
+function shoeCenterPercent(){
+  const stageRect=stage.getBoundingClientRect(); const shoeRect=shoe.getBoundingClientRect();
+  return {x:((shoeRect.left-stageRect.left+shoeRect.width/2)/stageRect.width)*100, y:((shoeRect.top-stageRect.top+shoeRect.height/2)/stageRect.height)*100};
+}
+function isNearTarget(){const p=shoeCenterPercent(); return Math.hypot(p.x-CONFIG.target.x,p.y-CONFIG.target.y)<=CONFIG.activationRadius;}
+function spawnSparkles(){
+  sparkles.innerHTML=''; sparkles.classList.add('show');
+  for(let i=0;i<14;i++){
+    const dot=document.createElement('span'); dot.className='spark';
+    dot.style.left=`${CONFIG.target.x + (Math.random()*12-6)}%`;
+    dot.style.top=`${CONFIG.target.y + (Math.random()*12-6)}%`;
+    const s=5+Math.random()*7; dot.style.width=s+'px'; dot.style.height=s+'px'; dot.style.animationDelay=(Math.random()*.08)+'s';
+    sparkles.appendChild(dot);
+  }
+  setTimeout(()=>{sparkles.classList.remove('show'); sparkles.innerHTML='';},760);
+}
+async function requestFullscreenQuietly(){
+  try{const root=document.documentElement; if(!document.fullscreenElement && root.requestFullscreen){await root.requestFullscreen({navigationUI:'hide'});}}catch(_){ }
+}
+const MUSIC_START_TIME = 22;
+let musicStartApplied = false;
+function applyMusicStartTime(){
+  if(musicStartApplied) return;
+  try{
+    if(backgroundMusic.duration && backgroundMusic.duration > MUSIC_START_TIME){
+      backgroundMusic.currentTime = MUSIC_START_TIME;
+      musicStartApplied = true;
+    }
+  }catch(_){}
+}
+backgroundMusic.addEventListener('loadedmetadata', applyMusicStartTime);
+function startBackgroundMusic(){
+  if(musicStarted && !backgroundMusic.paused) return;
+  backgroundMusic.muted=false;
+  backgroundMusic.volume=.58;
+  applyMusicStartTime();
+  const playPromise=backgroundMusic.play();
+  if(playPromise && typeof playPromise.then==='function'){
+    playPromise.then(()=>{ applyMusicStartTime(); musicStarted=true; }).catch(()=>{
+      musicStarted=false;
+    });
+  }else{
+    applyMusicStartTime();
+    musicStarted=true;
+  }
+}
+function showVeilAndSwap(fn){
+  return new Promise(resolve=>{
+    veil.classList.add('show');
+    setTimeout(()=>{
+      fn();
+      setTimeout(()=>{veil.classList.remove('show'); setTimeout(resolve, CONFIG.timings.veilOut);}, 30);
+    }, CONFIG.timings.veilIn);
+  });
+}
+function hideAllStills(){ initial.style.opacity='0'; onFoot.style.opacity='0'; finalCard.style.opacity='0'; finalCard.style.visibility='hidden'; }
+async function playVideo(){
+  await showVeilAndSwap(()=>{
+    finalCard.style.opacity='0'; finalCard.style.visibility='hidden';
+    video.currentTime=0; video.classList.add('visible');
+  });
+  try{
+    video.defaultMuted=true; video.muted=true; video.volume=0;
+    await video.play();
+  }catch(_){
+    try{ video.muted=true; await video.play(); }catch(__){ await showFinalPermanently(); }
+  }
+}
+async function showFinalPermanently(){
+  await showVeilAndSwap(()=>{
+    video.pause(); video.classList.remove('visible'); video.style.opacity='0'; video.style.visibility='hidden';
+    hideAllStills();
+    finalCard.style.visibility='visible'; finalCard.style.opacity='1';
+  });
+}
+async function triggerReveal(){
+  if(activated) return; activated=true; dragging=false; targetGlow.classList.add('hide'); instruction.classList.add('hide'); shoe.style.pointerEvents='none';
+  requestFullscreenQuietly();
+  magicFx.classList.add('show'); spawnSparkles(); shoe.classList.add('absorbed');
+  onFoot.classList.add('reveal');
+  setTimeout(()=>magicFx.classList.remove('show'),250);
+  await new Promise(r=>setTimeout(r, CONFIG.timings.footReveal + CONFIG.timings.footHold));
+  initial.style.opacity='0';
+  onFoot.style.opacity='0';
+  finalCard.style.opacity='0';
+  finalCard.style.visibility='hidden';
+  await playVideo();
+}
+function resetShoe(){ shoe.classList.remove('dragging'); setShoeStart(); setTimeout(()=>{targetGlow.classList.remove('hide'); instruction.classList.remove('hide');},140); }
+function onPointerDown(event){
+  if(activated) return;
+  startBackgroundMusic();
+  dragging=true; pointerId=event.pointerId; shoe.setPointerCapture(pointerId); shoe.classList.add('dragging'); targetGlow.classList.add('hide'); instruction.classList.add('hide');
+  const rect=shoe.getBoundingClientRect(); dragOffsetX=event.clientX-rect.left; dragOffsetY=event.clientY-rect.top;
+}
+function onPointerMove(event){
+  if(!musicStarted) startBackgroundMusic();
+  if(!dragging || activated) return; if(pointerId!==null && event.pointerId!==pointerId) return;
+  const stageRect=stage.getBoundingClientRect(); const shoeRect=shoe.getBoundingClientRect();
+  let left=event.clientX-stageRect.left-dragOffsetX; let top=event.clientY-stageRect.top-dragOffsetY;
+  left=Math.max(0, Math.min(left, stage.clientWidth-shoeRect.width)); top=Math.max(0, Math.min(top, stage.clientHeight-shoeRect.height));
+  shoe.style.left=`${(left/stage.clientWidth)*100}%`; shoe.style.top=`${(top/stage.clientHeight)*100}%`;
+  if(isNearTarget()) triggerReveal();
+}
+function finishDrag(event){
+  if(!musicStarted) startBackgroundMusic();
+  if(!dragging || activated) return; dragging=false; try{shoe.releasePointerCapture(pointerId);}catch(_){ } pointerId=null; shoe.classList.remove('dragging');
+  if(isNearTarget()) triggerReveal(); else resetShoe();
+}
+function preload(){
+  const images=[initial,onFoot,finalCard,shoe].map(el=>new Promise(res=>el.complete?res():((el.onload=res),(el.onerror=res))));
+  backgroundMusic.load();
+  const media=new Promise(res=>{const done=()=>res(); video.addEventListener('loadeddata',done,{once:true}); video.addEventListener('error',done,{once:true}); setTimeout(done,2200);});
+  Promise.all([...images,media]).then(()=>setTimeout(()=>loader.classList.add('hide'),200));
+}
+video.addEventListener('ended', ()=>{showFinalPermanently();});
+shoe.addEventListener('pointerdown', onPointerDown);
+window.addEventListener('pointermove', onPointerMove, {passive:false});
+window.addEventListener('pointerup', finishDrag); window.addEventListener('pointercancel', finishDrag);
+window.addEventListener('resize', ()=>{ if(!dragging && !activated) setShoeStart(); });
+video.muted=true; video.defaultMuted=true; video.volume=0;
+backgroundMusic.muted=false; backgroundMusic.volume=.58;
+['pointerdown','touchstart','click'].forEach(type=>document.addEventListener(type,startBackgroundMusic,{passive:true}));
+setShoeStart(); preload();
+</script>
+</body>
+</html>

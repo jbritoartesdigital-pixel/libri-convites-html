@@ -7,7 +7,7 @@
   "musicaArquivo": "musica.mp3",
   "finalArquivo": "imagens/final",
   "presentesArquivo": null,
-  "versaoArquivos": "1",
+  "versaoArquivos": "2",
   "versaoMidia": "1",
   "inicioMusica": 0.2,
   "atrasoMusica": 0,
@@ -40,16 +40,22 @@
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
     "confirmacao": {
-      "left": "10.73%",
-      "top": "80.74%",
-      "width": "37.09%",
-      "height": "7.78%"
+      "left": "5.43%",
+      "top": "82.81%",
+      "width": "29.21%",
+      "height": "7.75%"
     },
     "localizacao": {
-      "left": "53.45%",
-      "top": "80.74%",
-      "width": "36.34%",
-      "height": "7.78%"
+      "left": "37.07%",
+      "top": "82.81%",
+      "width": "26.10%",
+      "height": "7.75%"
+    },
+    "filtro": {
+      "left": "65.94%",
+      "top": "82.81%",
+      "width": "28.41%",
+      "height": "7.75%"
     },
     "presentes": {
       "left": "0%",
@@ -73,5 +79,23 @@
     "acento": "#f2b77a",
     "superficie": "#fff8ec",
     "texto": "#633524"
+  },
+  "filtroArquivo": "imagens/filtro",
+  "linkFiltroInstagram": "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTk3MDc3MDQyODM1MTU4?story_media_id=4010856522732092422_11300432708&rpxt=MTg4eTg1M2dtOGI3OA==",
+  "hotspotFiltro": {
+    "instagram": {
+      "left": "18.05%",
+      "top": "74.89%",
+      "width": "58.73%",
+      "height": "7.45%"
+    }
+  },
+  "hotspotFiltroQr": {
+    "qr": {
+      "left": "21.63%",
+      "top": "36.00%",
+      "width": "50.70%",
+      "height": "33.71%"
+    }
   }
 }

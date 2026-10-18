@@ -594,6 +594,32 @@
       }
     }
 
+
+    /* FILTRO: popup completo no mesmo padrão de presentes, arte 9:16 sem recorte */
+    .filtro-modal { position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;
+      padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
+              max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+      background:color-mix(in srgb,var(--tema-escuro) 68%,transparent);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+      opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,visibility 180ms ease; }
+    .filtro-modal.aberto { opacity:1;visibility:visible;pointer-events:auto; }
+    .filtro-shell { position:relative;width:min(94vw,540px,calc(92dvh * 9 / 16));
+      aspect-ratio:9/16;max-height:92dvh;overflow:hidden;
+      border:1px solid color-mix(in srgb,var(--tema-principal) 24%,transparent);border-radius:24px;
+      background:var(--tema-superficie);box-shadow:0 24px 74px rgba(0,0,0,.32);
+      transform:translateY(6px) scale(.99);transition:transform 180ms ease; }
+    .filtro-modal.aberto .filtro-shell { transform:translateY(0) scale(1); }
+    #filtroImagem { display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none; }
+    #hotspotFiltroInstagram,#hotspotFiltroQr { position:absolute;z-index:6;border:0;margin:0;padding:0;
+      background:transparent;cursor:pointer;touch-action:manipulation; }
+    #hotspotFiltroInstagram:focus-visible,#hotspotFiltroQr:focus-visible {
+      outline:3px solid var(--tema-escuro);outline-offset:-3px; }
+    #fecharFiltro { top:8px;right:8px;z-index:9;width:38px;height:38px; }
+    #filtroIndisponivel { position:absolute;inset:25% 8% auto;z-index:4;padding:18px;border-radius:12px;
+      text-align:center;background:var(--tema-superficie);color:var(--tema-texto);font:15px/1.4 Arial,sans-serif; }
+    #filtroIndisponivel[hidden] { display:none !important; }
+    @media (prefers-reduced-motion:reduce) { .filtro-modal,.filtro-shell { transition:none; } }
+
     /* LIBRI RSVP | POP-UP PADRAO: sem titulo, sem rodape, somente X */
     .rsvp-modal {
       position: fixed;
@@ -688,6 +714,7 @@
         aria-label="Ver localiza&#231;&#227;o"
       ></button>
 
+      <button id="hotspotFiltro" class="hotspot" type="button" aria-label="Abrir filtro do Instagram"></button>
       <button id="hotspotPresentes" class="hotspot" type="button" hidden aria-label="Ver sugest&#245;es de presentes"></button>
 
       <button
@@ -781,6 +808,17 @@
   </div>
 
 
+  <div id="modalFiltro" class="filtro-modal" role="dialog" aria-modal="true"
+       aria-label="Filtro do Instagram da Manuella" aria-hidden="true">
+    <div class="filtro-shell">
+      <img id="filtroImagem" alt="Filtro do Instagram da Manuella" draggable="false">
+      <button id="hotspotFiltroInstagram" type="button" aria-label="Ir para o Instagram"></button>
+      <button id="hotspotFiltroQr" type="button" aria-label="Abrir filtro pelo QR"></button>
+      <p id="filtroIndisponivel" hidden>A imagem do filtro ainda não está disponível.</p>
+      <button id="fecharFiltro" class="modal-fechar" type="button" aria-label="Fechar filtro">&times;</button>
+    </div>
+  </div>
+
   <!-- RSVP Livre | pop-up padrao Libri, sem titulo ou links extras -->
   <div id="modalRsvp" class="rsvp-modal" role="dialog" aria-modal="true" aria-label="Confirmar presença" aria-hidden="true">
     <div class="rsvp-shell">
@@ -824,6 +862,13 @@
       const controleSom = document.getElementById("controleSom");
       const hotspotLocalizacao = document.getElementById("hotspotLocalizacao");
       const hotspotConfirmacao = document.getElementById("hotspotConfirmacao");
+      const hotspotFiltro = document.getElementById("hotspotFiltro");
+      const modalFiltro = document.getElementById("modalFiltro");
+      const filtroImagem = document.getElementById("filtroImagem");
+      const fecharFiltro = document.getElementById("fecharFiltro");
+      const hotspotFiltroInstagram = document.getElementById("hotspotFiltroInstagram");
+      const hotspotFiltroQr = document.getElementById("hotspotFiltroQr");
+      const filtroIndisponivel = document.getElementById("filtroIndisponivel");
       const hotspotPresentes = document.getElementById("hotspotPresentes");
 
 
@@ -938,6 +983,7 @@
       }
 
       const capaCarregada = resolverImagem(capaImagem, CONFIG.capaArquivo);
+      let filtroCarregado = null;
       let finalCarregado = null;
       let presentesCarregado = null;
       let localFotoCarregada = null;
@@ -964,6 +1010,19 @@
         return finalCarregado;
       };
 
+      const carregarFiltro = () => {
+        if (!filtroCarregado) {
+          filtroCarregado = resolverImagem(filtroImagem, CONFIG.filtroArquivo).then((resultado) => {
+            const disponivel = Boolean(resultado);
+            filtroIndisponivel.hidden = disponivel;
+            hotspotFiltroInstagram.hidden = !disponivel;
+            hotspotFiltroQr.hidden = !disponivel;
+            return disponivel;
+          });
+        }
+        return filtroCarregado;
+      };
+
       const carregarPresentes = () => {
         if (!presentesCarregado) presentesCarregado = resolverImagem(presentesImagem, CONFIG.presentesArquivo);
         return presentesCarregado;
@@ -971,6 +1030,7 @@
 
       if (!CONFIG.preloadInteligente) {
         carregarFinal().catch(() => false);
+        carregarFiltro().catch(() => false);
         if (CONFIG.presentesArquivo) carregarPresentes().catch(() => false);
         carregarLocalFoto().catch(() => false);
       }
@@ -1006,6 +1066,9 @@
       }
 
       posicionar(hotspotConfirmacao, CONFIG.hotspotsFinal.confirmacao);
+      posicionar(hotspotFiltro, CONFIG.hotspotsFinal.filtro);
+      posicionar(hotspotFiltroInstagram, CONFIG.hotspotFiltro.instagram);
+      posicionar(hotspotFiltroQr, CONFIG.hotspotFiltroQr.qr);
       posicionar(hotspotLocalizacao, CONFIG.hotspotsFinal.localizacao);
       hotspotPresentes.hidden = true; // Presentes NAO fazem parte do escopo da Manuella.
       posicionar(hotspotPresentes, CONFIG.hotspotsFinal.presentes);
@@ -1370,6 +1433,26 @@
         abrirDestino(url);
       }
 
+      function abrirFiltroInstagram() {
+        let url;
+        try { url = new URL(String(CONFIG.linkFiltroInstagram || "").trim()); } catch (_) { return; }
+        if (url.protocol !== "https:" ||
+            !["instagram.com","www.instagram.com"].includes(url.hostname) ||
+            !url.pathname.startsWith("/s/")) return;
+        abrirDestino(url.href);
+      }
+      async function abrirFiltro() {
+        modalFiltro.classList.add("aberto");
+        modalFiltro.setAttribute("aria-hidden","false");
+        fecharFiltro.focus();
+        await carregarFiltro().catch(() => false);
+      }
+      function fecharFiltroModal() {
+        modalFiltro.classList.remove("aberto");
+        modalFiltro.setAttribute("aria-hidden","true");
+        hotspotFiltro.focus();
+      }
+
       async function abrirPresentes() {
         modalPresentes.classList.add("aberto");
         fecharPresentes.focus();
@@ -1451,6 +1534,13 @@
       modalRsvp.addEventListener("click", (event) => {
         if (event.target === modalRsvp) fecharRsvpModal();
       });
+      hotspotFiltro.addEventListener("click", abrirFiltro);
+      hotspotFiltroInstagram.addEventListener("click", abrirFiltroInstagram);
+      hotspotFiltroQr.addEventListener("click", abrirFiltroInstagram);
+      fecharFiltro.addEventListener("click", fecharFiltroModal);
+      modalFiltro.addEventListener("click",(event) => {
+        if(event.target === modalFiltro) fecharFiltroModal();
+      });
       hotspotLocalizacao.addEventListener("click", abrirLocalizacao);
       hotspotPresentes.addEventListener("click", abrirPresentes);
       hotspotPix.addEventListener("click", copiarChavePix);
@@ -1480,6 +1570,7 @@
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
 
+        if (modalFiltro.classList.contains("aberto")) { fecharFiltroModal(); return; }
         if (modalRsvp.classList.contains("aberto")) { fecharRsvpModal(); return; }
 
         if (modalPresentes.classList.contains("aberto")) {

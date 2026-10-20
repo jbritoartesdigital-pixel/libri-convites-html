@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "Maria Liz | 5 Aninhos",
+  "pastaCliente": "maria-liz",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5599981851841",
+  "mensagemWhatsapp": "Olá! Quero confirmar minha presença no aniversário de 5 anos da Maria Liz, em 28/11/2026, às 19h30.",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Blitz Restaurante e Pizzaria",
+    "linha1": "Avenida Maranhão Sobrinho, 800",
+    "linha2": "Centro • Piso superior, sala 02",
+    "linha3": "Bacabal - MA • CEP 65700-000"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/8EtzEiXMcLE4kyWA9?g_st=ic",
+  "linkWaze": "https://waze.com/ul?q=Blitz%20Restaurante%20e%20Pizzaria%2C%20Avenida%20Maranh%C3%A3o%20Sobrinho%20800%2C%20Centro%2C%20Bacabal%20-%20MA&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Blitz Restaurante e Pizzaria",
+  "uberDestinoEndereco": "Avenida Maranhão Sobrinho, 800, Centro, Bacabal - MA, 65700-000, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "15.3%",
+      "top": "69.9%",
+      "width": "69.4%",
+      "height": "6.3%"
+    },
+    "confirmacao": {
+      "left": "15.3%",
+      "top": "76.7%",
+      "width": "69.4%",
+      "height": "6.4%"
+    },
+    "presentes": {
+      "left": "15.3%",
+      "top": "83.7%",
+      "width": "69.4%",
+      "height": "6.2%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#633C4D",
+    "principal": "#D887A5",
+    "claro": "#F7DCE5",
+    "acento": "#A9D5F1",
+    "superficie": "#FFF9F3",
+    "texto": "#513D45"
+  }
+}

@@ -1,0 +1,29 @@
+LIBRI CONVITES | MARIA LIZ | 5 ANINHOS
+Slug: maria-liz
+URL prevista: https://libriconvites.com.br/maria-liz/
+Evento: 28/11/2026 às 19h30, Blitz Restaurante e Pizzaria, Bacabal/MA.
+Complemento informado pela cliente: piso superior, sala 02.
+
+UPLOAD DAS MÍDIAS (pendente, por conta da produtora):
+- Nesta pasta do GitHub: imagens/capa.png ou .jpg/.jpeg/.webp (envelope fechado)
+- Nesta pasta do GitHub: imagens/final.png ou .jpg/.jpeg/.webp (Card Final aprovado)
+- Nesta pasta do GitHub: imagens/presentes.png ou .jpg/.jpeg/.webp (Sugestões de Presentes)
+- Nesta pasta do GitHub: imagens/preview.png ou .jpg/.jpeg (Preview 16:9)
+  O workflow manual gera imagens/preview-otimizada.jpg para as metatags.
+- Se houver fotografia REAL do restaurante: imagens/local.png ou .jpg/.jpeg/.webp.
+  Sem foto real, o modal mantém apenas os dados e links; não usar foto artificial.
+- Na hospedagem de mídia https://midia.libriconvites.com.br/maria-liz/:
+  abertura.mp4 e musica.mp3.
+  O arquivo abertura.mp4 deve conter a sequência final completa, não somente o primeiro clipe.
+
+ATENÇÃO:
+- Os códigos foram preparados, mas ainda NÃO publicados.
+- O deploy NÃO é automático. Acionar apenas o workflow manual depois do upload e preflight.
+- Configuração inicial de confirmação de presença: WhatsApp informado no resumo do pedido.
+  Antes da publicação, confirmar se este é o canal desejado ou se haverá Libri RSVP.
+- Local confirmado em fontes públicas para o endereço da Pizzaria Blitz; complemento da sala é dado da cliente.
+- Não criar arquivo de mídia substituto/placeholder para publicar.
+- Hotspots medidos sobre o Card Final aprovado de 941x1672; validar tocabilidade no mobile após upload.
+- URL Google Maps do briefing mantida; Waze por endereço; Uber usa deep link universal calculado pelo motor.
+- Conferir o botão "Pular abertura" visível desde o início do vídeo por 7s e depois fade-out.
+- Antes de publicar: verificar preview-otimizada.jpg, locais, mídia no host, som, três botões, modais e data corrigida.

@@ -428,32 +428,6 @@
       object-position: center;
     }
 
-    .localizacao-icone {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
-      border: 1px solid color-mix(in srgb, var(--tema-principal) 28%, transparent);
-      border-radius: 50%;
-      color: var(--tema-texto);
-      background:
-        linear-gradient(145deg,
-          color-mix(in srgb, var(--tema-claro) 78%, #fff),
-          color-mix(in srgb, var(--tema-acento) 22%, #fff));
-      box-shadow: 0 10px 26px color-mix(in srgb, var(--tema-principal) 14%, transparent);
-    }
-
-    .localizacao-icone svg {
-      width: 28px;
-      height: 28px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
     .modal-titulo {
       margin: 0 42px 10px;
       font-family: Georgia, "Times New Roman", serif;
@@ -779,12 +753,6 @@
       </div>
 
       <div class="modal-conteudo">
-        <div class="localizacao-icone" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11z"></path>
-            <circle cx="12" cy="10" r="2.2"></circle>
-          </svg>
-        </div>
         <h2 id="tituloLocalizacao" class="modal-titulo"></h2>
         <div class="localizacao-divisor" aria-hidden="true"></div>
         <p id="enderecoTexto" class="endereco"></p>

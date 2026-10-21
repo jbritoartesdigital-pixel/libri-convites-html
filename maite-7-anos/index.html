@@ -537,36 +537,32 @@
     .mimos-card {
       width: min(92vw, 416px);
       max-height: calc(100dvh - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom)));
-      overflow-y: auto;
-      overscroll-behavior: contain;
+      /* Fixed shell; only the actual content may scroll on very short screens.
+         The previous shell scrolled its oversized pseudo-decoration into blank space. */
+      overflow: hidden;
+      overscroll-behavior: none;
       color: var(--tema-texto);
       background: linear-gradient(155deg, #fffafd 0%, #fde7f7 56%, #f4e4ff 100%);
-      scrollbar-width: thin;
     }
 
     .mimos-interior {
       position: relative;
       z-index: 2;
-      padding: 35px 23px 22px;
+      max-height: calc(100dvh - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom)));
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      overflow-anchor: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 28px 23px 22px;
       text-align: center;
     }
 
-    .mimos-estrela {
-      display: inline-grid;
-      place-items: center;
-      width: 59px;
-      height: 59px;
-      border: 1px solid rgba(185, 130, 24, .24);
-      border-radius: 20px;
-      color: #8d5411;
-      background: linear-gradient(135deg, #fff8db, #fbe2a0);
-      box-shadow: 0 9px 26px rgba(188, 102, 137, .16), inset 0 1px 0 rgba(255,255,255,.9);
-      font-size: 32px;
-      line-height: 1;
-    }
+    .mimos-interior::-webkit-scrollbar { display: none; }
 
     .mimos-kicker {
-      margin: 15px 0 8px;
+      margin: 0 38px 8px;
       color: #a3388a;
       font-size: 10px;
       font-weight: 800;
@@ -647,6 +643,10 @@
     }
 
     .mimos-continuar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
       min-height: 53px;
       padding: 12px 16px;
@@ -660,6 +660,13 @@
       transition: transform 120ms ease, filter 120ms ease;
     }
 
+    .mimos-continuar svg {
+      width: 21px;
+      height: 21px;
+      flex: 0 0 21px;
+      fill: currentColor;
+    }
+
     .mimos-continuar:active { transform: scale(.985); filter: brightness(.97); }
 
     .mimos-hint {
@@ -670,9 +677,8 @@
     }
 
     @media (max-height: 670px) {
-      .mimos-interior { padding: 20px 20px 16px; }
-      .mimos-estrela { width: 47px; height: 47px; font-size: 27px; }
-      .mimos-kicker { margin-top: 9px; }
+      .mimos-interior { padding: 18px 20px 16px; }
+      .mimos-kicker { margin-top: 0; }
       .mimos-title { font-size: 24px; }
       .mimos-lista { gap: 6px; margin-bottom: 12px; }
       .mimos-item { min-height: 49px; padding: 7px 10px; }
@@ -860,7 +866,6 @@
       <button id="fecharSugestoesConfirmacao" class="modal-fechar" type="button"
               aria-label="Fechar sugestões de presentes">&times;</button>
       <div class="mimos-interior">
-        <span class="mimos-estrela" aria-hidden="true">✦</span>
         <p class="mimos-kicker">O Grande Show da Maitê</p>
         <h2 id="tituloMimos" class="mimos-title">Um mimo para a nossa estrela!</h2>
         <p class="mimos-presenca">Sua presença já é o nosso maior presente! 💖</p>
@@ -880,7 +885,10 @@
           </li>
         </ul>
         <button id="continuarSugestoesConfirmacao" type="button" class="mimos-continuar">
-          Continuar para confirmação
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.149-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.787-1.48-1.758-1.653-2.055-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.173.198-.298.298-.496.099-.198.049-.372-.025-.52-.074-.149-.669-1.612-.917-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01s-.52.074-.792.372c-.273.297-1.04 1.015-1.04 2.479 0 1.463 1.064 2.876 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.57-.085 1.758-.718 2.006-1.412.248-.694.248-1.288.173-1.412-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.236-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.436-9.884 9.891-9.884a9.82 9.82 0 0 1 6.993 2.9 9.83 9.83 0 0 1 2.895 6.994c-.003 5.45-4.437 9.883-9.894 9.883m8.414-18.297A11.815 11.815 0 0 0 12.05 0C5.496 0 .16 5.335.157 11.893c0 2.096.547 4.14 1.588 5.945L.058 24l6.304-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.478-8.413"/>
+          </svg>
+          <span>Continuar para confirmação</span>
         </button>
         <p class="mimos-hint">Você será direcionado ao WhatsApp.</p>
       </div>
@@ -1450,6 +1458,7 @@
       }
 
       function abrirSugestoesConfirmacao() {
+        modalSugestoesConfirmacao.querySelector(".mimos-interior").scrollTop = 0;
         modalSugestoesConfirmacao.classList.add("aberto");
         modalSugestoesConfirmacao.setAttribute("aria-hidden", "false");
         fecharSugestoesConfirmacao.focus();

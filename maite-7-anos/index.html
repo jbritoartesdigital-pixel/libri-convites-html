@@ -532,6 +532,152 @@
       filter: brightness(.98);
     }
 
+    /* LIBRI-1032 | Popup presente delicado antes da confirmacao por WhatsApp.
+       Adicao local: Card Final, hotspots e motor cinematografico preservados. */
+    .mimos-card {
+      width: min(92vw, 416px);
+      max-height: calc(100dvh - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom)));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      color: var(--tema-texto);
+      background: linear-gradient(155deg, #fffafd 0%, #fde7f7 56%, #f4e4ff 100%);
+      scrollbar-width: thin;
+    }
+
+    .mimos-interior {
+      position: relative;
+      z-index: 2;
+      padding: 35px 23px 22px;
+      text-align: center;
+    }
+
+    .mimos-estrela {
+      display: inline-grid;
+      place-items: center;
+      width: 59px;
+      height: 59px;
+      border: 1px solid rgba(185, 130, 24, .24);
+      border-radius: 20px;
+      color: #8d5411;
+      background: linear-gradient(135deg, #fff8db, #fbe2a0);
+      box-shadow: 0 9px 26px rgba(188, 102, 137, .16), inset 0 1px 0 rgba(255,255,255,.9);
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .mimos-kicker {
+      margin: 15px 0 8px;
+      color: #a3388a;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .mimos-title {
+      max-width: 310px;
+      margin: 0 auto 12px;
+      color: #542052;
+      font: 600 clamp(25px, 6.9vw, 31px) / 1.12 Georgia, "Times New Roman", serif;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+
+    .mimos-presenca {
+      margin: 0 auto 9px;
+      color: #852f78;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.5;
+    }
+
+    .mimos-intro {
+      max-width: 315px;
+      margin: 0 auto 16px;
+      color: #6a536a;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .mimos-lista {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 17px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mimos-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 60px;
+      padding: 10px 13px;
+      border: 1px solid rgba(173, 74, 146, .15);
+      border-radius: 16px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 4px 12px rgba(106, 42, 103, .045);
+      text-align: left;
+    }
+
+    .mimos-icone {
+      display: inline-grid;
+      flex: 0 0 43px;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fce1f2, #f6e6ff);
+      font-size: 23px;
+    }
+
+    .mimos-item strong {
+      display: block;
+      color: #50204f;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .mimos-item small {
+      display: block;
+      margin-top: 2px;
+      color: #82677e;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .mimos-continuar {
+      width: 100%;
+      min-height: 53px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(110deg, #e51a8e, #a52fa4);
+      box-shadow: 0 9px 24px rgba(169, 35, 137, .22);
+      font: 800 14px/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+
+    .mimos-continuar:active { transform: scale(.985); filter: brightness(.97); }
+
+    .mimos-hint {
+      margin: 10px 0 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #83687e;
+    }
+
+    @media (max-height: 670px) {
+      .mimos-interior { padding: 20px 20px 16px; }
+      .mimos-estrela { width: 47px; height: 47px; font-size: 27px; }
+      .mimos-kicker { margin-top: 9px; }
+      .mimos-title { font-size: 24px; }
+      .mimos-lista { gap: 6px; margin-bottom: 12px; }
+      .mimos-item { min-height: 49px; padding: 7px 10px; }
+    }
+
     /* PRESENTES: o contêiner acompanha as dimensões naturais da arte.
        Não forçar 9:16 nem colocar fundo branco em imagem 4:5. */
     .presentes-shell {
@@ -706,6 +852,41 @@
     </div>
   </div>
 
+  <!-- LIBRI-1032: sugestões textuais opcionais, antes do WhatsApp.
+       Não acrescenta botão ao Card Final nem altera a animação. -->
+  <div id="modalSugestoesConfirmacao" class="modal" role="dialog" aria-modal="true"
+       aria-labelledby="tituloMimos" aria-describedby="textoMimos" aria-hidden="true">
+    <div class="modal-card mimos-card">
+      <button id="fecharSugestoesConfirmacao" class="modal-fechar" type="button"
+              aria-label="Fechar sugestões de presentes">&times;</button>
+      <div class="mimos-interior">
+        <span class="mimos-estrela" aria-hidden="true">✦</span>
+        <p class="mimos-kicker">O Grande Show da Maitê</p>
+        <h2 id="tituloMimos" class="mimos-title">Um mimo para a nossa estrela!</h2>
+        <p class="mimos-presenca">Sua presença já é o nosso maior presente! 💖</p>
+        <p id="textoMimos" class="mimos-intro">Mas, se quiser presentear a Maitê com um carinho especial, aqui vão algumas sugestões:</p>
+        <ul class="mimos-lista" aria-label="Sugestões de presentes">
+          <li class="mimos-item">
+            <span class="mimos-icone" aria-hidden="true">🧸</span>
+            <div><strong>Brinquedos</strong><small>Uma surpresa para brincar</small></div>
+          </li>
+          <li class="mimos-item">
+            <span class="mimos-icone" aria-hidden="true">👗</span>
+            <div><strong>Roupas</strong><small>Tamanho 8</small></div>
+          </li>
+          <li class="mimos-item">
+            <span class="mimos-icone" aria-hidden="true">👟</span>
+            <div><strong>Sapatos</strong><small>Número 32</small></div>
+          </li>
+        </ul>
+        <button id="continuarSugestoesConfirmacao" type="button" class="mimos-continuar">
+          Continuar para confirmação
+        </button>
+        <p class="mimos-hint">Você será direcionado ao WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+
   <div id="modalPresentes" class="presentes-modal" role="dialog" aria-modal="true" aria-label="Sugest&#245;es de presentes">
     <div class="presentes-shell">
       <button id="fecharPresentes" class="modal-fechar" type="button" aria-label="Fechar sugest&#245;es de presentes">&times;</button>
@@ -761,6 +942,10 @@
       const abrirWaze = document.getElementById("abrirWaze");
       const abrirUber = document.getElementById("abrirUber");
       const fecharLocalizacao = document.getElementById("fecharLocalizacao");
+
+      const modalSugestoesConfirmacao = document.getElementById("modalSugestoesConfirmacao");
+      const fecharSugestoesConfirmacao = document.getElementById("fecharSugestoesConfirmacao");
+      const continuarSugestoesConfirmacao = document.getElementById("continuarSugestoesConfirmacao");
 
       const modalPresentes = document.getElementById("modalPresentes");
       const presentesImagem = document.getElementById("presentesImagem");
@@ -1264,6 +1449,23 @@
         abrirDestino(url);
       }
 
+      function abrirSugestoesConfirmacao() {
+        modalSugestoesConfirmacao.classList.add("aberto");
+        modalSugestoesConfirmacao.setAttribute("aria-hidden", "false");
+        fecharSugestoesConfirmacao.focus();
+      }
+
+      function fecharSugestoesConfirmacaoModal(devolverFoco = true) {
+        modalSugestoesConfirmacao.classList.remove("aberto");
+        modalSugestoesConfirmacao.setAttribute("aria-hidden", "true");
+        if (devolverFoco) hotspotConfirmacao.focus({ preventScroll: true });
+      }
+
+      function continuarParaConfirmacao() {
+        fecharSugestoesConfirmacaoModal(false);
+        abrirWhatsApp();
+      }
+
       async function abrirPresentes() {
         modalPresentes.classList.add("aberto");
         fecharPresentes.focus();
@@ -1340,7 +1542,7 @@
       pular.addEventListener("click", finalizarVideo);
       controleSom.addEventListener("click", alternarSom);
 
-      hotspotConfirmacao.addEventListener("click", abrirWhatsApp);
+      hotspotConfirmacao.addEventListener("click", abrirSugestoesConfirmacao);
       hotspotLocalizacao.addEventListener("click", abrirLocalizacao);
       hotspotPresentes.addEventListener("click", abrirPresentes);
       hotspotPix.addEventListener("click", copiarChavePix);
@@ -1359,6 +1561,14 @@
         }
       });
 
+      fecharSugestoesConfirmacao.addEventListener("click", () => fecharSugestoesConfirmacaoModal());
+      continuarSugestoesConfirmacao.addEventListener("click", continuarParaConfirmacao);
+      modalSugestoesConfirmacao.addEventListener("click", (event) => {
+        if (event.target === modalSugestoesConfirmacao) {
+          fecharSugestoesConfirmacaoModal();
+        }
+      });
+
       fecharPresentes.addEventListener("click", fecharPresentesModal);
 
       modalPresentes.addEventListener("click", (event) => {
@@ -1369,6 +1579,11 @@
 
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
+
+        if (modalSugestoesConfirmacao.classList.contains("aberto")) {
+          fecharSugestoesConfirmacaoModal();
+          return;
+        }
 
         if (modalPresentes.classList.contains("aberto")) {
           fecharPresentesModal();

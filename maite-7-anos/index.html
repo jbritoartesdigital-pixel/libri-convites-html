@@ -1098,10 +1098,10 @@
       function aquecerMidia() {
         if (midiaAquecida) return;
         midiaAquecida = true;
+        // Alterar preload e seguro; chamar load() novamente reinicia o recurso
+        // e pode abortar o play() em curso no celular.
         video.preload = "auto";
         musica.preload = "auto";
-        video.load();
-        musica.load();
       }
 
       if ("requestIdleCallback" in window) {
@@ -1146,7 +1146,7 @@
         }, 200);
       }
 
-      function aguardarPrimeiroFrame(timeoutMs = 2600) {
+      function aguardarPrimeiroFrame(timeoutMs = 6000) {
         return new Promise((resolve) => {
           let finalizado = false;
           let timer = null;
@@ -1188,6 +1188,20 @@
         }
 
         return esperado;
+      }
+
+      async function aguardarComPrazo(promessa, limiteMs, rotulo) {
+        let relogio;
+        try {
+          return await Promise.race([
+            promessa,
+            new Promise((_, rejeitar) => {
+              relogio = setTimeout(() => rejeitar(new Error(rotulo + ": tempo limite")), limiteMs);
+            })
+          ]);
+        } finally {
+          clearTimeout(relogio);
+        }
       }
 
       function iniciarMusicaSilenciosa() {
@@ -1284,7 +1298,8 @@
 
         aquecerMidia();
 
-        await capaCarregada.catch(() => false);
+        // Não permitir espera indefinida no toque de abertura.
+        await aguardarComPrazo(capaCarregada.catch(() => false), 8000, "capa").catch(() => false);
         carregarFinal().catch(() => false);
         carregarPresentes().catch(() => false);
 
@@ -1302,12 +1317,12 @@
         const primeiroFrame = aguardarPrimeiroFrame();
 
         try {
-          await video.play();
+          await aguardarComPrazo(video.play(), 12000, "inicio do video");
           const framePronto = await primeiroFrame;
           if (!framePronto) throw new Error("Primeiro frame indispon\xedvel");
         } catch (_) {
           /* Fallback sem tela preta: mantém a capa até o card final estar pronto. */
-          await carregarFinal().catch(() => false);
+          await aguardarComPrazo(carregarFinal(), 10000, "card final").catch(() => false);
 
           finalTela.classList.add("ativo");
           finalAtivo = true;
@@ -1342,8 +1357,28 @@
       function acompanharFinal() {
         cancelAnimationFrame(rafFim);
 
+        // Protecao contra buffering permanente: se o tempo do video nao avancar
+        // por 12s com a aba ativa, preservar a experiencia no Card Final.
+        let ultimoTempo = video.currentTime;
+        let ultimoAvanco = performance.now();
+
         const verificar = () => {
           if (finalizando || finalAtivo) return;
+
+          const agora = performance.now();
+          const tempoAtual = video.currentTime;
+
+          if (document.hidden || video.paused || video.seeking) {
+            ultimoAvanco = agora;
+            ultimoTempo = tempoAtual;
+          } else if (tempoAtual > ultimoTempo + 0.06 || tempoAtual < ultimoTempo - 0.2) {
+            ultimoAvanco = agora;
+            ultimoTempo = tempoAtual;
+          } else if (agora - ultimoAvanco >= 12000) {
+            console.warn("[Libri] Video sem progresso por 12s: apresentando Card Final.");
+            finalizarVideo();
+            return;
+          }
 
           manterSincronia();
 
@@ -1372,7 +1407,7 @@
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
 
-        await carregarFinal().catch(() => false);
+        await aguardarComPrazo(carregarFinal(), 10000, "card final").catch(() => false);
 
         finalTela.classList.add("ativo");
         videoTela.classList.add("saindo");

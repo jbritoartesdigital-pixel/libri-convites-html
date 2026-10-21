@@ -8,17 +8,20 @@ ARQUIVOS PARA ENVIAR AQUI NO GITHUB:
 - preview.png / preview.jpg / preview.jpeg - preview horizontal 16:9 já produzido
 
 O workflow MANUAL deploy.yml gera imagens/preview-otimizada.jpg ao publicar, a partir da preview original. As metatags apontam para essa versão otimizada.
-- local.png ou local.jpg somente se houver FOTO REAL do Rancho Comemore, não criar imagem artificial do lugar. É opcional neste config atual.
+- local.jpg: FOTO REAL do Rancho Comemore enviada pela usuária e já ativada em config.json (local.fotoArquivo).
 
 ARQUIVOS DE VIDEO E AUDIO PARA SUBIR NO HOST DE MIDIA (R2):
 https://midia.libriconvites.com.br/maite-7-anos/abertura.mp4
 https://midia.libriconvites.com.br/maite-7-anos/musica.mp3
 
 OBSERVACOES:
-- Confirmacao via WhatsApp, sem Libri RSVP, sem presentes, sem Pix.
+- Confirmacao via WhatsApp, sem Libri RSVP e sem Pix.
+- Ao tocar Confirmar presenca, aparece um POP-UP TEXTUAL DELICADO com sugestões: Brinquedos, Roupas tamanho 8 e Sapatos número 32.
+- Botao Continuar para confirmacao abre o WhatsApp com a mensagem aprovada; X/toque fora/Escape fecha o pop-up e retorna ao Card Final.
+- Não existe botão separado para presentes no Card Final, e nenhum frame ou animação foi alterado.
 - Somente os hotspots Localizacao e Confirmar presenca.
 - Festa: 28/11/2026 as 14h30 (tarde); confirmacao ate 01/11/2026.
 - O numero WhatsApp veio do pedido com 12 digitos (556191863145); CONFERIR antes do deploy, pois numero celular brasileiro costuma ter 13 digitos (55 + DDD + 9 digitos).
 - Os hotspots foram posicionados com base na imagem de Card Final aprovada (941 x 1672 px); validar toques no celular depois do upload do arquivo final.
-- A foto do local esta desativada ate envio de foto REAL.
+- Foto do local: imagens/local.jpg está ativada no popup Localização; ícone decorativo de localização foi removido para deixar a tela mais limpa.
 - A publicacao e MANUAL: nenhuma imagem/media foi enviada por esta etapa e nenhum deploy foi acionado.

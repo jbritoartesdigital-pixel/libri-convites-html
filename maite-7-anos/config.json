@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "O Grande Show da Maitê | 7 Anos",
+  "pastaCliente": "maite-7-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "556191863145",
+  "mensagemWhatsapp": "Oi! 💗🎤\n\nQuero confirmar minha presença no Grande Show da Maitê! 🌟",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Rancho Comemore",
+    "linha1": "Mestre D'Armas, Etapa 1, Chácara 10",
+    "linha2": "DF-130 • Condomínio Vale do Sol, nº 86",
+    "linha3": "Distrito Federal"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/UYcLYLdamECkkzjx7?g_st=ac",
+  "linkWaze": "https://www.waze.com/ul?q=Rancho%20Comemore%2C%20Mestre%20D'Armas%2C%20Etapa%201%2C%20Ch%C3%A1cara%2010%2C%20DF-130%2C%20Condom%C3%ADnio%20Vale%20do%20Sol%2C%20n%C2%BA%2086%2C%20Distrito%20Federal&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Rancho Comemore",
+  "uberDestinoEndereco": "Rancho Comemore, Mestre D'Armas, Etapa 1, Chácara 10, DF-130, Condomínio Vale do Sol, nº 86, Distrito Federal",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "4.4%",
+      "top": "82.7%",
+      "width": "44.1%",
+      "height": "6.8%"
+    },
+    "confirmacao": {
+      "left": "51.4%",
+      "top": "82.7%",
+      "width": "44.0%",
+      "height": "6.8%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#38133E",
+    "principal": "#EB168D",
+    "claro": "#FDE7F5",
+    "acento": "#F6BA48",
+    "superficie": "#FFF5FC",
+    "texto": "#411849"
+  }
+}

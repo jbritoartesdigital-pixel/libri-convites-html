@@ -1,0 +1,26 @@
+LIBRI-1037 | Izack Brito
+
+ARQUIVOS DE IMAGEM (enviar manualmente para esta pasta imagens/):
+- capa.jpg, capa.jpeg, capa.png, capa.webp ou capa.avif (abertura estática aprovada)
+- final.jpg, final.jpeg, final.png, final.webp ou final.avif (Card Final aprovado)
+- preview.jpg, preview.jpeg ou preview.png (preview 16:9)
+A publicação manual otimiza preview.* para preview-otimizada.jpg.
+
+MÍDIA PESADA (no host midia.libriconvites.com.br, diretório izack-brito-30-anos/):
+- abertura.mp4 (vídeo completo com áudio original)
+- musica.mp3 (trilha separada para continuidade no Card Final)
+
+O HTML usa o motor Libri Cinematográfico Index V1.7 e config V1.9.
+NÃO há deploy automático no workflow oficial. Executar manualmente somente após verificar os arquivos.
+
+LOCALIZAÇÃO:
+Apple Maps original: https://maps.apple.com/directions?destination=-16.569806,-41.473988&mode=driving&source=-16.546259,-41.501377
+Destino aprovado (latitude, longitude): -16.569806, -41.473988.
+Não há endereço postal informado nem foto real do local.
+
+ATENÇÃO:
+O número de WhatsApp informado no pedido é 553398092743. Conferir que abre corretamente, pois possui 12 dígitos no total.
+Se a música estiver apenas dentro do MP4 e não houver musica.mp3, verificar o comportamento do motor no Card Final antes de publicar.
+
+HOTSPOTS:
+Confirmar Presença e Localização medidos proporcionalmente sobre a arte aprovada final (941x1672). Validar na visualização mobile do deploy.

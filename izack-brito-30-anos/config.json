@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "A Resenha dos 30 do Izack | Convite",
+  "pastaCliente": "izack-brito-30-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "553398092743",
+  "mensagemWhatsapp": "Oi, Izack! 🎶🥳\n\nQuero confirmar minha presença na Resenha dos seus 30 anos, dia 05/12!\n\nNome(s) dos convidados:\n\nNos vemos no pagode! 🍻🎉",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Sítio do Brito",
+    "linha1": "",
+    "linha2": "",
+    "linha3": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=-16.569806%2C-41.473988&travelmode=driving",
+  "linkWaze": "https://www.waze.com/ul?ll=-16.569806%2C-41.473988&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Sítio do Brito",
+  "uberDestinoEndereco": "",
+  "uberDestinoLatitude": -16.569806,
+  "uberDestinoLongitude": -41.473988,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "51.8%",
+      "top": "65.0%",
+      "width": "36.5%",
+      "height": "9.0%"
+    },
+    "confirmacao": {
+      "left": "12.4%",
+      "top": "65.0%",
+      "width": "35.7%",
+      "height": "9.0%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#291A0F",
+    "principal": "#85501E",
+    "claro": "#F9ECD5",
+    "acento": "#C68B3B",
+    "superficie": "#FBF2E4",
+    "texto": "#3B2415"
+  }
+}

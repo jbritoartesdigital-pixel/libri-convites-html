@@ -1,12 +1,36 @@
-LIBRI-1040 | FLORA
-Pasta GitHub: flora-5-anos/imagens/
-Subir:
-- capa.png (envelope vertical fechado)
-- final.png (arte principal com insert aprovado)
-- presentes.png (arte das sugestões)
-- preview.jpg (imagem horizontal 16:9, o workflow manual gera preview-otimizada.jpg)
-- musica.mp3 (somente áudio que possa ser usado legalmente)
-Confirmação: WhatsApp do cadastro da cliente, não Libri RSVP. Confirmar destinatário antes de publicar.
-Abertura: zoom 1,8% + fade 920ms (sem vídeo).
-Hotspots reajustados sobre final.jpg 1008x1792; testar em celular antes de publicar.
-Publicação somente com workflow manual do GitHub, após mídias e testes.
+LIBRI-1040 | FLORA | INTERATIVO ESSENCIAL
+
+GitHub: flora-5-anos/
+Imagens em flora-5-anos/imagens/:
+- capa.png (envelope vertical aprovado)
+- final.jpg (arte principal com Stitch)
+- presentes.jpg (pop-up de sugestões)
+- preview.jpg (arte horizontal 16:9; deploy manual gera preview-otimizada.jpg)
+- local.jpg/.png/.jpeg/.webp (FOTO REAL da unidade Tik Tak, se enviada; o código procura imagens/local)
+
+MÚSICA:
+NÃO enviar áudio à pasta imagens do GitHub.
+O áudio foi informado como existente no R2.
+A config busca "musica.mp3" em https://midia.libriconvites.com.br/flora-5-anos/musica.mp3
+Verificar a chave exata do objeto no R2. O ícone de música aparece após o toque no envelope,
+inclusive se houver falha de carregamento, permitindo nova tentativa.
+
+LOCALIZAÇÃO:
+Pop-up com dados do Tik Tak Casa de Festas, Rua São João Batista, 67,
+Botafogo, Rio de Janeiro - RJ, 22270-030.
+Três botões: Google Maps, Waze e Chamar Uber (Uber preto), sem pin decorativo.
+Links construídos com o endereço completo aprovado, sem coordenadas inferidas.
+
+CONFIRMAÇÃO:
+Botão WhatsApp da cliente, sem Libri RSVP adicional.
+Verificar o destinatário antes de publicação.
+
+ABERTURA:
+Envelope estático fechado, zoom 1,8% + fade 920ms, sem vídeo.
+Hotspots medidos sobre final.jpg 1008x1792; testar em dispositivo móvel.
+
+DEPLOY:
+Somente pelo workflow manual GitHub Actions "Publicar Libri Convites".
+Commit em main NÃO executa deploy automaticamente.
+Antes do deploy, conferir foto real do local, MP3 do R2, abertura,
+três hotspots, três navegadores de rota, pop-up de presentes e preview OG.

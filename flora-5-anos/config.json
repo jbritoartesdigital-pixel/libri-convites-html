@@ -33,22 +33,22 @@
   ],
   "hotspotsFinal": {
     "localizacao": {
-      "left": "2.7%",
-      "top": "80.3%",
-      "width": "30.5%",
-      "height": "9.7%"
+      "left": "1.9%",
+      "top": "74.3%",
+      "width": "30.4%",
+      "height": "8.9%"
     },
     "confirmacao": {
       "left": "34.3%",
-      "top": "80.3%",
-      "width": "31.8%",
-      "height": "9.7%"
+      "top": "74.0%",
+      "width": "31.6%",
+      "height": "9.4%"
     },
     "presentes": {
-      "left": "67.4%",
-      "top": "80.3%",
-      "width": "30.8%",
-      "height": "9.7%"
+      "left": "67.9%",
+      "top": "73.9%",
+      "width": "30.2%",
+      "height": "9.4%"
     }
   },
   "tema": {

@@ -8,7 +8,11 @@
 <div id="demo-note" class="note" hidden><b>MODO TESTE LOCAL:</b> os presentes e escolhas ficam somente neste navegador. Para compartilhar a lista entre convidados, ative o Worker e o banco D1. Não publique esta versão como se estivesse sincronizada.</div>
 <section id="login" hidden><label for="token">Chave administrativa</label><input id="token" type="password" autocomplete="off" placeholder="Chave configurada no Cloudflare"><p>A chave é fornecida por quem configura a lista. Ela não deve ser enviada aos convidados.</p><button id="enter" type="button">ENTRAR</button></section>
 <section id="editor" hidden>
-<h2>Cadastrar presentes</h2><p>Digite um presente por linha. Itens repetidos contam como presentes separados.</p>
+<h2>Lista sugerida para o novo lar</h2>
+<p>50 itens de cozinha, mesa, cama e banho, limpeza, organização e pequenos eletros. Sem móveis grandes.</p>
+<button id="import-preset" type="button">CADASTRAR LISTA SUGERIDA (50 ITENS)</button>
+<p style="font-size:10px;color:#8c8490">Adiciona apenas itens que ainda não existem. Você pode excluir ou liberar presentes a qualquer momento.</p>
+<h2>Adicionar outros presentes</h2><p>Digite um presente por linha. Itens repetidos contam como presentes separados.</p>
 <label for="new-gifts">Presentes</label><textarea id="new-gifts" placeholder="Exemplo de preenchimento:&#10;Jogo de pratos&#10;Conjunto de copos&#10;Panos de prato"></textarea>
 <button id="add" type="button">ADICIONAR À LISTA</button>
 <h2>Itens cadastrados</h2><p id="count"></p><div id="items"></div>
@@ -16,12 +20,20 @@
 </section>
 <p id="status" class="status" role="status" aria-live="polite">Abra o painel para cadastrar os itens.</p>
 <p class="footer">LIBRI CONVITES</p></main>
-<script src="config.js"></script><script>
+<script src="presentes-padrao.js"></script><script src="config.js"></script><script>
 (()=>{
 'use strict';
 const API=(window.LIBRI_GIFTS_API||'').replace(/\/$/,'');const K='libri-barbara-luiz-presentes-demo-v1';
+const PRESET=Array.isArray(window.LIBRI_GIFTS_PRESET)?window.LIBRI_GIFTS_PRESET:[];
+const metaMap=new Map(PRESET.map(g=>[g.nome.toLocaleLowerCase('pt-BR'),g]));
 const $=id=>document.getElementById(id);let auth='';
-const read=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch{return []}};
+const read=()=>{
+ try{
+  const saved=localStorage.getItem(K);if(saved!==null)return JSON.parse(saved)||[];
+  const initial=PRESET.map((g,i)=>({id:i+1,nome:g.nome,observacao:g.observacao||'',reservado_por:null,reservado_em:null}));
+  localStorage.setItem(K,JSON.stringify(initial));return initial;
+ }catch{return []}
+};
 const save=a=>localStorage.setItem(K,JSON.stringify(a));
 function status(t,error=false){$('status').textContent=t;$('status').className='status'+(error?' error':' ok')}
 async function api(path,method='GET',data=null){
@@ -38,8 +50,11 @@ async function load(){try{
  if(!gifts.length){const e=document.createElement('p');e.textContent='Nenhum presente cadastrado ainda.';$('items').append(e)}
  for(const g of gifts){
  const row=document.createElement('div');row.className='gift-row';
- const desc=document.createElement('div');const name=document.createElement('strong');name.textContent=g.nome;desc.append(name);
- const detail=document.createElement('small');detail.textContent=g.reservado_por?'Escolhido por: '+g.reservado_por:'Disponível';desc.append(detail);
+ const desc=document.createElement('div');const name=document.createElement('strong');
+const meta=metaMap.get(g.nome.toLocaleLowerCase('pt-BR'));
+name.textContent=(meta?meta.icone+'  ':'🎁  ')+g.nome;desc.append(name);
+ const detail=document.createElement('small');
+detail.textContent=(meta?meta.categoria+' · ':'')+(g.reservado_por?'Escolhido por: '+g.reservado_por:'Disponível');desc.append(detail);
  const controls=document.createElement('div');controls.className='actions';
  if(g.reservado_por){const release=document.createElement('button');release.type='button';release.className='secondary';release.textContent='LIBERAR';release.addEventListener('click',()=>act('liberar',g.id));controls.append(release)}
  const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='EXCLUIR';del.addEventListener('click',()=>act('excluir',g.id,g.nome));controls.append(del);row.append(desc,controls);$('items').append(row);
@@ -54,6 +69,24 @@ async function act(action,id,name){
  await load();status(action==='excluir'?'Item excluído.':'Presente liberado novamente.');
  }catch(e){status(e.message,true)}
 }
+$('import-preset').addEventListener('click',async()=>{
+ const button=$('import-preset');button.disabled=true;
+ try{
+  if(!PRESET.length)throw Error('Arquivo de sugestões não encontrado.');
+  const existing=await getItems();
+  const known=new Set(existing.map(g=>g.nome.trim().toLocaleLowerCase('pt-BR')));
+  const missing=PRESET.filter(g=>!known.has(g.nome.trim().toLocaleLowerCase('pt-BR')));
+  if(!missing.length){status('Os 50 presentes já estão cadastrados.');return}
+  if(API)await api('/admin/presentes','POST',{itens:missing.map(g=>g.nome)});
+  else{
+   const all=read();let next=Math.max(0,...all.map(x=>x.id))+1;
+   for(const gift of missing)all.push({id:next++,nome:gift.nome,observacao:gift.observacao||'',reservado_por:null,reservado_em:null});
+   save(all);
+  }
+  await load();status(missing.length+' presente(s) da lista sugerida cadastrado(s).');
+ }catch(e){status(e.message||'Erro ao cadastrar sugestões.',true)}
+ finally{button.disabled=false}
+});
 $('add').addEventListener('click',async()=>{
  const names=$('new-gifts').value.split('\n').map(v=>v.trim()).filter(Boolean);if(!names.length)return status('Digite os presentes, um por linha.',true);
  if(names.length>60)return status('Cadastre até 60 itens de cada vez.',true);

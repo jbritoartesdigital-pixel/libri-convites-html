@@ -81,7 +81,7 @@ async function main() {
   if(!/^[0-9a-f-]{32,36}$/i.test(uuid))throw Error('ID do banco D1 inválido.');
   console.log('Banco escolhido: '+requested+'; tabela isolada: '+table);
   const original=readFileSync(CONFIG,'utf8');
-  const config=original.replaceAll('lista-presentes-barbara-luiz',requested)
+  const config=original.replace(/(database_name\\s*=\\s*")[^"]+(")/, '$1'+requested+'$2')
     .replace('SUBSTITUA_PELO_ID_REAL_DO_BANCO_D1',uuid);
   writeFileSync(CONFIG,config);
   const wranglerConfig='chadecasanovabarbaraeluiz/worker/wrangler.toml';
@@ -103,13 +103,14 @@ async function main() {
   wrangler(['d1','execute',requested,'--remote','--file=chadecasanovabarbaraeluiz/worker/.seed-temporario.sql',...prefix]);
 
   console.log('Publicando Worker (API + D1)...');
-  wrangler(['deploy',...prefix]);
+  const deployOutput=wrangler(['deploy',...prefix]);
+  const workerUrl=(deployOutput.match(/https:\/\/[-a-zA-Z0-9.]+\\.workers\\.dev/)||[])[0];
   const secret=spawnSync('wrangler',['secret','put','ADMIN_TOKEN',...prefix],{
     cwd:ROOT,encoding:'utf8',input:process.env.LIBRI_PRESENTES_ADMIN_TOKEN,maxBuffer:1024*1024
   });
   if(secret.status!==0)throw Error('Falha ao configurar ADMIN_TOKEN no Worker. Verifique permissões do token Cloudflare.');
-  const subdomain=await getWorkersSubdomain();
-  const api='https://'+WORKER_NAME+'.'+subdomain+'.workers.dev';
+  const subdomain=workerUrl?null:await getWorkersSubdomain();
+  const api=workerUrl||('https://'+WORKER_NAME+'.'+subdomain+'.workers.dev');
   const count=await waitForUrl(api);
   const publicConfig="// API de presentes de Bárbara e Luiz, provisionada por workflow manual.\n"
     +"window.LIBRI_GIFTS_API = "+JSON.stringify(api)+";\n";

@@ -8,7 +8,7 @@
   "presentesArquivo": "imagens/presentes",
   "previewArquivo": "imagens/preview.jpg",
   "videoArquivo": "",
-  "musicaArquivo": "imagens/musica.mp3",
+  "musicaArquivo": "musica.mp3",
   "inicioMusica": 0.2,
   "atrasoMusica": 0,
   "volumeMusica": 0.5,

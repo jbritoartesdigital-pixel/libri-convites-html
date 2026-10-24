@@ -151,6 +151,13 @@ body.envelope-locked{overflow:hidden;touch-action:none}
 @keyframes envelope-disappear{to{opacity:0;visibility:hidden}}
 @keyframes envelope-pulse{0%,100%{box-shadow:0 2px 12px #41321d12}50%{box-shadow:0 4px 22px #a3937777}}
 @media(prefers-reduced-motion:reduce){.envelope-cover,.envelope-cover.opening{animation:none!important}.envelope-cover.opening .envelope-layer,.envelope-cover.opening .envelope-hint{transition:none!important}}
+
+/* O mesmo popup pode abrir o Libri Presentes, sem criar outro banco. */
+.modal.shared-mode{padding:8px}
+.modal.shared-mode > :not(.modal-close):not(#shared-frame-wrap){display:none!important}
+#shared-frame-wrap[hidden]{display:none!important}
+#shared-frame{display:block;width:100%;height:min(82dvh,790px);border:0;background:white;border-radius:5px}
+.modal.shared-mode .modal-close{z-index:9;top:4px;right:7px;background:rgba(255,255,255,.96);border-radius:50%;box-shadow:0 2px 14px #3332}
 </style>
 </head>
 <body class="envelope-locked">
@@ -239,6 +246,9 @@ body.envelope-locked{overflow:hidden;touch-action:none}
       <p class="form-footnote">Abre uma mensagem pronta. Você decide para quem enviá-la, inclusive para você mesmo(a).</p>
       <button class="confirm-gift secondary" id="done-gifts" type="button">CONCLUIR</button>
     </div>
+    <div id="shared-frame-wrap" hidden>
+      <iframe id="shared-frame" title="Lista de presentes da Bárbara e do Luiz" loading="lazy"></iframe>
+    </div>
   </div>
 </dialog>
 <script src="presentes-padrao.js"></script>
@@ -247,6 +257,8 @@ body.envelope-locked{overflow:hidden;touch-action:none}
 (() => {
   'use strict';
   const API=(window.LIBRI_GIFTS_API||'').replace(/\/$/, '');
+  // Ativado somente depois da publicação/verificação do Libri Presentes compartilhado.
+  const SHARED=(window.LIBRI_GIFTS_EMBED||'').trim();
   const DEMO_KEY='libri-barbara-luiz-presentes-demo-v1';
   const RECEIPT_KEY='libri-barbara-luiz-meu-presente-v1';
   const PRESET=Array.isArray(window.LIBRI_GIFTS_PRESET)?window.LIBRI_GIFTS_PRESET:[];
@@ -380,10 +392,23 @@ body.envelope-locked{overflow:hidden;touch-action:none}
   });
   el('gift-search').addEventListener('input',renderItems);
   el('open-gifts').addEventListener('click',()=>{
-    dialog.showModal();el('demo-warning').hidden=!!API;
+    dialog.showModal();
+    if(SHARED){
+      const target=el('shared-frame');
+      el('shared-frame-wrap').hidden=false;
+      dialog.querySelector('.modal').classList.add('shared-mode');
+      target.src=SHARED;
+      return;
+    }
+    el('demo-warning').hidden=!!API;
     el('gift-search').value='';category='Todos';showReceipt();refresh();
   });
   el('close-gifts').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{
+    el('shared-frame').removeAttribute('src');
+    el('shared-frame-wrap').hidden=true;
+    dialog.querySelector('.modal').classList.remove('shared-mode');
+  });
   el('done-gifts').addEventListener('click',()=>dialog.close());
   el('back-gifts').addEventListener('click',displayList);
   dialog.addEventListener('click',(e)=>{if(e.target===dialog)dialog.close()});

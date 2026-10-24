@@ -2,17 +2,11 @@ name: Publicar Libri Convites
 # Release solicitado pelo chat: envelope e lista compartilhada da Bárbara.
 
 on:
-  # Publicação manual normal; exceção pontual solicitada neste chat, via commit de release.
+  # Somente acionamento manual (GitHub Actions > Run workflow).
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/deploy.yml'
 
 jobs:
   publicar:
-    if: >-
-      ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'release: libri-convites-barbara-20261024')) }}
     runs-on: ubuntu-latest
 
     steps:

@@ -1,0 +1,50 @@
+name: Conectar lista de presentes (Bárbara e Luiz)
+
+on:
+  workflow_dispatch:
+    inputs:
+      banco_d1_existente:
+        description: "Opcional: nome EXATO de um D1 existente (use se a conta chegou ao limite de bancos). Em branco, cria/reutiliza lista-presentes-barbara-luiz."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: provisionar-presentes-barbara-luiz
+  cancel-in-progress: false
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      LIBRI_PRESENTES_ADMIN_TOKEN: ${{ secrets.LIBRI_PRESENTES_ADMIN_TOKEN }}
+      D1_DATABASE_NAME: ${{ inputs.banco_d1_existente }}
+      WRANGLER_SEND_METRICS: "false"
+
+    steps:
+      - name: Baixar arquivos
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Preparar Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Validar credenciais antes de qualquer alteração
+        shell: bash
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Falta CLOUDFLARE_API_TOKEN"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Falta CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+          test -n "$LIBRI_PRESENTES_ADMIN_TOKEN" || { echo "::error::Cadastre LIBRI_PRESENTES_ADMIN_TOKEN em Settings > Secrets and variables > Actions."; exit 1; }
+          test "${#LIBRI_PRESENTES_ADMIN_TOKEN}" -ge 24 || { echo "::error::ADMIN_TOKEN deve ter 24 caracteres ou mais"; exit 1; }
+      - name: Instalar Wrangler
+        run: npm install -g wrangler@4.129.0 --no-audit --no-fund
+      - name: Provisionar banco, tabela, Worker e conectar no HTML
+        run: node scripts/conectar-lista-barbara-luiz.mjs

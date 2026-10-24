@@ -100,9 +100,11 @@ button{cursor:pointer;font:inherit}
 
 .links{grid-template-columns:repeat(3,minmax(0,1fr))}
 .links a{min-height:62px;font-size:14px}
-#giftModal .sheet{padding:12px 10px 15px;max-height:94dvh;overflow:auto}
-#giftModal .close{margin:2px 3px 6px 0}
-#giftArt{width:100%;max-height:calc(94dvh - 72px);height:auto;object-fit:contain;border-radius:12px}
+#giftModal .sheet{width:min(96vw,490px,calc(92dvh * 9 / 16));max-height:92dvh;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#giftModal .close{position:absolute;float:none;top:8px;right:8px;margin:0;z-index:8;background:rgba(255,255,255,.95);box-shadow:0 2px 9px #0003}
+#giftArt{width:100%;height:auto;max-height:92dvh;object-fit:contain;border:0;border-radius:0;box-shadow:none}
+#giftArt[hidden]{display:none!important}
+#giftMsg{margin:0;border-radius:14px;background:var(--superficie);color:var(--escuro)}
 #giftMsg{font:14px/1.5 Arial;text-align:center;padding:18px}
 
 /* Foto real do local: apenas quando o arquivo enviado existir */

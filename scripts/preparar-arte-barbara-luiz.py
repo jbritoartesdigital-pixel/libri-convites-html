@@ -23,7 +23,8 @@ def preparar_preview():
     if originais:
         print(f"Prévia já no padrão: {originais[0]}")
         return
-    original = encontrar("preview", (BASE,))
+    # Aceita preview.png/jpg/jpeg/webp na raiz OU em imagens/.
+    original = encontrar("preview", (BASE, IMAGENS))
     if not original:
         print("Prévia não enviada ainda. Nenhuma alteração.")
         return

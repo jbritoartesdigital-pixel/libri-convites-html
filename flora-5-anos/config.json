@@ -6,7 +6,7 @@
   "capaArquivo": "imagens/capa",
   "finalArquivo": "imagens/final",
   "presentesArquivo": "imagens/presentes",
-  "previewArquivo": "imagens/preview.png",
+  "previewArquivo": "imagens/preview.jpg",
   "videoArquivo": "",
   "musicaArquivo": "imagens/musica.mp3",
   "inicioMusica": 0.2,
@@ -31,21 +31,21 @@
   "hotspotsFinal": {
     "localizacao": {
       "left": "2.7%",
-      "top": "79.2%",
+      "top": "80.3%",
       "width": "30.5%",
-      "height": "8.7%"
+      "height": "9.7%"
     },
     "confirmacao": {
       "left": "34.3%",
-      "top": "79.2%",
+      "top": "80.3%",
       "width": "31.8%",
-      "height": "8.7%"
+      "height": "9.7%"
     },
     "presentes": {
       "left": "67.4%",
-      "top": "79.2%",
+      "top": "80.3%",
       "width": "30.8%",
-      "height": "8.7%"
+      "height": "9.7%"
     }
   },
   "tema": {

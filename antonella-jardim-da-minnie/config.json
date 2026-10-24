@@ -20,8 +20,8 @@
   "chavePix": "",
   "local": {
     "fotoArquivo": "imagens/local",
-    "nome": "Meu Mundinho Casa de Festas",
-    "linha1": "Rua Guilherme Marback, nº 13",
+    "nome": "Meu Mundinho Festas Infantis",
+    "linha1": "Rua Travasso de Fora, nº 53",
     "linha2": "Bonfim",
     "linha3": "Salvador - BA"
   },
@@ -30,11 +30,11 @@
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Guilherme%20Marback%2C%2013%2C%20Bonfim%2C%20Salvador%20-%20BA",
-  "linkWaze": "https://waze.com/ul?q=Rua%20Guilherme%20Marback%2C%2013%2C%20Bonfim%2C%20Salvador%20-%20BA&navigate=yes",
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Travasso%20de%20Fora%2C%2053%2C%20Bonfim%2C%20Salvador%20-%20BA",
+  "linkWaze": "https://waze.com/ul?q=Rua%20Travasso%20de%20Fora%2C%2053%2C%20Bonfim%2C%20Salvador%20-%20BA&navigate=yes",
   "linkUber": "",
-  "uberDestinoNome": "Meu Mundinho Casa de Festas",
-  "uberDestinoEndereco": "Rua Guilherme Marback, 13, Bonfim, Salvador - BA",
+  "uberDestinoNome": "Meu Mundinho Festas Infantis",
+  "uberDestinoEndereco": "Rua Travasso de Fora, 53, Bonfim, Salvador - BA",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {

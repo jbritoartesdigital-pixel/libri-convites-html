@@ -1,13 +1,18 @@
-# Mídias da Antonella
+# Antonella | Arquivos da pasta imagens
 
-Envie as imagens do convite nesta pasta `imagens/`:
+Esta é a pasta correta na branch `main`.
 
-- `capa.png` (ou `.jpg`, `.webp`)
-- `final.png` (ou `.jpg`, `.webp`)
-- `presentes.png` (ou `.jpg`, `.webp`)
-- `preview-otimizada.jpg` (nome e extensão exatos, 16:9)
-- `local.jpg` (foto do salão, se disponível)
+Arquivos já enviados e preservados:
+- `capa.jpg`: capa do convite.
+- `final.jpg`: Card Final.
+- `presentes.jpg`: sugestões de presentes.
+- `preview.jpg`: prévia horizontal.
 
-Vídeo (`abertura.mp4`) e trilha (`musica.mp3`) ficam um nível acima, na pasta `antonella-jardim-da-minnie/`.
+**Atenção à prévia:** não é necessário renomear `preview.jpg`. O workflow manual de publicação gera automaticamente `preview-otimizada.jpg`, arquivo usado pelas metatags OG/Twitter.
 
-Não publicar até concluir a verificação das mídias, da música, dos botões e da localização.
+Arquivos ainda não presentes nesta pasta na última verificação:
+- `local.jpg` ou `local.png` (foto real do local, se aprovada).
+
+**Vídeo e música:** `abertura.mp4` e `musica.mp3` pertencem à pasta `antonella-jardim-da-minnie/` (um nível acima), conforme o `config.json`. Caso o vídeo ultrapasse 25 MiB, considerar mídia hospedada em R2 e ajustar a configuração antes da publicação.
+
+**Publicação:** não ocorre automaticamente ao enviar arquivos; usar somente o workflow manual vigente e validar áudio, botões, preview, localização e abertura.

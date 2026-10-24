@@ -31,3 +31,11 @@ Atenção: o Worker NÃO foi implantado e o D1 NÃO foi criado por este pacote.
 Só o botão do mapa abre busca pelo endereço fornecido, pois não temos link exato validado.
 Não coloque o ADMIN_TOKEN no config.js, GitHub, HTML, ou em capturas públicas.
 Este é um mini sistema específico deste evento, sem pagamento nem e-commerce.
+
+LISTA PADRÃO (OUT/2026)
+- presentes-padrao.js: 50 sugestões com categoria, ícone e observações.
+- Em modo demonstração, as sugestões aparecem automaticamente no mesmo navegador.
+- Em modo real, após configurar o Worker+D1 e a URL do config.js, entre com ADMIN_TOKEN no admin-presentes.html e clique CADASTRAR LISTA SUGERIDA (50 ITENS). O botão não duplica itens já cadastrados.
+- Ao reservar, o convidado pode salvar o lembrete pelo WhatsApp e reencontrar sua última escolha no mesmo navegador. Nenhuma mensagem é enviada automaticamente.
+- A foto e o layout original do convite permanecem inalterados.
+- PUBLICAÇÃO: o workflow deploy.yml do repositório é manual; enviar arquivos para o GitHub não implanta a versão no Pages.

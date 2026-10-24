@@ -17,3 +17,5 @@ A capa, o Card Final, os presentes e a foto do local aceitam JPG, JPEG, PNG, WEB
 Vídeo e música precisam dos **nomes exatos**. O código já está configurado para servir tudo desta pasta, no mesmo site, sem depender de outro host.
 
 **Antes de publicar:** escolher a música, confirmar o destino de confirmação de presença (não usar automaticamente o telefone comercial da mãe), conferir o endereço do local e testar os três hotspots. Os hotspots foram medidos sobre o Card Final base de 941 × 1672 px e devem ser revisados se a arte final composta alterar os botões.
+
+**Atenção ao tamanho do vídeo:** o upload pelo navegador no GitHub e os assets do Cloudflare Pages têm limite de **25 MiB por arquivo**. Se `abertura.mp4` passar desse tamanho, não envie para esta pasta: hospede o vídeo no R2 (`midia.libriconvites.com.br`) e ajuste `hostMidia`/`videoArquivo` no `config.json` antes do deploy. Não use Git LFS como substituto automático de um asset publicado.

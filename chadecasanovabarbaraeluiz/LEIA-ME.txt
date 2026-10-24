@@ -39,3 +39,45 @@ LISTA PADRÃO (OUT/2026)
 - Ao reservar, o convidado pode salvar o lembrete pelo WhatsApp e reencontrar sua última escolha no mesmo navegador. Nenhuma mensagem é enviada automaticamente.
 - A foto e o layout original do convite permanecem inalterados.
 - PUBLICAÇÃO: o workflow deploy.yml do repositório é manual; enviar arquivos para o GitHub não implanta a versão no Pages.
+
+ATUALIZAÇÃO DA CAPA, PREVIEW E D1 (24/10/2026)
+------------------------------------------------
+IMAGENS DA CLIENTE, nomes aprovados:
+- capa.png (na raiz) = envelope vertical em tela cheia, abre ao toque;
+- preview.jpg (na raiz) = compartilhamento no WhatsApp;
+- casal.jpg = foto do casal no convite interno.
+Ao rodar MANUALMENTE .github/workflows/deploy.yml:
+- scripts/preparar-arte-barbara-luiz.py gera capa-otimizada.webp;
+- o mesmo script move uma cópia de preview.jpg para imagens/preview.jpg;
+- o otimizador oficial do repositório gera imagens/preview-otimizada.jpg,
+  com o mesmo limite/alvo das demais previews.
+O HTML usa primeiro capa-otimizada.webp e recorre à capa.png se ainda não foi otimizada.
+
+D1 E WORKER
+O modo DEMONSTRAÇÃO ainda não sincroniza convidados.
+Foi criado o workflow manual:
+  .github/workflows/conectar-presentes-barbara-luiz.yml
+Esse workflow cria ou reaproveita D1, aplica schema.sql em tabela EXCLUSIVA
+cha_barbara_luiz_presentes, cadastra os 50 itens (sem duplicá-los),
+publica o Worker, configura ADMIN_TOKEN como secret do Worker e
+atualiza o config.js na main com a URL pública da API.
+Ele não executa sozinho em push.
+
+1. GitHub -> Settings -> Secrets and variables -> Actions:
+   criar secret LIBRI_PRESENTES_ADMIN_TOKEN (chave forte de 24+ caracteres).
+   Não compartilhar ou publicar a chave.
+2. GitHub -> Actions -> "Conectar lista de presentes (Bárbara e Luiz)"
+   -> Run workflow, branch main.
+   O campo banco_d1_existente pode ficar VAZIO se houver vaga no D1:
+   será criado/reutilizado "lista-presentes-barbara-luiz".
+   Se a conta já tiver alcançado o limite de bancos D1, preencha o nome
+   EXATO de um banco D1 existente. Nenhum banco será apagado.
+3. Verificar o resultado; o workflow mostra a URL do Worker e grava config.js.
+4. GitHub -> Actions -> "Publicar Libri Convites" -> Run workflow.
+5. Testar em dois celulares: reserva de um presente deve remover o item
+   do catálogo do outro. Testar também acesso ao admin com a mesma chave.
+
+REQUISITOS: secrets CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID precisam
+existir e ter permissões para Workers e D1, não somente Cloudflare Pages.
+O GitHub App conectado aqui NÃO executa workflow_dispatch e NÃO gerencia
+secrets; essa etapa de conta deve ser executada no GitHub pelo usuário.

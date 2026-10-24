@@ -1,0 +1,33 @@
+CHÁ DE CASA NOVA · BÁRBARA E LUIZ
+
+ARQUIVOS:
+- index.html = convite e pop-up da lista de presentes
+- casal.jpg = foto ORIGINAL do casal, apenas convertida para preto e branco
+- config.js = URL da API (vazia por padrão, portanto TESTE LOCAL)
+- admin-presentes.html = cadastro, exclusão e liberação de itens
+- worker/worker.js = API para Cloudflare Workers + D1
+- worker/schema.sql = criação da tabela
+- worker/wrangler.toml = configuração de exemplo
+
+COMO TESTAR ANTES DA PUBLICAÇÃO
+1. Abra index.html para ver o convite. Clique na lista de presentes.
+2. Abra admin-presentes.html no mesmo domínio/navegador e adicione presentes.
+3. Volte ao convite, abra a lista, selecione e confirme. O presente some localmente.
+ATENÇÃO: isso é modo DEMONSTRAÇÃO. NÃO SINCRONIZA outros aparelhos.
+
+PARA PUBLICAR COM RESERVA REAL (CLOUDFLARE):
+1. Instale/execute Wrangler na pasta worker e faça login na sua conta Cloudflare.
+2. Crie um novo D1: wrangler d1 create lista-presentes-barbara-luiz
+3. Copie o database_id retornado para worker/wrangler.toml.
+4. Crie a tabela: wrangler d1 execute lista-presentes-barbara-luiz --remote --file=./schema.sql
+5. Defina uma chave forte SECRETA: wrangler secret put ADMIN_TOKEN
+6. Publique a API: wrangler deploy
+7. Abra config.js e coloque window.LIBRI_GIFTS_API = 'https://URL-REAL-DO-WORKER.workers.dev';
+8. Suba index.html, casal.jpg, config.js e admin-presentes.html na MESMA PASTA do GitHub/Pages.
+9. Abra admin-presentes.html, use a chave definida e cadastre os itens reais.
+10. Confira reservando em dois aparelhos; só uma pessoa pode escolher o mesmo item.
+
+Atenção: o Worker NÃO foi implantado e o D1 NÃO foi criado por este pacote.
+Só o botão do mapa abre busca pelo endereço fornecido, pois não temos link exato validado.
+Não coloque o ADMIN_TOKEN no config.js, GitHub, HTML, ou em capturas públicas.
+Este é um mini sistema específico deste evento, sem pagamento nem e-commerce.

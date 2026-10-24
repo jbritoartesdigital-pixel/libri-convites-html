@@ -1,0 +1,12 @@
+name = "lista-presentes-barbara-luiz"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+# 1. Crie o banco D1 e substitua o ID abaixo pelo ID real fornecido pela Cloudflare.
+# 2. Rode schema.sql no banco (veja LEIA-ME).
+# 3. Configure ADMIN_TOKEN com wrangler secret put ADMIN_TOKEN.
+# 4. Configure ALLOWED_ORIGIN para o domínio real de publicação, se desejar.
+[[d1_databases]]
+binding = "DB"
+database_name = "lista-presentes-barbara-luiz"
+database_id = "SUBSTITUA_PELO_ID_REAL_DO_BANCO_D1"

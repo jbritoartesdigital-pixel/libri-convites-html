@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Chá de Casa Nova de Bárbara e Luiz, sábado, 14 de novembro, às 18h.">
+<title>Chá de Casa Nova | Bárbara e Luiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#555459;--fine:#85818a;--muted:#77727a;--pale:#ebe9ed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:#eae8ea;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif}
+.page{width:min(100%,430px);min-height:100svh;margin:auto;position:relative;isolation:isolate;overflow:hidden;background:#fff;box-shadow:0 8px 35px #3331}
+.page::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#fff 0%,#fff 30%,#fcfcfd 100%)}
+main{padding:46px 22px 38px;position:relative;text-align:center}
+.botanical{position:absolute;z-index:-1;pointer-events:none;width:240px;height:365px;opacity:.75;fill:#eff0f2}
+.botanical.left{left:-104px;top:345px;transform:rotate(-14deg)}
+.botanical.right{right:-122px;top:292px;transform:scaleX(-1) rotate(-5deg)}
+.kicker{margin:0;font-size:20px;font-weight:500;line-height:1.2;letter-spacing:.215em;text-transform:uppercase;white-space:nowrap}
+.intro{font-size:12px;line-height:1.25;font-weight:500;letter-spacing:.055em;font-style:italic;max-width:305px;margin:10px auto 6px;color:#757179}
+.names{font-family:'Great Vibes','Z003','Brush Script MT',cursive;font-size:clamp(55px,15vw,77px);line-height:1.25;white-space:nowrap;font-weight:400;color:#6f6872;margin:1px -18px 1px;padding:0 0 9px}
+.date{display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:7px;align-items:center;max-width:340px;margin:0 auto;color:#45424b}
+.date-side{height:49px;border-top:1px solid #78747a;border-bottom:1px solid #78747a;display:flex;align-items:center;justify-content:center;font-size:16px;white-space:nowrap;text-transform:uppercase}
+.date-center{display:flex;flex-direction:column;line-height:.82;align-items:center;white-space:nowrap}
+.date-center .day{font-size:35px;font-weight:600;letter-spacing:.075em}
+.date-center .sep{font-size:13px;color:#7d7880;vertical-align:5px;letter-spacing:0;padding:0 1px}
+.date-center .year{font-size:32px;font-weight:500;letter-spacing:.18em;padding-left:.19em;margin-top:5px}
+.address{font-size:11.5px;letter-spacing:.06em;line-height:1.13;font-style:italic;color:#615e66;margin:7px auto 12px}
+.portrait{position:relative;margin:9px auto 0;width:158px;height:204px;border-radius:50% 50% 0 0 / 25% 25% 0 0;overflow:hidden;background:#e9e9e9}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:grayscale(1)}
+.note{font-style:italic;color:#66626a;font-size:12.5px;letter-spacing:.07em;margin:12px auto 13px;max-width:335px}
+.icons{display:flex;justify-content:center;align-items:center;gap:11px;margin:0 auto;max-width:240px}
+.icon-action{display:block;cursor:pointer;width:81px;height:81px;padding:0;color:#77727b;background:transparent;border:0;text-decoration:none;position:relative}
+.icon-action svg{height:81px;width:81px;overflow:visible}
+.icon-action .round{fill:none;stroke:#88848c;stroke-width:1.2}
+.icon-action .drawing{fill:none;stroke:#6b6871;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.icon-action .round-label{font:8px 'Montserrat',Arial,sans-serif;fill:#625f66;letter-spacing:.035em}
+.icon-action:hover{transform:translateY(-2px)}
+.icon-action:focus-visible{outline:2px solid #777;border-radius:99px}
+.tap{font:10px 'Cormorant Garamond',Georgia,serif;text-transform:uppercase;letter-spacing:.07em;color:#59575d;margin:1px auto 14px}
+.rsvp{display:inline-block;color:#656169;font-size:12.5px;letter-spacing:.07em;text-decoration:none;border-bottom:1px solid #a9a5ac;padding-bottom:3px}
+.rsvp:focus-visible{outline:2px solid #777}
+.brand{font:6px 'Montserrat',Arial,sans-serif;color:#d8d6d9;letter-spacing:.18em;text-transform:uppercase;margin:45px auto 0}
+/* The gift list is deliberately not a fake reservation system: items are still missing. */
+dialog{width:min(410px,calc(100vw - 26px));max-height:min(82svh,710px);border:0;border-radius:5px;padding:0;background:#fff;color:#555;box-shadow:0 22px 80px #17161c5c}
+dialog::backdrop{background:rgba(32,30,38,.65)}
+.modal{position:relative;padding:37px 27px 34px;text-align:center}
+.modal-close{position:absolute;right:12px;top:8px;border:0;background:none;cursor:pointer;color:#5e5a63;font-size:26px;padding:5px 9px}
+.modal .modal-kicker{font-size:12px;letter-spacing:.18em;margin:0;text-transform:uppercase}
+.modal h2{font:56px/1 'Great Vibes','Z003',cursive;margin:18px 0 14px;color:#67616a}
+.modal p{font-size:16px;line-height:1.4;margin:0 auto 12px;max-width:300px}
+.swatches{display:flex;justify-content:center;gap:11px;margin:15px auto}
+.swatches i{display:block;width:29px;height:29px;border-radius:50%;box-shadow:0 0 0 1px #c9c7c9 inset}
+.swatches i:nth-child(1){background:#222}.swatches i:nth-child(2){background:#929292}.swatches i:nth-child(3){background:#dbc8bd}
+.pending{font:12px/1.5 'Montserrat',sans-serif;background:#f5f4f6;padding:13px;border-radius:2px;color:#77717b}
+@media(max-width:365px){main{padding:39px 14px 30px}.kicker{font-size:17px}.names{font-size:53px}.date{gap:5px}.date-side{font-size:14px}.date-center .day{font-size:32px}.date-center .year{font-size:28px}.portrait{height:197px;width:153px}}
+@media(min-width:430px){.names{font-size:77px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Rótulos ficam fora dos círculos: legíveis sem sobreposição. */
+.icons{max-width:304px;gap:23px;align-items:flex-start;margin:0 auto}
+.icon-action{width:126px;height:auto;min-height:106px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;outline-offset:4px}
+.icon-action svg{height:69px;width:69px;flex-shrink:0}
+.action-label{font:9px/1.4 'Montserrat',Arial,sans-serif;letter-spacing:.085em;color:#66616b;white-space:nowrap;text-align:center}
+.icon-action:focus-visible{border-radius:5px}
+.tap{margin:1px auto 14px}
+.rsvp{font:10px/1.5 'Montserrat',Arial,sans-serif;letter-spacing:.075em;text-transform:uppercase;padding-bottom:5px}
+.modal{padding:32px 25px 32px}
+.modal h2{font-size:clamp(39px,11vw,55px);margin:13px 0 13px}
+.modal .gift-intro{font-size:16px;max-width:325px;margin:0 auto 8px}
+.colors{font-size:14px !important;margin:0 auto !important}
+.swatches{margin:12px auto 18px}
+.swatches i{width:22px;height:22px}
+.tiny-heading{font:9px/1.3 'Montserrat',Arial,sans-serif !important;letter-spacing:.16em;color:#89858e;margin:12px auto !important}
+.gift-loading,.no-gifts{font:12px/1.7 'Montserrat',Arial,sans-serif;color:#77727b;padding:20px 8px}
+.gift-items{display:flex;flex-direction:column;gap:9px;max-height:330px;overflow-y:auto;overscroll-behavior:contain;padding:3px 1px}
+.gift-item{padding:14px 12px;border:1px solid #d8d5db;border-radius:3px;background:#fff;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;color:#5d5961}
+.gift-item:hover,.gift-item:focus-visible{background:#f7f6f8;outline:1px solid #b3aeb8}
+.gift-name{font:14px/1.4 'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;min-width:0}
+.gift-name small{display:block;margin-top:3px;font:10px/1.3 'Montserrat',Arial,sans-serif;color:#89838b}
+.gift-select{font:9px 'Montserrat',Arial,sans-serif;letter-spacing:.03em;white-space:nowrap;color:#77727a}
+.gift-form{text-align:left;padding:0 5px}
+.gift-form[hidden],.gift-success[hidden],.gift-view[hidden],.demo-warning[hidden],.gift-error[hidden],.gift-loading[hidden],.no-gifts[hidden]{display:none !important}
+.back-link{background:none;border:0;color:#716c74;font-size:12px;cursor:pointer;margin:3px 0 14px;padding:3px}
+.chosen-gift{text-align:center;font-size:24px !important;font-weight:600}
+.gift-form label{font:11px 'Montserrat',Arial,sans-serif;display:block;margin:16px 0 7px;color:#625d65}
+.gift-form input{width:100%;height:45px;padding:10px 12px;border:1px solid #bbb7c0;border-radius:3px;font:13px 'Montserrat',Arial,sans-serif;color:#4d4950;background:#fff}
+.confirm-gift{width:100%;border:1px solid #7e7883;padding:13px 10px;margin-top:17px;background:#75707a;color:#fff;font:10px 'Montserrat',Arial,sans-serif;letter-spacing:.1em;cursor:pointer;border-radius:3px}
+.confirm-gift:disabled{opacity:.5;cursor:wait}
+.form-footnote{font:10px/1.5 'Montserrat',Arial,sans-serif !important;text-align:center;color:#8d8990;margin-top:11px !important}
+.gift-success h3{font:25px/1.15 'Cormorant Garamond',serif;font-weight:600;margin:10px 0 10px}
+.gift-success p{font:14px/1.5 'Cormorant Garamond',serif}
+.success-check{font-size:30px;color:#8b8690}
+.secondary{background:#fff;color:#68636d;max-width:250px}
+.demo-warning,.gift-error{font:10px/1.5 'Montserrat',Arial,sans-serif;padding:11px;border-radius:3px;margin:12px 0;background:#fff9e9;color:#746347;text-align:left}
+.gift-error{background:#fff0f0;color:#993c3c}
+@media(max-width:355px){.icons{gap:5px}.icon-action{width:126px}.action-label{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="page">
+<svg class="botanical left" viewBox="0 0 240 365" aria-hidden="true"><path d="M103 356C124 284 127 215 118 120" stroke="#edf0f1" fill="none" stroke-width="4"/><path d="M119 161C76 158 45 138 27 97c45 1 73 22 92 64ZM121 204C86 206 52 188 31 153c47-3 77 15 90 51ZM121 253C86 259 59 242 39 206c40-2 67 13 82 47ZM121 218c41-23 57-57 53-93-43 21-58 50-53 93ZM123 145c39-25 52-61 42-99-37 26-50 55-42 99ZM123 281c41-22 61-55 62-96-45 21-66 53-62 96Z"/></svg>
+<svg class="botanical right" viewBox="0 0 240 365" aria-hidden="true"><path d="M103 356C124 284 127 215 118 120" stroke="#edf0f1" fill="none" stroke-width="4"/><path d="M119 161C76 158 45 138 27 97c45 1 73 22 92 64ZM121 204C86 206 52 188 31 153c47-3 77 15 90 51ZM121 253C86 259 59 242 39 206c40-2 67 13 82 47ZM121 218c41-23 57-57 53-93-43 21-58 50-53 93ZM123 145c39-25 52-61 42-99-37 26-50 55-42 99ZM123 281c41-22 61-55 62-96-45 21-66 53-62 96Z"/></svg>
+<main>
+  <header>
+    <h1 class="kicker">Chá de Casa Nova</h1>
+    <p class="intro">Um novo lar, novas histórias e momentos especiais para compartilhar.</p>
+    <p class="names">Bárbara e Luiz</p>
+  </header>
+  <section aria-label="Data e local do evento">
+    <div class="date" aria-label="Sábado, 14 de novembro de 2026, às 18 horas">
+      <span class="date-side">Sábado</span>
+      <span class="date-center"><span class="day">14<span class="sep">♥</span>11</span><span class="year">2026</span></span>
+      <span class="date-side">18:00 HS</span>
+    </div>
+    <p class="address">Rua Carlos José da Rocha, 10<br>Parque Estrela Dalva I · Luziânia, GO</p>
+  </section>
+  <figure class="portrait"><img src="casal.jpg" alt="Fotografia original de Bárbara e Luiz em preto e branco" width="537" height="538"></figure>
+  <p class="note">Obs.: leve seu cooler com sua bebida de preferência.</p>
+  <nav class="icons" aria-label="Ações do convite">
+    <a class="icon-action" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Carlos%20Jos%C3%A9%20da%20Rocha%2C%2010%2C%20Parque%20Estrela%20Dalva%20I%2C%20Luzi%C3%A2nia%2C%20GO" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização no Google Maps">
+      <svg viewBox="0 0 70 70" aria-hidden="true"><circle class="round" cx="35" cy="35" r="31"/><g class="drawing"><path d="M35 53c-5-6.6-12-15-12-23a12 12 0 0 1 24 0c0 8-7 16.4-12 23Z"/><circle cx="35" cy="30" r="5.8"/></g></svg>
+      <span class="action-label">LOCALIZAÇÃO</span>
+    </a>
+    <button class="icon-action" type="button" id="open-gifts" aria-label="Abrir lista de presentes" aria-controls="gift-dialog" aria-haspopup="dialog">
+      <svg viewBox="0 0 70 70" aria-hidden="true"><circle class="round" cx="35" cy="35" r="31"/><g class="drawing"><rect x="22" y="32" width="26" height="22"/><path d="M20 28h30v6H20zM35 28v26M35 28c-10-11-16-12-17-7-1 6 11 8 17 7ZM35 28c10-11 16-12 17-7 1 6-11 8-17 7Z"/></g></svg>
+      <span class="action-label">LISTA DE PRESENTES</span>
+    </button>
+  </nav>
+  <p class="tap">Toque nos ícones</p>
+  <a class="rsvp" href="https://wa.me/5561996507648?text=Ol%C3%A1%21%20Quero%20confirmar%20minha%20presen%C3%A7a%20no%20Ch%C3%A1%20de%20Casa%20Nova%20da%20B%C3%A1rbara%20e%20do%20Luiz%2C%20no%20dia%2014%2F11.%20Meu%20nome%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">CONFIRMAR PELO WHATSAPP</a>
+  <p class="brand">Libri Convites</p>
+</main>
+</div>
+<dialog id="gift-dialog" aria-labelledby="gift-title">
+  <div class="modal">
+    <button class="modal-close" id="close-gifts" type="button" aria-label="Fechar lista">×</button>
+    <p class="modal-kicker">BÁRBARA E LUIZ</p>
+    <h2 id="gift-title">Lista de presentes</h2>
+    <p class="gift-intro">Seu carinho vai fazer parte do nosso novo lar. Escolha um presente disponível na lista. ♡</p>
+    <p class="colors">Cores de preferência: <b>preto, cinza e nude.</b></p>
+    <div class="swatches" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="demo-warning" class="demo-warning" hidden>PRÉVIA DE TESTE · As escolhas feitas aqui só ficam salvas neste navegador. Não envie aos convidados antes de conectar a lista ao servidor.</div>
+    <div id="gift-error" class="gift-error" role="alert" hidden></div>
+    <div id="gift-loading" class="gift-loading" role="status" aria-live="polite">Carregando presentes...</div>
+    <div id="gift-view" hidden>
+      <p class="tiny-heading">ESCOLHA UM PRESENTE</p>
+      <div id="gift-items" class="gift-items"></div>
+      <p id="no-gifts" class="no-gifts" hidden>A lista ainda não tem presentes cadastrados. Volte em breve! 💛</p>
+    </div>
+    <form id="gift-form" class="gift-form" hidden>
+      <button id="back-gifts" class="back-link" type="button">← Voltar à lista</button>
+      <p class="tiny-heading">SEU PRESENTE ESCOLHIDO</p>
+      <p id="chosen-gift" class="chosen-gift"></p>
+      <label for="guest-name">Seu nome <span aria-hidden="true">*</span></label>
+      <input id="guest-name" name="guestName" type="text" minlength="2" maxlength="100" autocomplete="name" placeholder="Como podemos te chamar?" required>
+      <button class="confirm-gift" id="confirm-gift" type="submit">CONFIRMAR PRESENTE</button>
+      <p class="form-footnote">Ao confirmar, o item deixa de aparecer para outros convidados.</p>
+    </form>
+    <div id="gift-success" class="gift-success" role="status" hidden>
+      <div class="success-check">✓</div>
+      <h3>Presente escolhido!</h3>
+      <p id="success-text"></p>
+      <button class="confirm-gift secondary" id="done-gifts" type="button">CONCLUIR</button>
+    </div>
+  </div>
+</dialog>
+<script src="config.js"></script>
+<script>
+(() => {
+  'use strict';
+  const API=(window.LIBRI_GIFTS_API||'').replace(/\/$/, '');
+  const DEMO_KEY='libri-barbara-luiz-presentes-demo-v1';
+  const el=(id)=>document.getElementById(id);
+  const dialog=el('gift-dialog');
+  const view=el('gift-view'), itemsEl=el('gift-items');
+  let chosen=null;
+  let items=[];
+  const demoRead=()=>{try{return JSON.parse(localStorage.getItem(DEMO_KEY)||'[]')}catch{return []}};
+  const showError=(message)=>{el('gift-error').textContent=message;el('gift-error').hidden=!message};
+  async function listItems(){
+    if(!API) return demoRead().filter(g=>!g.reservado_por).map(g=>({id:g.id,nome:g.nome,observacao:g.observacao}));
+    const result=await fetch(API+'/presentes',{cache:'no-store'});
+    if(!result.ok) throw new Error('A lista não está disponível agora. Tente novamente em instantes.');
+    const body=await result.json();return body.itens||[];
+  }
+  function displayList(){
+    chosen=null;
+    el('gift-form').hidden=true;
+    el('gift-success').hidden=true;
+    view.hidden=false;
+    itemsEl.replaceChildren();
+    el('no-gifts').hidden=items.length>0;
+    for(const gift of items){
+      const button=document.createElement('button');button.type='button';button.className='gift-item';
+      const t=document.createElement('span');t.className='gift-name';t.textContent=gift.nome;
+      const icon=document.createElement('span');icon.className='gift-select';icon.textContent='ESCOLHER  ›';
+      button.append(t,icon);
+      if(gift.observacao){const note=document.createElement('small');note.textContent=gift.observacao;t.appendChild(note)}
+      button.addEventListener('click',()=>choose(gift));itemsEl.appendChild(button);
+    }
+  }
+  async function refresh(){
+    showError('');el('gift-loading').hidden=false;view.hidden=true;
+    el('gift-form').hidden=true;el('gift-success').hidden=true;
+    try{items=await listItems();displayList()}
+    catch(err){showError(err.message||'Erro ao carregar lista')}
+    finally{el('gift-loading').hidden=true}
+  }
+  function choose(gift){
+    chosen=gift;view.hidden=true;el('gift-form').hidden=false;
+    el('chosen-gift').textContent=gift.nome;
+    el('guest-name').value='';showError('');
+    el('guest-name').focus();
+  }
+  el('open-gifts').addEventListener('click',()=>{dialog.showModal();el('demo-warning').hidden=!!API;refresh()});
+  el('close-gifts').addEventListener('click',()=>dialog.close());
+  el('done-gifts').addEventListener('click',()=>dialog.close());
+  el('back-gifts').addEventListener('click',displayList);
+  dialog.addEventListener('click',(e)=>{if(e.target===dialog)dialog.close()});
+  el('gift-form').addEventListener('submit',async(e)=>{
+    e.preventDefault();showError('');
+    const guestName=el('guest-name').value.trim();
+    if(guestName.length<2||!chosen)return;
+    const button=el('confirm-gift');button.disabled=true;button.textContent='CONFIRMANDO...';
+    try{
+      if(API){
+        const r=await fetch(API+'/presentes/reservar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:chosen.id,nome:guestName})});
+        if(r.status===409){await refresh();throw new Error('Esse presente acabou de ser escolhido. Selecione outro, por favor.')}
+        if(!r.ok){const body=await r.json().catch(()=>({}));throw new Error(body.erro||'Não foi possível reservar. Tente novamente.')}
+      } else {
+        const all=demoRead();const g=all.find(x=>x.id===chosen.id&&!x.reservado_por);
+        if(!g)throw new Error('Esse presente já foi escolhido.');
+        g.reservado_por=guestName;g.reservado_em=new Date().toISOString();
+        localStorage.setItem(DEMO_KEY,JSON.stringify(all));
+      }
+      el('gift-form').hidden=true;el('gift-success').hidden=false;
+      el('success-text').textContent='Obrigada, '+guestName+'! Seu presente: '+chosen.nome+'.';
+    }catch(err){showError(err.message||'Não foi possível confirmar.')}
+    finally{button.disabled=false;button.textContent='CONFIRMAR PRESENTE'}
+  });
+  // Reopen or refocus to update availability for everyone.
+  window.addEventListener('focus',()=>{if(dialog.open && !el('gift-form').hidden && !chosen)return;if(dialog.open && !view.hidden)refresh()});
+})();
+</script>
+</body>
+</html>

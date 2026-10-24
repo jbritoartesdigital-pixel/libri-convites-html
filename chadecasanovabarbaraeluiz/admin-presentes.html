@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Gerenciar presentes | Bárbara e Luiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f4f3f5;color:#59545d;font-family:'Montserrat',sans-serif;font-size:12px;line-height:1.55}.container{max-width:620px;margin:24px auto;padding:30px 24px 35px;background:#fff;box-shadow:0 7px 25px #3331}h1{font:40px/1.2 'Cormorant Garamond',Georgia,serif;font-weight:500;text-align:center;margin:0}h2{font:26px/1 'Cormorant Garamond',serif;margin:26px 0 11px}.eyebrow{text-align:center;font-size:9px;letter-spacing:.19em;color:#89848e}.note{background:#f4f2f5;padding:12px 14px;border-radius:3px}label{display:block;margin:15px 0 7px}input,textarea{width:100%;border:1px solid #c9c5cb;padding:11px;background:white;color:#433f47;border-radius:3px;font:12px/1.5 'Montserrat',sans-serif}textarea{min-height:112px;resize:vertical}button{font:10px 'Montserrat',sans-serif;letter-spacing:.07em;border:1px solid #79717f;padding:11px 14px;border-radius:3px;cursor:pointer;background:#75707a;color:#fff}button.secondary{background:white;color:#67606b}button.danger{background:#fff;color:#a13b44;border-color:#dcc0c3}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:6px;flex-wrap:wrap}.gift-row{border-bottom:1px solid #eae7eb;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0}.gift-row strong{font-size:12px;font-weight:500}.gift-row small{display:block;color:#848088;font-size:10px;margin-top:4px}.gift-row button{padding:8px 9px}.status{padding:10px;background:#f5f3f6;color:#68626a;border-radius:3px;margin:12px 0}.error{background:#fff0f0;color:#a4343e}.ok{background:#f0f6f0;color:#466848}#login[hidden],#editor[hidden],#demo-note[hidden]{display:none}.footer{text-align:center;margin:35px 0 0;color:#bab7bd;font-size:9px}a{color:#615c64}
+</style></head>
+<body><main class="container"><p class="eyebrow">ÁREA DE ORGANIZAÇÃO</p><h1>Presentes do novo lar</h1><p style="text-align:center;margin:4px auto 23px">Bárbara e Luiz · 14 de novembro de 2026</p>
+<div id="demo-note" class="note" hidden><b>MODO TESTE LOCAL:</b> os presentes e escolhas ficam somente neste navegador. Para compartilhar a lista entre convidados, ative o Worker e o banco D1. Não publique esta versão como se estivesse sincronizada.</div>
+<section id="login" hidden><label for="token">Chave administrativa</label><input id="token" type="password" autocomplete="off" placeholder="Chave configurada no Cloudflare"><p>A chave é fornecida por quem configura a lista. Ela não deve ser enviada aos convidados.</p><button id="enter" type="button">ENTRAR</button></section>
+<section id="editor" hidden>
+<h2>Cadastrar presentes</h2><p>Digite um presente por linha. Itens repetidos contam como presentes separados.</p>
+<label for="new-gifts">Presentes</label><textarea id="new-gifts" placeholder="Exemplo de preenchimento:&#10;Jogo de pratos&#10;Conjunto de copos&#10;Panos de prato"></textarea>
+<button id="add" type="button">ADICIONAR À LISTA</button>
+<h2>Itens cadastrados</h2><p id="count"></p><div id="items"></div>
+<div class="actions" style="margin-top:23px"><button class="secondary" type="button" id="refresh">ATUALIZAR</button><a href="index.html" target="_blank" rel="noopener noreferrer" style="align-self:center;margin-left:6px">Ver convite ↗</a></div>
+</section>
+<p id="status" class="status" role="status" aria-live="polite">Abra o painel para cadastrar os itens.</p>
+<p class="footer">LIBRI CONVITES</p></main>
+<script src="config.js"></script><script>
+(()=>{
+'use strict';
+const API=(window.LIBRI_GIFTS_API||'').replace(/\/$/,'');const K='libri-barbara-luiz-presentes-demo-v1';
+const $=id=>document.getElementById(id);let auth='';
+const read=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch{return []}};
+const save=a=>localStorage.setItem(K,JSON.stringify(a));
+function status(t,error=false){$('status').textContent=t;$('status').className='status'+(error?' error':' ok')}
+async function api(path,method='GET',data=null){
+ const options={method,headers:{'Authorization':'Bearer '+auth,'Content-Type':'application/json'},cache:'no-store'};
+ if(data!==null)options.body=JSON.stringify(data);
+ const response=await fetch(API+path,options);
+ let body=await response.json().catch(()=>({}));if(!response.ok)throw new Error(body.erro||('Falha na operação ('+response.status+')'));
+ return body;
+}
+async function getItems(){return API?(await api('/admin/presentes')).itens:read()}
+async function load(){try{
+ const gifts=await getItems();$('items').replaceChildren();
+ $('count').textContent=gifts.length+' cadastrado(s) · '+gifts.filter(x=>!x.reservado_por).length+' disponível(is).';
+ if(!gifts.length){const e=document.createElement('p');e.textContent='Nenhum presente cadastrado ainda.';$('items').append(e)}
+ for(const g of gifts){
+ const row=document.createElement('div');row.className='gift-row';
+ const desc=document.createElement('div');const name=document.createElement('strong');name.textContent=g.nome;desc.append(name);
+ const detail=document.createElement('small');detail.textContent=g.reservado_por?'Escolhido por: '+g.reservado_por:'Disponível';desc.append(detail);
+ const controls=document.createElement('div');controls.className='actions';
+ if(g.reservado_por){const release=document.createElement('button');release.type='button';release.className='secondary';release.textContent='LIBERAR';release.addEventListener('click',()=>act('liberar',g.id));controls.append(release)}
+ const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='EXCLUIR';del.addEventListener('click',()=>act('excluir',g.id,g.nome));controls.append(del);row.append(desc,controls);$('items').append(row);
+ }
+ status('Lista carregada.');
+ }catch(e){status(e.message,true)}}
+async function act(action,id,name){
+ if(action==='excluir'&&!confirm('Excluir "'+name+'" da lista?'))return;
+ try{
+ if(API){await api('/admin/presentes/acao','POST',{acao:action,id})}
+ else{let a=read();if(action==='excluir')a=a.filter(x=>x.id!==id);else a=a.map(x=>x.id===id?{...x,reservado_por:null,reservado_em:null}:x);save(a)}
+ await load();status(action==='excluir'?'Item excluído.':'Presente liberado novamente.');
+ }catch(e){status(e.message,true)}
+}
+$('add').addEventListener('click',async()=>{
+ const names=$('new-gifts').value.split('\n').map(v=>v.trim()).filter(Boolean);if(!names.length)return status('Digite os presentes, um por linha.',true);
+ if(names.length>60)return status('Cadastre até 60 itens de cada vez.',true);
+ if(names.some(n=>n.length>120))return status('Nome de presente longo demais (máximo 120 caracteres).',true);
+ $('add').disabled=true;
+ try{
+ if(API){await api('/admin/presentes','POST',{itens:names})}
+ else{let a=read(),next=Math.max(0,...a.map(x=>x.id))+1;names.forEach(n=>a.push({id:next++,nome:n,observacao:'',reservado_por:null,reservado_em:null}));save(a)}
+ $('new-gifts').value='';await load();status(names.length+' presente(s) adicionado(s).');
+ }catch(e){status(e.message,true)}finally{$('add').disabled=false}
+});
+$('refresh').addEventListener('click',load);
+$('enter').addEventListener('click',async()=>{auth=$('token').value.trim();if(!auth)return status('Informe a chave administrativa.',true);try{await api('/admin/presentes');$('login').hidden=true;$('editor').hidden=false;await load()}catch(e){status('Chave inválida ou servidor indisponível: '+e.message,true)}});
+if(API){$('login').hidden=false;$('status').textContent='Digite a chave administrativa para acessar.'}
+else{$('demo-note').hidden=false;$('editor').hidden=false;load()}
+})();
+</script></body></html>

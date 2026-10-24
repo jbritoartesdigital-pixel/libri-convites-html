@@ -580,6 +580,76 @@
       transform: translate(-50%, 0);
     }
 
+    /* LIBRI-1041 | Aviso leve exibido uma vez ao finalizar o video. */
+    #avisoFimVideo {
+      position: absolute;
+      z-index: 30;
+      top: 29%;
+      left: 50%;
+      width: min(78%, 360px);
+      box-sizing: border-box;
+      padding: 18px 16px 15px;
+      border: 1px solid rgba(100, 255, 132, .85);
+      border-radius: 20px;
+      background: linear-gradient(150deg, rgba(7, 22, 50, .98), rgba(16, 56, 98, .97));
+      color: #fff;
+      box-shadow: 0 10px 34px rgba(0,0,0,.42), 0 0 18px rgba(51, 234, 117, .22);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, -10px) scale(.98);
+      transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease;
+    }
+
+    #avisoFimVideo[hidden] { display: none !important; }
+
+    #avisoFimVideo.visivel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    #avisoFimVideo .aviso-titulo {
+      margin: 0 0 9px;
+      color: #aaff8d;
+      font-size: clamp(17px, 4.6vw, 23px);
+      line-height: 1.16;
+      font-weight: 900;
+      text-shadow: 0 1px 6px rgba(51, 234, 117, .2);
+    }
+
+    #avisoFimVideo .aviso-texto {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(12px, 3.5vw, 15px);
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    #fecharAvisoFimVideo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 37px;
+      margin-top: 13px;
+      padding: 8px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: #56ed72;
+      color: #08233c;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    }
+
+    #fecharAvisoFimVideo:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       #capaTela,
       #videoTela,
@@ -588,7 +658,8 @@
       .modal-card,
       .presentes-modal,
       #presentesImagem,
-      #toastPix {
+      #toastPix,
+      #avisoFimVideo {
         transition-duration: 1ms !important;
       }
     }
@@ -642,6 +713,11 @@
           <path d="M21 9l-4 4"></path>
         </svg>
       </button>
+      <div id="avisoFimVideo" hidden role="status" aria-live="polite" aria-label="Aviso da festa">
+        <p class="aviso-titulo">Você não pode perder!</p>
+        <p class="aviso-texto">Convidado não convida.</p>
+        <button id="fecharAvisoFimVideo" type="button">Entendi</button>
+      </div>
     </div>
   </section>
 
@@ -740,6 +816,8 @@
       const capaTela = document.getElementById("capaTela");
       const videoTela = document.getElementById("videoTela");
       const finalTela = document.getElementById("finalTela");
+      const avisoFimVideo = document.getElementById("avisoFimVideo");
+      const fecharAvisoFimVideo = document.getElementById("fecharAvisoFimVideo");
 
       const capaImagem = document.getElementById("capaImagem");
       const finalImagem = document.getElementById("finalImagem");
@@ -777,6 +855,7 @@
       let midiaAquecida = false;
 
       let timerPular = null;
+      let timerAvisoFimVideo = null;
       let rafFim = null;
       let rafAudio = null;
       let ultimoAjusteSincronia = 0;
@@ -1167,7 +1246,28 @@
         rafFim = requestAnimationFrame(verificar);
       }
 
-      async function finalizarVideo() {
+      function ocultarAvisoFimVideo() {
+        clearTimeout(timerAvisoFimVideo);
+        avisoFimVideo.classList.remove("visivel");
+        setTimeout(() => {
+          if (!avisoFimVideo.classList.contains("visivel")) {
+            avisoFimVideo.hidden = true;
+          }
+        }, 220);
+      }
+
+      function mostrarAvisoFimVideo() {
+        if (avisoFimVideo.dataset.exibido === "1") return;
+        avisoFimVideo.dataset.exibido = "1";
+        avisoFimVideo.hidden = false;
+        requestAnimationFrame(() => {
+          avisoFimVideo.classList.add("visivel");
+        });
+        clearTimeout(timerAvisoFimVideo);
+        timerAvisoFimVideo = setTimeout(ocultarAvisoFimVideo, 4500);
+      }
+
+      async function finalizarVideo(mostrarAviso = true) {
         if (finalizando || finalAtivo) return;
 
         manterSincronia(true);
@@ -1192,6 +1292,8 @@
           video.volume = 1;
           finalAtivo = true;
           finalizando = false;
+
+          if (mostrarAviso) mostrarAvisoFimVideo();
 
           if (audioDisponivel) {
             controleSom.classList.add("visivel");
@@ -1335,7 +1437,9 @@
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
-      pular.addEventListener("click", finalizarVideo);
+      pular.addEventListener("click", () => finalizarVideo(false));
+      video.addEventListener("ended", () => finalizarVideo(true));
+      fecharAvisoFimVideo.addEventListener("click", ocultarAvisoFimVideo);
       controleSom.addEventListener("click", alternarSom);
 
       hotspotConfirmacao.addEventListener("click", abrirWhatsApp);

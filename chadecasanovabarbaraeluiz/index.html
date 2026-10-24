@@ -266,10 +266,12 @@ body.envelope-locked{overflow:hidden;touch-action:none}
     }catch{return PRESET.map((g,i)=>({id:i+1,nome:g.nome,observacao:g.observacao||'',reservado_por:null}));}
   };
   const receiptRead=()=>{try{return JSON.parse(localStorage.getItem(RECEIPT_KEY)||'null')}catch{return null}};
-  const reminder=g=>'Chá de casa nova de Bárbara e Luiz 🏡\\n'
-    +'Eu, '+g.nome+', escolhi: '+g.presente+'.\\n'
-    +'Evento: 14/11/2026, às 18h.\\n'
-    +'Cores de preferência: preto, cinza e nude.';
+  const reminder=g=>[
+    'Chá de casa nova de Bárbara e Luiz 🏡',
+    'Eu, '+g.nome+', escolhi: '+g.presente+'.',
+    'Evento: 14/11/2026, às 18h.',
+    'Cores de preferência: preto, cinza e nude.'
+  ].join(String.fromCharCode(10));
   const whatsappUrl=g=>'https://wa.me/?text='+encodeURIComponent(reminder(g));
   function showReceipt(){
     const data=receiptRead(),holder=el('saved-gift');

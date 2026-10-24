@@ -98,7 +98,7 @@ button{cursor:pointer;font:inherit}
   #coverScreen.revealing #coverImage{transform:none;filter:none}
 }
 
-.links{grid-template-columns:1fr}
+.links{grid-template-columns:repeat(3,minmax(0,1fr))}
 .links a{min-height:62px;font-size:14px}
 #giftModal .sheet{padding:12px 10px 15px;max-height:94dvh;overflow:auto}
 #giftModal .close{margin:2px 3px 6px 0}
@@ -107,7 +107,8 @@ button{cursor:pointer;font:inherit}
 
 /* Foto real do local: apenas quando o arquivo enviado existir */
 .local-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:13px;margin:8px 0 13px;border:1px solid #e7d7bc;box-shadow:0 4px 12px #0001}
-.links a{min-height:58px;font-size:13.5px;gap:0}
+.links a{min-height:70px;font:600 11.5px/1.15 Arial,Helvetica,sans-serif;gap:0;padding:9px 3px;text-align:center}
+.links a.uber{background:#111!important;color:#fff!important;border-color:#111!important;box-shadow:0 3px 12px #0003}
 </style></head>
 <body>
 <section class="screen" id="finalScreen" aria-label="Convite de Flora">
@@ -225,8 +226,22 @@ button{cursor:pointer;font:inherit}
     music.volume=Math.min(1,Math.max(0,Number(C.volumeMusica??0.5)));
     music.preload='auto';
     music.load();
-    music.addEventListener('error',()=>sound.classList.remove('show'));
-    sound.onclick=()=>{music.muted=!music.muted;sound.textContent=music.muted?'♪':'♫';sound.setAttribute('aria-label',music.muted?'Ativar música':'Silenciar música');};
+    music.addEventListener('error',()=>{if(opened)notify('Áudio indisponível. Toque no ícone de música para tentar novamente.');});
+    sound.onclick=()=>{
+      if(music.paused){
+        music.muted=false;
+        music.play().then(()=>{
+          sound.textContent='♫';sound.title='Silenciar música';
+          sound.setAttribute('aria-label','Silenciar música');
+          status.classList.remove('show');
+        }).catch(error=>{console.warn('Falha ao reproduzir áudio',error);notify('Não foi possível reproduzir a música. Confira o arquivo no R2.');});
+      }else{
+        music.muted=!music.muted;
+        sound.textContent=music.muted?'♪':'♫';
+        sound.title=music.muted?'Ativar música':'Silenciar música';
+        sound.setAttribute('aria-label',music.muted?'Ativar música':'Silenciar música');
+      }
+    };
   }
   let opened=false, resume=false;
   $('open').onclick=async()=>{
@@ -235,7 +250,17 @@ button{cursor:pointer;font:inherit}
     // Important: audio.play() must be called directly from the user's tap (iOS).
     if(track){
       try{music.currentTime=Math.max(0,Number(C.inicioMusica??0.2));}catch(_){}
-      music.play().then(()=>sound.classList.add('show')).catch(()=>sound.classList.remove('show'));
+      sound.classList.add('show');
+      music.play().then(()=>{
+        sound.textContent='♫';sound.title='Silenciar música';
+        sound.setAttribute('aria-label','Silenciar música');
+        status.classList.remove('show');
+      }).catch(error=>{
+        console.warn('Áudio não tocou',error);
+        sound.textContent='♪';sound.title='Tentar tocar música';
+        sound.setAttribute('aria-label','Tentar tocar música');
+        notify('Não foi possível iniciar a música. Toque no ícone para tentar novamente.');
+      });
     }
     // The main art and the envelope stay untouched: subtle depth + crossfade only.
     const [finalUrl,coverUrl]=await Promise.all([finalPromise,coverPromise]);
@@ -260,7 +285,7 @@ button{cursor:pointer;font:inherit}
   };
   function address(d){return [d.endereco,d.bairro,d.cidadeUf,d.cep].filter(Boolean).join(', ');}
   function maps(d){return d.linkMapa||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((d.nome||'')+', '+address(d));}
-  function waze(d){return 'https://waze.com/ul?q='+encodeURIComponent(address(d))+'&navigate=yes';}
+  function waze(d){return 'https://waze.com/ul?q='+encodeURIComponent((d.nome||'')+', '+address(d))+'&navigate=yes';}
   function uber(d){
     const drop={addressLine1:String(d.nome||''),addressLine2:address(d)};
     const params=new URLSearchParams();
@@ -283,12 +308,16 @@ button{cursor:pointer;font:inherit}
     const name=document.createElement('p');name.className='venue';name.textContent=d.nome||'';section.append(name);
     const addr=document.createElement('p');addr.className='address';addr.textContent=address(d);section.append(addr);
     const links=document.createElement('div');links.className='links';
-    // Navegação limpa, sem pin ou ícone redundante.
-    for(const [label,url,klass] of [['Google Maps',maps(d),'maps']]){
+    // Três canais de navegação, sem pin decorativo.
+    for(const [label,url,klass] of [
+      ['Google Maps',maps(d),'maps'],
+      ['Waze',waze(d),'waze'],
+      ['Chamar Uber',uber(d),'uber']
+    ]){
       const a=document.createElement('a');
       a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className=klass;
       a.setAttribute('aria-label',label+' para '+(d.nome||'o local'));
-      a.textContent='Abrir no '+label;
+      a.textContent=label;
       links.append(a);
     }
     section.append(links);$('destinations').append(section);

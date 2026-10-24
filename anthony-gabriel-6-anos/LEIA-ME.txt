@@ -28,7 +28,8 @@ PENDENCIAS ANTES DO DEPLOY:
 [ ] Validar preview-otimizada.jpg, gerada pelo workflow manual
 [x] Confirmacao pelo WhatsApp de Racielle com mensagem aprovada; config.numeroWhatsapp e config.mensagemWhatsapp preenchidos. Nao e confirmacao pela plataforma Libri RSVP.
 [x] Cidade/UF verificadas em fontes publicas: Sao Jose de Ribamar - MA; local/endereco textual no config atualizado.
-[ ] Confirmar ponto exato da portaria e numero 20: salao nao localizado em cadastro publico. Google Maps e Waze usam busca textual completa; Uber constroi deeplink usando endereco com cidade e UF, sem lat/lon verificadas.
+[x] Google Maps: link exato enviado e aprovado pela mae em 24/10/2026, usado diretamente em config.linkMapa: https://maps.app.goo.gl/2ertgJAo6wXscg6o7
+[ ] Waze e Uber: seguem com busca/destino textual anterior, porque o link curto do Google Maps nao revelou coordenadas nesta verificacao. Testar em celular se apontam para o mesmo portao antes de publicar.
 [ ] Testar localizacao e Uber em celular, especialmente o destino preenchido
 [ ] Conferir hotspots de confirmacao, localizacao e presentes sobre a arte FINAL real (coordenadas em config sao pre-marcacao visual)
 [ ] Conferir abertura, clique START, "Pular abertura" imediato por 7s, audio e popup de presentes

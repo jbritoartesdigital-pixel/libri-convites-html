@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Chá de Casa Nova de Bárbara e Luiz, sábado, 14 de novembro, às 18h.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chá de Casa Nova | Bárbara e Luiz">
+<meta property="og:description" content="Um novo lar, novas histórias. Esperamos você no dia 14 de novembro às 18h.">
+<meta property="og:image" content="https://libriconvites.com.br/chadecasanovabarbaraeluiz/imagens/preview-otimizada.jpg">
+<meta property="og:image:alt" content="Convite do chá de casa nova de Bárbara e Luiz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://libriconvites.com.br/chadecasanovabarbaraeluiz/imagens/preview-otimizada.jpg">
 <title>Chá de Casa Nova | Bárbara e Luiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,10 +132,35 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
 .keep-gift{display:block;max-width:none!important;text-align:center;text-decoration:none;line-height:1.4}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:380px){.modal h2{font-size:39px}.gift-select{font-size:8px}.gift-emoji{width:37px;height:37px;flex-basis:37px;font-size:23px}.gift-name{font-size:16px}}
+
+/* Abertura 9:16 responsiva em tela inteira, com efeito de envelope. */
+body.envelope-locked{overflow:hidden;touch-action:none}
+.envelope-cover{position:fixed;inset:0;z-index:2000;display:block;width:100%;height:100vh;height:100dvh;min-height:100svh;margin:0;padding:0;border:0;cursor:pointer;background:#ece5d8;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;perspective:1150px;touch-action:manipulation}
+.envelope-cover[hidden]{display:none}
+.envelope-layer{position:absolute;inset:0;display:block;background-color:#ebe3d5;background-image:var(--cover-image,linear-gradient(160deg,#eae3d8,#f8f6f0 60%,#e4d6c1));background-size:cover;background-position:50% 50%;background-repeat:no-repeat;will-change:transform,opacity}
+.envelope-base{z-index:1}
+.envelope-flap{z-index:2;clip-path:polygon(0 0,100% 0,100% 50%,50% 64%,0 50%);transform-origin:50% 1%;backface-visibility:hidden}
+.envelope-fallback{position:absolute;z-index:1;top:46%;left:50%;transform:translate(-50%,-50%);font:clamp(45px,15vw,90px)/1 'Cormorant Garamond',serif;color:#95846b;letter-spacing:.035em;pointer-events:none}
+.envelope-has-image .envelope-fallback{display:none}
+.envelope-hint{position:absolute;z-index:3;bottom:max(7.5%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(255,253,248,.87);border:1px solid rgba(157,143,122,.38);border-radius:100px;padding:12px 23px;color:#746550;font:10px/1.2 'Montserrat',Arial,sans-serif;letter-spacing:.17em;white-space:nowrap;box-shadow:0 2px 12px #41321d12;animation:envelope-pulse 2s ease-in-out infinite}
+.envelope-cover:focus-visible{outline:3px solid #b29b70;outline-offset:-6px}
+.envelope-cover.opening{pointer-events:none;cursor:default;animation:envelope-disappear .72s .58s ease forwards}
+.envelope-cover.opening .envelope-flap{transform:rotateX(-125deg);opacity:.12;transition:transform .74s cubic-bezier(.23,.78,.2,1),opacity .75s ease}
+.envelope-cover.opening .envelope-base{transform:scale(1.06) translateY(5%);opacity:0;transition:transform .85s ease .30s,opacity .6s ease .35s}
+.envelope-cover.opening .envelope-hint{opacity:0;transition:opacity .18s}
+@keyframes envelope-disappear{to{opacity:0;visibility:hidden}}
+@keyframes envelope-pulse{0%,100%{box-shadow:0 2px 12px #41321d12}50%{box-shadow:0 4px 22px #a3937777}}
+@media(prefers-reduced-motion:reduce){.envelope-cover,.envelope-cover.opening{animation:none!important}.envelope-cover.opening .envelope-layer,.envelope-cover.opening .envelope-hint{transition:none!important}}
 </style>
 </head>
-<body>
-<div class="page">
+<body class="envelope-locked">
+<button id="envelope-cover" class="envelope-cover" type="button" aria-label="Abrir convite de Bárbara e Luiz">
+  <span class="envelope-layer envelope-base" aria-hidden="true"></span>
+  <span class="envelope-layer envelope-flap" aria-hidden="true"></span>
+  <span class="envelope-fallback" aria-hidden="true">B <span style="font-style:italic">&amp;</span> L</span>
+  <span class="envelope-hint">TOQUE PARA ABRIR</span>
+</button>
+<div class="page" id="invitation-page">
 <svg class="botanical left" viewBox="0 0 240 365" aria-hidden="true"><path d="M103 356C124 284 127 215 118 120" stroke="#edf0f1" fill="none" stroke-width="4"/><path d="M119 161C76 158 45 138 27 97c45 1 73 22 92 64ZM121 204C86 206 52 188 31 153c47-3 77 15 90 51ZM121 253C86 259 59 242 39 206c40-2 67 13 82 47ZM121 218c41-23 57-57 53-93-43 21-58 50-53 93ZM123 145c39-25 52-61 42-99-37 26-50 55-42 99ZM123 281c41-22 61-55 62-96-45 21-66 53-62 96Z"/></svg>
 <svg class="botanical right" viewBox="0 0 240 365" aria-hidden="true"><path d="M103 356C124 284 127 215 118 120" stroke="#edf0f1" fill="none" stroke-width="4"/><path d="M119 161C76 158 45 138 27 97c45 1 73 22 92 64ZM121 204C86 206 52 188 31 153c47-3 77 15 90 51ZM121 253C86 259 59 242 39 206c40-2 67 13 82 47ZM121 218c41-23 57-57 53-93-43 21-58 50-53 93ZM123 145c39-25 52-61 42-99-37 26-50 55-42 99ZM123 281c41-22 61-55 62-96-45 21-66 53-62 96Z"/></svg>
 <main>
@@ -307,6 +339,43 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
     el('guest-name').value='';showError('');
     el('guest-name').focus();
   }
+  // O arquivo capa pode ser enviado em PNG, JPG ou WebP, na pasta raiz ou em imagens/.
+  const cover=el('envelope-cover');
+  const invitation=el('invitation-page');
+  invitation.inert=true;
+  const coverNames=['capa-otimizada.webp','capa.webp','capa.png','capa.jpg','capa.jpeg',
+                    'imagens/capa.webp','imagens/capa.png','imagens/capa.jpg','imagens/capa.jpeg'];
+  function loadCover(i=0){
+    if(i>=coverNames.length)return;
+    const image=new Image();
+    image.onload=()=>{
+      // A capa pré-carregada é usada igualmente nas duas camadas para manter a imagem alinhada.
+      cover.style.setProperty('--cover-image','url("'+coverNames[i]+'")');
+      cover.classList.add('envelope-has-image');
+    };
+    image.onerror=()=>loadCover(i+1);
+    image.src=coverNames[i];
+  }
+  loadCover();
+  let coverOpened=false;
+  function finishOpening(){
+    if(cover.hidden)return;
+    document.body.classList.remove('envelope-locked');
+    invitation.inert=false;
+    cover.hidden=true;
+    const headline=invitation.querySelector('h1');
+    if(headline)headline.setAttribute('tabindex','-1');
+  }
+  cover.addEventListener('click',()=>{
+    if(coverOpened)return;
+    coverOpened=true;
+    cover.classList.add('opening');
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      finishOpening();
+      return;
+    }
+    window.setTimeout(finishOpening,1360);
+  });
   el('gift-search').addEventListener('input',renderItems);
   el('open-gifts').addEventListener('click',()=>{
     dialog.showModal();el('demo-warning').hidden=!!API;

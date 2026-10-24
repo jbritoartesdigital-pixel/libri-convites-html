@@ -38,6 +38,11 @@ jobs:
           node scripts/generate-invite-catalog.mjs
           node -e "const c=require('./painel-desempenho/convites-validos.json');if(!Array.isArray(c.slugs)||!c.slugs.length)process.exit(1)"
 
+      # Mídias do chá de Bárbara e Luiz: aceita capa.* e preview.* na raiz
+      # sem alterar o otimizador padrão dos demais convites.
+      - name: Preparar capa e preview de Bárbara e Luiz
+        run: python scripts/preparar-arte-barbara-luiz.py
+
       # ==================================================
       # 4. OTIMIZAR TODAS AS PREVIEWS
       #

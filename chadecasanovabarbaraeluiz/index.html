@@ -45,8 +45,8 @@ main{padding:46px 22px 38px;position:relative;text-align:center}
 .rsvp{display:inline-block;color:#656169;font-size:12.5px;letter-spacing:.07em;text-decoration:none;border-bottom:1px solid #a9a5ac;padding-bottom:3px}
 .rsvp:focus-visible{outline:2px solid #777}
 .brand{font:6px 'Montserrat',Arial,sans-serif;color:#d8d6d9;letter-spacing:.18em;text-transform:uppercase;margin:45px auto 0}
-/* The gift list is deliberately not a fake reservation system: items are still missing. */
-dialog{width:min(410px,calc(100vw - 26px));max-height:min(82svh,710px);border:0;border-radius:5px;padding:0;background:#fff;color:#555;box-shadow:0 22px 80px #17161c5c}
+/* Catálogo ilustrado; reservas compartilhadas exigem API e D1. */
+dialog{width:min(526px,calc(100vw - 16px));max-height:min(90dvh,850px);border:0;border-radius:5px;padding:0;background:#fff;color:#555;box-shadow:0 22px 80px #17161c5c}
 dialog::backdrop{background:rgba(32,30,38,.65)}
 .modal{position:relative;padding:37px 27px 34px;text-align:center}
 .modal-close{position:absolute;right:12px;top:8px;border:0;background:none;cursor:pointer;color:#5e5a63;font-size:26px;padding:5px 9px}
@@ -69,7 +69,7 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
 .icon-action:focus-visible{border-radius:5px}
 .tap{margin:1px auto 14px}
 .rsvp{font:10px/1.5 'Montserrat',Arial,sans-serif;letter-spacing:.075em;text-transform:uppercase;padding-bottom:5px}
-.modal{padding:32px 25px 32px}
+.modal{padding:31px clamp(16px,4vw,28px) 25px}
 .modal h2{font-size:clamp(39px,11vw,55px);margin:13px 0 13px}
 .modal .gift-intro{font-size:16px;max-width:325px;margin:0 auto 8px}
 .colors{font-size:14px !important;margin:0 auto !important}
@@ -99,6 +99,32 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
 .demo-warning,.gift-error{font:10px/1.5 'Montserrat',Arial,sans-serif;padding:11px;border-radius:3px;margin:12px 0;background:#fff9e9;color:#746347;text-align:left}
 .gift-error{background:#fff0f0;color:#993c3c}
 @media(max-width:355px){.icons{gap:5px}.icon-action{width:126px}.action-label{font-size:8px}}
+
+/* Lista ampliada e adaptada a celulares */
+#gift-dialog{overscroll-behavior:contain}
+#gift-dialog .modal{max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+.gift-toolbar{margin:8px 0 7px;text-align:left}
+.gift-search{width:100%;height:42px;padding:10px 13px;border:1px solid #d6d2da;border-radius:7px;background:#faf9fb;color:#514d55;font:12px 'Montserrat',Arial,sans-serif}
+.gift-search:focus{outline:2px solid #b4acb9;outline-offset:1px}
+.gift-categories{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;padding:11px 1px 7px}
+.gift-filter{white-space:nowrap;border:1px solid #d8d4dd;background:#fff;color:#6b6470;border-radius:99px;padding:8px 10px;font:10px 'Montserrat',Arial,sans-serif;cursor:pointer}
+.gift-filter[aria-pressed="true"]{color:#fff;background:#756f7a;border-color:#756f7a}
+.gift-count{text-align:left!important;font:10px 'Montserrat',Arial,sans-serif!important;color:#8b858f;margin:3px 0 9px!important}
+.gift-items{max-height:min(48dvh,430px);gap:7px;padding:3px 2px 10px}
+.gift-item{border-radius:8px;padding:11px 10px;min-height:65px;transition:background .14s}
+.gift-emoji{display:inline-flex;align-items:center;justify-content:center;width:43px;height:43px;flex:0 0 43px;background:#f4f2f5;border-radius:9px;font:25px/1 'Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.gift-name{flex:1;font-size:17px;line-height:1.2}
+.gift-name small{font-size:10px;margin-top:5px;font-weight:400;line-height:1.3}
+.gift-select{font-size:9px;flex:0 0 auto}
+.gift-no-match{font:12px/1.55 'Montserrat',Arial,sans-serif!important;text-align:center;padding:24px 10px;color:#77727b}
+.gift-no-match[hidden],.saved-gift[hidden],.keep-gift[hidden]{display:none!important}
+.saved-gift{background:#f5f3f6;border:1px solid #e7e2e9;border-radius:7px;padding:12px 13px;margin:9px 0 17px;font:11px/1.5 'Montserrat',Arial,sans-serif;text-align:left;color:#625c66}
+.saved-gift strong{display:block;font-size:9px;letter-spacing:.1em;margin-bottom:5px}
+.saved-gift span{display:block}
+.saved-gift a{display:inline-block;font-size:10px;margin-top:8px;color:#5d5662;text-decoration:underline}
+.keep-gift{display:block;max-width:none!important;text-align:center;text-decoration:none;line-height:1.4}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:380px){.modal h2{font-size:39px}.gift-select{font-size:8px}.gift-emoji{width:37px;height:37px;flex-basis:37px;font-size:23px}.gift-name{font-size:16px}}
 </style>
 </head>
 <body>
@@ -144,13 +170,25 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
     <p class="gift-intro">Seu carinho vai fazer parte do nosso novo lar. Escolha um presente disponível na lista. ♡</p>
     <p class="colors">Cores de preferência: <b>preto, cinza e nude.</b></p>
     <div class="swatches" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div id="demo-warning" class="demo-warning" hidden>PRÉVIA DE TESTE · As escolhas feitas aqui só ficam salvas neste navegador. Não envie aos convidados antes de conectar a lista ao servidor.</div>
+    <div id="demo-warning" class="demo-warning" hidden>⚠️ MODO DEMONSTRAÇÃO · A lista aparece com sugestões, mas as escolhas ficam apenas neste navegador. Ainda não funciona como reserva entre convidados.</div>
+    <div id="saved-gift" class="saved-gift" hidden>
+      <strong id="saved-label">SEU PRESENTE RESERVADO</strong>
+      <span id="saved-gift-text"></span>
+      <a id="saved-whatsapp" href="#" target="_blank" rel="noopener noreferrer">GUARDAR LEMBRETE NO WHATSAPP ↗</a>
+    </div>
     <div id="gift-error" class="gift-error" role="alert" hidden></div>
     <div id="gift-loading" class="gift-loading" role="status" aria-live="polite">Carregando presentes...</div>
     <div id="gift-view" hidden>
       <p class="tiny-heading">ESCOLHA UM PRESENTE</p>
+      <div class="gift-toolbar">
+        <label for="gift-search" class="sr-only">Pesquisar presente</label>
+        <input type="search" id="gift-search" class="gift-search" placeholder="Buscar presentes..." autocomplete="off">
+        <div id="gift-categories" class="gift-categories" aria-label="Filtrar presentes por categoria"></div>
+        <p id="gift-count" class="gift-count" aria-live="polite"></p>
+      </div>
       <div id="gift-items" class="gift-items"></div>
-      <p id="no-gifts" class="no-gifts" hidden>A lista ainda não tem presentes cadastrados. Volte em breve! 💛</p>
+      <p id="no-gifts" class="no-gifts" hidden>Nenhum presente disponível agora. 💛</p>
+      <p id="gift-no-match" class="gift-no-match" hidden>Nenhum presente encontrado nessa busca.</p>
     </div>
     <form id="gift-form" class="gift-form" hidden>
       <button id="back-gifts" class="back-link" type="button">← Voltar à lista</button>
@@ -165,10 +203,13 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
       <div class="success-check">✓</div>
       <h3>Presente escolhido!</h3>
       <p id="success-text"></p>
+      <a id="gift-whatsapp" class="confirm-gift keep-gift" href="#" target="_blank" rel="noopener noreferrer">GUARDAR LEMBRETE NO WHATSAPP</a>
+      <p class="form-footnote">Abre uma mensagem pronta. Você decide para quem enviá-la, inclusive para você mesmo(a).</p>
       <button class="confirm-gift secondary" id="done-gifts" type="button">CONCLUIR</button>
     </div>
   </div>
 </dialog>
+<script src="presentes-padrao.js"></script>
 <script src="config.js"></script>
 <script>
 (() => {

@@ -25,7 +25,8 @@
       "nome": "Tik Tak Casa de Festas",
       "endereco": "Rua São João Batista, 67",
       "bairro": "Botafogo",
-      "linkMapa": "https://www.google.com/maps?q=-22.955300,-43.189800"
+      "linkMapa": "https://www.google.com/maps?q=-22.955300,-43.189800",
+      "fotoArquivo": "imagens/local"
     }
   ],
   "hotspotsFinal": {

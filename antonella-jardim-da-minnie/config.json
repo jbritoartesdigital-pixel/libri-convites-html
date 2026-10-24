@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "Antonella | 1 aninho no Jardim Encantado",
+  "pastaCliente": "antonella-jardim-da-minnie",
+  "hostMidia": "https://libriconvites.com.br",
+  "capaArquivo": "img/capa",
+  "videoArquivo": "img/abertura.mp4",
+  "musicaArquivo": "img/musica.mp3",
+  "finalArquivo": "img/final",
+  "presentesArquivo": "img/presentes",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "Olá! Gostaria de confirmar presença no aniversário de 1 aninho da Antonella, dia 29/11/2026, às 17h.",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "img/local",
+    "nome": "Meu Mundinho Casa de Festas",
+    "linha1": "Rua Guilherme Marback, nº 13",
+    "linha2": "Bonfim",
+    "linha3": "Salvador - BA"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Guilherme%20Marback%2C%2013%2C%20Bonfim%2C%20Salvador%20-%20BA",
+  "linkWaze": "https://waze.com/ul?q=Rua%20Guilherme%20Marback%2C%2013%2C%20Bonfim%2C%20Salvador%20-%20BA&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Meu Mundinho Casa de Festas",
+  "uberDestinoEndereco": "Rua Guilherme Marback, 13, Bonfim, Salvador - BA",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "17.5%",
+      "top": "79.1%",
+      "width": "64.8%",
+      "height": "6.0%"
+    },
+    "confirmacao": {
+      "left": "17.5%",
+      "top": "72.2%",
+      "width": "64.8%",
+      "height": "6.2%"
+    },
+    "presentes": {
+      "left": "17.5%",
+      "top": "85.9%",
+      "width": "64.8%",
+      "height": "6.1%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#6A3150",
+    "principal": "#D75B8D",
+    "claro": "#FFE1EC",
+    "acento": "#CB9B48",
+    "superficie": "#FFF8F2",
+    "texto": "#64334B"
+  }
+}

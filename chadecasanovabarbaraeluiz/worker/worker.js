@@ -17,20 +17,20 @@ export default {async fetch(req,env){
  if(!env.DB)return json({erro:'Banco não configurado.'},503,origin);
  try{
    if(path==='/presentes'&&req.method==='GET'){
-     const q=await env.DB.prepare('SELECT id, nome, observacao FROM presentes WHERE reservado_por IS NULL ORDER BY id ASC').all();
+     const q=await env.DB.prepare('SELECT id, nome, observacao FROM cha_barbara_luiz_presentes WHERE reservado_por IS NULL ORDER BY id ASC').all();
      return json({itens:q.results||[]},200,origin);
    }
    if(path==='/presentes/reservar'&&req.method==='POST'){
      const body=await parseJson(req),id=Number(body.id),nome=clean(body.nome,100);
      if(!Number.isSafeInteger(id)||id<=0||nome.length<2||nome.length>100)return json({erro:'Informe um presente e seu nome.'},400,origin);
-     const result=await env.DB.prepare('UPDATE presentes SET reservado_por=?, reservado_em=CURRENT_TIMESTAMP WHERE id=? AND reservado_por IS NULL').bind(nome,id).run();
+     const result=await env.DB.prepare('UPDATE cha_barbara_luiz_presentes SET reservado_por=?, reservado_em=CURRENT_TIMESTAMP WHERE id=? AND reservado_por IS NULL').bind(nome,id).run();
      if(!result.meta||result.meta.changes!==1)return json({erro:'Esse presente já foi escolhido.'},409,origin);
      return json({ok:true},200,origin);
    }
    if(path.startsWith('/admin/')){
      if(!adminAllowed(req,env))return json({erro:'Acesso administrativo não autorizado.'},401,origin);
      if(path==='/admin/presentes'&&req.method==='GET'){
-       const q=await env.DB.prepare('SELECT id, nome, observacao, reservado_por, reservado_em FROM presentes ORDER BY id ASC').all();
+       const q=await env.DB.prepare('SELECT id, nome, observacao, reservado_por, reservado_em FROM cha_barbara_luiz_presentes ORDER BY id ASC').all();
        return json({itens:q.results||[]},200,origin);
      }
      if(path==='/admin/presentes'&&req.method==='POST'){
@@ -38,18 +38,18 @@ export default {async fetch(req,env){
        if(!Array.isArray(itens)||itens.length<1||itens.length>60)return json({erro:'Envie de 1 a 60 presentes.'},400,origin);
        const cleaned=itens.map(x=>clean(x));
        if(cleaned.some(x=>!x||x.length>120))return json({erro:'Nome de presente inválido.'},400,origin);
-       await env.DB.batch(cleaned.map(nome=>env.DB.prepare('INSERT INTO presentes(nome, observacao) VALUES (?,?)').bind(nome,'')));
+       await env.DB.batch(cleaned.map(nome=>env.DB.prepare('INSERT INTO cha_barbara_luiz_presentes(nome, observacao) VALUES (?,?)').bind(nome,'')));
        return json({ok:true,adicionados:cleaned.length},200,origin);
      }
      if(path==='/admin/presentes/acao'&&req.method==='POST'){
        const b=await parseJson(req),id=Number(b.id);
        if(!Number.isSafeInteger(id)||id<=0)return json({erro:'Item inválido.'},400,origin);
        if(b.acao==='liberar'){
-         const r=await env.DB.prepare('UPDATE presentes SET reservado_por=NULL, reservado_em=NULL WHERE id=?').bind(id).run();
+         const r=await env.DB.prepare('UPDATE cha_barbara_luiz_presentes SET reservado_por=NULL, reservado_em=NULL WHERE id=?').bind(id).run();
          return json({ok:!!r.meta?.changes},200,origin);
        }
        if(b.acao==='excluir'){
-         const r=await env.DB.prepare('DELETE FROM presentes WHERE id=?').bind(id).run();
+         const r=await env.DB.prepare('DELETE FROM cha_barbara_luiz_presentes WHERE id=?').bind(id).run();
          return json({ok:!!r.meta?.changes},200,origin);
        }
        return json({erro:'Ação inválida.'},400,origin);

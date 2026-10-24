@@ -104,6 +104,10 @@ button{cursor:pointer;font:inherit}
 #giftModal .close{margin:2px 3px 6px 0}
 #giftArt{width:100%;max-height:calc(94dvh - 72px);height:auto;object-fit:contain;border-radius:12px}
 #giftMsg{font:14px/1.5 Arial;text-align:center;padding:18px}
+
+/* Foto real do local: apenas quando o arquivo enviado existir */
+.local-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:13px;margin:8px 0 13px;border:1px solid #e7d7bc;box-shadow:0 4px 12px #0001}
+.links a{min-height:58px;font-size:13.5px;gap:0}
 </style></head>
 <body>
 <section class="screen" id="finalScreen" aria-label="Convite de Flora">
@@ -268,21 +272,24 @@ button{cursor:pointer;font:inherit}
     const section=document.createElement('section');section.className='destination';
     const title=document.createElement('h3');title.textContent=d.titulo||'';section.append(title);
     const hour=document.createElement('span');hour.className='when';hour.textContent=d.horario||'';section.append(hour);
+    const photoBase=String(d.fotoArquivo||C.localFotoArquivo||'imagens/local').trim();
+    if(photoBase){
+      const photo=document.createElement('img');
+      photo.className='local-photo';photo.alt='Foto real do local: '+(d.nome||'local da festa');
+      photo.loading='lazy';photo.decoding='async';
+      resolveImage(photoBase).then(url=>{photo.src=url;}).catch(()=>photo.remove());
+      section.append(photo);
+    }
     const name=document.createElement('p');name.className='venue';name.textContent=d.nome||'';section.append(name);
     const addr=document.createElement('p');addr.className='address';addr.textContent=address(d);section.append(addr);
     const links=document.createElement('div');links.className='links';
-    const glyphs={
-      maps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-      waze:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-10 5 5 7-9"/><path d="M15 3h6v6"/><circle cx="5" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>',
-      uber:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17-1 2H2v-5l2.5-7h15L22 14v5h-2l-1-2Z"/><path d="M2 14h20"/><circle cx="6.5" cy="17.5" r=".7"/><circle cx="17.5" cy="17.5" r=".7"/></svg>'
-    };
+    // Navegação limpa, sem pin ou ícone redundante.
     for(const [label,url,klass] of [['Google Maps',maps(d),'maps']]){
       const a=document.createElement('a');
       a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className=klass;
       a.setAttribute('aria-label',label+' para '+(d.nome||'o local'));
-      const symbol=document.createElement('span');symbol.className='glyph';symbol.innerHTML=glyphs[klass];
-      const name=document.createElement('span');name.textContent=label;
-      a.append(symbol,name);links.append(a);
+      a.textContent='Abrir no '+label;
+      links.append(a);
     }
     section.append(links);$('destinations').append(section);
   }

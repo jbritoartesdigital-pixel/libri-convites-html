@@ -1,0 +1,40 @@
+LIBRI CONVITES | PEDIDO LIBRI-1041 | ANTHONY GABRIEL | 6 ANOS
+ESTADO: PREPARADO EM GITHUB, NAO PUBLICADO, MIDIAS PENDENTES
+
+PASTA: anthony-gabriel-6-anos
+URL PREVISTA: https://libriconvites.com.br/anthony-gabriel-6-anos/
+
+ESTRUTURA
+- index.html: motor oficial V1.7 do produto Cinematografico Interativo
+- config.json: parametros V1.9 personalizados
+- imagens/: pasta de artes estaticas
+
+MIDIAS A COLOCAR NA PASTA imagens/:
+- capa.png (imagem de abertura START aprovada; PNG/JPG/WEBP sao aceitos pelo resolver)
+- final.png (Card Final interativo APROVADO, com tres botoes)
+- presentes.png (arte de Sugestoes de Presentes)
+- preview.png (capa horizontal 16:9; workflow manual gera preview-otimizada.jpg)
+- local.jpg ou local.png SOMENTE SE houver FOTO REAL do local e ela for aprovada; nao criar imagem artificial
+
+MIDIAS PESADAS (HOST DO MOTOR):
+- https://midia.libriconvites.com.br/anthony-gabriel-6-anos/abertura.mp4
+- https://midia.libriconvites.com.br/anthony-gabriel-6-anos/musica.mp3
+O motor vigente nao le automaticamente abertura.mp4/musica.mp3 do GitHub: o config aponta para hostMidia.
+O video final deve conter as duas animacoes e o corte aprovado para Card Final.
+
+PENDENCIAS ANTES DO DEPLOY:
+[ ] Upload de imagens/capa, imagens/final, imagens/presentes, imagens/preview
+[ ] Upload do video e musica no host de midia conforme os URLs acima
+[ ] Validar preview-otimizada.jpg, gerada pelo workflow manual
+[ ] DEFINIR E IMPLEMENTAR A CONFIRMACAO DE PRESENCA: o briefing/Blueprint preve Libri RSVP, mas o index oficial V1.7 abre WhatsApp, nao RSVP. Nao ha URL/configuracao de evento RSVP fornecida. numeroWhatsapp ficou vazio para nao substituir RSVP silenciosamente por contato pessoal. O botao ainda NAO ESTA OPERACIONAL.
+[ ] Validar cidade/UF, nome e posicao exata de Espaco fest eventos (Avenida Talisma, nº 20, Nova Era). Google Maps e Waze usam busca textual PROVISORIA; nao foi confirmada a pinagem exata. Verificar endereco e Uber antes de publicar.
+[ ] Testar localizacao e Uber em celular, especialmente o destino preenchido
+[ ] Conferir hotspots de confirmacao, localizacao e presentes sobre a arte FINAL real (coordenadas em config sao pre-marcacao visual)
+[ ] Conferir abertura, clique START, "Pular abertura" imediato por 7s, audio e popup de presentes
+[ ] Testar a confirmacao RSVP somente apos implementacao suportada e validada
+[ ] Nao publicar convite incompleto; PUBLICACAO SO MANUAL pelo workflow GitHub Actions
+
+NOTAS
+- Nao adicionar presente Pix: nao contratado/aprovado
+- Texto "Voce nao pode perder!" nao deve forcar uma alteracao tardia da arte aprovada
+- Nome/pasta de outros convites nao se relacionam com este pedido

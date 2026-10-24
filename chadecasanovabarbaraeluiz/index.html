@@ -216,12 +216,38 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
   'use strict';
   const API=(window.LIBRI_GIFTS_API||'').replace(/\/$/, '');
   const DEMO_KEY='libri-barbara-luiz-presentes-demo-v1';
+  const RECEIPT_KEY='libri-barbara-luiz-meu-presente-v1';
+  const PRESET=Array.isArray(window.LIBRI_GIFTS_PRESET)?window.LIBRI_GIFTS_PRESET:[];
+  const META=new Map(PRESET.map(g=>[g.nome.toLocaleLowerCase('pt-BR'),g]));
+  const meta=g=>META.get(g.nome.toLocaleLowerCase('pt-BR'))||{icone:'🎁',categoria:'Outros',observacao:''};
   const el=(id)=>document.getElementById(id);
   const dialog=el('gift-dialog');
   const view=el('gift-view'), itemsEl=el('gift-items');
   let chosen=null;
-  let items=[];
-  const demoRead=()=>{try{return JSON.parse(localStorage.getItem(DEMO_KEY)||'[]')}catch{return []}};
+  let items=[],category='Todos';
+  const demoRead=()=>{
+    try{
+      const saved=localStorage.getItem(DEMO_KEY);
+      if(saved!==null)return JSON.parse(saved)||[];
+      const initial=PRESET.map((g,i)=>({id:i+1,nome:g.nome,observacao:g.observacao||'',reservado_por:null,reservado_em:null}));
+      localStorage.setItem(DEMO_KEY,JSON.stringify(initial));return initial;
+    }catch{return PRESET.map((g,i)=>({id:i+1,nome:g.nome,observacao:g.observacao||'',reservado_por:null}));}
+  };
+  const receiptRead=()=>{try{return JSON.parse(localStorage.getItem(RECEIPT_KEY)||'null')}catch{return null}};
+  const reminder=g=>'Chá de casa nova de Bárbara e Luiz 🏡\\n'
+    +'Eu, '+g.nome+', escolhi: '+g.presente+'.\\n'
+    +'Evento: 14/11/2026, às 18h.\\n'
+    +'Cores de preferência: preto, cinza e nude.';
+  const whatsappUrl=g=>'https://wa.me/?text='+encodeURIComponent(reminder(g));
+  function showReceipt(){
+    const data=receiptRead(),holder=el('saved-gift');
+    if(!data){holder.hidden=true;return}
+    holder.hidden=false;
+    el('saved-label').textContent=API?'SEU PRESENTE RESERVADO':'SUA ESCOLHA DE TESTE';
+    el('saved-gift-text').textContent=data.presente+' · '+data.nome;
+    el('saved-whatsapp').href=whatsappUrl(data);
+    el('saved-whatsapp').hidden=!API;
+  }
   const showError=(message)=>{el('gift-error').textContent=message;el('gift-error').hidden=!message};
   async function listItems(){
     if(!API) return demoRead().filter(g=>!g.reservado_por).map(g=>({id:g.id,nome:g.nome,observacao:g.observacao}));
@@ -229,21 +255,44 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
     if(!result.ok) throw new Error('A lista não está disponível agora. Tente novamente em instantes.');
     const body=await result.json();return body.itens||[];
   }
-  function displayList(){
-    chosen=null;
-    el('gift-form').hidden=true;
-    el('gift-success').hidden=true;
-    view.hidden=false;
+  function renderFilters(){
+    const holder=el('gift-categories');
+    const cats=['Todos',...new Set(items.map(g=>meta(g).categoria))];
+    if(!cats.includes(category))category='Todos';
+    holder.replaceChildren();
+    for(const cat of cats){
+      const button=document.createElement('button');button.type='button';
+      button.className='gift-filter';button.textContent=cat;
+      button.setAttribute('aria-pressed',String(cat===category));
+      button.addEventListener('click',()=>{category=cat;renderFilters();renderItems()});
+      holder.appendChild(button);
+    }
+  }
+  function renderItems(){
     itemsEl.replaceChildren();
-    el('no-gifts').hidden=items.length>0;
-    for(const gift of items){
+    const query=el('gift-search').value.trim().toLocaleLowerCase('pt-BR');
+    const visible=items.filter(g=>(category==='Todos'||meta(g).categoria===category)
+      &&(!query||g.nome.toLocaleLowerCase('pt-BR').includes(query)));
+    el('no-gifts').hidden=items.length!==0;
+    el('gift-no-match').hidden=items.length===0||visible.length>0;
+    el('gift-count').textContent=visible.length+' de '+items.length+' presentes disponíveis';
+    for(const gift of visible){
       const button=document.createElement('button');button.type='button';button.className='gift-item';
-      const t=document.createElement('span');t.className='gift-name';t.textContent=gift.nome;
-      const icon=document.createElement('span');icon.className='gift-select';icon.textContent='ESCOLHER  ›';
-      button.append(t,icon);
-      if(gift.observacao){const note=document.createElement('small');note.textContent=gift.observacao;t.appendChild(note)}
+      const icon=document.createElement('span');icon.className='gift-emoji';
+      icon.setAttribute('aria-hidden','true');icon.textContent=meta(gift).icone;
+      const title=document.createElement('span');title.className='gift-name';title.textContent=gift.nome;
+      const categoryLabel=document.createElement('small');categoryLabel.textContent=meta(gift).categoria;
+      title.appendChild(categoryLabel);
+      const note=gift.observacao||meta(gift).observacao;
+      if(note){const detail=document.createElement('small');detail.textContent=note;title.appendChild(detail)}
+      const arrow=document.createElement('span');arrow.className='gift-select';arrow.textContent='ESCOLHER ›';
+      button.append(icon,title,arrow);
       button.addEventListener('click',()=>choose(gift));itemsEl.appendChild(button);
     }
+  }
+  function displayList(){
+    chosen=null;el('gift-form').hidden=true;el('gift-success').hidden=true;
+    view.hidden=false;renderFilters();renderItems();showReceipt();
   }
   async function refresh(){
     showError('');el('gift-loading').hidden=false;view.hidden=true;
@@ -253,12 +302,16 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
     finally{el('gift-loading').hidden=true}
   }
   function choose(gift){
-    chosen=gift;view.hidden=true;el('gift-form').hidden=false;
+    chosen=gift;view.hidden=true;el('saved-gift').hidden=true;el('gift-form').hidden=false;
     el('chosen-gift').textContent=gift.nome;
     el('guest-name').value='';showError('');
     el('guest-name').focus();
   }
-  el('open-gifts').addEventListener('click',()=>{dialog.showModal();el('demo-warning').hidden=!!API;refresh()});
+  el('gift-search').addEventListener('input',renderItems);
+  el('open-gifts').addEventListener('click',()=>{
+    dialog.showModal();el('demo-warning').hidden=!!API;
+    el('gift-search').value='';category='Todos';showReceipt();refresh();
+  });
   el('close-gifts').addEventListener('click',()=>dialog.close());
   el('done-gifts').addEventListener('click',()=>dialog.close());
   el('back-gifts').addEventListener('click',displayList);
@@ -279,8 +332,13 @@ dialog::backdrop{background:rgba(32,30,38,.65)}
         g.reservado_por=guestName;g.reservado_em=new Date().toISOString();
         localStorage.setItem(DEMO_KEY,JSON.stringify(all));
       }
-      el('gift-form').hidden=true;el('gift-success').hidden=false;
-      el('success-text').textContent='Obrigada, '+guestName+'! Seu presente: '+chosen.nome+'.';
+      const receipt={nome:guestName,presente:chosen.nome,createdAt:new Date().toISOString()};
+      try{localStorage.setItem(RECEIPT_KEY,JSON.stringify(receipt))}catch{}
+      el('gift-form').hidden=true;el('gift-success').hidden=false;el('saved-gift').hidden=true;
+      el('success-text').textContent=API
+        ?'Pronto, '+guestName+'! Você escolheu: '+chosen.nome+'. Esse item saiu da lista para os outros convidados.'
+        :'TESTE: '+guestName+', você escolheu '+chosen.nome+'. Esta escolha NÃO fica reservada para outros convidados.';
+      const share=el('gift-whatsapp');share.href=whatsappUrl(receipt);share.hidden=!API;
     }catch(err){showError(err.message||'Não foi possível confirmar.')}
     finally{button.disabled=false;button.textContent='CONFIRMAR PRESENTE'}
   });

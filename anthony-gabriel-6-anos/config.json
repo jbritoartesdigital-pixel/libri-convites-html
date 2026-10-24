@@ -20,21 +20,21 @@
   "chavePix": "",
   "local": {
     "fotoArquivo": "imagens/local",
-    "nome": "Espaço fest eventos",
+    "nome": "Espaço Fest Eventos",
     "linha1": "Avenida Talismã, nº 20",
-    "linha2": "Nova Era",
-    "linha3": ""
+    "linha2": "Residencial Nova Era",
+    "linha3": "São José de Ribamar - MA"
   },
   "botoes": {
     "mapa": "Abrir no Google Maps",
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o%20fest%20eventos%2C%20Avenida%20Talism%C3%A3%2C%20n%C2%BA%2020%2C%20Nova%20Era",
-  "linkWaze": "https://www.waze.com/ul?q=Espa%C3%A7o%20fest%20eventos%2C%20Avenida%20Talism%C3%A3%2C%20n%C2%BA%2020%2C%20Nova%20Era&navigate=yes",
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o%20Fest%20Eventos%2C%20Avenida%20Talism%C3%A3%2C%20n%C2%BA%2020%2C%20Residencial%20Nova%20Era%2C%20S%C3%A3o%20Jos%C3%A9%20de%20Ribamar%20-%20MA",
+  "linkWaze": "https://www.waze.com/ul?q=Espa%C3%A7o%20Fest%20Eventos%2C%20Avenida%20Talism%C3%A3%2C%20n%C2%BA%2020%2C%20Residencial%20Nova%20Era%2C%20S%C3%A3o%20Jos%C3%A9%20de%20Ribamar%20-%20MA&navigate=yes",
   "linkUber": "",
-  "uberDestinoNome": "Espaço fest eventos",
-  "uberDestinoEndereco": "Avenida Talismã, nº 20, Nova Era",
+  "uberDestinoNome": "Espaço Fest Eventos",
+  "uberDestinoEndereco": "Avenida Talismã, nº 20, Residencial Nova Era, São José de Ribamar - MA",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {

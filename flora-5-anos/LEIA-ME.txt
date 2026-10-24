@@ -4,9 +4,9 @@ Subir:
 - capa.png (envelope vertical fechado)
 - final.png (arte principal com insert aprovado)
 - presentes.png (arte das sugestões)
-- preview.png (imagem horizontal 16:9, o workflow manual gera preview-otimizada.jpg)
+- preview.jpg (imagem horizontal 16:9, o workflow manual gera preview-otimizada.jpg)
 - musica.mp3 (somente áudio que possa ser usado legalmente)
 Confirmação: WhatsApp do cadastro da cliente, não Libri RSVP. Confirmar destinatário antes de publicar.
 Abertura: zoom 1,8% + fade 920ms (sem vídeo).
-Hotspots medidos sobre arte original; conferir quando subir o arquivo final.
+Hotspots reajustados sobre final.jpg 1008x1792; testar em celular antes de publicar.
 Publicação somente com workflow manual do GitHub, após mídias e testes.

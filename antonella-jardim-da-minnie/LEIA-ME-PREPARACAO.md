@@ -4,11 +4,11 @@ Pasta preparada, **não publicada**. O convite segue o motor oficial Libri Web V
 
 **URL prevista quando for publicado:** https://libriconvites.com.br/antonella-jardim-da-minnie/
 
-**Envio de mídias:** abra `img/` e leia o guia interno antes de subir cada arquivo. **Não reutilize `antonella-1/`**, porque pertence a outro projeto.
+**Envio de mídias:** abra `imagens/` e leia o guia interno antes de subir cada arquivo. **Não reutilize `antonella-1/`**, porque pertence a outro projeto.
 
 **Dados do briefing:** festa em 29/11/2026 às 17h, Meu Mundinho Casa de Festas, Rua Guilherme Marback, nº 13, Bonfim, Salvador - BA.
 
-**Pendências reais:** canal de confirmação de presença ainda indefinido; `numeroWhatsapp` permanece vazio no `config.json`. Música não escolhida e não incluída. Foto real do local ainda não incluída. O endereço veio do briefing; buscas públicas retornam locais de nomes parecidos em endereços diferentes, então confirmar antes do deploy.
+**Confirmação:** WhatsApp da mãe Mariane (contato fornecido no briefing), com mensagem personalizada configurada no `config.json`. Música não escolhida e não incluída. Foto real do local ainda não incluída. O endereço veio do briefing; buscas públicas retornam locais de nomes parecidos em endereços diferentes, então confirmar antes do deploy.
 
 **Hotspots do Card Final:** ajustados sobre a imagem-base aprovada (941 × 1672); validar sobre o composite final no celular.
 

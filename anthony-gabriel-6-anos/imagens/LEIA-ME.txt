@@ -1,0 +1,11 @@
+PASTA DE ARTES ESTATICAS | LIBRI-1041
+Envie aqui:
+- capa.png: arte START vertical 9:16 aprovada
+- final.png: Card Final vertical 9:16 aprovado
+- presentes.png: Sugestoes de Presentes
+- preview.png: Preview 16:9 (workflow manual gera preview-otimizada.jpg)
+- local.jpg: somente foto REAL do Espaco fest eventos, se aprovada
+
+O motor resolve automaticamente jpg, jpeg, png, webp e avif para capa/final/presentes/local.
+Nao coloque abertura.mp4 ou musica.mp3 aqui: o config usa hostMidia.
+Sem imagem ficticia do local e sem figuras extras.

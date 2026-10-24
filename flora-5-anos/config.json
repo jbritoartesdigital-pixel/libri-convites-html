@@ -1,0 +1,59 @@
+{
+  "tituloPagina": "Flora | 5 anos",
+  "pastaCliente": "flora-5-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "modoEssencial": true,
+  "capaArquivo": "imagens/capa",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "previewArquivo": "imagens/preview.png",
+  "videoArquivo": "",
+  "musicaArquivo": "imagens/musica.mp3",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "confirmacaoWhatsApp": {
+    "numero": "5521976482876",
+    "mensagem": "Olá! Gostaria de confirmar minha presença no aniversário de 5 anos da Flora. 🌺"
+  },
+  "localizacoes": [
+    {
+      "titulo": "A festa da Flora",
+      "horario": "26/11/2026 às 18h",
+      "nome": "Tik Tak Casa de Festas",
+      "endereco": "Rua São João Batista, 67",
+      "bairro": "Botafogo",
+      "linkMapa": "https://www.google.com/maps?q=-22.955300,-43.189800"
+    }
+  ],
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "2.7%",
+      "top": "79.2%",
+      "width": "30.5%",
+      "height": "8.7%"
+    },
+    "confirmacao": {
+      "left": "34.3%",
+      "top": "79.2%",
+      "width": "31.8%",
+      "height": "8.7%"
+    },
+    "presentes": {
+      "left": "67.4%",
+      "top": "79.2%",
+      "width": "30.8%",
+      "height": "8.7%"
+    }
+  },
+  "tema": {
+    "escuro": "#46382A",
+    "principal": "#D86769",
+    "claro": "#F8EDD6",
+    "acento": "#258679",
+    "superficie": "#FFF8EA",
+    "texto": "#493729"
+  }
+}

@@ -1090,7 +1090,8 @@
       video.src = urlMidia(CONFIG.videoArquivo);
       musica.src = urlMidia(CONFIG.musicaArquivo);
 
-      video.preload = "metadata";
+      // Começar a buscar o vídeo antes do primeiro toque, sem reiniciar o download.
+      video.preload = "auto";
       musica.preload = "metadata";
       video.load();
       musica.load();
@@ -1100,8 +1101,8 @@
         midiaAquecida = true;
         video.preload = "auto";
         musica.preload = "auto";
-        video.load();
-        musica.load();
+        // Alterar preload não exige novo load(): recarregar durante o toque
+        // pode abortar a tentativa de play em navegadores móveis.
       }
 
       if ("requestIdleCallback" in window) {
@@ -1144,38 +1145,6 @@
         setTimeout(() => {
           capaTela.style.visibility = "hidden";
         }, 200);
-      }
-
-      function aguardarPrimeiroFrame(timeoutMs = 2600) {
-        return new Promise((resolve) => {
-          let finalizado = false;
-          let timer = null;
-
-          const done = () => {
-            if (finalizado) return;
-            finalizado = true;
-            clearTimeout(timer);
-            resolve(true);
-          };
-
-          timer = setTimeout(() => {
-            if (finalizado) return;
-            finalizado = true;
-            resolve(false);
-          }, timeoutMs);
-
-          if (typeof video.requestVideoFrameCallback === "function") {
-            video.requestVideoFrameCallback(() => done());
-            return;
-          }
-
-          if (video.readyState >= 2) {
-            requestAnimationFrame(done);
-            return;
-          }
-
-          video.addEventListener("loadeddata", done, { once: true });
-        });
       }
 
       function tempoEsperadoMusica() {
@@ -1279,57 +1248,69 @@
       }
 
       async function iniciarConvite() {
-        if (conviteAberto) return;
+        if (conviteAberto || finalAtivo) return;
         conviteAberto = true;
 
+        // Este play é iniciado diretamente pelo clique. A imagem da capa
+        // continua carregando em paralelo, sem bloquear a ativação do vídeo.
         aquecerMidia();
-
-        await capaCarregada.catch(() => false);
-        carregarFinal().catch(() => false);
-        carregarPresentes().catch(() => false);
-
-        videoTela.style.visibility = "visible";
-        videoTela.classList.remove("saindo");
-        videoTela.classList.add("ativo");
-
-        iniciarMusicaSilenciosa();
         video.volume = 1;
 
+        let tentativaVideo;
         try {
-          video.currentTime = 0;
-        } catch (_) {}
-
-        const primeiroFrame = aguardarPrimeiroFrame();
-
-        try {
-          await video.play();
-          const framePronto = await primeiroFrame;
-          if (!framePronto) throw new Error("Primeiro frame indispon\xedvel");
-        } catch (_) {
-          /* Fallback sem tela preta: mantém a capa até o card final estar pronto. */
-          await carregarFinal().catch(() => false);
-
-          finalTela.classList.add("ativo");
-          finalAtivo = true;
-          finalizando = false;
-
-          video.pause();
-          videoTela.classList.remove("ativo");
-          videoTela.classList.remove("saindo");
-          videoTela.style.visibility = "hidden";
-
-          if (audioDisponivel) {
-            musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-            controleSom.classList.add("visivel");
-          }
-
-          esconderCapa();
+          if (video.error) video.load();
+          if (video.currentTime > 0) video.currentTime = 0;
+          tentativaVideo = video.play();
+        } catch (erro) {
+          console.error("[Libri] Falha ao iniciar vídeo:", erro);
+          conviteAberto = false;
           return;
         }
 
+        // Manter o áudio original e sua sincronização, mas sem atrasar play().
+        iniciarMusicaSilenciosa();
+
+        // A capa permanece visível até o navegador realmente iniciar o vídeo.
+        // Nenhum timeout arbitrário converte buffering em Card Final.
+        try {
+          await tentativaVideo;
+          if (video.readyState < 2) {
+            await new Promise((resolve, reject) => {
+              const pronto = () => { limpar(); resolve(); };
+              const falhou = () => { limpar(); reject(video.error || new Error("Vídeo indisponível")); };
+              const limpar = () => {
+                video.removeEventListener("loadeddata", pronto);
+                video.removeEventListener("error", falhou);
+              };
+              video.addEventListener("loadeddata", pronto);
+              video.addEventListener("error", falhou);
+              if (video.readyState >= 2) pronto();
+              else if (video.error) falhou();
+            });
+          }
+          if (!conviteAberto || finalAtivo) return;
+          videoTela.style.visibility = "visible";
+          videoTela.classList.remove("saindo");
+          videoTela.classList.add("ativo");
+          // Um frame de pintura antes de remover a capa evita piscada preta.
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          if (!conviteAberto || finalAtivo) return;
+        } catch (erro) {
+          console.error("[Libri] Não foi possível reproduzir o vídeo:", erro);
+          musica.pause();
+          video.pause();
+          videoTela.classList.remove("ativo", "saindo");
+          videoTela.style.visibility = "hidden";
+          conviteAberto = false;
+          // Permanecer na capa, sem aviso e sem pular para o Card Final.
+          return;
+        }
+
+        carregarFinal().catch(() => false);
+        carregarPresentes().catch(() => false);
         esconderCapa();
 
-        /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
+        // Exibir Pular somente depois de o vídeo começar de verdade.
         pular.classList.add("visivel");
         clearTimeout(timerPular);
         timerPular = setTimeout(() => {
@@ -1622,8 +1603,16 @@
 
       video.addEventListener("error", () => {
         if (conviteAberto && !finalAtivo) {
-          esconderCapa();
-          finalizarVideo();
+          console.error("[Libri] Erro ao carregar o vídeo:", video.error?.code, video.currentSrc);
+          clearTimeout(timerPular);
+          cancelAnimationFrame(rafFim);
+          pular.classList.remove("visivel");
+          video.pause();
+          musica.pause();
+          videoTela.classList.remove("ativo", "saindo");
+          videoTela.style.visibility = "hidden";
+          // Erro de vídeo nunca significa fim de vídeo.
+          conviteAberto = false;
         }
       });
 

@@ -1100,8 +1100,7 @@
         midiaAquecida = true;
         video.preload = "auto";
         musica.preload = "auto";
-        video.load();
-        musica.load();
+        // O load inicial ja foi feito ao definir o src; evitar reset ao clicar.
       }
 
       if ("requestIdleCallback" in window) {
@@ -1278,58 +1277,76 @@
         rafAudio = requestAnimationFrame(animar);
       }
 
+      function tratarFalhaReproducao(erro) {
+        if (!conviteAberto || finalAtivo || finalizando) return;
+        console.error("[Libri] Falha ao reproduzir video:", erro, video.currentSrc || video.src, video.error?.code);
+
+        clearTimeout(timerPular);
+        cancelAnimationFrame(rafFim);
+        pular.classList.remove("visivel");
+        video.pause();
+        musica.pause();
+        videoTela.classList.remove("ativo", "saindo");
+        videoTela.style.visibility = "hidden";
+
+        // Nunca substituir o video pelo card final em caso de erro de carregamento.
+        capaTela.style.visibility = "visible";
+        capaTela.classList.remove("saindo");
+        let aviso = document.getElementById("libriErroVideo");
+        if (!aviso) {
+          aviso = document.createElement("div");
+          aviso.id = "libriErroVideo";
+          aviso.setAttribute("role", "status");
+          aviso.style.cssText = "position:absolute;bottom:11%;left:8%;right:8%;z-index:101;pointer-events:none;padding:12px 16px;border-radius:12px;background:rgba(0,0,0,.76);color:#fff;text-align:center;font:600 14px/1.4 Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)";
+          capaTela.querySelector(".quadro").appendChild(aviso);
+        }
+        aviso.textContent = "O video nao carregou. Toque novamente para tentar.";
+        abrirConvite.setAttribute("aria-label", "Tentar reproduzir o video novamente");
+        conviteAberto = false;
+      }
+
       async function iniciarConvite() {
         if (conviteAberto) return;
         conviteAberto = true;
 
+        // O play precisa acontecer durante o toque, antes de qualquer await.
+        // Nao recarregar a midia no clique: um load tardio aborta o play.
         aquecerMidia();
-
-        await capaCarregada.catch(() => false);
         carregarFinal().catch(() => false);
         carregarPresentes().catch(() => false);
 
+        const aviso = document.getElementById("libriErroVideo");
+        if (aviso) aviso.remove();
         videoTela.style.visibility = "visible";
         videoTela.classList.remove("saindo");
         videoTela.classList.add("ativo");
-
-        iniciarMusicaSilenciosa();
         video.volume = 1;
 
         try {
+          if (video.error) video.load();
           video.currentTime = 0;
         } catch (_) {}
 
-        const primeiroFrame = aguardarPrimeiroFrame();
+        // Iniciar o VIDEO antes da musica para priorizar o desbloqueio mobile.
+        const tentativaVideo = video.play();
+        iniciarMusicaSilenciosa();
 
         try {
-          await video.play();
-          const framePronto = await primeiroFrame;
-          if (!framePronto) throw new Error("Primeiro frame indispon\xedvel");
-        } catch (_) {
-          /* Fallback sem tela preta: mantém a capa até o card final estar pronto. */
-          await carregarFinal().catch(() => false);
-
-          finalTela.classList.add("ativo");
-          finalAtivo = true;
-          finalizando = false;
-
-          video.pause();
-          videoTela.classList.remove("ativo");
-          videoTela.classList.remove("saindo");
-          videoTela.style.visibility = "hidden";
-
-          if (audioDisponivel) {
-            musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-            controleSom.classList.add("visivel");
+          await tentativaVideo;
+          // O timeout nao inicia durante o buffering anterior a play().
+          // Apos reproduzir, readyState >= HAVE_CURRENT_DATA ja garante quadro.
+          const quadroDisponivel = video.readyState >= 2 || await aguardarPrimeiroFrame(8000);
+          if (!quadroDisponivel && video.readyState < 2) {
+            throw new Error("Video iniciou, mas nenhum quadro ficou disponivel");
           }
-
-          esconderCapa();
+        } catch (erro) {
+          tratarFalhaReproducao(erro);
           return;
         }
 
         esconderCapa();
 
-        /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
+        // Pular so aparece depois do inicio real do video.
         pular.classList.add("visivel");
         clearTimeout(timerPular);
         timerPular = setTimeout(() => {
@@ -1622,8 +1639,7 @@
 
       video.addEventListener("error", () => {
         if (conviteAberto && !finalAtivo) {
-          esconderCapa();
-          finalizarVideo();
+          tratarFalhaReproducao(video.error || new Error("Falha ao carregar a midia"));
         }
       });
 

@@ -697,7 +697,7 @@
         capaTela.classList.add("saindo");
 
         setTimeout(() => {
-          capaTela.style.visibility = "hidden";
+          if (capaTela.classList.contains("saindo")) capaTela.style.visibility = "hidden";
         }, 200);
       }
 
@@ -833,47 +833,83 @@
         rafAudio = requestAnimationFrame(animar);
       }
 
-      async function iniciarConvite() {
-        if (conviteAberto) return;
+      function restaurarCapaAposFalha(erro) {
+        if (finalAtivo || finalizando) return;
+        console.error("[Libri] Reprodução não iniciada:", erro, video.currentSrc);
+        clearTimeout(timerPular);
+        cancelAnimationFrame(rafFim);
+        pular.classList.remove("visivel");
+        video.pause();
+        musica.pause();
+        videoTela.classList.remove("ativo", "saindo");
+        videoTela.style.visibility = "hidden";
+        capaTela.classList.remove("saindo");
+        capaTela.style.visibility = "visible";
+        conviteAberto = false;
+      }
 
+      async function iniciarConvite() {
+        if (conviteAberto || finalAtivo) return;
         conviteAberto = true;
 
-        await Promise.all([
-          capaCarregada.catch(() => false),
-          finalCarregado.catch(() => false),
-          presentesCarregados.catch(() => false)
-        ]);
-
+        // Este play é iniciado diretamente pelo clique. A imagem da capa
+        // continua carregando em paralelo, sem bloquear a ativação do vídeo.
         videoTela.style.visibility = "visible";
         videoTela.classList.remove("saindo");
         videoTela.classList.add("ativo");
-
-        iniciarMusicaSilenciosa();
         video.volume = 1;
 
+        let tentativaVideo;
         try {
-          video.currentTime = 0;
-        } catch (_) {}
+          if (video.error) video.load();
+          if (video.currentTime > 0) video.currentTime = 0;
+          tentativaVideo = video.play();
+        } catch (erro) {
+          restaurarCapaAposFalha(erro);
+          return;
+        }
 
+        // Manter o áudio original e sua sincronização, mas sem atrasar play().
+        iniciarMusicaSilenciosa();
+
+        // A capa permanece visível até o navegador realmente iniciar o vídeo.
+        // Nenhum timeout arbitrário converte buffering em Card Final.
         try {
-          await video.play();
-        } catch (_) {
-          esconderCapa();
-          finalizarVideo();
+          await tentativaVideo;
+          if (video.readyState < 2) {
+            await new Promise((resolve, reject) => {
+              const pronto = () => { limpar(); resolve(); };
+              const falhou = () => { limpar(); reject(video.error || new Error("Vídeo indisponível")); };
+              const limpar = () => {
+                video.removeEventListener("loadeddata", pronto);
+                video.removeEventListener("error", falhou);
+              };
+              video.addEventListener("loadeddata", pronto);
+              video.addEventListener("error", falhou);
+              if (video.readyState >= 2) pronto();
+              else if (video.error) falhou();
+            });
+          }
+          if (!conviteAberto || finalAtivo) return;
+          // Um frame de pintura antes de remover a capa evita piscada preta.
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          if (!conviteAberto || finalAtivo) return;
+        } catch (erro) {
+          restaurarCapaAposFalha(erro);
           return;
         }
 
         esconderCapa();
 
         pular.classList.add("visivel");
-
-        clearTimeout(timerPular);
-
-        timerPular = setTimeout(() => {
-          pular.classList.remove("visivel");
-        }, CONFIG.tempoPular);
-
-        acompanharFinal();
+        
+                clearTimeout(timerPular);
+        
+                timerPular = setTimeout(() => {
+                  pular.classList.remove("visivel");
+                }, CONFIG.tempoPular);
+        
+                acompanharFinal();
       }
 
       function acompanharFinal() {
@@ -1050,11 +1086,6 @@
       );
 
       video.addEventListener(
-        "playing",
-        esconderCapa
-      );
-
-      video.addEventListener(
         "timeupdate",
         () => {
           if (
@@ -1087,12 +1118,8 @@
       video.addEventListener(
         "error",
         () => {
-          if (
-            conviteAberto &&
-            !finalAtivo
-          ) {
-            esconderCapa();
-            finalizarVideo();
+          if (conviteAberto && !finalAtivo) {
+            restaurarCapaAposFalha(video.error || new Error("Erro de mídia"));
           }
         }
       );

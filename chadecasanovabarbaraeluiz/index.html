@@ -191,10 +191,10 @@ body.revealing-card #invitation-page{opacity:1;transform:none}
     </div>
     <p class="address">Rua Carlos José da Rocha, 10<br>Parque Estrela Dalva I · Luziânia, GO</p>
   </section>
-  <figure class="portrait"><img src="casal.jpg" alt="Fotografia original de Bárbara e Luiz em preto e branco" width="537" height="538"></figure>
+  <figure class="portrait"><img src="file_000000009770820e9764896e8ae385df.png" alt="Bárbara e Luiz juntos, em retrato preto e branco" width="896" height="1536" decoding="async" fetchpriority="high"></figure>
   <p class="note">Obs.: leve seu cooler com sua bebida de preferência.</p>
   <nav class="icons" aria-label="Ações do convite">
-    <a class="icon-action" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Carlos%20Jos%C3%A9%20da%20Rocha%2C%2010%2C%20Parque%20Estrela%20Dalva%20I%2C%20Luzi%C3%A2nia%2C%20GO" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização no Google Maps">
+    <a class="icon-action" href="https://maps.app.goo.gl/dF58viFQEa3eNKU36" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização no Google Maps">
       <svg viewBox="0 0 70 70" aria-hidden="true"><circle class="round" cx="35" cy="35" r="31"/><g class="drawing"><path d="M35 53c-5-6.6-12-15-12-23a12 12 0 0 1 24 0c0 8-7 16.4-12 23Z"/><circle cx="35" cy="30" r="5.8"/></g></svg>
       <span class="action-label">LOCALIZAÇÃO</span>
     </a>
@@ -409,12 +409,12 @@ body.revealing-card #invitation-page{opacity:1;transform:none}
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic()});
   window.addEventListener('pagehide',stopMusic);
-  window.addEventListener('blur',stopMusic);
+  // Focar o iframe dos presentes NÃO significa sair do convite. Não pausar em blur.
   music.src=musicBase+musicFiles[musicIndex];
   music.addEventListener('error',()=>{
     if(musicIndex+1>=musicFiles.length)return;
     musicIndex++;music.src=musicBase+musicFiles[musicIndex];
-    if(wantsMusic && !document.hidden && document.hasFocus())music.play().catch(()=>{});
+    if(wantsMusic && !document.hidden)music.play().catch(()=>{});
   });
   audioButton.addEventListener('click',()=>{
     if(wantsMusic){stopMusic();return}

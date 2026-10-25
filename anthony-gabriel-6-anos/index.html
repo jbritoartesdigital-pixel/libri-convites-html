@@ -977,7 +977,7 @@
       video.src = urlMidia(CONFIG.videoArquivo);
       musica.src = urlMidia(CONFIG.musicaArquivo);
 
-      video.preload = "metadata";
+      video.preload = "auto";
       musica.preload = "metadata";
       video.load();
       musica.load();
@@ -987,8 +987,7 @@
         midiaAquecida = true;
         video.preload = "auto";
         musica.preload = "auto";
-        video.load();
-        musica.load();
+        // Sem reiniciar o download durante o clique.
       }
 
       if ("requestIdleCallback" in window) {
@@ -1026,40 +1025,8 @@
         capaTela.classList.add("saindo");
 
         setTimeout(() => {
-          capaTela.style.visibility = "hidden";
+          if (capaTela.classList.contains("saindo")) capaTela.style.visibility = "hidden";
         }, 200);
-      }
-
-      function aguardarPrimeiroFrame(timeoutMs = 2600) {
-        return new Promise((resolve) => {
-          let finalizado = false;
-          let timer = null;
-
-          const done = () => {
-            if (finalizado) return;
-            finalizado = true;
-            clearTimeout(timer);
-            resolve(true);
-          };
-
-          timer = setTimeout(() => {
-            if (finalizado) return;
-            finalizado = true;
-            resolve(false);
-          }, timeoutMs);
-
-          if (typeof video.requestVideoFrameCallback === "function") {
-            video.requestVideoFrameCallback(() => done());
-            return;
-          }
-
-          if (video.readyState >= 2) {
-            requestAnimationFrame(done);
-            return;
-          }
-
-          video.addEventListener("loadeddata", done, { once: true });
-        });
       }
 
       function tempoEsperadoMusica() {
@@ -1162,65 +1129,85 @@
         rafAudio = requestAnimationFrame(animar);
       }
 
+      function restaurarCapaAposFalha(erro) {
+        if (finalAtivo || finalizando) return;
+        console.error("[Libri] Reprodução não iniciada:", erro, video.currentSrc);
+        clearTimeout(timerPular);
+        cancelAnimationFrame(rafFim);
+        pular.classList.remove("visivel");
+        video.pause();
+        musica.pause();
+        videoTela.classList.remove("ativo", "saindo");
+        videoTela.style.visibility = "hidden";
+        capaTela.classList.remove("saindo");
+        capaTela.style.visibility = "visible";
+        conviteAberto = false;
+      }
+
       async function iniciarConvite() {
-        if (conviteAberto) return;
+        if (conviteAberto || finalAtivo) return;
         conviteAberto = true;
 
+        // Este play é iniciado diretamente pelo clique. A imagem da capa
+        // continua carregando em paralelo, sem bloquear a ativação do vídeo.
         aquecerMidia();
-
-        await capaCarregada.catch(() => false);
-        carregarFinal().catch(() => false);
-        carregarPresentes().catch(() => false);
-
         videoTela.style.visibility = "visible";
         videoTela.classList.remove("saindo");
         videoTela.classList.add("ativo");
-
-        iniciarMusicaSilenciosa();
         video.volume = 1;
 
+        let tentativaVideo;
         try {
-          video.currentTime = 0;
-        } catch (_) {}
-
-        const primeiroFrame = aguardarPrimeiroFrame();
-
-        try {
-          await video.play();
-          const framePronto = await primeiroFrame;
-          if (!framePronto) throw new Error("Primeiro frame indispon\xedvel");
-        } catch (_) {
-          /* Fallback sem tela preta: mantém a capa até o card final estar pronto. */
-          await carregarFinal().catch(() => false);
-
-          finalTela.classList.add("ativo");
-          finalAtivo = true;
-          finalizando = false;
-
-          video.pause();
-          videoTela.classList.remove("ativo");
-          videoTela.classList.remove("saindo");
-          videoTela.style.visibility = "hidden";
-
-          if (audioDisponivel) {
-            musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-            controleSom.classList.add("visivel");
-          }
-
-          esconderCapa();
+          if (video.error) video.load();
+          if (video.currentTime > 0) video.currentTime = 0;
+          tentativaVideo = video.play();
+        } catch (erro) {
+          restaurarCapaAposFalha(erro);
           return;
         }
 
+        // Manter o áudio original e sua sincronização, mas sem atrasar play().
+        iniciarMusicaSilenciosa();
+
+        // A capa permanece visível até o navegador realmente iniciar o vídeo.
+        // Nenhum timeout arbitrário converte buffering em Card Final.
+        try {
+          await tentativaVideo;
+          if (video.readyState < 2) {
+            await new Promise((resolve, reject) => {
+              const pronto = () => { limpar(); resolve(); };
+              const falhou = () => { limpar(); reject(video.error || new Error("Vídeo indisponível")); };
+              const limpar = () => {
+                video.removeEventListener("loadeddata", pronto);
+                video.removeEventListener("error", falhou);
+              };
+              video.addEventListener("loadeddata", pronto);
+              video.addEventListener("error", falhou);
+              if (video.readyState >= 2) pronto();
+              else if (video.error) falhou();
+            });
+          }
+          if (!conviteAberto || finalAtivo) return;
+          // Um frame de pintura antes de remover a capa evita piscada preta.
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          if (!conviteAberto || finalAtivo) return;
+        } catch (erro) {
+          restaurarCapaAposFalha(erro);
+          return;
+        }
+
+        carregarFinal().catch(() => false);
+                carregarPresentes().catch(() => false);
         esconderCapa();
 
         /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
-        pular.classList.add("visivel");
-        clearTimeout(timerPular);
-        timerPular = setTimeout(() => {
-          pular.classList.remove("visivel");
-        }, CONFIG.tempoPular);
-
-        acompanharFinal();
+                pular.classList.add("visivel");
+                clearTimeout(timerPular);
+                timerPular = setTimeout(() => {
+                  pular.classList.remove("visivel");
+                }, CONFIG.tempoPular);
+        
+                acompanharFinal();
       }
 
       function acompanharFinal() {
@@ -1500,8 +1487,7 @@
 
       video.addEventListener("error", () => {
         if (conviteAberto && !finalAtivo) {
-          esconderCapa();
-          finalizarVideo();
+          restaurarCapaAposFalha(video.error || new Error("Erro de mídia"));
         }
       });
 

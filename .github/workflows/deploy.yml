@@ -15,6 +15,11 @@ jobs:
       # ==================================================
       - name: Baixar arquivos do GitHub
         uses: actions/checkout@v6
+        with:
+          # Historico completo para reconhecer TODOS os convites ja excluidos.
+          # Nao baixa blobs de commits antigos desnecessariamente.
+          fetch-depth: 0
+          filter: blob:none
 
       # ==================================================
       # 2. PREPARAR PYTHON
@@ -37,6 +42,13 @@ jobs:
         run: |
           node scripts/generate-invite-catalog.mjs
           node -e "const c=require('./painel-desempenho/convites-validos.json');if(!Array.isArray(c.slugs)||!c.slugs.length)process.exit(1)"
+
+      # Rotas encerradas voltam automaticamente para a home apos cada deploy.
+      # A fonte e o historico da branch publicada: sem lista fixa nem edicao manual.
+      - name: Atualizar redirecionamentos de convites excluidos
+        run: |
+          node --test tests/deleted-invite-redirects.test.mjs
+          node scripts/generate-deleted-invite-redirects.mjs
 
       # Mídias do chá de Bárbara e Luiz: aceita capa.* e preview.* na raiz
       # sem alterar o otimizador padrão dos demais convites.

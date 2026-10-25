@@ -165,6 +165,27 @@ body.revealing-card #invitation-page{opacity:1;transform:none}
 .audio-toggle[hidden]{display:none}
 .audio-toggle:focus-visible{outline:2px solid #726a78}
 
+/* Pop-up da lista quase em tela cheia, sem destravar a rolagem do convite. */
+#gift-dialog.shared-presents{
+ width:min(calc(100vw - 10px),760px);max-width:none;
+ height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);
+ padding:0;overflow:hidden;border-radius:12px;
+}
+#gift-dialog.shared-presents .modal.shared-mode{
+ box-sizing:border-box;height:100%;max-height:none;overflow:hidden!important;
+ padding:5px;border-radius:12px;
+}
+#gift-dialog.shared-presents #shared-frame-wrap{height:100%}
+#gift-dialog.shared-presents #shared-frame{
+ width:100%;height:100%;max-height:none;min-height:0;
+ border:0;border-radius:10px;touch-action:pan-y;
+}
+#gift-dialog.shared-presents .modal-close{
+ position:absolute;right:7px;top:7px;z-index:20;
+ width:43px;height:43px;border-radius:50%;
+ background:#fffefa;box-shadow:0 2px 16px #2222;
+}
+/* Chrome Android: permitir cópia de chave Pix dentro do iframe da lista. */
 /* Card fixo no viewport: impedir puxar a página e o efeito elástico no celular.
    O popup de presentes é um irmão da página; sua rolagem e seu iframe continuam livres. */
 html{height:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
@@ -291,7 +312,7 @@ body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;
       <button class="confirm-gift secondary" id="done-gifts" type="button">CONCLUIR</button>
     </div>
     <div id="shared-frame-wrap" hidden>
-      <iframe id="shared-frame" title="Lista de presentes da Bárbara e do Luiz" loading="lazy"></iframe>
+      <iframe id="shared-frame" title="Lista de presentes da Bárbara e do Luiz" loading="lazy" allow="clipboard-write"></iframe>
     </div>
   </div>
 </dialog>
@@ -494,6 +515,7 @@ body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;
       const target=el('shared-frame');
       el('shared-frame-wrap').hidden=false;
       dialog.querySelector('.modal').classList.add('shared-mode');
+      dialog.classList.add('shared-presents');
       target.src=SHARED;
       return;
     }
@@ -505,6 +527,7 @@ body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;
     el('shared-frame').removeAttribute('src');
     el('shared-frame-wrap').hidden=true;
     dialog.querySelector('.modal').classList.remove('shared-mode');
+    dialog.classList.remove('shared-presents');
   });
   el('done-gifts').addEventListener('click',()=>dialog.close());
   el('back-gifts').addEventListener('click',displayList);

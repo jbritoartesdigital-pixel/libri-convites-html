@@ -138,19 +138,19 @@ body.envelope-locked{overflow:hidden;touch-action:none}
 .envelope-cover{position:fixed;inset:0;z-index:2000;display:block;width:100%;height:100vh;height:100dvh;min-height:100svh;margin:0;padding:0;border:0;cursor:pointer;background:#ece5d8;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;perspective:1150px;touch-action:manipulation}
 .envelope-cover[hidden]{display:none}
 .envelope-layer{position:absolute;inset:0;display:block;background-color:#ebe3d5;background-image:var(--cover-image,linear-gradient(160deg,#eae3d8,#f8f6f0 60%,#e4d6c1));background-size:cover;background-position:50% 50%;background-repeat:no-repeat;will-change:transform,opacity}
-.envelope-base{z-index:1}
-.envelope-flap{z-index:4;clip-path:polygon(0 0,100% 0,100% 50%,50% 64%,0 50%);transform-origin:50% 1%;backface-visibility:hidden}
-.envelope-paper{position:absolute;z-index:3;left:14%;right:14%;top:28%;height:54%;background:linear-gradient(150deg,#fffefa,#f6f1e9);box-shadow:0 2px 24px #48392d25;border:1px solid #d9cabb;border-radius:2px;transform:translateY(42%) scale(.87);opacity:0;pointer-events:none}
-.envelope-paper::after{content:"✧";position:absolute;top:40%;left:0;right:0;text-align:center;color:#b3a28b;font:46px/1 'Cormorant Garamond',serif}
+.envelope-base{z-index:1;clip-path:inset(0 0 0 0)}
+body.envelope-locked #invitation-page{opacity:0;transform:translateY(8%) scale(.97);transition:opacity 1s ease .4s,transform 1.5s cubic-bezier(.2,.75,.18,1) .3s}
+body.revealing-card #invitation-page{opacity:1;transform:none}
+.envelope-flap{z-index:4;clip-path:polygon(0 0,100% 0,100% 34%,50% 55%,0 34%);transform-origin:50% 34%;backface-visibility:hidden}
+/* Sem papel artificial sobre a capa. */
 .envelope-fallback{position:absolute;z-index:1;top:46%;left:50%;transform:translate(-50%,-50%);font:clamp(45px,15vw,90px)/1 'Cormorant Garamond',serif;color:#95846b;letter-spacing:.035em;pointer-events:none}
 .envelope-has-image .envelope-fallback{display:none}
 .envelope-hint{position:absolute;z-index:3;bottom:max(7.5%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(255,253,248,.87);border:1px solid rgba(157,143,122,.38);border-radius:100px;padding:12px 23px;color:#746550;font:10px/1.2 'Montserrat',Arial,sans-serif;letter-spacing:.17em;white-space:nowrap;box-shadow:0 2px 12px #41321d12;animation:envelope-pulse 2s ease-in-out infinite}
 .envelope-cover:focus-visible{outline:3px solid #b29b70;outline-offset:-6px}
-.envelope-cover.opening{pointer-events:none;cursor:default;animation:envelope-disappear .62s 2.04s ease forwards}
-.envelope-cover.opening .envelope-flap{transform:rotateX(-150deg);opacity:.05;transition:transform 1.32s cubic-bezier(.18,.8,.18,1),opacity 1.2s ease .18s}
-.envelope-cover.opening .envelope-paper{transform:translateY(-16%) scale(.97);opacity:1;transition:transform 1.48s cubic-bezier(.19,.82,.25,1) .58s,opacity .8s ease .52s}
-.envelope-cover.opening .envelope-base{transform:scale(1.03) translateY(3%);opacity:0;transition:transform 1.3s ease .88s,opacity .65s ease 1.82s}
-.envelope-cover.opening .envelope-hint{opacity:0;transition:opacity .28s}
+.envelope-cover.opening{pointer-events:none;cursor:default;background:transparent;transition:background-color .2s ease .35s;animation:envelope-disappear .58s 1.8s ease forwards}
+.envelope-cover.opening .envelope-flap{transform:rotateX(-165deg);opacity:0;transition:transform 1.18s cubic-bezier(.2,.68,.12,1),opacity .45s ease .95s}
+.envelope-cover.opening .envelope-base{clip-path:polygon(0 34%,50% 55%,100% 34%,100% 100%,0 100%);transform:translateY(11%);opacity:0;transition:clip-path .68s ease .22s,transform .94s ease 1.12s,opacity .6s ease 1.4s}
+.envelope-cover.opening .envelope-hint{opacity:0;transition:opacity .24s}
 @keyframes envelope-disappear{to{opacity:0;visibility:hidden}}
 @keyframes envelope-pulse{0%,100%{box-shadow:0 2px 12px #41321d12}50%{box-shadow:0 4px 22px #a3937777}}
 @media(prefers-reduced-motion:reduce){.envelope-cover,.envelope-cover.opening{animation:none!important}.envelope-cover.opening .envelope-layer,.envelope-cover.opening .envelope-hint{transition:none!important}}
@@ -169,7 +169,6 @@ body.envelope-locked{overflow:hidden;touch-action:none}
 <body class="envelope-locked">
 <button id="envelope-cover" class="envelope-cover" type="button" aria-label="Abrir convite de Bárbara e Luiz">
   <span class="envelope-layer envelope-base" aria-hidden="true"></span>
-  <span class="envelope-paper" aria-hidden="true"></span>
   <span class="envelope-layer envelope-flap" aria-hidden="true"></span>
   <span class="envelope-fallback" aria-hidden="true">B <span style="font-style:italic">&amp;</span> L</span>
   <span class="envelope-hint">TOQUE PARA ABRIR</span>
@@ -394,32 +393,46 @@ body.envelope-locked{overflow:hidden;touch-action:none}
   const music=new Audio();
   music.loop=true;music.preload='none';
   const musicBase='https://midia.libriconvites.com.br/barbaraeluiz/';
-  const musicFiles=['musica.mp3','musica.m4a','musica.ogg','musica.wav','musica'];
+  const musicFiles=['musica','musica.mp3','musica.m4a','musica.ogg','musica.wav'];
   let musicIndex=0,wantsMusic=true;
+  const audioButton=el('audio-toggle');
+  function syncAudioButton(){
+    audioButton.textContent=wantsMusic?'♫':'♪';
+    audioButton.setAttribute('aria-pressed',String(wantsMusic));
+    audioButton.setAttribute('aria-label',wantsMusic?'Pausar música':'Reproduzir música');
+  }
+  function stopMusic(){
+    wantsMusic=false;
+    music.pause();
+    try{music.currentTime=0}catch{}
+    syncAudioButton();
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic()});
+  window.addEventListener('pagehide',stopMusic);
+  window.addEventListener('blur',stopMusic);
   music.src=musicBase+musicFiles[musicIndex];
   music.addEventListener('error',()=>{
     if(musicIndex+1>=musicFiles.length)return;
     musicIndex++;music.src=musicBase+musicFiles[musicIndex];
-    if(wantsMusic)music.play().catch(()=>{});
+    if(wantsMusic && !document.hidden && document.hasFocus())music.play().catch(()=>{});
   });
-  el('audio-toggle').addEventListener('click',()=>{
-    wantsMusic=!wantsMusic;
-    el('audio-toggle').textContent=wantsMusic?'♫':'♪';
-    el('audio-toggle').setAttribute('aria-pressed',String(wantsMusic));
-    el('audio-toggle').setAttribute('aria-label',wantsMusic?'Pausar música':'Reproduzir música');
-    if(wantsMusic)music.play().catch(()=>{});else music.pause();
+  audioButton.addEventListener('click',()=>{
+    if(wantsMusic){stopMusic();return}
+    wantsMusic=true;syncAudioButton();
+    music.play().catch(()=>{wantsMusic=false;syncAudioButton()});
   });
   cover.addEventListener('click',()=>{
     if(coverOpened)return;
     coverOpened=true;
+    document.body.classList.add('revealing-card');
     cover.classList.add('opening');
-    if(wantsMusic)music.play().catch(()=>{});
+    if(wantsMusic && !document.hidden)music.play().catch(()=>{});
 
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       finishOpening();
       return;
     }
-    window.setTimeout(finishOpening,2720);
+    window.setTimeout(finishOpening,2500);
   });
   el('gift-search').addEventListener('input',renderItems);
   el('open-gifts').addEventListener('click',()=>{

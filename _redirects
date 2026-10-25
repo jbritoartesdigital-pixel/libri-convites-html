@@ -1,0 +1,67 @@
+# LIBRI CONVITES | Convites encerrados / removidos da main (25-10-2026)
+# Redirecionamento temporario 302 para a home oficial.
+# IMPORTANTE: ao reutilizar um slug, retirar primeiro as regras correspondentes.
+# Regras explicitas somente para pastas efetivamente apagadas.
+
+/antonella-1 / 302
+/antonella-1/ / 302
+/antonio-365-dias-de-alegria / 302
+/antonio-365-dias-de-alegria/ / 302
+/cecilia / 302
+/cecilia/ / 302
+/fazendinha-do-noah / 302
+/fazendinha-do-noah/ / 302
+/frederico / 302
+/frederico/ / 302
+/gael / 302
+/gael/ / 302
+/helena / 302
+/helena/ / 302
+/julia-xv-anos / 302
+/julia-xv-anos/ / 302
+/lucca-1-ano / 302
+/lucca-1-ano/ / 302
+/mayara-15-anos / 302
+/mayara-15-anos/ / 302
+/missao-aniversario-maria-luiza / 302
+/missao-aniversario-maria-luiza/ / 302
+/o-mar-dos-corais-do-gabriel / 302
+/o-mar-dos-corais-do-gabriel/ / 302
+/o-primeiro-aninho-de-benicio / 302
+/o-primeiro-aninho-de-benicio/ / 302
+/reino-encantado-da-princesa-isis / 302
+/reino-encantado-da-princesa-isis/ / 302
+/stefany-e-michel / 302
+/stefany-e-michel/ / 302
+/tasio / 302
+/tasio/ / 302
+/theo / 302
+/theo/ / 302
+/valentin / 302
+/valentin/ / 302
+/victoria-s-enchanted-ranch / 302
+/victoria-s-enchanted-ranch/ / 302
+/yan / 302
+/yan/ / 302
+
+# Caminhos internos de pastas excluidas (index.html, imagens e outros arquivos).
+/antonella-1/* / 302
+/antonio-365-dias-de-alegria/* / 302
+/cecilia/* / 302
+/fazendinha-do-noah/* / 302
+/frederico/* / 302
+/gael/* / 302
+/helena/* / 302
+/julia-xv-anos/* / 302
+/lucca-1-ano/* / 302
+/mayara-15-anos/* / 302
+/missao-aniversario-maria-luiza/* / 302
+/o-mar-dos-corais-do-gabriel/* / 302
+/o-primeiro-aninho-de-benicio/* / 302
+/reino-encantado-da-princesa-isis/* / 302
+/stefany-e-michel/* / 302
+/tasio/* / 302
+/theo/* / 302
+/valentin/* / 302
+/victoria-s-enchanted-ranch/* / 302
+/yan/* / 302

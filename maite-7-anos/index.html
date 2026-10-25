@@ -1143,7 +1143,9 @@
         capaTela.classList.add("saindo");
 
         setTimeout(() => {
-          capaTela.style.visibility = "hidden";
+          if (capaTela.classList.contains("saindo")) {
+            capaTela.style.visibility = "hidden";
+          }
         }, 200);
       }
 
@@ -1247,6 +1249,21 @@
         rafAudio = requestAnimationFrame(animar);
       }
 
+      function restaurarCapaAposFalha(erro) {
+        if (finalAtivo || finalizando) return;
+        console.error("[Libri] Reprodução não iniciada:", erro, video.currentSrc);
+        clearTimeout(timerPular);
+        cancelAnimationFrame(rafFim);
+        pular.classList.remove("visivel");
+        video.pause();
+        musica.pause();
+        videoTela.classList.remove("ativo", "saindo");
+        videoTela.style.visibility = "hidden";
+        capaTela.classList.remove("saindo");
+        capaTela.style.visibility = "visible";
+        conviteAberto = false;
+      }
+
       async function iniciarConvite() {
         if (conviteAberto || finalAtivo) return;
         conviteAberto = true;
@@ -1254,6 +1271,9 @@
         // Este play é iniciado diretamente pelo clique. A imagem da capa
         // continua carregando em paralelo, sem bloquear a ativação do vídeo.
         aquecerMidia();
+        videoTela.style.visibility = "visible";
+        videoTela.classList.remove("saindo");
+        videoTela.classList.add("ativo");
         video.volume = 1;
 
         let tentativaVideo;
@@ -1262,8 +1282,7 @@
           if (video.currentTime > 0) video.currentTime = 0;
           tentativaVideo = video.play();
         } catch (erro) {
-          console.error("[Libri] Falha ao iniciar vídeo:", erro);
-          conviteAberto = false;
+          restaurarCapaAposFalha(erro);
           return;
         }
 
@@ -1289,20 +1308,11 @@
             });
           }
           if (!conviteAberto || finalAtivo) return;
-          videoTela.style.visibility = "visible";
-          videoTela.classList.remove("saindo");
-          videoTela.classList.add("ativo");
           // Um frame de pintura antes de remover a capa evita piscada preta.
           await new Promise(resolve => requestAnimationFrame(resolve));
           if (!conviteAberto || finalAtivo) return;
         } catch (erro) {
-          console.error("[Libri] Não foi possível reproduzir o vídeo:", erro);
-          musica.pause();
-          video.pause();
-          videoTela.classList.remove("ativo", "saindo");
-          videoTela.style.visibility = "hidden";
-          conviteAberto = false;
-          // Permanecer na capa, sem aviso e sem pular para o Card Final.
+          restaurarCapaAposFalha(erro);
           return;
         }
 
@@ -1603,16 +1613,7 @@
 
       video.addEventListener("error", () => {
         if (conviteAberto && !finalAtivo) {
-          console.error("[Libri] Erro ao carregar o vídeo:", video.error?.code, video.currentSrc);
-          clearTimeout(timerPular);
-          cancelAnimationFrame(rafFim);
-          pular.classList.remove("visivel");
-          video.pause();
-          musica.pause();
-          videoTela.classList.remove("ativo", "saindo");
-          videoTela.style.visibility = "hidden";
-          // Erro de vídeo nunca significa fim de vídeo.
-          conviteAberto = false;
+          restaurarCapaAposFalha(video.error || new Error("Erro de mídia"));
         }
       });
 

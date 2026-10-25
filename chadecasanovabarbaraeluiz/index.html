@@ -139,15 +139,18 @@ body.envelope-locked{overflow:hidden;touch-action:none}
 .envelope-cover[hidden]{display:none}
 .envelope-layer{position:absolute;inset:0;display:block;background-color:#ebe3d5;background-image:var(--cover-image,linear-gradient(160deg,#eae3d8,#f8f6f0 60%,#e4d6c1));background-size:cover;background-position:50% 50%;background-repeat:no-repeat;will-change:transform,opacity}
 .envelope-base{z-index:1}
-.envelope-flap{z-index:2;clip-path:polygon(0 0,100% 0,100% 50%,50% 64%,0 50%);transform-origin:50% 1%;backface-visibility:hidden}
+.envelope-flap{z-index:4;clip-path:polygon(0 0,100% 0,100% 50%,50% 64%,0 50%);transform-origin:50% 1%;backface-visibility:hidden}
+.envelope-paper{position:absolute;z-index:3;left:14%;right:14%;top:28%;height:54%;background:linear-gradient(150deg,#fffefa,#f6f1e9);box-shadow:0 2px 24px #48392d25;border:1px solid #d9cabb;border-radius:2px;transform:translateY(42%) scale(.87);opacity:0;pointer-events:none}
+.envelope-paper::after{content:"✧";position:absolute;top:40%;left:0;right:0;text-align:center;color:#b3a28b;font:46px/1 'Cormorant Garamond',serif}
 .envelope-fallback{position:absolute;z-index:1;top:46%;left:50%;transform:translate(-50%,-50%);font:clamp(45px,15vw,90px)/1 'Cormorant Garamond',serif;color:#95846b;letter-spacing:.035em;pointer-events:none}
 .envelope-has-image .envelope-fallback{display:none}
 .envelope-hint{position:absolute;z-index:3;bottom:max(7.5%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(255,253,248,.87);border:1px solid rgba(157,143,122,.38);border-radius:100px;padding:12px 23px;color:#746550;font:10px/1.2 'Montserrat',Arial,sans-serif;letter-spacing:.17em;white-space:nowrap;box-shadow:0 2px 12px #41321d12;animation:envelope-pulse 2s ease-in-out infinite}
 .envelope-cover:focus-visible{outline:3px solid #b29b70;outline-offset:-6px}
-.envelope-cover.opening{pointer-events:none;cursor:default;animation:envelope-disappear .72s .58s ease forwards}
-.envelope-cover.opening .envelope-flap{transform:rotateX(-125deg);opacity:.12;transition:transform .74s cubic-bezier(.23,.78,.2,1),opacity .75s ease}
-.envelope-cover.opening .envelope-base{transform:scale(1.06) translateY(5%);opacity:0;transition:transform .85s ease .30s,opacity .6s ease .35s}
-.envelope-cover.opening .envelope-hint{opacity:0;transition:opacity .18s}
+.envelope-cover.opening{pointer-events:none;cursor:default;animation:envelope-disappear .62s 2.04s ease forwards}
+.envelope-cover.opening .envelope-flap{transform:rotateX(-150deg);opacity:.05;transition:transform 1.32s cubic-bezier(.18,.8,.18,1),opacity 1.2s ease .18s}
+.envelope-cover.opening .envelope-paper{transform:translateY(-16%) scale(.97);opacity:1;transition:transform 1.48s cubic-bezier(.19,.82,.25,1) .58s,opacity .8s ease .52s}
+.envelope-cover.opening .envelope-base{transform:scale(1.03) translateY(3%);opacity:0;transition:transform 1.3s ease .88s,opacity .65s ease 1.82s}
+.envelope-cover.opening .envelope-hint{opacity:0;transition:opacity .28s}
 @keyframes envelope-disappear{to{opacity:0;visibility:hidden}}
 @keyframes envelope-pulse{0%,100%{box-shadow:0 2px 12px #41321d12}50%{box-shadow:0 4px 22px #a3937777}}
 @media(prefers-reduced-motion:reduce){.envelope-cover,.envelope-cover.opening{animation:none!important}.envelope-cover.opening .envelope-layer,.envelope-cover.opening .envelope-hint{transition:none!important}}
@@ -158,15 +161,20 @@ body.envelope-locked{overflow:hidden;touch-action:none}
 #shared-frame-wrap[hidden]{display:none!important}
 #shared-frame{display:block;width:100%;height:min(82dvh,790px);border:0;background:white;border-radius:5px}
 .modal.shared-mode .modal-close{z-index:9;top:4px;right:7px;background:rgba(255,255,255,.96);border-radius:50%;box-shadow:0 2px 14px #3332}
+.audio-toggle{position:fixed;bottom:max(13px,env(safe-area-inset-bottom));right:12px;z-index:30;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid #bab0ba;background:#fffefaee;color:#706873;cursor:pointer;box-shadow:0 2px 15px #2222;font:19px 'Cormorant Garamond',serif}
+.audio-toggle[hidden]{display:none}
+.audio-toggle:focus-visible{outline:2px solid #726a78}
 </style>
 </head>
 <body class="envelope-locked">
 <button id="envelope-cover" class="envelope-cover" type="button" aria-label="Abrir convite de Bárbara e Luiz">
   <span class="envelope-layer envelope-base" aria-hidden="true"></span>
+  <span class="envelope-paper" aria-hidden="true"></span>
   <span class="envelope-layer envelope-flap" aria-hidden="true"></span>
   <span class="envelope-fallback" aria-hidden="true">B <span style="font-style:italic">&amp;</span> L</span>
   <span class="envelope-hint">TOQUE PARA ABRIR</span>
 </button>
+<button id="audio-toggle" class="audio-toggle" type="button" hidden aria-label="Pausar música" aria-pressed="true">♫</button>
 <div class="page" id="invitation-page">
 <svg class="botanical left" viewBox="0 0 240 365" aria-hidden="true"><path d="M103 356C124 284 127 215 118 120" stroke="#edf0f1" fill="none" stroke-width="4"/><path d="M119 161C76 158 45 138 27 97c45 1 73 22 92 64ZM121 204C86 206 52 188 31 153c47-3 77 15 90 51ZM121 253C86 259 59 242 39 206c40-2 67 13 82 47ZM121 218c41-23 57-57 53-93-43 21-58 50-53 93ZM123 145c39-25 52-61 42-99-37 26-50 55-42 99ZM123 281c41-22 61-55 62-96-45 21-66 53-62 96Z"/></svg>
 <svg class="botanical right" viewBox="0 0 240 365" aria-hidden="true"><path d="M103 356C124 284 127 215 118 120" stroke="#edf0f1" fill="none" stroke-width="4"/><path d="M119 161C76 158 45 138 27 97c45 1 73 22 92 64ZM121 204C86 206 52 188 31 153c47-3 77 15 90 51ZM121 253C86 259 59 242 39 206c40-2 67 13 82 47ZM121 218c41-23 57-57 53-93-43 21-58 50-53 93ZM123 145c39-25 52-61 42-99-37 26-50 55-42 99ZM123 281c41-22 61-55 62-96-45 21-66 53-62 96Z"/></svg>
@@ -377,18 +385,41 @@ body.envelope-locked{overflow:hidden;touch-action:none}
     document.body.classList.remove('envelope-locked');
     invitation.inert=false;
     cover.hidden=true;
+    el('audio-toggle').hidden=false;
     const headline=invitation.querySelector('h1');
     if(headline)headline.setAttribute('tabindex','-1');
   }
+  // Bucket R2 librivideos, pasta barbaraeluiz, arquivo com nome musica.
+  // A extensão não foi confirmada: tenta formatos usuais sem alterar o convite.
+  const music=new Audio();
+  music.loop=true;music.preload='none';
+  const musicBase='https://midia.libriconvites.com.br/barbaraeluiz/';
+  const musicFiles=['musica.mp3','musica.m4a','musica.ogg','musica.wav'];
+  let musicIndex=0,wantsMusic=true;
+  music.src=musicBase+musicFiles[musicIndex];
+  music.addEventListener('error',()=>{
+    if(musicIndex+1>=musicFiles.length)return;
+    musicIndex++;music.src=musicBase+musicFiles[musicIndex];
+    if(wantsMusic)music.play().catch(()=>{});
+  });
+  el('audio-toggle').addEventListener('click',()=>{
+    wantsMusic=!wantsMusic;
+    el('audio-toggle').textContent=wantsMusic?'♫':'♪';
+    el('audio-toggle').setAttribute('aria-pressed',String(wantsMusic));
+    el('audio-toggle').setAttribute('aria-label',wantsMusic?'Pausar música':'Reproduzir música');
+    if(wantsMusic)music.play().catch(()=>{});else music.pause();
+  });
   cover.addEventListener('click',()=>{
     if(coverOpened)return;
     coverOpened=true;
     cover.classList.add('opening');
+    if(wantsMusic)music.play().catch(()=>{});
+
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       finishOpening();
       return;
     }
-    window.setTimeout(finishOpening,1360);
+    window.setTimeout(finishOpening,2720);
   });
   el('gift-search').addEventListener('input',renderItems);
   el('open-gifts').addEventListener('click',()=>{

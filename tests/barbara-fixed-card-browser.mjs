@@ -67,6 +67,16 @@ try{
  await page.setViewportSize({width:390,height:844});
  await page.locator('#open-gifts').click();
  await page.locator('#gift-dialog').waitFor({state:'visible'});
+ const dialog=await page.locator('#gift-dialog').evaluate(el=>({
+  width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,
+  heightAvailable:innerHeight,iframeHeight:el.querySelector('iframe').getBoundingClientRect().height,
+  clipboard:el.querySelector('iframe').getAttribute('allow')
+ }));
+ assert.ok(dialog.height>=dialog.heightAvailable-22,
+   'modal deve ocupar quase toda a altura: '+JSON.stringify(dialog));
+ assert.ok(dialog.width>=375,'modal largo no celular: '+JSON.stringify(dialog));
+ assert.ok(dialog.iframeHeight>=dialog.heightAvailable-32,'iframe deve preencher modal');
+ assert.equal(dialog.clipboard,'clipboard-write','permitir Clipboard API no iframe');
  const frame=page.frameLocator('#shared-frame');
  await frame.locator('#last').waitFor({state:'attached'});
  await frame.locator('#last').evaluate(el=>el.scrollIntoView({block:'end'}));

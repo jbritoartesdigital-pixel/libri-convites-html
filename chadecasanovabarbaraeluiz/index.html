@@ -164,6 +164,44 @@ body.revealing-card #invitation-page{opacity:1;transform:none}
 .audio-toggle{position:fixed;bottom:max(13px,env(safe-area-inset-bottom));right:12px;z-index:30;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid #bab0ba;background:#fffefaee;color:#706873;cursor:pointer;box-shadow:0 2px 15px #2222;font:19px 'Cormorant Garamond',serif}
 .audio-toggle[hidden]{display:none}
 .audio-toggle:focus-visible{outline:2px solid #726a78}
+
+/* Card fixo no viewport: impedir puxar a página e o efeito elástico no celular.
+   O popup de presentes é um irmão da página; sua rolagem e seu iframe continuam livres. */
+html{height:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
+body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;
+ overflow:hidden;overscroll-behavior:none}
+#invitation-page{width:min(100%,430px);height:100%;height:100dvh;max-height:100dvh;
+ min-height:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
+#invitation-page main{height:100%;min-height:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:space-evenly;
+ padding:max(9px,env(safe-area-inset-top)) 16px max(9px,env(safe-area-inset-bottom));
+ transform:scale(var(--card-fit,1));transform-origin:center top}
+#invitation-page main>header,#invitation-page main>section{width:100%;flex:0 0 auto}
+#invitation-page .kicker{font-size:clamp(16px,2.7dvh,20px)}
+#invitation-page .intro{margin:5px auto 3px;font-size:clamp(10px,1.7dvh,12px)}
+#invitation-page .names{font-size:clamp(51px,9dvh,77px);line-height:1.12;margin:0 -15px;
+ padding:0 0 4px}
+#invitation-page .address{margin:5px auto 7px}
+#invitation-page .portrait{flex:0 1 auto;
+ width:clamp(108px,20dvh,158px);height:clamp(133px,26dvh,204px);min-height:105px;
+ margin:4px auto 0}
+#invitation-page .note{margin:6px auto 7px;font-size:clamp(11px,1.7dvh,12.5px)}
+#invitation-page .icons{margin:0 auto}
+#invitation-page .icon-action{min-height:0;gap:4px}
+#invitation-page .icon-action svg{width:clamp(52px,8.5dvh,69px);height:clamp(52px,8.5dvh,69px)}
+#invitation-page .tap{margin:1px auto 0}
+#invitation-page .brand{margin:0 auto}
+#gift-dialog{touch-action:auto;overscroll-behavior:contain}
+#gift-dialog .modal{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#shared-frame{touch-action:auto}
+@media(max-height:620px){
+ #invitation-page main{padding-top:6px;padding-bottom:6px}
+ #invitation-page .names{font-size:clamp(43px,8dvh,58px)}
+ #invitation-page .portrait{width:clamp(99px,18dvh,136px);
+   height:clamp(114px,23dvh,159px);min-height:85px}
+ #invitation-page .note{margin:4px auto}
+ #invitation-page .action-label{font-size:8px}
+}
 </style>
 </head>
 <body class="envelope-locked">
@@ -377,6 +415,22 @@ body.revealing-card #invitation-page{opacity:1;transform:none}
     image.src=coverNames[i];
   }
   loadCover();
+  // Se uma tela muito baixa não comportar o card, reduzi-lo proporcionalmente.
+  // Não criar rolagem externa nem interferir na rolagem da lista dentro do dialog.
+  const cardMain=invitation.querySelector('main');
+  function fitFixedInvitation(){
+    if(!cardMain)return;
+    cardMain.style.removeProperty('--card-fit');
+    const available=cardMain.clientHeight;
+    const needed=cardMain.scrollHeight;
+    if(available>0&&needed>available+1){
+      cardMain.style.setProperty('--card-fit',String(Math.min(1,available/needed-0.012)));
+    }
+  }
+  fitFixedInvitation();
+  window.addEventListener('resize',fitFixedInvitation,{passive:true});
+  if(document.fonts?.ready)document.fonts.ready.then(fitFixedInvitation);
+  if('ResizeObserver' in window)new ResizeObserver(fitFixedInvitation).observe(invitation);
   let coverOpened=false;
   function finishOpening(){
     if(cover.hidden)return;

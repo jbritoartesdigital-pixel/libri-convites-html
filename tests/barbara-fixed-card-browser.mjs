@@ -69,8 +69,8 @@ try{
  await page.locator('#gift-dialog').waitFor({state:'visible'});
  const frame=page.frameLocator('#shared-frame');
  await frame.locator('#last').waitFor({state:'attached'});
- await frame.locator('body').evaluate(el=>el.scrollTop=800);
- const iframeScroll=await frame.locator('body').evaluate(el=>el.scrollTop);
+ await frame.locator('#last').evaluate(el=>el.scrollIntoView({block:'end'}));
+ const iframeScroll=await frame.locator('body').evaluate(el=>document.scrollingElement.scrollTop);
  assert.ok(iframeScroll>=700,'rolagem interna da lista deve continuar: '+iframeScroll);
  assert.equal(await page.evaluate(()=>scrollY),0,'popup não move a página fixa');
  await page.locator('#close-gifts').click();

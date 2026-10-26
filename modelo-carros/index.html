@@ -503,7 +503,8 @@
         video.load();
 
         musica.src = urlMidia(CONFIG.musicaArquivo);
-        musica.volume = VOLUME_TECNICO;
+        musica.muted = true;
+        musica.volume = 0;
         musica.load();
 
         return carregamentos;
@@ -542,37 +543,16 @@
         }
       }
 
-      function iniciarSincronizacao() {
-        pararSincronizacao();
-
-        timerSync = window.setInterval(() => {
-          if (
-            finalMostrado ||
-            video.paused ||
-            musica.paused ||
-            !Number.isFinite(video.currentTime) ||
-            !Number.isFinite(musica.currentTime)
-          ) {
-            return;
-          }
-
-          const alvo = Math.max(0, video.currentTime + CONFIG.inicioMusica);
-          const drift = musica.currentTime - alvo;
-
-          if (Math.abs(drift) > LIMIAR_DRIFT) {
-            try {
-              musica.currentTime = alvo;
-            } catch (_) {}
-          }
-        }, 1000);
-      }
+      // Sem intervalo de seek no MP3, evitando reinicios durante o video.
+      function iniciarSincronizacao() { pararSincronizacao(); }
 
       async function iniciarMusicaNoGesto() {
         if (!musicaDisponivel) return;
 
         try {
           musica.currentTime = Math.max(0, CONFIG.inicioMusica || 0);
-          musica.volume = VOLUME_TECNICO;
+          musica.muted = true;
+          musica.volume = 0;
 
           const tentativaMusica = musica.play();
           if (tentativaMusica && typeof tentativaMusica.then === "function") {
@@ -588,6 +568,7 @@
         conviteAberto = true;
 
         videoTela.classList.add("ativo");
+        video.muted = false;
 
         const tentativaMusica = iniciarMusicaNoGesto();
 
@@ -655,34 +636,18 @@
 
       function crossfadeParaFinal() {
         cancelarFadeAudio();
-
-        const duracao = Math.max(1, Number(CONFIG.transicaoAudio) || 260);
-        const inicio = performance.now();
-        const volumeVideoInicial = Number.isFinite(video.volume) ? video.volume : 1;
-        const volumeMusicaInicial = musicaDisponivel ? musica.volume : 0;
-        const volumeMusicaAlvo = somMudo ? 0 : CONFIG.volumeMusica;
-
-        const passo = (agora) => {
-          const progresso = Math.min(1, (agora - inicio) / duracao);
-
-          video.volume = Math.max(0, volumeVideoInicial * (1 - progresso));
-
-          if (musicaDisponivel) {
-            musica.volume = volumeMusicaInicial +
-              (volumeMusicaAlvo - volumeMusicaInicial) * progresso;
-          }
-
-          if (progresso < 1) {
-            animacaoAudio = requestAnimationFrame(passo);
-            return;
-          }
-
-          animacaoAudio = null;
-          video.volume = 0;
-          if (musicaDisponivel) musica.volume = volumeMusicaAlvo;
-        };
-
-        animacaoAudio = requestAnimationFrame(passo);
+        // Nunca dois audios simultaneos. Safari iOS ignora ajustes de volume.
+        video.muted = true;
+        video.pause();
+        if (musicaDisponivel) {
+          try {
+            const destino = Math.max(0, video.currentTime + (CONFIG.inicioMusica || 0));
+            if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
+          } catch (_) {}
+          musica.muted = somMudo;
+          musica.volume = somMudo ? 0 : CONFIG.volumeMusica;
+          if (musica.paused) musica.play().catch(() => { musicaDisponivel = false; });
+        }
       }
 
       async function ativarFinal() {
@@ -723,6 +688,7 @@
         somMudo = !somMudo;
 
         if (musicaDisponivel) {
+          musica.muted = somMudo;
           musica.volume = somMudo ? 0 : CONFIG.volumeMusica;
         }
 

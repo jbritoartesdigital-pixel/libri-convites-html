@@ -1014,91 +1014,42 @@
       }
 
       function iniciarMusicaSilenciosa() {
-        musica.volume = 0.001;
-
-        try {
-          musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0));
-        } catch (_) {}
-
+        // Safari iOS: volume nao silencia. muted evita trilhas duplicadas.
+        // Inicia com o gesto de abertura, com a musica totalmente muda.
+        musica.muted = true;
+        musica.volume = 0;
+        try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0)); } catch (_) {}
         const tentativa = musica.play();
-
         if (tentativa && typeof tentativa.catch === "function") {
           tentativa.catch(() => {
             audioDisponivel = false;
             controleSom.classList.remove("visivel");
           });
         }
-
-        const atrasoMs = Math.max(0, Number(CONFIG.atrasoMusica || 0)) * 1000;
-        if (atrasoMs > 0) {
-          setTimeout(() => {
-            if (!finalAtivo && !video.paused && !musica.paused) {
-              manterSincronia(true);
-            }
-          }, atrasoMs + 30);
-        }
       }
 
-      function manterSincronia(forcar = false) {
-        if (
-          !audioDisponivel ||
-          finalAtivo ||
-          video.paused ||
-          musica.paused
-        ) {
-          return;
-        }
-
-        const agora = performance.now();
-
-        if (!forcar && agora - ultimoAjusteSincronia < 1000) {
-          return;
-        }
-
-        ultimoAjusteSincronia = agora;
-
-        const esperado = tempoEsperadoMusica();
-        const diferenca = Math.abs(musica.currentTime - esperado);
-
-        if (forcar || diferenca > 0.12) {
-          try {
-            musica.currentTime = esperado;
-          } catch (_) {}
-        }
-      }
-
+      // Sem seek continuo no MP3: ajuste unico no handoff do Card Final.
       function transicaoSuaveAudio(aoFinalizar) {
         cancelAnimationFrame(rafAudio);
-
-        if (!audioDisponivel || musica.paused) {
-          aoFinalizar();
-          return;
-        }
-
-        const duracao = Math.max(120, CONFIG.transicaoAudio);
-        const inicio = performance.now();
-        const volumeVideoInicial = video.volume;
-        const volumeMusicaInicial = musica.volume;
-        const volumeMusicaFinal = somLigado ? CONFIG.volumeMusica : 0;
-
-        const animar = (agora) => {
-          const progresso = Math.min(1, (agora - inicio) / duracao);
-          const suave = progresso * progresso * (3 - 2 * progresso);
-
-          video.volume = Math.max(0, volumeVideoInicial * (1 - suave));
-          musica.volume = volumeMusicaInicial + (volumeMusicaFinal - volumeMusicaInicial) * suave;
-
-          if (progresso < 1) {
-            rafAudio = requestAnimationFrame(animar);
-            return;
+        // Exclusividade auditiva: video para ANTES de desmutar musica.
+        video.muted = true;
+        video.pause();
+        if (audioDisponivel) {
+          try {
+            const destino = tempoEsperadoMusica();
+            if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
+          } catch (_) {}
+          musica.muted = !somLigado;
+          musica.volume = somLigado ? CONFIG.volumeMusica : 0;
+          if (musica.paused) {
+            musica.play().catch(() => {
+              audioDisponivel = false;
+              controleSom.classList.remove("visivel");
+            });
           }
-
-          video.volume = 0;
-          musica.volume = volumeMusicaFinal;
-          aoFinalizar();
-        };
-
-        rafAudio = requestAnimationFrame(animar);
+        }
+        // Mantem tempo de transicao VISUAL sem sobrepor fontes sonoras.
+        setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
       }
 
       function restaurarCapaAposFalha(erro) {
@@ -1108,7 +1059,9 @@
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
         video.pause();
+        video.muted = false;
         musica.pause();
+        musica.muted = true;
         videoTela.classList.remove("ativo", "saindo");
         videoTela.style.visibility = "hidden";
         capaTela.classList.remove("saindo");
@@ -1127,6 +1080,8 @@
         videoTela.classList.remove("saindo");
         videoTela.classList.add("ativo");
         video.volume = 1;
+        video.muted = false;
+        musica.muted = true;
 
         let tentativaVideo;
         try {
@@ -1188,7 +1143,6 @@
         const verificar = () => {
           if (finalizando || finalAtivo) return;
 
-          manterSincronia();
 
           if (Number.isFinite(video.duration) && video.duration > 0) {
             const restante = video.duration - video.currentTime;
@@ -1208,7 +1162,6 @@
       async function finalizarVideo() {
         if (finalizando || finalAtivo) return;
 
-        manterSincronia(true);
 
         finalizando = true;
         clearTimeout(timerPular);
@@ -1373,6 +1326,7 @@
         if (!audioDisponivel) return;
 
         somLigado = !somLigado;
+        musica.muted = !somLigado;
         musica.volume = somLigado ? CONFIG.volumeMusica : 0;
         controleSom.classList.toggle("mudo", !somLigado);
       }
@@ -1452,7 +1406,6 @@
       video.addEventListener("timeupdate", () => {
         if (finalizando || finalAtivo) return;
 
-        manterSincronia();
 
         if (
           Number.isFinite(video.duration) &&
@@ -1480,6 +1433,7 @@
 
       window.addEventListener("pageshow", (event) => {
         if (event.persisted && finalAtivo && audioDisponivel) {
+          musica.muted = !somLigado;
           musica.volume = somLigado ? CONFIG.volumeMusica : 0;
           musica.play().catch(() => {});
         }

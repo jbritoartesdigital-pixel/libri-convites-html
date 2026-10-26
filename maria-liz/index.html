@@ -1343,11 +1343,28 @@
         }
       });
 
+      // O MP3 começa silencioso no gesto do usuário para preservar permissão
+      // de áudio no celular; realinha seu relógio no início REAL do vídeo e
+      // após qualquer pausa de buffering, sem alterar o offset da cliente.
+      video.addEventListener("playing", () => {
+        if (conviteAberto && !finalAtivo && !finalizando) {
+          manterSincronia(true);
+        }
+      });
+
       video.addEventListener("ended", finalizarVideo);
 
       video.addEventListener("error", () => {
         if (conviteAberto && !finalAtivo) {
           restaurarCapaAposFalha(video.error || new Error("Erro de mídia"));
+        }
+      });
+
+      // Se o MP3 iniciar mais tarde que o vídeo (buffering separado),
+      // alinha imediatamente em vez de esperar o próximo timeupdate.
+      musica.addEventListener("playing", () => {
+        if (conviteAberto && !finalAtivo && !finalizando && !video.paused) {
+          manterSincronia(true);
         }
       });
 

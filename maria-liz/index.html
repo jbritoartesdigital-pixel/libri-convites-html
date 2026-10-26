@@ -928,90 +928,52 @@
       }
 
       function iniciarMusicaSilenciosa() {
-        musica.volume = 0.001;
-
+        // Safari no iPhone ignora volume. muted impede audio duplo.
+        // Inicia com o toque na capa para liberar o player no celular.
+        musica.muted = true;
+        musica.volume = 0;
         try {
           musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0));
         } catch (_) {}
         const tentativa = musica.play();
-
         if (tentativa && typeof tentativa.catch === "function") {
           tentativa.catch(() => {
             audioDisponivel = false;
             controleSom.classList.remove("visivel");
           });
         }
-
-        const atrasoMs = Math.max(0, Number(CONFIG.atrasoMusica || 0)) * 1000;
-        if (atrasoMs > 0) {
-          setTimeout(() => {
-            if (!finalAtivo && !video.paused && !musica.paused) {
-              manterSincronia(true);
-            }
-          }, atrasoMs + 30);
-        }
       }
 
-      function manterSincronia(forcar = false) {
-        if (
-          !audioDisponivel ||
-          finalAtivo ||
-          video.paused ||
-          musica.paused
-        ) {
-          return;
-        }
-
-        const agora = performance.now();
-
-        if (!forcar && agora - ultimoAjusteSincronia < 1000) {
-          return;
-        }
-
-        ultimoAjusteSincronia = agora;
-
-        const esperado = tempoEsperadoMusica();
-        const diferenca = Math.abs(musica.currentTime - esperado);
-
-        if (forcar || diferenca > 0.12) {
-          try {
-            musica.currentTime = esperado;
-          } catch (_) {}
-        }
-      }
+      // Sem ressincronizar a musica repetidamente durante o video.
+      // O MP3 so sera posicionado uma vez na passagem ao Card Final.
 
       function transicaoSuaveAudio(aoFinalizar) {
         cancelAnimationFrame(rafAudio);
+        // Handoff sem sobreposicao de audio, inclusive no Safari iOS.
+        // video.volume = 0 nao funciona no iPhone; video.muted funciona.
+        video.muted = true;
+        video.pause();
 
-        if (!audioDisponivel || musica.paused) {
-          aoFinalizar();
-          return;
+        if (audioDisponivel) {
+          // Um unico seek na transicao, mantendo o offset aprovado.
+          try {
+            const destino = tempoEsperadoMusica();
+            if (Math.abs(musica.currentTime - destino) > 0.25) {
+              musica.currentTime = destino;
+            }
+          } catch (_) {}
+          musica.muted = !somLigado;
+          musica.volume = somLigado ? CONFIG.volumeMusica : 0;
+          if (musica.paused) {
+            musica.play().catch(() => {
+              audioDisponivel = false;
+              controleSom.classList.remove("visivel");
+            });
+          }
         }
 
-        const duracao = Math.max(120, CONFIG.transicaoAudio);
-        const inicio = performance.now();
-        const volumeVideoInicial = video.volume;
-        const volumeMusicaInicial = musica.volume;
-        const volumeMusicaFinal = somLigado ? CONFIG.volumeMusica : 0;
-
-        const animar = (agora) => {
-          const progresso = Math.min(1, (agora - inicio) / duracao);
-          const suave = progresso * progresso * (3 - 2 * progresso);
-
-          video.volume = Math.max(0, volumeVideoInicial * (1 - suave));
-          musica.volume = volumeMusicaInicial + (volumeMusicaFinal - volumeMusicaInicial) * suave;
-
-          if (progresso < 1) {
-            rafAudio = requestAnimationFrame(animar);
-            return;
-          }
-
-          video.volume = 0;
-          musica.volume = volumeMusicaFinal;
-          aoFinalizar();
-        };
-
-        rafAudio = requestAnimationFrame(animar);
+        // A passagem VISUAL continua com o tempo original, sem audio duplo.
+        setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
       }
 
       function restaurarCapaAposFalha(erro) {
@@ -1021,7 +983,9 @@
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
         video.pause();
+        video.muted = false;
         musica.pause();
+        musica.muted = true;
         videoTela.classList.remove("ativo", "saindo");
         videoTela.style.visibility = "hidden";
         capaTela.classList.remove("saindo");
@@ -1040,6 +1004,8 @@
         videoTela.classList.remove("saindo");
         videoTela.classList.add("ativo");
         video.volume = 1;
+        video.muted = false;
+        musica.muted = true;
 
         let tentativaVideo;
         try {
@@ -1101,7 +1067,6 @@
         const verificar = () => {
           if (finalizando || finalAtivo) return;
 
-          manterSincronia();
 
           if (Number.isFinite(video.duration) && video.duration > 0) {
             const restante = video.duration - video.currentTime;
@@ -1121,7 +1086,6 @@
       async function finalizarVideo() {
         if (finalizando || finalAtivo) return;
 
-        manterSincronia(true);
 
         finalizando = true;
         clearTimeout(timerPular);
@@ -1259,6 +1223,7 @@
         if (!audioDisponivel) return;
 
         somLigado = !somLigado;
+        musica.muted = !somLigado;
         musica.volume = somLigado ? CONFIG.volumeMusica : 0;
         controleSom.classList.toggle("mudo", !somLigado);
       }
@@ -1332,7 +1297,6 @@
       video.addEventListener("timeupdate", () => {
         if (finalizando || finalAtivo) return;
 
-        manterSincronia();
 
         if (
           Number.isFinite(video.duration) &&
@@ -1343,28 +1307,11 @@
         }
       });
 
-      // O MP3 começa silencioso no gesto do usuário para preservar permissão
-      // de áudio no celular; realinha seu relógio no início REAL do vídeo e
-      // após qualquer pausa de buffering, sem alterar o offset da cliente.
-      video.addEventListener("playing", () => {
-        if (conviteAberto && !finalAtivo && !finalizando) {
-          manterSincronia(true);
-        }
-      });
-
       video.addEventListener("ended", finalizarVideo);
 
       video.addEventListener("error", () => {
         if (conviteAberto && !finalAtivo) {
           restaurarCapaAposFalha(video.error || new Error("Erro de mídia"));
-        }
-      });
-
-      // Se o MP3 iniciar mais tarde que o vídeo (buffering separado),
-      // alinha imediatamente em vez de esperar o próximo timeupdate.
-      musica.addEventListener("playing", () => {
-        if (conviteAberto && !finalAtivo && !finalizando && !video.paused) {
-          manterSincronia(true);
         }
       });
 
@@ -1377,6 +1324,7 @@
 
       window.addEventListener("pageshow", (event) => {
         if (event.persisted && finalAtivo && audioDisponivel) {
+          musica.muted = !somLigado;
           musica.volume = somLigado ? CONFIG.volumeMusica : 0;
           musica.play().catch(() => {});
         }

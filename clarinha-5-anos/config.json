@@ -20,10 +20,10 @@
   "chavePix": "",
   "rsvpUrl": "https://confirmacao.libriconvites.com.br/e/clarinha-5-aninhos",
   "local": {
-    "nome": "Salão de Festas",
+    "nome": "Salão de Festas do Condomínio Mansão Franz Schubert",
     "linha1": "Rua Manoel Gomes de Mendonça, 305",
-    "linha2": "Pituba Ville",
-    "linha3": "",
+    "linha2": "Pituba Ville, Pituba",
+    "linha3": "Salvador - BA • CEP 41810-820",
     "fotoArquivo": "imagens/local"
   },
   "botoes": {
@@ -31,25 +31,25 @@
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Sal%C3%A3o%20de%20Festas%2C%20Rua%20Manoel%20Gomes%20de%20Mendon%C3%A7a%2C%20305%2C%20Pituba%20Ville",
-  "linkWaze": "https://www.waze.com/ul?q=Sal%C3%A3o%20de%20Festas%2C%20Rua%20Manoel%20Gomes%20de%20Mendon%C3%A7a%2C%20305%2C%20Pituba%20Ville&navigate=yes",
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Condom%C3%ADnio%20Mans%C3%A3o%20Franz%20Schubert%2C%20Rua%20Manoel%20Gomes%20de%20Mendon%C3%A7a%2C%20305%2C%20Pituba%2C%20Salvador%20-%20BA%2C%2041810-820",
+  "linkWaze": "https://www.waze.com/pt-BR/live-map/directions/mansao-franz-schubert-r.-manoel-gomes-de-mendonca-305-salvador?to=place.w.210699910.2107326780.10334587",
   "linkUber": "",
-  "uberDestinoNome": "Salão de Festas",
-  "uberDestinoEndereco": "Salão de Festas, Rua Manoel Gomes de Mendonça, 305, Pituba Ville",
+  "uberDestinoNome": "Condomínio Mansão Franz Schubert",
+  "uberDestinoEndereco": "Condomínio Mansão Franz Schubert, Rua Manoel Gomes de Mendonça, 305, Pituba, Salvador - BA, 41810-820",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
     "confirmacao": {
-      "left": "3.6%",
-      "top": "76.5%",
-      "width": "41.0%",
-      "height": "7.6%"
+      "left": "5.3%",
+      "top": "83.4%",
+      "width": "42.5%",
+      "height": "7.2%"
     },
     "localizacao": {
-      "left": "46.7%",
-      "top": "76.5%",
-      "width": "41.8%",
-      "height": "7.6%"
+      "left": "51.8%",
+      "top": "83.4%",
+      "width": "42.9%",
+      "height": "7.2%"
     },
     "presentes": {
       "left": "0%",

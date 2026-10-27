@@ -1,0 +1,13 @@
+RAVI LUCCA | 1 ANINHO | IMAGENS
+
+Envie para esta pasta as artes estáticas:
+- capa.png (ou capa.jpg / capa.webp)
+- final.png (ou final.jpg / final.webp)
+- presentes.png (ou presentes.jpg / presentes.webp)
+- preview.png (ou preview.jpg / preview.webp; formato horizontal 16:9)
+- local.jpg (opcional; SOMENTE foto real do Sítio Garden Recepções)
+
+Não enviar MP4 ou MP3 nesta pasta.
+Vídeo e música vão para o R2, na pasta ravi-lucca-1-aninho/.
+
+Use apenas uma extensão por nome-base (não envie capa.png e capa.jpg ao mesmo tempo).

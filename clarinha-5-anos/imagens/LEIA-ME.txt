@@ -1,0 +1,4 @@
+PASTA IMAGENS | CLARINHA
+Suba: capa.png (envelope fechado), final.png (Card Final), preview-otimizada.jpg (16:9), local.webp (foto REAL do local).
+Nao subir imagens artificiais do local. O video abertura.mp4 e musica.mp3 ficam no R2 em clarinha-5-anos/.
+A imagem base do Card Final aprovado tem dois botoes. Medir e validar hotspots finais no celular.

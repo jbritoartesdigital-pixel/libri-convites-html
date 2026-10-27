@@ -1,0 +1,5 @@
+LIBRI | CLARINHA 5 ANOS | PREPARACAO SEM DEPLOY
+Pasta: clarinha-5-anos
+Link previsto, NAO publicado: https://libriconvites.com.br/clarinha-5-anos/
+Pendentes: index.html oficial V1.8 adaptado com RSVP Libri; upload da capa, card final, preview 16:9 e foto real do local no GitHub; abertura.mp4 e musica.mp3 no R2; link REAL RSVP Libri em config.rsvpUrl; validar destinos Maps/Waze/Uber, hotspots dos dois botoes e playback iOS antes de publicar.
+Nao publicar com arquivos ou links pendentes. Card aprovado: somente confirmar presenca e localizacao, sem presentes. Config/schema baseado no padrao Web V1.9. O arquivo rsvp-personalizacao.json e uma proposta de campos para preencher no painel, nao comprovadamente um importador automatico.

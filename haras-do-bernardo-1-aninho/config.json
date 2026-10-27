@@ -1,0 +1,77 @@
+{
+  "tituloPagina": "Haras do Bernardo | 1 aninho",
+  "pastaCliente": "haras-do-bernardo-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "rsvpUrl": "https://confirmacao.libriconvites.com.br/e/haras-do-bernardo-1-aninho",
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Salão Castelinho",
+    "linha1": "Rua Albertino Cabral Henrique, 212",
+    "linha2": "Condomínio Parque Tropical • Pituaçu",
+    "linha3": "Salvador - BA • CEP 41740-870"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Sal%C3%A3o%20Castelinho%2C%20Condom%C3%ADnio%20Parque%20Tropical%2C%20Rua%20Albertino%20Cabral%20Henrique%2C%20212%2C%20Pitua%C3%A7u%2C%20Salvador%2C%20BA%2C%2041740-870",
+  "linkWaze": "https://waze.com/ul?q=Sal%C3%A3o%20Castelinho%2C%20Condom%C3%ADnio%20Parque%20Tropical%2C%20Rua%20Albertino%20Cabral%20Henrique%2C%20212%2C%20Pitua%C3%A7u%2C%20Salvador%2C%20BA%2C%2041740-870&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Salão Castelinho • Condomínio Parque Tropical",
+  "uberDestinoEndereco": "Rua Albertino Cabral Henrique, 212 - Pituaçu, Salvador - BA, 41740-870",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "21.6%",
+      "top": "45.7%",
+      "width": "27.2%",
+      "height": "5.9%"
+    },
+    "localizacao": {
+      "left": "49.9%",
+      "top": "45.7%",
+      "width": "27.3%",
+      "height": "5.9%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#1C3049",
+    "principal": "#233A56",
+    "claro": "#F2E9D9",
+    "acento": "#BA965C",
+    "superficie": "#FFF7E8",
+    "texto": "#332A23"
+  }
+}

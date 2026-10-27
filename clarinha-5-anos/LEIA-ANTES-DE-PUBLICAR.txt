@@ -1,5 +1,34 @@
-LIBRI | CLARINHA 5 ANOS | PREPARACAO SEM DEPLOY
-Pasta: clarinha-5-anos
-Link previsto, NAO publicado: https://libriconvites.com.br/clarinha-5-anos/
-Pendentes: index.html oficial V1.8 adaptado com RSVP Libri; upload da capa, card final, preview 16:9 e foto real do local no GitHub; abertura.mp4 e musica.mp3 no R2; link REAL RSVP Libri em config.rsvpUrl; validar destinos Maps/Waze/Uber, hotspots dos dois botoes e playback iOS antes de publicar.
-Nao publicar com arquivos ou links pendentes. Card aprovado: somente confirmar presenca e localizacao, sem presentes. Config/schema baseado no padrao Web V1.9. O arquivo rsvp-personalizacao.json e uma proposta de campos para preencher no painel, nao comprovadamente um importador automatico.
+LIBRI CONVITES | CLARINHA, 5 ANINHOS | PRE-DEPLOY
+Pasta GitHub: clarinha-5-anos/
+URL prevista (ainda NAO verificada/publicada): https://libriconvites.com.br/clarinha-5-anos/
+Data: 22/11/2026 16h | Salao de Festas, Rua Manoel Gomes de Mendonca, 305, Pituba Ville.
+
+IMPLEMENTADO NO GITHUB:
+- index.html: motor Web OFICIAL V1.8 IOS AUDIO EXCLUSIVO + adicao isolada RSVP Libri.
+- config.json: schema V1.9, tema personalizado, nome da pasta, URL de RSVP definida.
+- RSVPLIBRI URL: https://confirmacao.libriconvites.com.br/e/clarinha-5-aninhos
+- Confirmar Presenca abre RSVP no popup interno (?embed=1), fecha por X, clique fora e Escape, e retorna ao Card Final.
+- Localizacao abre popup com endereco e acoes Google Maps/Waze/Uber.
+- Hotspots dos dois botoes medidos visualmente na arte final APROVADA de 941x1672; teste de clique mobile ainda obrigatorio.
+- Botao presentes inativo/oculto conforme escopo.
+- Pular abertura no inicio real durante 7 segundos; nao apos atraso.
+- Audio MP3 exclusivo no Card Final com MP4 interrompido primeiro (iOS).
+- No clique de abrir, video tem que carregar/iniciar; nunca avancar ao Card Final somente porque falhou.
+
+PENDENCIAS - NAO PUBLICAR ATE VERIFICAR:
+1) Usuario enviar imagens/capa.png ou jpg/webp (arte de envelope aprovada).
+2) Usuario enviar imagens/final.png ou jpg/webp (Card Final aprovado; nao alterar proporcao).
+3) Usuario enviar imagens/preview.png ou preview.jpg, imagem 16:9 PROPRIA. Workflow manual otimiza para preview-otimizada.jpg.
+4) Usuario enviar FOTO REAL de local, imagens/local.webp/jpg (nao inventar foto).
+5) Usuario subir abertura.mp4 e musica.mp3 ao R2, pasta clarinha-5-anos (nome exato).
+6) Validar resposta real e layout do RSVP no navegador: link fornecido pela usuaria, mas nao acessivel aos verificadores externos desta sessao. Nao afirmar status publico sem teste.
+7) Validar fluxo de confirmar presencial/recusar, tipo Livre ou Lista Fechada, e regras de acompanhantes diretamente no RSVP.
+8) Conferir se Google Maps/Waze resolvem o DESTINO CERTO, nao apenas a rua; Uber usa destino textual universal porque coordenadas nao foram fornecidas.
+9) Conferir no telefone as areas clicaveis dos botoes da arte final, modal, X, scroll e volta ao card.
+10) Conferir iOS Safari/WhatsApp: som do MP4, sincronismo ao Card Final, MP3 sem duplicacao, pause/mute, Pular 0-7s.
+11) Conferir geracao preview/OG e ausencia de placeholders antes de executar o workflow manual Publicar Libri Convites.
+
+SEM DEPLOY AUTOMATICO: workflow .github/workflows/deploy.yml usa workflow_dispatch.
+O GitHub esta apenas preparado. Nenhuma publicacao foi acionada.
+
+NAO misturar personalizacao/importacao JSON do RSVP no GitHub do convite.

@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "Ravi Lucca | 1 aninho | 19 de dezembro de 2026",
+  "pastaCliente": "ravi-lucca-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5531971341001",
+  "mensagemWhatsapp": "💙 Olá! Estou confirmando minha presença no aniversário de 1 aninho do Ravi! 🎂🧸\n\n👨‍👩‍👧‍👦 Quantidade de pessoas: _ pessoas no total, contando comigo.",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Sítio Garden Recepções",
+    "linha1": "Rua Eduardo Gott, 184",
+    "linha2": "Boa Esperança",
+    "linha3": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/fpRWx8EaMC8MYZ4Y7?g_st=ic",
+  "linkWaze": "https://www.waze.com/ul?q=S%C3%ADtio%20Garden%20Recep%C3%A7%C3%B5es%2C%20Rua%20Eduardo%20Gott%20184%2C%20Boa%20Esperan%C3%A7a&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Sítio Garden Recepções",
+  "uberDestinoEndereco": "Sítio Garden Recepções, Rua Eduardo Gott 184, Boa Esperança",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "11.0%",
+      "top": "85.5%",
+      "width": "25.0%",
+      "height": "14.3%"
+    },
+    "presentes": {
+      "left": "37.6%",
+      "top": "85.5%",
+      "width": "25.0%",
+      "height": "14.3%"
+    },
+    "localizacao": {
+      "left": "64.0%",
+      "top": "85.5%",
+      "width": "25.0%",
+      "height": "14.3%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#2D4028",
+    "principal": "#5A7540",
+    "claro": "#FCF1D7",
+    "acento": "#A4CBDD",
+    "superficie": "#F5E7CC",
+    "texto": "#2C3D28"
+  }
+}

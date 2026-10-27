@@ -1,0 +1,77 @@
+{
+  "tituloPagina": "Clarinha | 5 Anos | Libri Convites",
+  "pastaCliente": "clarinha-5-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "",
+  "chavePix": "",
+  "rsvpUrl": "",
+  "local": {
+    "nome": "Salão de Festas",
+    "linha1": "Rua Manoel Gomes de Mendonça, 305",
+    "linha2": "Pituba Ville",
+    "linha3": "",
+    "fotoArquivo": "imagens/local"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Sal%C3%A3o%20de%20Festas%2C%20Rua%20Manoel%20Gomes%20de%20Mendon%C3%A7a%2C%20305%2C%20Pituba%20Ville",
+  "linkWaze": "https://www.waze.com/ul?q=Sal%C3%A3o%20de%20Festas%2C%20Rua%20Manoel%20Gomes%20de%20Mendon%C3%A7a%2C%20305%2C%20Pituba%20Ville&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Salão de Festas",
+  "uberDestinoEndereco": "Salão de Festas, Rua Manoel Gomes de Mendonça, 305, Pituba Ville",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "3.6%",
+      "top": "76.5%",
+      "width": "41.0%",
+      "height": "7.6%"
+    },
+    "localizacao": {
+      "left": "46.7%",
+      "top": "76.5%",
+      "width": "41.8%",
+      "height": "7.6%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#271243",
+    "principal": "#D542C8",
+    "claro": "#FFF2FF",
+    "acento": "#65CDEC",
+    "superficie": "#FFF8FF",
+    "texto": "#382052"
+  }
+}

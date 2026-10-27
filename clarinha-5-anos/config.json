@@ -18,7 +18,7 @@
   "numeroWhatsapp": "",
   "mensagemWhatsapp": "",
   "chavePix": "",
-  "rsvpUrl": "",
+  "rsvpUrl": "https://confirmacao.libriconvites.com.br/e/clarinha-5-aninhos",
   "local": {
     "nome": "Salão de Festas",
     "linha1": "Rua Manoel Gomes de Mendonça, 305",
@@ -40,16 +40,16 @@
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
     "confirmacao": {
-      "left": "3.6%",
-      "top": "76.5%",
-      "width": "41.0%",
-      "height": "7.6%"
+      "left": "4.0%",
+      "top": "83.2%",
+      "width": "44.9%",
+      "height": "7.5%"
     },
     "localizacao": {
-      "left": "46.7%",
-      "top": "76.5%",
-      "width": "41.8%",
-      "height": "7.6%"
+      "left": "50.5%",
+      "top": "83.2%",
+      "width": "44.8%",
+      "height": "7.5%"
     },
     "presentes": {
       "left": "0%",

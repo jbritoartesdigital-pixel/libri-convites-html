@@ -1,0 +1,37 @@
+LIBRI-1038 | ESTHER — ARQUIVOS PARA UPLOAD
+
+Pasta publicada no GitHub: esther-5-anos/
+Link previsto do convite: https://libriconvites.com.br/esther-5-anos/
+RSVP (link aprovado): https://confirmacao.libriconvites.com.br/e/esther-5-anos
+
+SUBIR NO GITHUB, dentro de esther-5-anos/imagens/:
+- capa.png ou capa.jpg ou capa.webp: arte estática da concha fechada, incluindo CTA pré-abertura aprovado.
+- final.png ou final.jpg ou final.webp: Card Final APROVADO com a nova Esther e os dois botões.
+- preview-otimizada.jpg: preview social horizontal 16:9 aprovado, com CTA Clique para abrir.
+- local.jpg ou local.png ou local.webp: FOTO REAL do Residencial Morada do Parque / salão; nunca gerar foto artificial.
+
+SUBIR NO CLOUDFLARE R2, prefixo esther-5-anos/, domínio https://midia.libriconvites.com.br:
+- abertura.mp4: vídeo FINAL MONTADO, desde a abertura fechada até as bolhinhas e a chegada ao Card Final.
+- musica.mp3: valsa instrumental aprovada (Suno), em loop.
+
+IMPORTANTE:
+- Os seis prompts de animação NÃO são seis caminhos de vídeo nesse motor: montar os clipes e entregar um único abertura.mp4.
+- São somente dois botões clicáveis: Localização (esquerda), Confirmar Presença (direita).
+- O popup de Localização inclui Maps/Waze/Uber e exibe o nome/endereço do salão. A foto real só aparece quando a imagem local existir.
+- A confirmação é o Libri RSVP e abre em modal com fallback Abrir em nova aba.
+- A mídia de capa desaparece após clique; o vídeo começa pela interação do convidado. Pular fica visível nos primeiros 7 segundos do vídeo.
+- Card Final permanece disponível como imagem estática após o vídeo, com os hotspots ativos.
+- Não há presentes, filtro, Pix ou WhatsApp de confirmação.
+- As imagens sem extensão são resolvidas pelo motor em jpg/jpeg/png/webp/avif; o preview OG exige o nome exato preview-otimizada.jpg.
+- A conclusão do código NÃO significa deploy completo até todos os arquivos existirem e testes reais de mobile, áudio, RSVP, localização e links forem realizados.
+
+HOTSPOTS MEDIDOS NA ARTE LOCAL 941×1672:
+Localização   pixel aproximado: x=115, y=1404, largura=355, altura=118.
+Confirmação   pixel aproximado: x=483, y=1404, largura=360, altura=118.
+Percentuais exatos no config.json.
+
+LOCALIZAÇÃO VERIFICADA:
+Residencial Morada do Parque, Salão de Festas
+Rua Tenente Fernando Tuy, 56, Pituba, Salvador - BA.
+
+CRIADO SEM SUBIR MÍDIAS, POR SOLICITAÇÃO DA USUÁRIA.

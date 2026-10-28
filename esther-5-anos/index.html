@@ -1068,14 +1068,7 @@
         }
       }
 
-      function pausarMusicaDuranteBuffering() {
-        // Não pausar no encerramento natural: a música segue no Card Final.
-        if (finalizando || finalAtivo || video.ended) return;
-        if (Number.isFinite(video.duration) &&
-            video.duration > 0 &&
-            video.duration - video.currentTime <= 0.12) return;
-        if (!musica.paused) musica.pause();
-      }
+      // A trilha separada nao deve cortar quando o video aguarda dados.
 
       function encerrarMusicaEmFalha() {
         // Apenas se o vídeo não puder iniciar, para evitar áudio solto na capa.
@@ -1090,6 +1083,7 @@
         clearTimeout(timerPular);
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
+        pararMonitorVideo();
         video.pause();
         video.muted = true;
         encerrarMusicaEmFalha();
@@ -1122,8 +1116,9 @@
 
           // Ambas as mídias recebem play() dentro do mesmo clique, sem awaits.
           // Desmutar a trilha somente depois não funciona de modo confiável no Safari.
-          iniciarMusicaComVideo();
           tentativaVideo = video.play();
+          // As duas chamadas ocorrem no mesmo gesto, priorizando o MP4.
+          iniciarMusicaComVideo();
         } catch (erro) {
           restaurarCapaAposFalha(erro);
           return;
@@ -1167,6 +1162,8 @@
                 carregarPresentes().catch(() => false);
         esconderCapa();
 
+        iniciarMonitorVideo();
+
         /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
                 pular.classList.add("visivel");
                 clearTimeout(timerPular);
@@ -1177,9 +1174,84 @@
                 acompanharFinal();
       }
 
+      // Diagnostico/reparo apenas quando o tempo do MP4 para de avancar.
+      let monitorVideo = null;
+      let ultimoTempo = 0;
+      let ultimoProgresso = 0;
+      let painelTravado = null;
+
+      function limparPainelTravado() {
+        if (painelTravado) painelTravado.remove();
+        painelTravado = null;
+      }
+      function pararMonitorVideo() {
+        if (monitorVideo !== null) clearInterval(monitorVideo);
+        monitorVideo = null;
+        limparPainelTravado();
+      }
+      function registrarAvancoVideo() {
+        ultimoTempo = Number(video.currentTime) || 0;
+        ultimoProgresso = Date.now();
+        limparPainelTravado();
+      }
+      function mostrarBotaoRetomar() {
+        if (painelTravado || finalAtivo || finalizando || document.hidden) return;
+        const aviso = document.createElement("div");
+        aviso.style.cssText = "position:fixed;z-index:440;top:50%;left:50%;" +
+          "transform:translate(-50%,-50%);width:min(88vw,340px);padding:18px;" +
+          "background:rgba(37,26,54,.96);border-radius:20px;" +
+          "color:white;text-align:center;font:14px Arial";
+        const texto = document.createElement("p");
+        texto.textContent = "O vídeo parou de carregar.";
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.textContent = "Retomar vídeo";
+        botao.style.cssText = "background:#fff4fc;color:#45305b;border:0;" +
+          "border-radius:14px;padding:12px 20px;font:700 15px Arial";
+        botao.addEventListener("click", () => {
+          botao.disabled = true;
+          botao.textContent = "Retomando...";
+          const posicao = video.currentTime || 0;
+          video.pause();
+          video.load();
+          const recuperar = () => {
+            if (finalizando || finalAtivo) return;
+            try { if (posicao > 0) video.currentTime = posicao; } catch (_) {}
+            video.play().then(registrarAvancoVideo).catch((erro) => {
+              console.error("[Esther] Retomada falhou:", erro);
+              botao.disabled = false;
+              botao.textContent = "Tentar novamente";
+            });
+          };
+          if (video.readyState >= 1) recuperar();
+          else video.addEventListener("loadedmetadata", recuperar, { once:true });
+        });
+        aviso.append(texto, botao);
+        document.body.appendChild(aviso);
+        painelTravado = aviso;
+      }
+      function iniciarMonitorVideo() {
+        pararMonitorVideo();
+        registrarAvancoVideo();
+        monitorVideo = setInterval(() => {
+          if (finalizando || finalAtivo || !conviteAberto) {
+            pararMonitorVideo();
+            return;
+          }
+          if (document.hidden || video.seeking || video.ended) {
+            ultimoProgresso = Date.now();
+            return;
+          }
+          if ((Number(video.currentTime) || 0) > ultimoTempo + 0.12) {
+            registrarAvancoVideo();
+          } else if (Date.now() - ultimoProgresso >= 5500) {
+            mostrarBotaoRetomar();
+          }
+        }, 1500);
+      }
+
       function acompanharFinal() {
-        // Encerramento conduzido por 'ended' e 'timeupdate' do vídeo.
-        // Evita polling a 60 FPS que compete com a decodificação no celular.
+        // Eventos ended/timeupdate substituem polling continuo a 60fps.
       }
 
       async function finalizarVideo() {
@@ -1190,6 +1262,7 @@
         clearTimeout(timerPular);
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
+        pararMonitorVideo();
 
         // Som original do vídeo termina; música do R2 NÃO é interrompida.
         // O áudio continua exatamente do ponto em que estava, inclusive ao pular.
@@ -1477,10 +1550,16 @@
         }
       });
 
-      video.addEventListener("playing", acompanharMusicaAoIniciarVideo);
-      video.addEventListener("waiting", pausarMusicaDuranteBuffering);
-      video.addEventListener("stalled", pausarMusicaDuranteBuffering);
-      video.addEventListener("pause", pausarMusicaDuranteBuffering);
+      video.addEventListener("playing", () => {
+        acompanharMusicaAoIniciarVideo();
+        registrarAvancoVideo();
+      });
+      video.addEventListener("waiting", () => {
+        console.warn("[Esther] Waiting:", video.currentTime, video.readyState);
+      });
+      video.addEventListener("stalled", () => {
+        console.warn("[Esther] Stalled:", video.currentTime, video.networkState);
+      });
       video.addEventListener("ended", finalizarVideo);
 
       video.addEventListener("error", () => {

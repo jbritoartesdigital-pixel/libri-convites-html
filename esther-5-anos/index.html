@@ -868,7 +868,7 @@
         return `${CONFIG.hostMidia}/${CONFIG.pastaCliente}/${partes}?v=${encodeURIComponent(CONFIG.versaoMidia)}`;
       }
 
-      const EXTENSOES_IMAGEM = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
+      const EXTENSOES_IMAGEM = [".png", ".jpg", ".webp", ".jpeg", ".avif"];
 
       function temExtensaoImagem(caminho) {
         const limpo = String(caminho || "")
@@ -899,23 +899,23 @@
 
         for (const candidato of candidatos) {
           const carregou = await new Promise((resolve) => {
-            const aoCarregar = async () => {
-              elemento.removeEventListener("error", aoFalhar);
-
-              if (typeof elemento.decode === "function") {
-                await elemento.decode().catch(() => {});
-              }
-
-              resolve(true);
-            };
-
-            const aoFalhar = () => {
+            let concluido = false;
+            let watchdog;
+            const concluir = (resultado) => {
+              if (concluido) return;
+              concluido = true;
+              clearTimeout(watchdog);
               elemento.removeEventListener("load", aoCarregar);
-              resolve(false);
+              elemento.removeEventListener("error", aoFalhar);
+              resolve(resultado);
             };
+            const aoCarregar = () => concluir(true);
+            const aoFalhar = () => concluir(false);
 
-            elemento.addEventListener("load", aoCarregar, { once: true });
-            elemento.addEventListener("error", aoFalhar, { once: true });
+            elemento.addEventListener("load", aoCarregar);
+            elemento.addEventListener("error", aoFalhar);
+            // Um asset indisponível não pode deixar o convite esperando para sempre.
+            watchdog = setTimeout(() => concluir(false), 3000);
             elemento.src = urlArquivo(candidato);
           });
 
@@ -1132,20 +1132,27 @@
         // A capa permanece visível até o navegador realmente iniciar o vídeo.
         // Nenhum timeout arbitrário converte buffering em Card Final.
         try {
-          await tentativaVideo;
+          // Se o stream travar, devolver o controle ao usuário em vez de congelar a capa.
+          await Promise.race([
+            tentativaVideo,
+            new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout do vídeo: play()")), 12000))
+          ]);
           if (video.readyState < 2) {
-            await new Promise((resolve, reject) => {
-              const pronto = () => { limpar(); resolve(); };
-              const falhou = () => { limpar(); reject(video.error || new Error("Vídeo indisponível")); };
-              const limpar = () => {
-                video.removeEventListener("loadeddata", pronto);
-                video.removeEventListener("error", falhou);
-              };
-              video.addEventListener("loadeddata", pronto);
-              video.addEventListener("error", falhou);
-              if (video.readyState >= 2) pronto();
-              else if (video.error) falhou();
-            });
+            await Promise.race([
+              new Promise((resolve, reject) => {
+                const pronto = () => { limpar(); resolve(); };
+                const falhou = () => { limpar(); reject(video.error || new Error("Vídeo indisponível")); };
+                const limpar = () => {
+                  video.removeEventListener("loadeddata", pronto);
+                  video.removeEventListener("error", falhou);
+                };
+                video.addEventListener("loadeddata", pronto, { once: true });
+                video.addEventListener("error", falhou, { once: true });
+                if (video.readyState >= 2) pronto();
+                else if (video.error) falhou();
+              }),
+              new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout do vídeo: loadeddata")), 12000))
+            ]);
           }
           if (!conviteAberto || finalAtivo) return;
           // Um frame de pintura antes de remover a capa evita piscada preta.
@@ -1171,25 +1178,8 @@
       }
 
       function acompanharFinal() {
-        cancelAnimationFrame(rafFim);
-
-        const verificar = () => {
-          if (finalizando || finalAtivo) return;
-
-
-          if (Number.isFinite(video.duration) && video.duration > 0) {
-            const restante = video.duration - video.currentTime;
-
-            if (restante > 0 && restante <= 0.08) {
-              finalizarVideo();
-              return;
-            }
-          }
-
-          rafFim = requestAnimationFrame(verificar);
-        };
-
-        rafFim = requestAnimationFrame(verificar);
+        // Encerramento conduzido por 'ended' e 'timeupdate' do vídeo.
+        // Evita polling a 60 FPS que compete com a decodificação no celular.
       }
 
       async function finalizarVideo() {
@@ -1214,7 +1204,43 @@
             });
           }
         }
-        await carregarFinal().catch(() => false);
+        // Se a imagem estiver lenta, sinalizar carregamento; nunca deixar
+        // um frame congelado sem feedback ao espectador.
+        let aguardandoArte = null;
+        const mostrarEspera = setTimeout(() => {
+          aguardandoArte = document.createElement("div");
+          aguardandoArte.id = "avisoCarregandoFinal";
+          aguardandoArte.setAttribute("role", "status");
+          aguardandoArte.style.cssText =
+            "position:fixed;z-index:600;left:50%;bottom:8%;transform:translateX(-50%);" +
+            "padding:12px 18px;border-radius:20px;background:rgba(38,25,57,.88);" +
+            "color:#fff;font:500 14px Arial;text-align:center;max-width:90vw;";
+          aguardandoArte.textContent = "Preparando o convite...";
+          document.body.appendChild(aguardandoArte);
+        }, 700);
+        const finalOk = await Promise.race([
+          carregarFinal().catch(() => false),
+          new Promise(resolve => setTimeout(() => resolve(false), 9000))
+        ]);
+        clearTimeout(mostrarEspera);
+        if (aguardandoArte) aguardandoArte.remove();
+        if (!finalOk) {
+          finalizando = false;
+          videoTela.classList.remove("saindo");
+          videoTela.classList.add("ativo");
+          const aviso = document.createElement("button");
+          aviso.id = "recuperarFinalEsther";
+          aviso.type = "button";
+          aviso.textContent = "Não foi possível carregar o Card Final. Toque para tentar novamente.";
+          aviso.style.cssText =
+            "position:fixed;z-index:601;left:6%;bottom:8%;width:88%;" +
+            "padding:14px;border:0;border-radius:18px;background:#fff4fc;" +
+            "color:#503061;font:600 14px Arial;cursor:pointer;";
+          aviso.addEventListener("click", () => window.location.reload());
+          document.body.appendChild(aviso);
+          console.error("[Libri Esther] Arte final indisponível:", CONFIG.finalArquivo);
+          return;
+        }
 
         finalTela.classList.add("ativo");
         videoTela.classList.add("saindo");
@@ -1302,6 +1328,9 @@
 
       function fecharRSVPModal() {
         modalRSVP.classList.remove("aberto");
+        // Descarregar o formulário externo quando o usuário fecha o modal
+        // libera memória no navegador móvel. Ao reabrir, carrega novamente.
+        rsvpFrame.removeAttribute("src");
       }
 
       async function abrirPresentes() {

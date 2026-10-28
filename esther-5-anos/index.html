@@ -1061,7 +1061,7 @@
         }, 200);
       }
 
-      // LIBRI-1038: teste de trilha MP3 separada, a 30%, apenas enquanto o vídeo roda.
+      // LIBRI-1038: MP3 separado a 30% desde o vídeo até o Card Final.
       // O play inicial dos dois elementos ocorre no mesmo clique, sem await intermediário.
       let musicaSincronizadaNoInicio = false;
 
@@ -1100,10 +1100,16 @@
       }
 
       function pausarMusicaDuranteBuffering() {
-        if (!finalizando && !finalAtivo && !musica.paused) musica.pause();
+        // Não pausar no encerramento natural: a música segue no Card Final.
+        if (finalizando || finalAtivo || video.ended) return;
+        if (Number.isFinite(video.duration) &&
+            video.duration > 0 &&
+            video.duration - video.currentTime <= 0.12) return;
+        if (!musica.paused) musica.pause();
       }
 
-      function encerrarMusicaComVideo() {
+      function encerrarMusicaEmFalha() {
+        // Apenas se o vídeo não puder iniciar, para evitar áudio solto na capa.
         musica.pause();
         musica.muted = true;
         try { musica.currentTime = 0; } catch (_) {}
@@ -1117,7 +1123,7 @@
         pular.classList.remove("visivel");
         video.pause();
         video.muted = true;
-        encerrarMusicaComVideo();
+        encerrarMusicaEmFalha();
         videoTela.classList.remove("ativo", "saindo");
         videoTela.style.visibility = "hidden";
         capaTela.classList.remove("saindo");
@@ -1135,8 +1141,10 @@
         videoTela.style.visibility = "visible";
         videoTela.classList.remove("saindo");
         videoTela.classList.add("ativo");
-        video.volume = 0;
-        video.muted = true;
+        // Os efeitos e demais sons originais do MP4 permanecem ativos.
+        // A valsa do R2 toca simultaneamente a 30%, sem substituir o áudio do vídeo.
+        video.volume = 1;
+        video.muted = false;
 
         let tentativaVideo;
         try {
@@ -1148,7 +1156,8 @@
           return;
         }
 
-        // Iniciar o MP3 no MESMO clique do vídeo: sem trilha embutida, 30% até o fim.
+        // Iniciar música de fundo no MESMO clique do vídeo, a 30%.
+        // Ela continuará no Card Final, mesmo após Pular abertura.
         iniciarMusicaComVideo();
 
         // A capa permanece visível até o navegador realmente iniciar o vídeo.
@@ -1223,9 +1232,19 @@
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
 
-        // Mesmo em "Pular abertura", encerrar imediatamente a trilha do vídeo.
-        encerrarMusicaComVideo();
+        // Som original do vídeo termina; música do R2 NÃO é interrompida.
+        // O áudio continua exatamente do ponto em que estava, inclusive ao pular.
         video.pause();
+        video.muted = true;
+        if (audioDisponivel) {
+          musica.muted = false;
+          musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
+          if (musica.paused) {
+            musica.play().catch((erro) => {
+              console.warn("[Libri Esther] Não foi possível continuar a música:", erro);
+            });
+          }
+        }
         await carregarFinal().catch(() => false);
 
         finalTela.classList.add("ativo");
@@ -1236,10 +1255,11 @@
           videoTela.classList.remove("saindo");
           videoTela.style.visibility = "hidden";
 
-          video.volume = 0;
+          video.volume = 1;
           finalAtivo = true;
           finalizando = false;
-          // Card Final estático sem trilha: a música pertence apenas ao vídeo.
+          // O Card Final permanece com a mesma trilha ambiente a 30%.
+          // Sem novo play/restart/seek neste handoff.
           controleSom.classList.remove("visivel");
         }, Math.max(120, Number(CONFIG.transicaoAudio || 260)));
       }
@@ -1359,7 +1379,7 @@
       }
 
       function alternarSom() {
-        // Controle não utilizado neste teste: trilha fixa em 30% durante o vídeo.
+        // Sem botão de ativação extra: os dois áudios iniciam pelo toque na capa.
         return;
       }
 
@@ -1378,6 +1398,12 @@
             acompanharFinal();
             acompanharMusicaAoIniciarVideo();
           }).catch(() => {});
+        }
+
+        // Retomar a música no mesmo ponto ao voltar ao aplicativo/aba,
+        // inclusive quando o Card Final já estiver aberto.
+        if (musicaEstavaTocando && audioDisponivel && musica.paused) {
+          musica.play().catch(() => {});
         }
 
         videoEstavaTocando = false;
@@ -1473,9 +1499,13 @@
 
       document.addEventListener("visibilitychange", tratarVisibilidade);
 
-      window.addEventListener("pageshow", () => {
-        // Não reativar música no Card Final ao voltar da navegação.
-        if (finalAtivo) encerrarMusicaComVideo();
+      window.addEventListener("pageshow", (event) => {
+        // Ao retornar de cache de navegação, continuar a valsa onde parou.
+        if (event.persisted && finalAtivo && audioDisponivel && !document.hidden) {
+          musica.muted = false;
+          musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
+          if (musica.paused) musica.play().catch(() => {});
+        }
       });
 
       document.addEventListener("contextmenu", (event) => {

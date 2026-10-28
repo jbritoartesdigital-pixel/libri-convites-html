@@ -843,6 +843,8 @@
       const abrirConvite = document.getElementById("abrirConvite");
       const pular = document.getElementById("pular");
       const controleSom = document.getElementById("controleSom");
+      // O vídeo começa pelo toque no convite; sem botão extra de ativar áudio.
+      controleSom.style.display = "none";
       const hotspotLocalizacao = document.getElementById("hotspotLocalizacao");
       const hotspotConfirmacao = document.getElementById("hotspotConfirmacao");
       const hotspotPresentes = document.getElementById("hotspotPresentes");
@@ -876,8 +878,7 @@
 
       let timerPular = null;
       let rafFim = null;
-      let rafAudio = null;
-      let ultimoAjusteSincronia = 0;
+      // Sincronização pontual no primeiro "playing", sem seeks periódicos.
 
       let videoEstavaTocando = false;
       let musicaEstavaTocando = false;
@@ -1060,55 +1061,52 @@
         }, 200);
       }
 
-      function tempoEsperadoMusica() {
-        const inicio = Number(CONFIG.inicioMusica || 0);
-        const atraso = Math.max(0, Number(CONFIG.atrasoMusica || 0));
-        let esperado = Math.max(0, video.currentTime - atraso + inicio);
+      // LIBRI-1038: teste de trilha MP3 separada, a 30%, apenas enquanto o vídeo roda.
+      // O play inicial dos dois elementos ocorre no mesmo clique, sem await intermediário.
+      let musicaSincronizadaNoInicio = false;
 
-        if (Number.isFinite(musica.duration) && musica.duration > 0) {
-          esperado %= musica.duration;
-        }
-
-        return esperado;
-      }
-
-      function iniciarMusicaSilenciosa() {
-        // Safari iOS: volume nao silencia. muted evita trilhas duplicadas.
-        // Inicia com o gesto de abertura, com a musica totalmente muda.
+      function iniciarMusicaComVideo() {
+        if (!audioDisponivel) return;
+        musicaSincronizadaNoInicio = false;
+        musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
+        // Iniciar silenciosa durante o buffering; liberar no primeiro frame reproduzido.
         musica.muted = true;
-        musica.volume = 0;
-        try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0)); } catch (_) {}
+        try { musica.currentTime = 0; } catch (_) {}
         const tentativa = musica.play();
         if (tentativa && typeof tentativa.catch === "function") {
-          tentativa.catch(() => {
+          tentativa.catch((erro) => {
+            console.warn("[Libri Esther] A música não iniciou:", erro);
             audioDisponivel = false;
-            controleSom.classList.remove("visivel");
           });
         }
       }
 
-      // Sem seek continuo no MP3: ajuste unico no handoff do Card Final.
-      function transicaoSuaveAudio(aoFinalizar) {
-        cancelAnimationFrame(rafAudio);
-        // Exclusividade auditiva: video para ANTES de desmutar musica.
-        video.muted = true;
-        video.pause();
-        if (audioDisponivel) {
-          try {
-            const destino = tempoEsperadoMusica();
-            if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
-          } catch (_) {}
-          musica.muted = !somLigado;
-          musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-          if (musica.paused) {
-            musica.play().catch(() => {
-              audioDisponivel = false;
-              controleSom.classList.remove("visivel");
-            });
-          }
+      function acompanharMusicaAoIniciarVideo() {
+        if (!conviteAberto || finalizando || finalAtivo || !audioDisponivel) return;
+        if (video.paused || video.readyState < 2) return;
+
+        // Ajustar apenas uma vez: seeks repetidos causam cortes perceptíveis na música.
+        if (!musicaSincronizadaNoInicio) {
+          try { musica.currentTime = Math.max(0, video.currentTime); } catch (_) {}
+          musicaSincronizadaNoInicio = true;
         }
-        // Mantem tempo de transicao VISUAL sem sobrepor fontes sonoras.
-        setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
+        musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
+        musica.muted = false;
+        if (musica.paused) {
+          musica.play().catch((erro) => {
+            console.warn("[Libri Esther] Falha ao retomar a música:", erro);
+          });
+        }
+      }
+
+      function pausarMusicaDuranteBuffering() {
+        if (!finalizando && !finalAtivo && !musica.paused) musica.pause();
+      }
+
+      function encerrarMusicaComVideo() {
+        musica.pause();
+        musica.muted = true;
+        try { musica.currentTime = 0; } catch (_) {}
       }
 
       function restaurarCapaAposFalha(erro) {
@@ -1118,9 +1116,8 @@
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
         video.pause();
-        video.muted = false;
-        musica.pause();
-        musica.muted = true;
+        video.muted = true;
+        encerrarMusicaComVideo();
         videoTela.classList.remove("ativo", "saindo");
         videoTela.style.visibility = "hidden";
         capaTela.classList.remove("saindo");
@@ -1138,9 +1135,8 @@
         videoTela.style.visibility = "visible";
         videoTela.classList.remove("saindo");
         videoTela.classList.add("ativo");
-        video.volume = 1;
-        video.muted = false;
-        musica.muted = true;
+        video.volume = 0;
+        video.muted = true;
 
         let tentativaVideo;
         try {
@@ -1152,8 +1148,8 @@
           return;
         }
 
-        // Manter o áudio original e sua sincronização, mas sem atrasar play().
-        iniciarMusicaSilenciosa();
+        // Iniciar o MP3 no MESMO clique do vídeo: sem trilha embutida, 30% até o fim.
+        iniciarMusicaComVideo();
 
         // A capa permanece visível até o navegador realmente iniciar o vídeo.
         // Nenhum timeout arbitrário converte buffering em Card Final.
@@ -1206,7 +1202,7 @@
           if (Number.isFinite(video.duration) && video.duration > 0) {
             const restante = video.duration - video.currentTime;
 
-            if (restante > 0 && restante <= 0.45) {
+            if (restante > 0 && restante <= 0.08) {
               finalizarVideo();
               return;
             }
@@ -1227,26 +1223,25 @@
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
 
+        // Mesmo em "Pular abertura", encerrar imediatamente a trilha do vídeo.
+        encerrarMusicaComVideo();
+        video.pause();
         await carregarFinal().catch(() => false);
 
         finalTela.classList.add("ativo");
         videoTela.classList.add("saindo");
 
-        transicaoSuaveAudio(() => {
-          video.pause();
-
+        setTimeout(() => {
           videoTela.classList.remove("ativo");
           videoTela.classList.remove("saindo");
           videoTela.style.visibility = "hidden";
 
-          video.volume = 1;
+          video.volume = 0;
           finalAtivo = true;
           finalizando = false;
-
-          if (audioDisponivel) {
-            controleSom.classList.add("visivel");
-          }
-        });
+          // Card Final estático sem trilha: a música pertence apenas ao vídeo.
+          controleSom.classList.remove("visivel");
+        }, Math.max(120, Number(CONFIG.transicaoAudio || 260)));
       }
 
       async function abrirLocalizacao() {
@@ -1364,12 +1359,8 @@
       }
 
       function alternarSom() {
-        if (!audioDisponivel) return;
-
-        somLigado = !somLigado;
-        musica.muted = !somLigado;
-        musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-        controleSom.classList.toggle("mudo", !somLigado);
+        // Controle não utilizado neste teste: trilha fixa em 30% durante o vídeo.
+        return;
       }
 
       function tratarVisibilidade() {
@@ -1382,12 +1373,11 @@
           return;
         }
 
-        if (videoEstavaTocando && !finalAtivo) {
-          video.play().then(acompanharFinal).catch(() => {});
-        }
-
-        if (musicaEstavaTocando && audioDisponivel) {
-          musica.play().catch(() => {});
+        if (videoEstavaTocando && !finalAtivo && !finalizando) {
+          video.play().then(() => {
+            acompanharFinal();
+            acompanharMusicaAoIniciarVideo();
+          }).catch(() => {});
         }
 
         videoEstavaTocando = false;
@@ -1458,12 +1448,16 @@
         if (
           Number.isFinite(video.duration) &&
           video.duration > 0 &&
-          (video.duration - video.currentTime) <= 0.45
+          (video.duration - video.currentTime) <= 0.08
         ) {
           finalizarVideo();
         }
       });
 
+      video.addEventListener("playing", acompanharMusicaAoIniciarVideo);
+      video.addEventListener("waiting", pausarMusicaDuranteBuffering);
+      video.addEventListener("stalled", pausarMusicaDuranteBuffering);
+      video.addEventListener("pause", pausarMusicaDuranteBuffering);
       video.addEventListener("ended", finalizarVideo);
 
       video.addEventListener("error", () => {
@@ -1479,12 +1473,9 @@
 
       document.addEventListener("visibilitychange", tratarVisibilidade);
 
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted && finalAtivo && audioDisponivel) {
-          musica.muted = !somLigado;
-          musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-          musica.play().catch(() => {});
-        }
+      window.addEventListener("pageshow", () => {
+        // Não reativar música no Card Final ao voltar da navegação.
+        if (finalAtivo) encerrarMusicaComVideo();
       });
 
       document.addEventListener("contextmenu", (event) => {

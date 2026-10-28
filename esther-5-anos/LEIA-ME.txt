@@ -35,3 +35,14 @@ Residencial Morada do Parque, Salão de Festas
 Rua Tenente Fernando Tuy, 56, Pituba, Salvador - BA.
 
 CRIADO SEM SUBIR MÍDIAS, POR SOLICITAÇÃO DA USUÁRIA.
+
+TESTE ESPECÍFICO DE ÁUDIO — 28/10/2026
+- musica.mp3 é um arquivo SEPARADO do abertura.mp4 e deve existir no mesmo prefixo R2.
+- O vídeo foi exportado sem trilha musical. O index reproduz o vídeo mudo.
+- Ao tocar em "Clique para abrir", o código inicia vídeo + música, liberando a música no começo real do vídeo.
+- VolumeMusica=0.30; inicioMusica=0; atrasoMusica=0.
+- A música para ao fim do vídeo ou imediatamente ao tocar em Pular.
+- Card Final permanece silencioso nesta variante de TESTE.
+- Não alterar o motor de outros convites. Esta implementação é local da Esther.
+- O volume HTMLMediaElement pode ser controlado de maneira diferente conforme navegador e sistema operacional; realizar teste em Android e iPhone antes da aprovação final.
+- A reprodução contínua não deve ser corrigida com seek periódico; o código sincroniza somente na primeira reprodução e pausa quando há buffering.

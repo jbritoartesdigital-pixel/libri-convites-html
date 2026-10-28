@@ -999,7 +999,7 @@
       musica.src = urlMidia(CONFIG.musicaArquivo);
 
       video.preload = "auto";
-      musica.preload = "metadata";
+      musica.preload = "auto";
       video.load();
       musica.load();
 
@@ -1063,20 +1063,21 @@
 
       // LIBRI-1038: MP3 separado a 30% desde o vídeo até o Card Final.
       // O play inicial dos dois elementos ocorre no mesmo clique, sem await intermediário.
-      let musicaSincronizadaNoInicio = false;
-
+      // MUSIC TEST V4: iniciar o MP3 DESMUTADO no clique real.
+      // No Safari, desmutar depois do evento "playing" pode ser bloqueado.
       function iniciarMusicaComVideo() {
         if (!audioDisponivel) return;
-        musicaSincronizadaNoInicio = false;
         musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
-        // Iniciar silenciosa durante o buffering; liberar no primeiro frame reproduzido.
-        musica.muted = true;
+        musica.muted = false;
         try { musica.currentTime = 0; } catch (_) {}
         const tentativa = musica.play();
         if (tentativa && typeof tentativa.catch === "function") {
           tentativa.catch((erro) => {
-            console.warn("[Libri Esther] A música não iniciou:", erro);
-            audioDisponivel = false;
+            console.warn("[Libri Esther] Falha no play direto da trilha:", erro, musica.currentSrc);
+            // Não marcar como arquivo inexistente em caso de bloqueio de autoplay.
+            if (erro.name !== "NotAllowedError" && erro.name !== "AbortError") {
+              audioDisponivel = false;
+            }
           });
         }
       }
@@ -1084,17 +1085,12 @@
       function acompanharMusicaAoIniciarVideo() {
         if (!conviteAberto || finalizando || finalAtivo || !audioDisponivel) return;
         if (video.paused || video.readyState < 2) return;
-
-        // Ajustar apenas uma vez: seeks repetidos causam cortes perceptíveis na música.
-        if (!musicaSincronizadaNoInicio) {
-          try { musica.currentTime = Math.max(0, video.currentTime); } catch (_) {}
-          musicaSincronizadaNoInicio = true;
-        }
-        musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
+        // Somente retomar se o vídeo saiu do buffering. Nunca dar seek repetido no MP3.
         musica.muted = false;
+        musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
         if (musica.paused) {
           musica.play().catch((erro) => {
-            console.warn("[Libri Esther] Falha ao retomar a música:", erro);
+            console.warn("[Libri Esther] Falha ao retomar trilha:", erro);
           });
         }
       }
@@ -1150,15 +1146,15 @@
         try {
           if (video.error) video.load();
           if (video.currentTime > 0) video.currentTime = 0;
+
+          // Ambas as mídias recebem play() dentro do mesmo clique, sem awaits.
+          // Desmutar a trilha somente depois não funciona de modo confiável no Safari.
+          iniciarMusicaComVideo();
           tentativaVideo = video.play();
         } catch (erro) {
           restaurarCapaAposFalha(erro);
           return;
         }
-
-        // Iniciar música de fundo no MESMO clique do vídeo, a 30%.
-        // Ela continuará no Card Final, mesmo após Pular abertura.
-        iniciarMusicaComVideo();
 
         // A capa permanece visível até o navegador realmente iniciar o vídeo.
         // Nenhum timeout arbitrário converte buffering em Card Final.
@@ -1493,6 +1489,7 @@
       });
 
       musica.addEventListener("error", () => {
+        console.error("[Libri Esther] MP3 indisponível:", musica.currentSrc, musica.error && musica.error.code);
         audioDisponivel = false;
         controleSom.classList.remove("visivel");
       });

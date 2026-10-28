@@ -1,0 +1,63 @@
+{
+  "tituloPagina": "Esther | 5 anos | O Jardim Secreto das Conchas",
+  "pastaCliente": "esther-5-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "esther-1038-v1",
+  "versaoMidia": "esther-1038-v1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "linkRSVP": "https://confirmacao.libriconvites.com.br/e/esther-5-anos",
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Residencial Morada do Parque | Salão de Festas",
+    "linha1": "Rua Tenente Fernando Tuy, nº 56",
+    "linha2": "Pituba",
+    "linha3": "Salvador - BA"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Condom%C3%ADnio%20Residencial%20Morada%20do%20Parque%2C%20Rua%20Tenente%20Fernando%20Tuy%2C%2056%2C%20Pituba%2C%20Salvador%20-%20BA",
+  "linkWaze": "https://www.waze.com/live-map/directions/br/ba/rua-tenente-fernando-tuy%2C-56?to=place.ChIJqcczQEMbFgcRVfc9AGBz_gE",
+  "linkUber": "",
+  "uberDestinoNome": "Condomínio Residencial Morada do Parque",
+  "uberDestinoEndereco": "Rua Tenente Fernando Tuy, 56, Pituba, Salvador - BA",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "12.22%",
+      "top": "83.97%",
+      "width": "37.73%",
+      "height": "7.06%"
+    },
+    "confirmacao": {
+      "left": "51.33%",
+      "top": "83.97%",
+      "width": "38.26%",
+      "height": "7.06%"
+    }
+  },
+  "tema": {
+    "escuro": "#51346D",
+    "principal": "#9B6DB8",
+    "claro": "#D7E9F8",
+    "acento": "#F3BDD7",
+    "superficie": "#FFF8FC",
+    "texto": "#4A315F"
+  }
+}

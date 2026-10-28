@@ -859,13 +859,18 @@
       const urlArquivo = (caminho) =>
         `${caminho}?v=${encodeURIComponent(CONFIG.versaoArquivos)}`;
 
-      function urlMidia(arquivo) {
+      function urlMidia(arquivo, tokenVideo = null) {
         const partes = arquivo
           .split("/")
           .map((parte) => encodeURIComponent(parte))
           .join("/");
 
-        return `${CONFIG.hostMidia}/${CONFIG.pastaCliente}/${partes}?v=${encodeURIComponent(CONFIG.versaoMidia)}`;
+        // A abertura da Esther usa exatamente a query que foi testada com sucesso.
+        // Não muda o arquivo no R2 nem a URL da música.
+        const query = tokenVideo
+          ? `teste=${encodeURIComponent(tokenVideo)}`
+          : `v=${encodeURIComponent(CONFIG.versaoMidia)}`;
+        return `${CONFIG.hostMidia}/${CONFIG.pastaCliente}/${partes}?${query}`;
       }
 
       const EXTENSOES_IMAGEM = [".png", ".jpg", ".webp", ".jpeg", ".avif"];
@@ -968,7 +973,7 @@
         carregarLocalFoto().catch(() => false);
       }
 
-      video.src = urlMidia(CONFIG.videoArquivo);
+      video.src = urlMidia(CONFIG.videoArquivo, CONFIG.tokenCacheVideo);
       musica.src = urlMidia(CONFIG.musicaArquivo);
 
       video.preload = "auto";

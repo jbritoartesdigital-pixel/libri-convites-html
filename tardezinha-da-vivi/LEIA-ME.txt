@@ -1,0 +1,55 @@
+TARDEZINHA DA VIVI | ARQUIVOS PARA UPLOAD
+
+Pasta no GitHub:
+tardezinha-da-vivi/
+
+Link previsto:
+https://libriconvites.com.br/tardezinha-da-vivi/
+
+SUBIR NO GITHUB, em tardezinha-da-vivi/imagens/:
+- capa.png / capa.jpg / capa.webp = capa aprovada 9:16.
+- final.png / final.jpg / final.webp = Card Final aprovado 9:16.
+- preview-otimizada.jpg = preview social 16:9.
+- local.jpg / local.png / local.webp = FOTO REAL do Cantinho da Ila, se disponível.
+
+SUBIR NO CLOUDFLARE R2, prefixo tardezinha-da-vivi/:
+- abertura.mp4 = vídeo final montado.
+- musica.mp3 = música externa, separada do MP4, no padrão testado da Esther.
+
+ÁUDIO:
+- o MP4 mantém o áudio original/SFX;
+- musica.mp3 começa no mesmo toque que abre o convite;
+- volume da música: 30%;
+- a música continua no Card Final;
+- Pular abertura encerra apenas o vídeo, não reinicia a música.
+
+CARD FINAL:
+- Sugestões de Presentes
+- Confirmação de Presença
+- Localização
+
+PRESENTES:
+O pop-up é HTML nativo. Não precisa subir arte de presentes.
+- Roupas: G
+- Calçados: 36
+- Fragrâncias amadeiradas: perfumes, body splashes e similares.
+
+LOCALIZAÇÃO:
+Cantinho da Ila
+Parque Estrela Dalva
+Luziânia - GO
+Google Maps aprovado:
+https://maps.app.goo.gl/PafEEVTFhkk5kxFWA
+
+A rota exata do Google Maps usa o link fornecido pela cliente.
+Como rua/número não foram confirmados, o popup NÃO inventa endereço exato.
+Foto do local deve ser REAL.
+
+PENDENTE:
+- numeroWhatsapp para Confirmação de Presença.
+O segundo dado enviado veio novamente como link do Google Maps, então numeroWhatsapp ficou vazio por segurança.
+
+IMPORTANTE:
+- Não fazer deploy final antes de subir capa, final, preview, vídeo e música.
+- Conferir hotspots no Card Final real depois do upload.
+- Testar Maps, Waze, Uber, WhatsApp e áudio em celular antes de distribuir.

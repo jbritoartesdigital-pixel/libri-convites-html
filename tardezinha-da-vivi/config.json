@@ -7,8 +7,8 @@
   "musicaArquivo": "musica.mp3",
   "finalArquivo": "imagens/final",
   "presentesArquivo": "",
-  "versaoArquivos": "vivi-1",
-  "versaoMidia": "vivi-1",
+  "versaoArquivos": "vivi-2",
+  "versaoMidia": "vivi-2",
   "inicioMusica": 0,
   "atrasoMusica": 0,
   "volumeMusica": 0.3,
@@ -66,5 +66,5 @@
     "superficie": "#FFF9EF",
     "texto": "#5A203A"
   },
-  "tokenCacheVideo": "20261029"
+  "tokenCacheVideo": "20261029-v2"
 }

@@ -455,6 +455,123 @@
       background: var(--tema-superficie);
     }
 
+    /* ESTHER | Aviso solidário após a abertura. Sem imagem externa. */
+    .aviso-solidario {
+      position: fixed;
+      inset: 0;
+      z-index: 1600;
+      display: grid;
+      place-items: center;
+      padding: max(18px, env(safe-area-inset-top)) 20px
+               max(18px, env(safe-area-inset-bottom));
+      background: rgba(37, 31, 65, .64);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms ease, visibility 220ms ease;
+    }
+    .aviso-solidario.aberto {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .aviso-solidario-cartao {
+      position: relative;
+      width: min(100%, 390px);
+      padding: 34px 28px 28px;
+      overflow: hidden;
+      border: 1px solid #e5ccec;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(199, 237, 245, .84), transparent 46%),
+        radial-gradient(circle at 92% 97%, rgba(250, 211, 232, .68), transparent 45%),
+        #fffafc;
+      box-shadow: 0 22px 65px rgba(26, 20, 55, .30);
+      color: #573e6a;
+      text-align: center;
+      transform: translateY(12px) scale(.975);
+      transition: transform 220ms ease;
+    }
+    .aviso-solidario.aberto .aviso-solidario-cartao {
+      transform: translateY(0) scale(1);
+    }
+    .aviso-solidario-fechar {
+      position: absolute;
+      top: 11px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .70);
+      color: #765b81;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .aviso-solidario-icone {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 13px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #d8dfed;
+      border-radius: 50%;
+      background: linear-gradient(150deg, #e5f8fc, #f8e7f3);
+      font-size: 30px;
+      line-height: 1;
+    }
+    .aviso-solidario-kicker {
+      margin: 0 0 7px;
+      color: #9a78aa;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .aviso-solidario-titulo {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(23px, 6vw, 29px);
+      line-height: 1.2;
+      color: #604478;
+    }
+    .aviso-solidario-texto {
+      margin: 0 auto 22px;
+      max-width: 300px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #5f5570;
+    }
+    .aviso-solidario-botao {
+      min-height: 44px;
+      min-width: 160px;
+      padding: 10px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: #9676ac;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(108, 78, 129, .17);
+    }
+    .aviso-solidario-fechar:focus-visible,
+    .aviso-solidario-botao:focus-visible {
+      outline: 2px solid #70538a;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aviso-solidario, .aviso-solidario-cartao {
+        transition-duration: 1ms;
+      }
+    }
+
     .modal-conteudo {
       position: relative;
       z-index: 2;
@@ -770,6 +887,20 @@
     </div>
   </div>
 
+  <div id="avisoSolidario" class="aviso-solidario" role="dialog" aria-modal="true"
+       aria-labelledby="tituloAvisoSolidario" aria-describedby="textoAvisoSolidario">
+    <div class="aviso-solidario-cartao">
+      <button id="fecharAvisoSolidario" class="aviso-solidario-fechar"
+              type="button" aria-label="Fechar comunicado">&times;</button>
+      <div class="aviso-solidario-icone" aria-hidden="true">🐚</div>
+      <p class="aviso-solidario-kicker">Um gesto de amor</p>
+      <h2 id="tituloAvisoSolidario" class="aviso-solidario-titulo">Um pedido cheio de carinho</h2>
+      <p id="textoAvisoSolidario" class="aviso-solidario-texto">Contamos com sua ajuda para trazer uma lata de leite em pó para as crianças carentes.</p>
+      <button id="entendiAvisoSolidario" class="aviso-solidario-botao"
+              type="button">Entendi, com carinho</button>
+    </div>
+  </div>
+
   <div id="modalRSVP" class="rsvp-modal" role="dialog" aria-modal="true" aria-label="Confirmação de presença">
     <div class="rsvp-shell">
       <button id="fecharRSVP" class="modal-fechar" type="button" aria-label="Fechar confirmação de presença">&times;</button>
@@ -835,6 +966,10 @@
 
       const modalPresentes = document.getElementById("modalPresentes");
       const modalRSVP = document.getElementById("modalRSVP");
+      const avisoSolidario = document.getElementById("avisoSolidario");
+      const fecharAvisoSolidario = document.getElementById("fecharAvisoSolidario");
+      const entendiAvisoSolidario = document.getElementById("entendiAvisoSolidario");
+      let avisoSolidarioExibido = false;
       const fecharRSVP = document.getElementById("fecharRSVP");
       const rsvpFrame = document.getElementById("rsvpFrame");
       const presentesImagem = document.getElementById("presentesImagem");
@@ -1259,6 +1394,18 @@
         // Eventos ended/timeupdate substituem polling continuo a 60fps.
       }
 
+      function mostrarAvisoSolidario() {
+        if (avisoSolidarioExibido) return;
+        avisoSolidarioExibido = true;
+        avisoSolidario.classList.add("aberto");
+        fecharAvisoSolidario.focus();
+      }
+
+      function fecharComunicadoSolidario() {
+        avisoSolidario.classList.remove("aberto");
+        hotspotConfirmacao.focus();
+      }
+
       async function finalizarVideo() {
         if (finalizando || finalAtivo) return;
 
@@ -1334,6 +1481,9 @@
           // O Card Final permanece com a mesma trilha ambiente a 30%.
           // Sem novo play/restart/seek neste handoff.
           controleSom.classList.remove("visivel");
+          // Mostrar o aviso apenas depois de o Card Final estar visível.
+          // Também aparece quando o convidado pula a abertura, sem perder a mensagem.
+          mostrarAvisoSolidario();
         }, Math.max(120, Number(CONFIG.transicaoAudio || 260)));
       }
 
@@ -1517,6 +1667,11 @@
       });
 
       fecharRSVP.addEventListener("click", fecharRSVPModal);
+      fecharAvisoSolidario.addEventListener("click", fecharComunicadoSolidario);
+      entendiAvisoSolidario.addEventListener("click", fecharComunicadoSolidario);
+      avisoSolidario.addEventListener("click", (event) => {
+        if (event.target === avisoSolidario) fecharComunicadoSolidario();
+      });
 
       modalRSVP.addEventListener("click", (event) => {
         if (event.target === modalRSVP) {
@@ -1526,6 +1681,11 @@
 
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
+
+        if (avisoSolidario.classList.contains("aberto")) {
+          fecharComunicadoSolidario();
+          return;
+        }
 
         if (modalRSVP.classList.contains("aberto")) {
           fecharRSVPModal();

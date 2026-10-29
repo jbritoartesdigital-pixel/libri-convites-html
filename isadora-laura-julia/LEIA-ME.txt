@@ -1,0 +1,59 @@
+LIBRI-1044 | AS IRMÃS SUPERPODEROSAS | PREPARAÇÃO DE ARQUIVOS
+
+PASTA NO GITHUB
+isadora-laura-julia/
+URL PREVISTA (somente após deploy e upload das mídias)
+https://libriconvites.com.br/isadora-laura-julia/
+
+ARQUIVOS DE CÓDIGO NO GITHUB
+- index.html : motor Libri V1.7 derivado da implementação funcional Esther, personalizado para três botões.
+- config.json : dados do evento, caminhos de mídia e opções de localização e confirmação.
+- imagens/.gitkeep : garante que a pasta de upload exista.
+
+SUBIR NO GITHUB: isadora-laura-julia/imagens/
+- capa.png (ou .jpg/.webp) : capa vertical "CONVITE ESPECIAL". CTA "Clique para abrir" é sobreposto via HTML.
+- final.png (ou .jpg/.webp) : Card Final APROVADO com os 3 botões.
+- presentes.png (ou .jpg/.webp) : arte de sugestões de presentes aprovada.
+- local.jpg (ou .png/.webp) : FOTO REAL do Espaço Petur, nunca inventar foto.
+- preview-otimizada.jpg : preview horizontal 16:9 (nome e extensão EXATOS para WhatsApp/OG).
+
+SUBIR NO CLOUDFLARE R2
+Prefixo: isadora-laura-julia/
+Domínio: https://midia.libriconvites.com.br
+- abertura.mp4 : vídeo 9:16 FINAL MONTADO com abertura, cinco cenas e transição candy rainbow até Card Final.
+  Manter dentro do MP4 as FALAS e efeitos sonoros. NÃO misturar a trilha musical dentro do MP4.
+- musica.mp3 : música de fundo separada (mesmo esquema da Esther), tocando em loop.
+  A música começa no mesmo clique que inicia o vídeo, permanece durante o vídeo e CONTINUA no Card Final, sem reiniciar.
+  Volume configurado: 0.3 (30%, como Esther). Vídeo: áudio original preservado em 100%.
+
+CONFIRMAÇÃO
+O briefing forneceu o WhatsApp de contato da cliente. Como não há URL de evento Libri RSVP aprovada, o botão CONFIRMAR PRESENÇA está configurado para abrir o WhatsApp com mensagem pré-preenchida. Caso a cliente opte por Libri RSVP, substituir a configuração pelo URL de confirmação validado.
+
+LOCALIZAÇÃO
+- Nome: Espaço Petur.
+- Endereço: Rua Leme, s/n, Quadra 14, Lote 12, Chácaras Marojoara A, Jardim do Ingá, Luziânia - GO.
+- Google Maps: link fornecido no briefing.
+- Waze: busca de endereço por deeplink, exige teste no celular após upload.
+- Uber: deep link criado automaticamente pelo motor com nome e endereço; validar destino no celular.
+- Foto: preencher com foto REAL do local antes de publicar.
+
+CHECKLIST DE PUBLICAÇÃO
+[ ] Imagens completas na pasta isadora-laura-julia/imagens/.
+[ ] abertura.mp4 e musica.mp3 completos no R2 em isadora-laura-julia/.
+[ ] Preview-otimizada.jpg em 16:9, sem crop.
+[ ] Card Final carregado e três áreas clicáveis corretamente alinhadas.
+[ ] IMPORTANTE: hotspotsFinal em config.json são PROVISÓRIOS, pois o Card Final real ainda não está neste repositório. MEDIR os botões na arte final antes de disponibilizar.
+[ ] Popup de Presentes abre com imagem correta e fecha no X.
+[ ] Popup de Localização com foto real; testar Maps/Waze/Uber.
+[ ] Confirmar presença abre o WhatsApp correto, ou substituir pelo RSVP aprovado.
+[ ] Capa com CTA "Clique para abrir" visível, desaparecendo após toque.
+[ ] Vídeo é iniciado imediatamente pelo clique e capa persiste até o primeiro quadro válido.
+[ ] Erro/buffering NÃO leva automaticamente ao Card Final.
+[ ] "Pular abertura" aparece no início real e desaparece depois de 7s.
+[ ] Card Final aparece ao final REAL do vídeo ou clique explícito em Pular.
+[ ] Música separada MP3 inicia com o vídeo, mantém continuidade no Card Final e retoma ao voltar à aba.
+[ ] Testar Android/Chrome, iPhone/Safari e redes Wi-Fi e móvel antes de publicar.
+
+OBSERVAÇÃO
+Os códigos foram preparados ANTES do upload das mídias por solicitação da proprietária.
+A existência da pasta/código no GitHub não significa que o convite esteja pronto para divulgação.

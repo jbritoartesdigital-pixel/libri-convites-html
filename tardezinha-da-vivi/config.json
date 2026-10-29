@@ -1,0 +1,70 @@
+{
+  "tituloPagina": "Tardezinha da Vivi | Libri Convites",
+  "pastaCliente": "tardezinha-da-vivi",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "vivi-1",
+  "versaoMidia": "vivi-1",
+  "inicioMusica": 0,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.3,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "linkRSVP": "",
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "Olá! Estou confirmando minha presença na Tardezinha da Vivi. 🦋",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Cantinho da Ila",
+    "linha1": "Parque Estrela Dalva",
+    "linha2": "Luziânia - GO",
+    "linha3": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/PafEEVTFhkk5kxFWA",
+  "linkWaze": "https://www.waze.com/ul?q=Cantinho%20da%20Ila%2C%20Parque%20Estrela%20Dalva%2C%20Luzi%C3%A2nia%20-%20GO&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Cantinho da Ila",
+  "uberDestinoEndereco": "Parque Estrela Dalva, Luziânia - GO",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "presentes": {
+      "left": "24.3%",
+      "top": "57.8%",
+      "width": "53.5%",
+      "height": "6.8%"
+    },
+    "confirmacao": {
+      "left": "24.3%",
+      "top": "65.4%",
+      "width": "53.5%",
+      "height": "6.8%"
+    },
+    "localizacao": {
+      "left": "24.3%",
+      "top": "73.0%",
+      "width": "53.5%",
+      "height": "6.8%"
+    }
+  },
+  "tema": {
+    "escuro": "#4B173E",
+    "principal": "#B21F78",
+    "claro": "#FFE5D2",
+    "acento": "#1A9EBB",
+    "superficie": "#FFF9EF",
+    "texto": "#5A203A"
+  },
+  "tokenCacheVideo": "20261029"
+}

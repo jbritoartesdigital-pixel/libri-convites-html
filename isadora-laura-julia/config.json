@@ -7,8 +7,8 @@
   "musicaArquivo": "musica.mp3",
   "finalArquivo": "imagens/final",
   "presentesArquivo": "imagens/presentes",
-  "versaoArquivos": "1",
-  "versaoMidia": "1",
+  "versaoArquivos": "2",
+  "versaoMidia": "2",
   "inicioMusica": 0,
   "atrasoMusica": 0,
   "volumeMusica": 0.3,
@@ -71,5 +71,6 @@
     "acento": "#F6C3DB",
     "superficie": "#FFF9FC",
     "texto": "#50375D"
-  }
+  },
+  "tokenCacheVideo": "20261029-v2"
 }

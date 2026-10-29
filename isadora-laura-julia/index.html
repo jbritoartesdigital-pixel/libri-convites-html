@@ -1441,7 +1441,7 @@
           fecharRSVP.focus();
           return;
         }
-        const numero = String(CONFIG.numeroWhatsapp || "").replace(/\\D/g, "");
+        const numero = String(CONFIG.numeroWhatsapp || "").replace(/\D/g, "");
         const mensagem = String(CONFIG.mensagemWhatsapp || "").trim();
         if (!numero) {
           console.error("[Libri LIBRI-1044] WhatsApp de confirmacao nao configurado.");

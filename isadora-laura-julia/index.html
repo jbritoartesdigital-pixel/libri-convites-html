@@ -646,36 +646,6 @@
         transition-duration: 1ms !important;
       }
     }
-    /* CTA pertence ao HTML, nao a arte da capa. */
-    .capa-cta {
-      position: absolute;
-      left: 50%;
-      bottom: 12%;
-      transform: translateX(-50%);
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      min-width: 180px;
-      padding: 12px 24px;
-      border: 2px solid rgba(255,255,255,.9);
-      border-radius: 999px;
-      background: rgba(255,250,255,.94);
-      box-shadow: 0 5px 20px rgba(76,52,94,.19);
-      color: #554066;
-      font-size: clamp(14px, 2.5vh, 21px);
-      font-weight: 800;
-      letter-spacing: .015em;
-      white-space: nowrap;
-      pointer-events: none;
-      animation: libri-cta-breathe 2s ease-in-out infinite;
-    }
-    @keyframes libri-cta-breathe {
-      0%,100% { opacity: .94; box-shadow: 0 5px 20px rgba(76,52,94,.16); }
-      50% { opacity: 1; box-shadow: 0 5px 27px rgba(76,52,94,.3); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .capa-cta { animation: none; }
-    }
     .hotspot::after {
       content: "";
       position: absolute;
@@ -769,8 +739,8 @@
       <button
         id="abrirConvite"
         type="button"
-        aria-label="Clique para abrir"
-      ><span class="capa-cta" aria-hidden="true">Clique para abrir</span></button>
+        aria-label="Abrir convite"
+      ></button>
     </div>
   </section>
 

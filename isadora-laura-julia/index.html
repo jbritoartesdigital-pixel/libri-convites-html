@@ -1178,7 +1178,9 @@
                 carregarPresentes().catch(() => false);
         esconderCapa();
 
-        // Buffering nao equivale a encerramento. Sem popup de falha tecnica.
+        // Monitorar travamentos reais de reproducao sem confundir buffering com fim do video.
+        // Se o relogio do MP4 nao avancar, oferecer um toque de retomada.
+        iniciarMonitorVideo();
 
         /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
                 pular.classList.add("visivel");

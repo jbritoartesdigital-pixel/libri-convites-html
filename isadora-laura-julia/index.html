@@ -35,7 +35,7 @@
 
   <script>
     /* LIBRI WEB | HTML + JSON SEPARADOS */
-    window.CONFIG_PROMISE = fetch("config.json?v=20261029-v2", { cache: "no-store" })
+    window.CONFIG_PROMISE = fetch("config.json?v=20261030-rsvp-modal-v1", { cache: "no-store" })
       .then((resposta) => {
         if (!resposta.ok) throw new Error(`Falha ao carregar config.json: ${resposta.status}`);
         return resposta.json();
@@ -1407,8 +1407,14 @@
       function abrirConfirmacao() {
         const urlRSVP = String(CONFIG.linkRSVP || "").trim();
         if (urlRSVP) {
-          if (rsvpFrame.src !== urlRSVP) rsvpFrame.src = urlRSVP;
+          const urlIncorporada = new URL(urlRSVP, window.location.href);
+          // O Libri RSVP habilita frame-ancestors do nosso domínio apenas com embed=1.
+          if (urlIncorporada.hostname === "confirmacao.libriconvites.com.br") {
+            urlIncorporada.searchParams.set("embed", "1");
+          }
+          const destino = urlIncorporada.href;
           modalRSVP.classList.add("aberto");
+          if (rsvpFrame.src !== destino) rsvpFrame.src = destino;
           fecharRSVP.focus();
           return;
         }

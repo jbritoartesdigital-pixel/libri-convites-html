@@ -291,6 +291,7 @@ jobs:
         run: |
           node --test tests/invite-catalog-build.test.mjs
           node --test tests/web-audio-exclusivo-ios.test.mjs
+          node --test tests/web-video-buffering.test.mjs
           node --check painel-desempenho/analytics-enhancements.js
           node --test tests/performance-enhancements.test.mjs
 

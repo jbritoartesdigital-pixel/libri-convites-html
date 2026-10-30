@@ -658,6 +658,7 @@
     }
     .hotspot:active::after { opacity: 1; }
   </style>
+  <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 
 <body>
@@ -1178,9 +1179,7 @@
                 carregarPresentes().catch(() => false);
         esconderCapa();
 
-        // Monitorar travamentos reais de reproducao sem confundir buffering com fim do video.
-        // Se o relogio do MP4 nao avancar, oferecer um toque de retomada.
-        iniciarMonitorVideo();
+        // Spinner global Libri detecta waiting/stalled. Evita pop-up de erro em buffering.
 
         /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
                 pular.classList.add("visivel");

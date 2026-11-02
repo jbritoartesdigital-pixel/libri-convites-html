@@ -601,10 +601,20 @@
         aria-label="Ver sugest&#245;es de presentes"
       ></button>
 
+      <!-- Controle do MP3 no Card Final, para recuperação por gesto no celular. -->
+      <button id="controleSom" type="button" aria-label="Ligar ou desligar música" aria-pressed="false">
+        <svg id="iconeSom" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+          <path d="M16 9.5c.8.7 1.2 1.5 1.2 2.5s-.4 1.8-1.2 2.5"></path>
+          <path d="M18.5 7c1.5 1.3 2.3 3 2.3 5s-.8 3.7-2.3 5"></path>
+        </svg>
+        <svg id="iconeMudo" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+          <path d="M17 9l4 4"></path>
+          <path d="M21 9l-4 4"></path>
+        </svg>
+      </button>
     </div>
-  </section>
-
-  <section id="videoTela"    </div>
   </section>
 
   <section id="videoTela" class="tela" aria-label="V&#237;deo de abertura">
@@ -679,7 +689,8 @@
     </div>
   </div>
 
-  <!-- Trilha, vozes e efeitos fazem parte do vídeo único exportado pelo CapCut. -->
+  <!-- MP4: música+vozes/SFX pelo CapCut. MP3: somente continuação no Card Final. -->
+  <audio id="musica" preload="metadata" loop></audio>
 
   <script>
     window.CONFIG_PROMISE.then((CONFIG) => {
@@ -707,6 +718,8 @@
       const capaImagem = document.getElementById("capaImagem");
       const finalImagem = document.getElementById("finalImagem");
       const video = document.getElementById("video");
+      const musica = document.getElementById("musica");
+      const controleSom = document.getElementById("controleSom");
 
       const abrirConvite = document.getElementById("abrirConvite");
       const carregandoVideo = document.getElementById("carregandoVideo");
@@ -735,6 +748,9 @@
       let finalAtivo = false;
       let finalizando = false;
       let midiaAquecida = false;
+      let musicaSolicitada = false;
+      let somLigado = true;
+      let musicaEstavaTocando = false;
 
       let timerPular = null;
 
@@ -852,14 +868,18 @@
       }
 
       video.src = urlMidia(CONFIG.videoArquivo);
+      musica.src = urlMidia(CONFIG.musicaArquivo);
 
       video.preload = "auto";
+      musica.preload = "metadata";
       video.load();
+      musica.load();
 
       function aquecerMidia() {
         if (midiaAquecida) return;
         midiaAquecida = true;
         video.preload = "auto";
+        musica.preload = "auto";
         // Sem reiniciar o download durante o clique.
       }
 
@@ -902,10 +922,62 @@
         }, 200);
       }
 
-      // Música, vozes e SFX estão no MP4 (sem áudio paralelo).
+      // O CapCut fornece todo o áudio enquanto o vídeo está visível.
+      // O MP3 é pré-iniciado MUDO no gesto e só fica audível no Card Final.
+      function tempoEsperadoMusica() {
+        const inicio = Math.max(0, Number(CONFIG.inicioMusica || 0));
+        const atraso = Math.max(0, Number(CONFIG.atrasoMusica || 0));
+        let esperado = Math.max(0, video.currentTime - atraso + inicio);
+        if (Number.isFinite(musica.duration) && musica.duration > 0) esperado %= musica.duration;
+        return esperado;
+      }
+
+      function iniciarMusicaSilenciosa() {
+        musicaSolicitada = true;
+        musica.muted = true;
+        musica.volume = 0;
+        try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0)); } catch (_) {}
+        try {
+          const tentativa = musica.play();
+          if (tentativa?.catch) tentativa.catch((e) => {
+            console.warn("[Libri] MP3 silencioso não iniciou; será retomado no Card:", e?.name || e);
+          });
+        } catch (e) {
+          console.warn("[Libri] MP3 silencioso não iniciou:", e?.name || e);
+        }
+      }
+
+      function musicaNoCard(origem) {
+        if (!musicaSolicitada || !somLigado) return;
+        // Um único seek no handoff para casar com a trilha exportada no CapCut.
+        if (!musicaNoCard.sincronizado) {
+          try {
+            const destino = tempoEsperadoMusica();
+            if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
+          } catch (e) {
+            console.warn("[Libri] Ajuste de tempo do MP3:", e?.name || e);
+          }
+          musicaNoCard.sincronizado = true;
+        }
+        musica.volume = Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.4)));
+        musica.muted = false;
+        if (musica.paused) {
+          try {
+            const tentativa = musica.play();
+            if (tentativa?.catch) tentativa.catch((e) => {
+              console.warn("[Libri] MP3 do Card Final aguardando toque:", origem, e?.name || e);
+            });
+          } catch (e) {
+            console.warn("[Libri] MP3 do Card Final bloqueado:", origem, e?.name || e);
+          }
+        }
+      }
+
       function transicaoSuaveAudio(aoFinalizar) {
-        // Nunca corta áudio antes de "ended"; ao pular, interrompe por escolha do convidado.
+        // Exclusividade auditiva: parar o MP4 ANTES de desmutar o MP3.
+        video.muted = true;
         video.pause();
+        musicaNoCard("fim-do-video");
         setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
       }
 
@@ -916,6 +988,9 @@
         pular.classList.remove("visivel");
         video.pause();
         video.muted = false;
+        musica.pause();
+        musica.muted = true;
+        musicaSolicitada = false;
         videoTela.classList.remove("ativo", "saindo");
         videoTela.style.visibility = "hidden";
         capaTela.classList.remove("saindo");
@@ -947,6 +1022,9 @@
           restaurarCapaAposFalha(erro);
           return;
         }
+
+        // Pré-iniciar MP3 silencioso no mesmo gesto, após video.play().
+        iniciarMusicaSilenciosa();
 
         // A capa permanece visível até o navegador realmente iniciar o vídeo.
         // Nenhum timeout arbitrário converte buffering em Card Final.
@@ -1013,7 +1091,7 @@
           video.volume = 1;
           finalAtivo = true;
           finalizando = false;
-
+          controleSom.classList.add("visivel");
         });
       }
 
@@ -1125,17 +1203,42 @@
       function tratarVisibilidade() {
         if (document.hidden) {
           videoEstavaTocando = !video.paused && !finalAtivo && !finalizando;
+          musicaEstavaTocando = !musica.paused;
           if (videoEstavaTocando) video.pause();
+          if (musicaEstavaTocando) musica.pause();
           return;
         }
-        if (videoEstavaTocando && !finalAtivo && !finalizando) {
-          video.play().catch(() => {});
+        if (videoEstavaTocando && !finalAtivo && !finalizando) video.play().catch(() => {});
+        if (musicaEstavaTocando && musicaSolicitada) {
+          if (finalAtivo) musicaNoCard("volta-da-aba");
+          else {
+            musica.muted = true;
+            musica.volume = 0;
+            musica.play().catch(() => {});
+          }
         }
         videoEstavaTocando = false;
+        musicaEstavaTocando = false;
+      }
+
+      function alternarSom() {
+        if (!finalAtivo) return;
+        somLigado = !somLigado;
+        controleSom.classList.toggle("mudo", !somLigado);
+        controleSom.setAttribute("aria-pressed", String(!somLigado));
+        if (somLigado) musicaNoCard("botao-do-card");
+        else musica.muted = true;
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
       pular.addEventListener("click", finalizarVideo);
+      controleSom.addEventListener("click", alternarSom);
+      document.addEventListener("pointerdown", () => {
+        if (finalAtivo && somLigado && musica.paused) musicaNoCard("toque-no-card");
+      }, { capture: true });
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted && finalAtivo && somLigado) musicaNoCard("pageshow");
+      });
 
       hotspotConfirmacao.addEventListener("click", abrirWhatsApp);
       hotspotLocalizacao.addEventListener("click", abrirLocalizacao);

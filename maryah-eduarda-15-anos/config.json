@@ -1,0 +1,84 @@
+{
+  "tituloPagina": "Maryah Eduarda | 15 anos | Libri Convites",
+  "pastaCliente": "maryah-eduarda-15-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "especialArquivo": "imagens/especial",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "musicaExternaDuranteVideo": true,
+  "numeroWhatsapp": "5579988092772",
+  "mensagemWhatsapp": "Olá! ❄️ Quero confirmar minha presença na festa de 15 anos da Maryah Eduarda! ✨",
+  "chavePix": "027.841.925-98",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Chácara Santos",
+    "linha1": "Estr. Curral Novo",
+    "linha2": "Centro",
+    "linha3": "Simão Dias - SE, 49480-000"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Ch%C3%A1cara%20Santos%2C%20Estr.%20Curral%20Novo%2C%20Centro%2C%20Sim%C3%A3o%20Dias%20-%20SE%2C%2049480-000",
+  "linkWaze": "https://www.waze.com/ul?q=Ch%C3%A1cara%20Santos%2C%20Estr.%20Curral%20Novo%2C%20Centro%2C%20Sim%C3%A3o%20Dias%20-%20SE%2C%2049480-000&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Chácara Santos",
+  "uberDestinoEndereco": "Chácara Santos, Estr. Curral Novo, Centro, Simão Dias - SE, 49480-000",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "18.8%",
+      "top": "57.4%",
+      "width": "29.9%",
+      "height": "8.2%"
+    },
+    "confirmacao": {
+      "left": "51.0%",
+      "top": "57.4%",
+      "width": "29.9%",
+      "height": "8.2%"
+    },
+    "presentes": {
+      "left": "18.8%",
+      "top": "66.6%",
+      "width": "29.9%",
+      "height": "8.2%"
+    },
+    "especial": {
+      "left": "51.0%",
+      "top": "66.6%",
+      "width": "29.9%",
+      "height": "8.2%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "15.5%",
+      "top": "81.8%",
+      "width": "68.5%",
+      "height": "9.2%"
+    }
+  },
+  "tema": {
+    "escuro": "#183B69",
+    "principal": "#6796C4",
+    "claro": "#E8F4FF",
+    "acento": "#C7D9EC",
+    "superficie": "#F7FBFF",
+    "texto": "#17365B"
+  }
+}

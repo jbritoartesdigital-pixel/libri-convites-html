@@ -1000,12 +1000,12 @@
         if (!musicaSolicitada || !somLigado) return;
         const primeiraAtivacao = !passagemMusicaArmada;
         passagemMusicaArmada = true;
-        // Sem seek, pause ou reset no handoff: áudio continua do ponto já corrente.
+        // O fade começa antes do fim do MP4. No Card Final, nunca reiniciar a rampa
+        // nem mudar o tempo do MP3, pois isso criava uma pausa audível.
         if (primeiraAtivacao) musica.volume = 0;
         musica.muted = !somLigado;
         const iniciarFade = () => {
-          if (primeiraAtivacao || musica.volume < volumeMusicaCard() * 0.95)
-            fadeEntradaMusica();
+          if (primeiraAtivacao) fadeEntradaMusica();
         };
         if (musica.paused) {
           try {
@@ -1025,8 +1025,10 @@
         if (!musicaSolicitada || passagemMusicaArmada || finalizando || finalAtivo ||
             !conviteAberto || video.paused || !Number.isFinite(video.duration)) return;
         const restante = video.duration - video.currentTime;
-        // Troca sonora antes do evento ended, sem cortar o fim da fala ou o último frame.
-        if (restante >= 0 && restante <= 0.16) musicaNoCard("pre-fim");
+        // Iniciar o fade ~1,1 s ANTES de terminar o MP4; o Card recebe a
+        // trilha já em andamento. Não antecipar o fim das falas nem da imagem.
+        const antecedencia = Math.max(650, Number(CONFIG.antecedenciaFadeMusicaMs ?? 1100)) / 1000;
+        if (restante > 0 && restante <= antecedencia) musicaNoCard("pre-fim");
       }
 
       function monitorarPassagemMusica() {
@@ -1304,8 +1306,8 @@
         controleSom.setAttribute("aria-pressed", String(!somLigado));
         if (somLigado) {
           musica.volume = 0;
-          fadeEntradaMusica();
           musicaNoCard("botao-do-card");
+          if (!musica.paused) fadeEntradaMusica();
         } else {
           cancelAnimationFrame(rafFadeMusica);
           musica.muted = !somLigado;

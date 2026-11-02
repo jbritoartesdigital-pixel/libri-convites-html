@@ -1250,7 +1250,13 @@
 
         somLigado = !somLigado;
         musica.muted = !somLigado;
-        musica.volume = somLigado ? CONFIG.volumeMusica : 0;
+        if (somLigado) {
+          musica.volume = 0;
+          fadeEntradaCardLibri();
+        } else {
+          cancelAnimationFrame(rafFadeCardLibri);
+          musica.volume = 0;
+        }
         controleSom.classList.toggle("mudo", !somLigado);
       }
 

@@ -779,6 +779,7 @@
       let timerPular = null;
       let rafFim = null;
       let rafAudio = null;
+      let rafFadeCardLibri = null;
       let ultimoAjusteSincronia = 0;
 
       let videoEstavaTocando = false;
@@ -978,6 +979,22 @@
       }
 
       // Sem seek continuo no MP3: ajuste unico no handoff do Card Final.
+      // Música embutida no MP4; MP3 entra suavemente apenas no Card Final.
+      function fadeEntradaCardLibri() {
+        cancelAnimationFrame(rafFadeCardLibri);
+        if (!somLigado || musica.muted) return;
+        const nivelFinal = Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.35)));
+        const duracao = Math.max(400, Number(CONFIG.fadeEntradaMusicaMs ?? 1100));
+        const inicio = performance.now(), nivelInicial = musica.volume;
+        const atualizar = (agora) => {
+          if (musica.muted || musica.paused || !somLigado || document.hidden) return;
+          const p = Math.min(1, (agora - inicio) / duracao);
+          musica.volume = nivelInicial + (nivelFinal - nivelInicial) * p * p * (3 - 2 * p);
+          if (p < 1) rafFadeCardLibri = requestAnimationFrame(atualizar);
+        };
+        rafFadeCardLibri = requestAnimationFrame(atualizar);
+      }
+
       function transicaoSuaveAudio(aoFinalizar) {
         cancelAnimationFrame(rafAudio);
         // Exclusividade auditiva: video para ANTES de desmutar musica.
@@ -988,13 +1005,15 @@
             const destino = tempoEsperadoMusica();
             if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
           } catch (_) {}
+          musica.volume = 0;
           musica.muted = !somLigado;
-          musica.volume = somLigado ? CONFIG.volumeMusica : 0;
           if (musica.paused) {
-            musica.play().catch(() => {
+            musica.play().then(fadeEntradaCardLibri).catch(() => {
               audioDisponivel = false;
               controleSom.classList.remove("visivel");
             });
+          } else {
+            fadeEntradaCardLibri();
           }
         }
         // Mantem tempo de transicao VISUAL sem sobrepor fontes sonoras.

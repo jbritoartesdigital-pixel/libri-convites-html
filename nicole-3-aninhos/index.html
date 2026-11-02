@@ -960,7 +960,8 @@
           musicaNoCard.sincronizado = true;
         }
         musica.volume = Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.4)));
-        musica.muted = false;
+        // O controle usa o estado real do usuário e permanece compatível com iOS.
+        musica.muted = !somLigado;
         if (musica.paused) {
           try {
             const tentativa = musica.play();

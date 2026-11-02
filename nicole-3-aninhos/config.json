@@ -74,5 +74,6 @@
     "superficie": "#FFF3E8",
     "texto": "#29171C"
   },
-  "fadeEntradaMusicaMs": 1100
+  "fadeEntradaMusicaMs": 1100,
+  "antecedenciaFadeMusicaMs": 1800
 }

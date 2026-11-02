@@ -1,0 +1,31 @@
+LIBRI-1050 MARYAH EDUARDA | ANTES DE PUBLICAR
+
+GITHUB | maryah-eduarda-15-anos/imagens/
+capa.png ou capa.jpg
+final.png
+presentes.png (PNG com fundo transparente)
+especial.png (PNG com fundo transparente)
+preview.jpg ou preview.png (workflow gera preview-otimizada.jpg)
+local.jpg (foto REAL da Chácara Santos)
+
+R2 | bucket libri-videos | maryah-eduarda-15-anos/
+abertura.mp4 (vídeo completo, sem duplicar a música)
+musica.mp3 (música instrumental separada)
+
+GitHub Actions > Publicar Libri Convites > Run workflow (manual).
+Validar foto do local e pino do Maps/Waze antes do deploy.
+Confirmar a arte de presentes: a referência posterior mostra "Shorts e saias: 34", mas o formulário oficial diz "short e calça, tam:34".
+
+Preflight:
+[ ] Capa
+[ ] Spinner de abertura e de buffering
+[ ] Vídeo toca no primeiro clique, não salta sozinho ao Card Final
+[ ] Pular aparece imediatamente no início real por 7 segundos
+[ ] Trilha separada toca desde o clique e continua no Card Final
+[ ] Hotspots do Card Final e dos pop-ups conferidos no celular
+[ ] Pop-ups Presentes / Especial com botão X
+[ ] Pix copia corretamente
+[ ] WhatsApp com mensagem curta aprovada
+[ ] Maps/Waze/Uber validado
+[ ] Preview 16:9 e OG
+[ ] Fotos reais de localização

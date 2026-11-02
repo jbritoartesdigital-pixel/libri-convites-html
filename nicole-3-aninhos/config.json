@@ -68,5 +68,6 @@
     "acento": "#EFC2C8",
     "superficie": "#FFF3E8",
     "texto": "#29171C"
-  }
+  },
+  "volumeMusicaCard": 0.4
 }

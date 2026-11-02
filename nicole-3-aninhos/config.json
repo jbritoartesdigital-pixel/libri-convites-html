@@ -4,10 +4,15 @@
   "hostMidia": "https://midia.libriconvites.com.br",
   "capaArquivo": "imagens/capa",
   "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
   "finalArquivo": "imagens/final",
   "presentesArquivo": "imagens/presentes",
   "versaoArquivos": "1",
   "versaoMidia": "2",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.055,
+  "volumeMusicaCard": 0.4,
   "transicaoAudio": 260,
   "tempoPular": 7000,
   "preloadInteligente": true,
@@ -68,6 +73,5 @@
     "acento": "#EFC2C8",
     "superficie": "#FFF3E8",
     "texto": "#29171C"
-  },
-  "volumeMusicaCard": 0.4
+  }
 }

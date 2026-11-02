@@ -11,7 +11,7 @@
   "versaoMidia": "1",
   "inicioMusica": 0.2,
   "atrasoMusica": 0,
-  "volumeMusica": 0.5,
+  "volumeMusica": 0.15,
   "transicaoAudio": 260,
   "tempoPular": 7000,
   "preloadInteligente": true,

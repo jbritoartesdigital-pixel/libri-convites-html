@@ -6,7 +6,7 @@
   "videoArquivo": "abertura.mp4",
   "musicaArquivo": "musica.mp3",
   "finalArquivo": "imagens/final",
-  "presentesArquivo": "imagens/presentes",
+  "presentesArquivo": "imagens/presentes.png",
   "versaoArquivos": "1",
   "versaoMidia": "1",
   "inicioMusica": 0.2,
@@ -74,5 +74,8 @@
     "texto": "#HEX"
   },
   "modoConfirmacao": "whatsapp",
-  "linkRSVP": ""
+  "linkRSVP": "",
+  "popupsImagem": {
+    "manual": "imagens/manual.png"
+  }
 }

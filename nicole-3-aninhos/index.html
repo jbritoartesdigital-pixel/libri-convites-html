@@ -788,6 +788,8 @@
       let finalizando = false;
       let somLigado = true;
       let audioDisponivel = true;
+      let musicaSolicitada = false;
+      let ultimaTentativaMusica = 0;
       let midiaAquecida = false;
 
       let timerPular = null;
@@ -976,34 +978,62 @@
         return esperado;
       }
 
-      function iniciarMusicaExterna() {
-        // MP3 separado do video no R2, audivel desde o clique e continuo ate o final.
-        musica.muted = !somLigado;
+      // Em navegadores móveis, play() de MP3 pode falhar temporariamente
+      // (NotAllowedError / AbortError) mesmo quando o vídeo já começou.
+      // Não transformar uma falha transitória em "som indisponível" permanente.
+      // O primeiro play ocorre no gesto da capa, depois de video.play().
+      function tentarMusicaExterna(origem, gestoDireto = false) {
+        if (!musicaSolicitada || !somLigado || document.hidden) return;
+        if (!musica.paused && !musica.ended) return;
+
+        const agora = Date.now();
+        if (!gestoDireto && agora - ultimaTentativaMusica < 1800) return;
+        ultimaTentativaMusica = agora;
+
+        if (musica.error) {
+          if (!gestoDireto) return;
+          try { musica.load(); } catch (erro) {
+            console.warn("[Libri] Erro ao recarregar música:", erro?.name || erro);
+            return;
+          }
+        }
+
+        musica.muted = false;
         musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-        try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0)); } catch (_) {}
-        const tentativa = musica.play();
-        if (tentativa && typeof tentativa.catch === "function") {
-          tentativa.catch(() => {
-            audioDisponivel = false;
-            controleSom.classList.remove("visivel");
-          });
+        try {
+          const tentativa = musica.play();
+          if (tentativa && typeof tentativa.then === "function") {
+            tentativa.then(() => {
+              audioDisponivel = true;
+            }).catch((erro) => {
+              console.warn("[Libri] Música externa pendente de nova tentativa:", origem, erro?.name || erro);
+              // Permissão, buffering, troca de aba e AbortError podem se recuperar.
+              // Não desabilitar o som em erros transitórios de play().
+            });
+          }
+        } catch (erro) {
+          console.warn("[Libri] Música não iniciou:", origem, erro?.name || erro);
         }
       }
 
-      // A musica externa nao reinicia ao entrar no card; a trilha continua.
+      function iniciarMusicaExterna() {
+        // Music file is independent from MP4; never change user-approved volume.
+        musicaSolicitada = true;
+        musica.muted = !somLigado;
+        musica.volume = somLigado ? CONFIG.volumeMusica : 0;
+        try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0)); } catch (_) {}
+        tentarMusicaExterna("toque-na-capa", true);
+      }
+
+      // O MP3 continua no mesmo ponto ao passar para o Card Final.
       function transicaoSuaveAudio(aoFinalizar) {
         cancelAnimationFrame(rafAudio);
         video.muted = true;
         video.pause();
-        if (audioDisponivel) {
-          musica.muted = !somLigado;
-          musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-          if (musica.paused) {
-            musica.play().catch(() => {
-              audioDisponivel = false;
-              controleSom.classList.remove("visivel");
-            });
-          }
+        if (musicaSolicitada && somLigado) {
+          musica.muted = false;
+          musica.volume = CONFIG.volumeMusica;
+          tentarMusicaExterna("card-final");
         }
         setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
       }
@@ -1143,8 +1173,9 @@
           finalAtivo = true;
           finalizando = false;
 
-          if (audioDisponivel) {
+          if (CONFIG.musicaArquivo) {
             controleSom.classList.add("visivel");
+            controleSom.classList.toggle("mudo", !somLigado);
           }
         });
       }
@@ -1255,21 +1286,20 @@
       }
 
       function alternarSom() {
-        if (!audioDisponivel) return;
-
         somLigado = !somLigado;
         musica.muted = !somLigado;
         musica.volume = somLigado ? CONFIG.volumeMusica : 0;
         controleSom.classList.toggle("mudo", !somLigado);
+        if (somLigado && musicaSolicitada) tentarMusicaExterna("controle-de-som", true);
       }
 
       function tratarVisibilidade() {
         if (document.hidden) {
           videoEstavaTocando = !video.paused && !finalAtivo && !finalizando;
-          musicaEstavaTocando = !musica.paused;
+          musicaEstavaTocando = musicaSolicitada && somLigado;
 
           if (videoEstavaTocando) video.pause();
-          if (musicaEstavaTocando) musica.pause();
+          if (!musica.paused) musica.pause();
           return;
         }
 
@@ -1277,8 +1307,8 @@
           video.play().then(acompanharFinal).catch(() => {});
         }
 
-        if (musicaEstavaTocando && audioDisponivel) {
-          musica.play().catch(() => {});
+        if (musicaEstavaTocando) {
+          tentarMusicaExterna("retorno-ao-convite");
         }
 
         videoEstavaTocando = false;
@@ -1337,18 +1367,37 @@
         }
       });
 
+      musica.addEventListener("playing", () => {
+        audioDisponivel = true;
+        if (finalAtivo) controleSom.classList.add("visivel");
+      });
+
+      musica.addEventListener("canplay", () => {
+        if (musicaSolicitada && musica.paused) tentarMusicaExterna("mp3-pronto");
+      });
+
+      video.addEventListener("playing", () => {
+        if (musicaSolicitada && musica.paused) tentarMusicaExterna("video-iniciado");
+      });
+
+      // Um toque genuíno reativa a trilha, sem criar botão nem impedir os hotspots.
+      document.addEventListener("pointerdown", () => {
+        if (musicaSolicitada && somLigado && musica.paused) {
+          tentarMusicaExterna("novo-toque", true);
+        }
+      }, { capture: true });
+
       musica.addEventListener("error", () => {
         audioDisponivel = false;
-        controleSom.classList.remove("visivel");
+        console.warn("[Libri] MP3 não carregou; tentativa no próximo toque:", musica.error?.code);
+        // Falhas de rede devem permitir recuperação no próximo gesto.
       });
 
       document.addEventListener("visibilitychange", tratarVisibilidade);
 
       window.addEventListener("pageshow", (event) => {
-        if (event.persisted && finalAtivo && audioDisponivel) {
-          musica.muted = !somLigado;
-          musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-          musica.play().catch(() => {});
+        if (event.persisted && musicaSolicitada && somLigado) {
+          tentarMusicaExterna("pageshow");
         }
       });
 

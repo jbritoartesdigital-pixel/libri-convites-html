@@ -754,6 +754,7 @@
       let passagemMusicaArmada = false;
       let ultimoAjusteMusica = 0;
       let rafMusica = null;
+      let rafFadeMusica = null;
 
       let timerPular = null;
 
@@ -973,20 +974,50 @@
         }
       }
 
+      function volumeMusicaCard() {
+        return Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.35)));
+      }
+
+      function fadeEntradaMusica() {
+        cancelAnimationFrame(rafFadeMusica);
+        const alvo = volumeMusicaCard();
+        if (!somLigado || musica.muted) return;
+        const inicio = performance.now();
+        const volumeInicial = musica.volume;
+        const duracao = Math.max(400, Number(CONFIG.fadeEntradaMusicaMs ?? 1100));
+        const atualizar = (agora) => {
+          if (!somLigado || musica.muted || musica.paused || document.hidden) return;
+          const progresso = Math.min(1, (agora - inicio) / duracao);
+          // Curva smoothstep: subida contínua, sem degrau sonoro.
+          const suavizado = progresso * progresso * (3 - 2 * progresso);
+          musica.volume = volumeInicial + (alvo - volumeInicial) * suavizado;
+          if (progresso < 1) rafFadeMusica = requestAnimationFrame(atualizar);
+        };
+        rafFadeMusica = requestAnimationFrame(atualizar);
+      }
+
       function musicaNoCard(origem) {
         if (!musicaSolicitada || !somLigado) return;
-        // Jamais pausar, reiniciar ou fazer seek na passagem vídeo -> card.
+        const primeiraAtivacao = !passagemMusicaArmada;
         passagemMusicaArmada = true;
-        musica.volume = Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.4)));
+        // Sem seek, pause ou reset no handoff: áudio continua do ponto já corrente.
+        if (primeiraAtivacao) musica.volume = 0;
         musica.muted = !somLigado;
+        const iniciarFade = () => {
+          if (primeiraAtivacao || musica.volume < volumeMusicaCard() * 0.95)
+            fadeEntradaMusica();
+        };
         if (musica.paused) {
           try {
             const tentativa = musica.play();
-            if (tentativa?.catch) tentativa.catch((erro) =>
+            if (tentativa?.then) tentativa.then(iniciarFade).catch((erro) =>
               console.warn("[Libri] MP3 aguardando autorização:", origem, erro?.name || erro));
+            else iniciarFade();
           } catch (erro) {
             console.warn("[Libri] MP3 aguardando toque:", origem, erro?.name || erro);
           }
+        } else {
+          iniciarFade();
         }
       }
 
@@ -1023,6 +1054,7 @@
         console.error("[Libri] Reprodução não iniciada:", erro, video.currentSrc);
         clearTimeout(timerPular);
         cancelAnimationFrame(rafMusica);
+        cancelAnimationFrame(rafFadeMusica);
         pular.classList.remove("visivel");
         video.pause();
         video.muted = false;
@@ -1249,7 +1281,10 @@
           videoEstavaTocando = !video.paused && !finalAtivo && !finalizando;
           musicaEstavaTocando = !musica.paused;
           if (videoEstavaTocando) video.pause();
-          if (musicaEstavaTocando) musica.pause();
+          if (musicaEstavaTocando) {
+            cancelAnimationFrame(rafFadeMusica);
+            musica.pause();
+          }
           return;
         }
         if (videoEstavaTocando && !finalAtivo && !finalizando)
@@ -1267,8 +1302,14 @@
         somLigado = !somLigado;
         controleSom.classList.toggle("mudo", !somLigado);
         controleSom.setAttribute("aria-pressed", String(!somLigado));
-        if (somLigado) musicaNoCard("botao-do-card");
-        else musica.muted = !somLigado;
+        if (somLigado) {
+          musica.volume = 0;
+          fadeEntradaMusica();
+          musicaNoCard("botao-do-card");
+        } else {
+          cancelAnimationFrame(rafFadeMusica);
+          musica.muted = !somLigado;
+        }
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);

@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "Nicole faz 3 aninhos! | 06 de dezembro de 2026",
+  "pastaCliente": "nicole-3-aninhos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "🎀 Olá! Estou confirmando minha presença no aniversário de 3 aninhos da Nicole, no dia 06/12/2026, às 16h.\n\n👨‍👩‍👧‍👦 Quantidade de pessoas: ___ pessoas no total, contando comigo.",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Star Happy Colombo",
+    "linha1": "Rua Brasílio Bontorin, 545",
+    "linha2": "",
+    "linha3": "Colombo - PR"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Star%20Happy%20Colombo%2C%20Rua%20Bras%C3%ADlio%20Bontorin%20545%2C%20Colombo%2C%20PR",
+  "linkWaze": "https://www.waze.com/ul?q=Star%20Happy%20Colombo%2C%20Rua%20Bras%C3%ADlio%20Bontorin%20545%2C%20Colombo%2C%20PR&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Star Happy Colombo",
+  "uberDestinoEndereco": "Star Happy Colombo, Rua Brasílio Bontorin, 545, Colombo - PR",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "12.2%",
+      "top": "76.0%",
+      "width": "24.0%",
+      "height": "14.5%"
+    },
+    "localizacao": {
+      "left": "37.7%",
+      "top": "76.0%",
+      "width": "24.0%",
+      "height": "14.5%"
+    },
+    "presentes": {
+      "left": "63.0%",
+      "top": "76.0%",
+      "width": "24.0%",
+      "height": "14.5%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#291A1C",
+    "principal": "#C91D2A",
+    "claro": "#FFF7ED",
+    "acento": "#EFC2C8",
+    "superficie": "#FFF3E8",
+    "texto": "#29171C"
+  }
+}

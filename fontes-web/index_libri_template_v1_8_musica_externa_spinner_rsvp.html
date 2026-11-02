@@ -547,7 +547,11 @@
     .presentes-shell {
       width: min(94vw, 540px);
       max-height: 94dvh;
-      background: #fff;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
       display: grid;
       place-items: center;
     }
@@ -559,8 +563,27 @@
       height: auto;
       max-height: 94dvh;
       object-fit: contain;
-      background: #fff;
+      background: transparent;
     }
+
+    /* Popup de arte em PNG alfa (Presentes, Manual e extras). Nunca criar folha branca. */
+    .popup-imagem-modal {
+      position:fixed; inset:0; z-index:1450; display:flex; align-items:center; justify-content:center;
+      padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+               max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      background: rgba(19, 11, 16, .66); backdrop-filter: blur(6px);
+      opacity:0; visibility:hidden; pointer-events:none; transition:opacity .18s ease, visibility .18s ease;
+    }
+    .popup-imagem-modal.aberto { opacity:1; visibility:visible; pointer-events:auto; }
+    .popup-imagem-shell { position:relative; max-width: min(94vw, 560px); max-height:90dvh;
+      background: transparent; border:0; box-shadow:none; overflow:visible; display:grid; place-items:center; }
+    .popup-imagem-shell img { display:block; width:100%; height:auto; max-height:90dvh;
+      object-fit:contain; background:transparent; }
+    .popup-imagem-fechar { position:absolute; top:6px; right:6px; z-index:10; width:42px; height:42px;
+      border:0; border-radius:50%; background:rgba(255,255,255,.95); color:#2a1c20; font-size:25px;
+      line-height:1; box-shadow:0 3px 12px rgba(0,0,0,.22); cursor:pointer; }
+    .presentes-shell > .modal-fechar { background:rgba(255,255,255,.94); }
+    @media (prefers-reduced-motion: reduce) { .popup-imagem-modal {transition:none;} }
 
     #hotspotPix {
       z-index: 6;
@@ -802,6 +825,15 @@
     </div>
   </section>
 
+  <!-- Este modal e utilizado por botoes explicitamente aprovados com data-libri-popup-imagem="manual" (ou outro id).
+       A arte deve ser PNG transparente com alfa; o botao X pertence ao HTML. -->
+  <section id="modalImagemExtra" class="popup-imagem-modal" role="dialog" aria-modal="true" aria-label="Informações adicionais" aria-hidden="true">
+    <div class="popup-imagem-shell">
+      <img id="imagemExtra" alt="Informações do convite" draggable="false">
+      <button id="fecharImagemExtra" class="popup-imagem-fechar" type="button" aria-label="Fechar">&times;</button>
+    </div>
+  </section>
+
   <audio id="musica" preload="metadata" loop></audio>
 
   <script>
@@ -861,6 +893,9 @@
       const hotspotPix = document.getElementById("hotspotPix");
       const fecharPresentes = document.getElementById("fecharPresentes");
       const toastPix = document.getElementById("toastPix");
+      const modalImagemExtra = document.getElementById("modalImagemExtra");
+      const imagemExtra = document.getElementById("imagemExtra");
+      const fecharImagemExtra = document.getElementById("fecharImagemExtra");
 
       let conviteAberto = false;
       let finalAtivo = false;
@@ -1328,6 +1363,27 @@
         abrirDestino(url);
       }
 
+      // data-libri-popup-imagem corresponde a uma chave de CONFIG.popupsImagem,
+      // ex.: CONFIG.popupsImagem.manual = "imagens/manual.png".
+      async function abrirImagemExtra(chave) {
+        const arquivos = CONFIG.popupsImagem || {};
+        const caminho = arquivos[chave];
+        if (!caminho || !/^[a-z0-9_-]+$/i.test(String(chave))) return;
+        imagemExtra.removeAttribute("src");
+        imagemExtra.alt = String(chave).replace(/[-_]/g, " ");
+        modalImagemExtra.classList.add("aberto");
+        modalImagemExtra.setAttribute("aria-hidden", "false");
+        fecharImagemExtra.focus();
+        const carregou = await resolverImagem(imagemExtra, caminho);
+        if (!carregou) fecharImagemExtraModal();
+      }
+
+      function fecharImagemExtraModal() {
+        modalImagemExtra.classList.remove("aberto");
+        modalImagemExtra.setAttribute("aria-hidden", "true");
+        imagemExtra.removeAttribute("src");
+      }
+
       async function abrirPresentes() {
         modalPresentes.classList.add("aberto");
         fecharPresentes.focus();
@@ -1415,6 +1471,14 @@
       hotspotLocalizacao.addEventListener("click", abrirLocalizacao);
       hotspotPresentes.addEventListener("click", abrirPresentes);
       hotspotPix.addEventListener("click", copiarChavePix);
+      // Somente controles aprovados: nao gerar hotspots extras automaticamente.
+      document.querySelectorAll("[data-libri-popup-imagem]").forEach((botao) => {
+        botao.addEventListener("click", () => abrirImagemExtra(botao.dataset.libriPopupImagem));
+      });
+      fecharImagemExtra.addEventListener("click", fecharImagemExtraModal);
+      modalImagemExtra.addEventListener("click", (e) => {
+        if (e.target === modalImagemExtra) fecharImagemExtraModal();
+      });
 
       abrirGoogleMaps.addEventListener("click", () => abrirDestino(CONFIG.linkMapa));
       abrirWaze.addEventListener("click", () => abrirDestino(CONFIG.linkWaze));
@@ -1441,6 +1505,7 @@
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
 
+        if (modalImagemExtra.classList.contains("aberto")) { fecharImagemExtraModal(); return; }
         if (modalRSVP.classList.contains("aberto")) { fecharRSVPModal(); return; }
         if (modalPresentes.classList.contains("aberto")) {
           fecharPresentesModal();

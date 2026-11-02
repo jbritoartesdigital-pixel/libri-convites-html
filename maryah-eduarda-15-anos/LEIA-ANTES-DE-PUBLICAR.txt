@@ -4,7 +4,7 @@ GITHUB | maryah-eduarda-15-anos/imagens/
 capa.png ou capa.jpg
 final.png
 presentes.png (PNG com fundo transparente)
-especial.png (PNG com fundo transparente)
+pedido.png (PNG com fundo transparente)
 preview.jpg ou preview.png (workflow gera preview-otimizada.jpg)
 local.jpg (foto REAL da Chácara Santos)
 

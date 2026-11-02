@@ -1001,47 +1001,44 @@
       }
 
       // Ajustar a posição do MP3 enquanto ainda está mudo. Nunca buscar na faixa no handoff.
+      // Buscar no MP3 apenas uma vez, enquanto inaudível e longe do fim.
+      // Começar o fade com antecedência para levar a mesma trilha ao Card Final.
       function prepararFadeCardLibri(restante) {
-        if (!audioDisponivel || !somLigado || fadeCardAntecipado || document.hidden) return;
-        if (restante > 0.95 && restante <= 2.3 && !fadeCardSincronizado) {
+        if (!audioDisponivel || !somLigado || fadeCardAntecipado ||
+            document.hidden || video.paused) return;
+        if (!fadeCardSincronizado && restante > 5 && restante <= 7.5 &&
+            !musica.paused && musica.readyState >= 2) {
           fadeCardSincronizado = true;
           try {
             const destino = tempoEsperadoMusica();
-            if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
+            if (Math.abs(musica.currentTime - destino) > 0.35) musica.currentTime = destino;
           } catch (_) {}
         }
-        if (restante <= 0 || restante > Math.max(0.7, Number(CONFIG.fadeEntradaMusicaMs ?? 1100) / 1000)) return;
+        const antecedencia = Math.max(650, Number(CONFIG.antecedenciaFadeMusicaMs ?? 2800)) / 1000;
+        if (restante <= 0 || restante > antecedencia) return;
         fadeCardAntecipado = true;
         musica.volume = 0;
         musica.muted = !somLigado;
         if (musica.paused) {
           musica.play().then(fadeEntradaCardLibri).catch((erro) =>
-            console.warn("[Libri] MP3 aguarda permissão:", erro?.name || erro));
+            console.warn("[Libri] MP3 aguarda autorização:", erro?.name || erro));
         } else fadeEntradaCardLibri();
       }
 
       function transicaoSuaveAudio(aoFinalizar) {
         cancelAnimationFrame(rafAudio);
+        // Não buscar, zerar, pausar nem reiniciar a música na troca de tela.
         video.muted = true;
         video.pause();
         if (audioDisponivel) {
           if (!fadeCardAntecipado) {
+            // Caso o convidado clique em Pular, iniciar a faixa de onde estava.
             fadeCardAntecipado = true;
-            if (!fadeCardSincronizado) {
-              fadeCardSincronizado = true;
-              try {
-                const destino = tempoEsperadoMusica();
-                if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
-              } catch (_) {}
-            }
             musica.volume = 0;
             musica.muted = !somLigado;
             if (musica.paused) musica.play().then(fadeEntradaCardLibri).catch(() => {});
             else fadeEntradaCardLibri();
-          } else {
-            // Fade já começou ANTES do fim do vídeo: não pausá-lo nem reiniciá-lo.
-            musica.muted = !somLigado;
-          }
+          } else musica.muted = !somLigado;
         }
         setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
       }
@@ -1142,10 +1139,6 @@
             const restante = video.duration - video.currentTime;
             prepararFadeCardLibri(restante);
 
-            if (restante > 0 && restante <= 0.45) {
-              finalizarVideo();
-              return;
-            }
           }
 
           rafFim = requestAnimationFrame(verificar);
@@ -1163,26 +1156,21 @@
         cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
 
+        // Ativar a música ANTES de aguardar a imagem do Card Final.
+        const audioPronto = new Promise((resolve) => transicaoSuaveAudio(resolve));
         await carregarFinal().catch(() => false);
 
         finalTela.classList.add("ativo");
         videoTela.classList.add("saindo");
-
-        transicaoSuaveAudio(() => {
-          video.pause();
-
-          videoTela.classList.remove("ativo");
-          videoTela.classList.remove("saindo");
-          videoTela.style.visibility = "hidden";
-
-          video.volume = 1;
-          finalAtivo = true;
-          finalizando = false;
-
-          if (audioDisponivel) {
-            controleSom.classList.add("visivel");
-          }
-        });
+        await audioPronto;
+        video.pause();
+        videoTela.classList.remove("ativo");
+        videoTela.classList.remove("saindo");
+        videoTela.style.visibility = "hidden";
+        video.volume = 1;
+        finalAtivo = true;
+        finalizando = false;
+        if (audioDisponivel) controleSom.classList.add("visivel");
       }
 
       async function abrirLocalizacao() {
@@ -1372,16 +1360,8 @@
       });
 
       video.addEventListener("timeupdate", () => {
-        if (finalizando || finalAtivo) return;
-
-
-        if (
-          Number.isFinite(video.duration) &&
-          video.duration > 0 &&
-          (video.duration - video.currentTime) <= 0.45
-        ) {
-          finalizarVideo();
-        }
+        if (finalizando || finalAtivo || !Number.isFinite(video.duration) || video.paused) return;
+        prepararFadeCardLibri(video.duration - video.currentTime);
       });
 
       video.addEventListener("ended", finalizarVideo);

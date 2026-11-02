@@ -751,6 +751,9 @@
       let musicaSolicitada = false;
       let somLigado = true;
       let musicaEstavaTocando = false;
+      let passagemMusicaArmada = false;
+      let ultimoAjusteMusica = 0;
+      let rafMusica = null;
 
       let timerPular = null;
 
@@ -933,65 +936,100 @@
       }
 
       function iniciarMusicaSilenciosa() {
+        // O MP3 avança silenciosamente desde o gesto inicial; a música do vídeo vem do CapCut.
         musicaSolicitada = true;
+        passagemMusicaArmada = false;
         musica.muted = true;
         musica.volume = 0;
         try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0)); } catch (_) {}
+        retomarMusicaSilenciosa("toque-na-capa");
+      }
+
+      function retomarMusicaSilenciosa(origem) {
+        if (!musicaSolicitada || passagemMusicaArmada || finalAtivo || finalizando ||
+            !musica.paused || document.hidden) return;
+        musica.muted = true;
+        musica.volume = 0;
         try {
           const tentativa = musica.play();
-          if (tentativa?.catch) tentativa.catch((e) => {
-            console.warn("[Libri] MP3 silencioso não iniciou; será retomado no Card:", e?.name || e);
-          });
-        } catch (e) {
-          console.warn("[Libri] MP3 silencioso não iniciou:", e?.name || e);
+          if (tentativa?.catch) tentativa.catch((erro) =>
+            console.warn("[Libri] MP3 silencioso aguardando:", origem, erro?.name || erro));
+        } catch (erro) {
+          console.warn("[Libri] MP3 silencioso aguardando:", origem, erro?.name || erro);
+        }
+      }
+
+      function alinharMusicaEnquantoSilenciosa() {
+        if (!musicaSolicitada || passagemMusicaArmada || finalizando || finalAtivo ||
+            video.paused || musica.paused || musica.readyState < 2 || video.readyState < 2) return;
+        const agora = Date.now();
+        if (agora - ultimoAjusteMusica < 1200) return;
+        ultimoAjusteMusica = agora;
+        const restante = Number.isFinite(video.duration) ? video.duration - video.currentTime : Infinity;
+        if (restante < 0.75) return;
+        const esperado = tempoEsperadoMusica();
+        if (Math.abs(musica.currentTime - esperado) > 0.35) {
+          try { musica.currentTime = esperado; } catch (_) {}
         }
       }
 
       function musicaNoCard(origem) {
         if (!musicaSolicitada || !somLigado) return;
-        // Um único seek no handoff para casar com a trilha exportada no CapCut.
-        if (!musicaNoCard.sincronizado) {
-          try {
-            const destino = tempoEsperadoMusica();
-            if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
-          } catch (e) {
-            console.warn("[Libri] Ajuste de tempo do MP3:", e?.name || e);
-          }
-          musicaNoCard.sincronizado = true;
-        }
+        // Jamais pausar, reiniciar ou fazer seek na passagem vídeo -> card.
+        passagemMusicaArmada = true;
         musica.volume = Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.4)));
-        // O controle usa o estado real do usuário e permanece compatível com iOS.
         musica.muted = !somLigado;
         if (musica.paused) {
           try {
             const tentativa = musica.play();
-            if (tentativa?.catch) tentativa.catch((e) => {
-              console.warn("[Libri] MP3 do Card Final aguardando toque:", origem, e?.name || e);
-            });
-          } catch (e) {
-            console.warn("[Libri] MP3 do Card Final bloqueado:", origem, e?.name || e);
+            if (tentativa?.catch) tentativa.catch((erro) =>
+              console.warn("[Libri] MP3 aguardando autorização:", origem, erro?.name || erro));
+          } catch (erro) {
+            console.warn("[Libri] MP3 aguardando toque:", origem, erro?.name || erro);
           }
         }
       }
 
+      function anteciparPassagemMusica() {
+        if (!musicaSolicitada || passagemMusicaArmada || finalizando || finalAtivo ||
+            !conviteAberto || video.paused || !Number.isFinite(video.duration)) return;
+        const restante = video.duration - video.currentTime;
+        // Troca sonora antes do evento ended, sem cortar o fim da fala ou o último frame.
+        if (restante >= 0 && restante <= 0.16) musicaNoCard("pre-fim");
+      }
+
+      function monitorarPassagemMusica() {
+        cancelAnimationFrame(rafMusica);
+        const verificar = () => {
+          if (!conviteAberto || finalAtivo || finalizando || video.ended || video.error) return;
+          alinharMusicaEnquantoSilenciosa();
+          anteciparPassagemMusica();
+          rafMusica = requestAnimationFrame(verificar);
+        };
+        rafMusica = requestAnimationFrame(verificar);
+      }
+
       function transicaoSuaveAudio(aoFinalizar) {
-        // Exclusividade auditiva: parar o MP4 ANTES de desmutar o MP3.
+        cancelAnimationFrame(rafMusica);
+        // MP3 já tocava e fica audível; pausar apenas o vídeo no término real.
+        musicaNoCard("fim-do-video");
         video.muted = true;
         video.pause();
-        musicaNoCard("fim-do-video");
-        setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
+        setTimeout(aoFinalizar, Math.max(120, Number(CONFIG.transicaoAudio) || 260));
       }
 
       function restaurarCapaAposFalha(erro) {
         if (finalAtivo || finalizando) return;
         console.error("[Libri] Reprodução não iniciada:", erro, video.currentSrc);
         clearTimeout(timerPular);
+        cancelAnimationFrame(rafMusica);
         pular.classList.remove("visivel");
         video.pause();
         video.muted = false;
         musica.pause();
         musica.muted = true;
         musicaSolicitada = false;
+        passagemMusicaArmada = false;
         videoTela.classList.remove("ativo", "saindo");
         videoTela.style.visibility = "hidden";
         capaTela.classList.remove("saindo");
@@ -1058,6 +1096,7 @@
                 carregarPresentes().catch(() => false);
         esconderCapa();
         carregandoVideo.hidden = true;
+        monitorarPassagemMusica();
 
         /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
                 pular.classList.add("visivel");
@@ -1075,6 +1114,7 @@
 
         finalizando = true;
         clearTimeout(timerPular);
+        cancelAnimationFrame(rafMusica);
         pular.classList.remove("visivel");
 
         // Handoff IMEDIATO quando o MP4 termina: não aguardar o download
@@ -1205,20 +1245,18 @@
 
       function tratarVisibilidade() {
         if (document.hidden) {
+          cancelAnimationFrame(rafMusica);
           videoEstavaTocando = !video.paused && !finalAtivo && !finalizando;
           musicaEstavaTocando = !musica.paused;
           if (videoEstavaTocando) video.pause();
           if (musicaEstavaTocando) musica.pause();
           return;
         }
-        if (videoEstavaTocando && !finalAtivo && !finalizando) video.play().catch(() => {});
+        if (videoEstavaTocando && !finalAtivo && !finalizando)
+          video.play().then(monitorarPassagemMusica).catch(() => {});
         if (musicaEstavaTocando && musicaSolicitada) {
-          if (finalAtivo) musicaNoCard("volta-da-aba");
-          else {
-            musica.muted = true;
-            musica.volume = 0;
-            musica.play().catch(() => {});
-          }
+          if (finalAtivo || passagemMusicaArmada) musicaNoCard("volta-da-aba");
+          else retomarMusicaSilenciosa("volta-da-aba");
         }
         videoEstavaTocando = false;
         musicaEstavaTocando = false;
@@ -1230,7 +1268,7 @@
         controleSom.classList.toggle("mudo", !somLigado);
         controleSom.setAttribute("aria-pressed", String(!somLigado));
         if (somLigado) musicaNoCard("botao-do-card");
-        else musica.muted = true;
+        else musica.muted = !somLigado;
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
@@ -1281,6 +1319,16 @@
         if (modalLocalizacao.classList.contains("aberto")) {
           fecharLocalizacaoModal();
         }
+      });
+
+      video.addEventListener("timeupdate", () => {
+        alinharMusicaEnquantoSilenciosa();
+        anteciparPassagemMusica();
+      });
+
+      musica.addEventListener("canplay", () => {
+        if (musicaSolicitada && !passagemMusicaArmada && musica.paused && !document.hidden)
+          retomarMusicaSilenciosa("mp3-pronto");
       });
 
       video.addEventListener("ended", finalizarVideo);

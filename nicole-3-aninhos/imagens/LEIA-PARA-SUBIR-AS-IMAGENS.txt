@@ -1,0 +1,14 @@
+LIBRI-1048 NICOLE | IMAGENS PENDENTES
+capa.jpg (ou .png/.webp)
+final.jpg (ou .png/.webp), composite com Minnie inserida
+presentes.jpg (ou .png/.webp)
+preview.jpg (ou .png), 16:9 (gerará preview-otimizada.jpg no deploy)
+local.jpg (ou .png/.webp), foto REAL do local
+
+MÍDIA EXTERNA NO R2:
+https://midia.libriconvites.com.br/nicole-3-aninhos/abertura.mp4
+https://midia.libriconvites.com.br/nicole-3-aninhos/musica.mp3
+
+PENDENTE PARA PUBLICAR: numeroWhatsapp; upload das mídias; teste de áudio/video,
+3 hotspots e localização; publicação MANUAL no workflow Publicar Libri Convites.
+O linkMapa é busca textual, não um pin validado.

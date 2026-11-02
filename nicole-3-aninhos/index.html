@@ -752,7 +752,7 @@
       let somLigado = true;
       let musicaEstavaTocando = false;
       let passagemMusicaArmada = false;
-      let ultimoAjusteMusica = 0;
+      let sincronizacaoInicialConcluida = false;
       let rafMusica = null;
       let rafFadeMusica = null;
 
@@ -940,6 +940,7 @@
         // O MP3 avança silenciosamente desde o gesto inicial; a música do vídeo vem do CapCut.
         musicaSolicitada = true;
         passagemMusicaArmada = false;
+        sincronizacaoInicialConcluida = false;
         musica.muted = true;
         musica.volume = 0;
         try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0)); } catch (_) {}
@@ -961,13 +962,20 @@
       }
 
       function alinharMusicaEnquantoSilenciosa() {
-        if (!musicaSolicitada || passagemMusicaArmada || finalizando || finalAtivo ||
-            video.paused || musica.paused || musica.readyState < 2 || video.readyState < 2) return;
-        const agora = Date.now();
-        if (agora - ultimoAjusteMusica < 1200) return;
-        ultimoAjusteMusica = agora;
-        const restante = Number.isFinite(video.duration) ? video.duration - video.currentTime : Infinity;
-        if (restante < 0.75) return;
+        // Buscar no MP3 repetidamente perto do final provoca buffering.
+        // Fazer no máximo UMA sincronização, no começo, enquanto inaudível.
+        if (sincronizacaoInicialConcluida || !musicaSolicitada ||
+            passagemMusicaArmada || finalizando || finalAtivo ||
+            video.paused || musica.paused ||
+            musica.readyState < 2 || video.readyState < 2 ||
+            video.currentTime < 0.5) return;
+
+        const restante = Number.isFinite(video.duration)
+          ? video.duration - video.currentTime : Infinity;
+        // Proibir seeks nos últimos 5 s, mesmo se o MP3 demorar a carregar.
+        if (restante < 5) return;
+
+        sincronizacaoInicialConcluida = true;
         const esperado = tempoEsperadoMusica();
         if (Math.abs(musica.currentTime - esperado) > 0.35) {
           try { musica.currentTime = esperado; } catch (_) {}
@@ -1027,7 +1035,7 @@
         const restante = video.duration - video.currentTime;
         // Iniciar o fade ~1,1 s ANTES de terminar o MP4; o Card recebe a
         // trilha já em andamento. Não antecipar o fim das falas nem da imagem.
-        const antecedencia = Math.max(650, Number(CONFIG.antecedenciaFadeMusicaMs ?? 1100)) / 1000;
+        const antecedencia = Math.max(650, Number(CONFIG.antecedenciaFadeMusicaMs ?? 1800)) / 1000;
         if (restante > 0 && restante <= antecedencia) musicaNoCard("pre-fim");
       }
 
@@ -1064,6 +1072,7 @@
         musica.muted = true;
         musicaSolicitada = false;
         passagemMusicaArmada = false;
+        sincronizacaoInicialConcluida = false;
         videoTela.classList.remove("ativo", "saindo");
         videoTela.style.visibility = "hidden";
         capaTela.classList.remove("saindo");

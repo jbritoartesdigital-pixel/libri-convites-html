@@ -1076,23 +1076,25 @@
         clearTimeout(timerPular);
         pular.classList.remove("visivel");
 
+        // Handoff IMEDIATO quando o MP4 termina: não aguardar o download
+        // da arte final, pois isso causaria silêncio perceptível.
+        const transicaoAudioConcluida = new Promise((resolve) => transicaoSuaveAudio(resolve));
         await carregarFinal().catch(() => false);
 
         finalTela.classList.add("ativo");
         videoTela.classList.add("saindo");
 
-        transicaoSuaveAudio(() => {
-          video.pause();
+        await transicaoAudioConcluida;
+        await new Promise((resolve) => setTimeout(resolve, 180));
+        video.pause();
+        videoTela.classList.remove("ativo");
+        videoTela.classList.remove("saindo");
+        videoTela.style.visibility = "hidden";
 
-          videoTela.classList.remove("ativo");
-          videoTela.classList.remove("saindo");
-          videoTela.style.visibility = "hidden";
-
-          video.volume = 1;
-          finalAtivo = true;
-          finalizando = false;
-          controleSom.classList.add("visivel");
-        });
+        video.volume = 1;
+        finalAtivo = true;
+        finalizando = false;
+        controleSom.classList.add("visivel");
       }
 
       async function abrirLocalizacao() {

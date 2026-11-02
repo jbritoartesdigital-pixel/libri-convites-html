@@ -947,14 +947,14 @@
       // Preparar a continuidade enquanto o MP3 ainda está silencioso.
       function prepararFadeCardLibri(restante) {
         if (!audioDisponivel || !somLigado || fadeCardAntecipado || document.hidden) return;
-        if (restante > 0.95 && restante <= 2.3 && !fadeCardSincronizado) {
+        if (restante > 3.1 && restante <= 5.5 && !fadeCardSincronizado) {
           fadeCardSincronizado = true;
           try {
             const destino = tempoEsperadoMusica();
             if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
           } catch (_) {}
         }
-        if (restante <= 0 || restante > Math.max(0.7, Number(CONFIG.fadeEntradaMusicaMs ?? 1100) / 1000)) return;
+        if (restante <= 0 || restante > Math.max(0.7, Number(CONFIG.antecedenciaFadeMusicaMs ?? 2800) / 1000)) return;
         fadeCardAntecipado = true;
         musica.volume = 0;
         musica.muted = !somLigado;

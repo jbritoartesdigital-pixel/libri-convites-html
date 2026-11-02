@@ -1,0 +1,78 @@
+{
+  "tituloPagina": "TITULO_CRIATIVO_APROVADO",
+  "pastaCliente": "SLUG_DO_CONVITE",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "MENSAGEM_CURTA_DE_CONFIRMACAO_SEM_DATA_HORARIO_OU_QUANTIDADE",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "NOME_REAL_DO_LOCAL",
+    "linha1": "RUA_E_NUMERO",
+    "linha2": "",
+    "linha3": "CIDADE_UF"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "",
+  "linkWaze": "",
+  "linkUber": "",
+  "uberDestinoNome": "NOME_REAL_DO_LOCAL",
+  "uberDestinoEndereco": "ENDERECO_REAL",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "MEDIR%",
+      "top": "MEDIR%",
+      "width": "MEDIR%",
+      "height": "MEDIR%"
+    },
+    "localizacao": {
+      "left": "MEDIR%",
+      "top": "MEDIR%",
+      "width": "MEDIR%",
+      "height": "MEDIR%"
+    },
+    "presentes": {
+      "left": "MEDIR%",
+      "top": "MEDIR%",
+      "width": "MEDIR%",
+      "height": "MEDIR%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#HEX",
+    "principal": "#HEX",
+    "claro": "#HEX",
+    "acento": "#HEX",
+    "superficie": "#HEX",
+    "texto": "#HEX"
+  },
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": ""
+}

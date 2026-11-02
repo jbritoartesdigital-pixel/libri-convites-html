@@ -12,7 +12,7 @@
   "inicioMusica": 0.2,
   "atrasoMusica": 0,
   "volumeMusica": 0.055,
-  "volumeMusicaCard": 0.4,
+  "volumeMusicaCard": 0.35,
   "transicaoAudio": 260,
   "tempoPular": 7000,
   "preloadInteligente": true,
@@ -73,5 +73,6 @@
     "acento": "#EFC2C8",
     "superficie": "#FFF3E8",
     "texto": "#29171C"
-  }
+  },
+  "fadeEntradaMusicaMs": 1100
 }

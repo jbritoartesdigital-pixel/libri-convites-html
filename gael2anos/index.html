@@ -864,6 +864,8 @@
       let rafFim = null;
       let rafAudio = null;
       let rafFadeCardLibri = null;
+      let fadeCardAntecipado = false;
+      let fadeCardSincronizado = false;
       let ultimoAjusteSincronia = 0;
 
       let videoEstavaTocando = false;
@@ -1079,28 +1081,49 @@
         rafFadeCardLibri = requestAnimationFrame(atualizar);
       }
 
-      function transicaoSuaveAudio(aoFinalizar) {
-        cancelAnimationFrame(rafAudio);
-        // Exclusividade auditiva: video para ANTES de desmutar musica.
-        video.muted = true;
-        video.pause();
-        if (audioDisponivel) {
+      // Preparar a continuidade enquanto o MP3 ainda está silencioso.
+      function prepararFadeCardLibri(restante) {
+        if (!audioDisponivel || !somLigado || fadeCardAntecipado || document.hidden) return;
+        if (restante > 0.95 && restante <= 2.3 && !fadeCardSincronizado) {
+          fadeCardSincronizado = true;
           try {
             const destino = tempoEsperadoMusica();
             if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
           } catch (_) {}
-          musica.volume = 0;
-          musica.muted = !somLigado;
-          if (musica.paused) {
-            musica.play().then(fadeEntradaCardLibri).catch(() => {
-              audioDisponivel = false;
-              controleSom.classList.remove("visivel");
-            });
+        }
+        if (restante <= 0 || restante > Math.max(0.7, Number(CONFIG.fadeEntradaMusicaMs ?? 1100) / 1000)) return;
+        fadeCardAntecipado = true;
+        musica.volume = 0;
+        musica.muted = !somLigado;
+        if (musica.paused) {
+          musica.play().then(fadeEntradaCardLibri).catch((erro) =>
+            console.warn("[Libri] MP3 aguarda permissão:", erro?.name || erro));
+        } else fadeEntradaCardLibri();
+      }
+
+      function transicaoSuaveAudio(aoFinalizar) {
+        cancelAnimationFrame(rafAudio);
+        video.muted = true;
+        video.pause();
+        if (audioDisponivel) {
+          if (!fadeCardAntecipado) {
+            fadeCardAntecipado = true;
+            if (!fadeCardSincronizado) {
+              fadeCardSincronizado = true;
+              try {
+                const destino = tempoEsperadoMusica();
+                if (Math.abs(musica.currentTime - destino) > 0.25) musica.currentTime = destino;
+              } catch (_) {}
+            }
+            musica.volume = 0;
+            musica.muted = !somLigado;
+            if (musica.paused) musica.play().then(fadeEntradaCardLibri).catch(() => {});
+            else fadeEntradaCardLibri();
           } else {
-            fadeEntradaCardLibri();
+            // A mesma trilha continua: sem novo seek, pause ou fade.
+            musica.muted = !somLigado;
           }
         }
-        // Mantem tempo de transicao VISUAL sem sobrepor fontes sonoras.
         setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
       }
 
@@ -1198,6 +1221,7 @@
 
           if (Number.isFinite(video.duration) && video.duration > 0) {
             const restante = video.duration - video.currentTime;
+            prepararFadeCardLibri(restante);
 
             if (restante > 0 && restante <= 0.45) {
               finalizarVideo();
@@ -1492,7 +1516,7 @@
       window.addEventListener("pageshow", (event) => {
         if (event.persisted && finalAtivo && audioDisponivel) {
           musica.muted = !somLigado;
-          musica.volume = somLigado ? CONFIG.volumeMusica : 0;
+          musica.volume = somLigado ? Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.35))) : 0;
           musica.play().catch(() => {});
         }
       });

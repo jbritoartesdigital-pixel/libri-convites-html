@@ -245,46 +245,9 @@
       touch-action: manipulation;
     }
 
-    #controleSom {
-      position: fixed;
-      top: max(14px, calc(env(safe-area-inset-top) + 8px));
-      right: max(16px, calc(env(safe-area-inset-right) + 16px));
-      z-index: 400;
-      width: 38px;
-      height: 38px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      border: 1px solid rgba(255,255,255,.30);
-      border-radius: 50%;
-      background: rgba(0,0,0,.38);
-      color: #fff;
-      cursor: pointer;
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
-    }
-
-    #controleSom.visivel { display: flex; }
-
-    #controleSom svg {
-      width: 20px;
-      height: 20px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    #iconeMudo { display: none; }
-    #controleSom.mudo #iconeSom { display: none; }
-    #controleSom.mudo #iconeMudo { display: block; }
-
     .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
-    #controleSom:focus-visible,
     .modal button:focus-visible,
     #fecharPresentes:focus-visible,
     #hotspotPix:focus-visible {
@@ -638,23 +601,10 @@
         aria-label="Ver sugest&#245;es de presentes"
       ></button>
 
-      <button
-        id="controleSom"
-        type="button"
-        aria-label="Ligar ou desligar m&#250;sica"
-      >
-        <svg id="iconeSom" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
-          <path d="M16 9.5c.8.7 1.2 1.5 1.2 2.5s-.4 1.8-1.2 2.5"></path>
-          <path d="M18.5 7c1.5 1.3 2.3 3 2.3 5s-.8 3.7-2.3 5"></path>
-        </svg>
-        <svg id="iconeMudo" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
-          <path d="M17 9l4 4"></path>
-          <path d="M21 9l-4 4"></path>
-        </svg>
-      </button>
     </div>
+  </section>
+
+  <section id="videoTela"    </div>
   </section>
 
   <section id="videoTela" class="tela" aria-label="V&#237;deo de abertura">
@@ -729,7 +679,7 @@
     </div>
   </div>
 
-  <audio id="musica" preload="metadata" loop></audio>
+  <!-- Trilha, vozes e efeitos fazem parte do vídeo único exportado pelo CapCut. -->
 
   <script>
     window.CONFIG_PROMISE.then((CONFIG) => {
@@ -757,12 +707,10 @@
       const capaImagem = document.getElementById("capaImagem");
       const finalImagem = document.getElementById("finalImagem");
       const video = document.getElementById("video");
-      const musica = document.getElementById("musica");
 
       const abrirConvite = document.getElementById("abrirConvite");
       const carregandoVideo = document.getElementById("carregandoVideo");
       const pular = document.getElementById("pular");
-      const controleSom = document.getElementById("controleSom");
       const hotspotLocalizacao = document.getElementById("hotspotLocalizacao");
       const hotspotConfirmacao = document.getElementById("hotspotConfirmacao");
       const hotspotPresentes = document.getElementById("hotspotPresentes");
@@ -786,19 +734,11 @@
       let conviteAberto = false;
       let finalAtivo = false;
       let finalizando = false;
-      let somLigado = true;
-      let audioDisponivel = true;
-      let musicaSolicitada = false;
-      let ultimaTentativaMusica = 0;
       let midiaAquecida = false;
 
       let timerPular = null;
-      let rafFim = null;
-      let rafAudio = null;
-      let ultimoAjusteSincronia = 0;
 
       let videoEstavaTocando = false;
-      let musicaEstavaTocando = false;
 
       const urlArquivo = (caminho) =>
         `${caminho}?v=${encodeURIComponent(CONFIG.versaoArquivos)}`;
@@ -912,18 +852,14 @@
       }
 
       video.src = urlMidia(CONFIG.videoArquivo);
-      musica.src = urlMidia(CONFIG.musicaArquivo);
 
       video.preload = "auto";
-      musica.preload = "metadata";
       video.load();
-      musica.load();
 
       function aquecerMidia() {
         if (midiaAquecida) return;
         midiaAquecida = true;
         video.preload = "auto";
-        musica.preload = "auto";
         // Sem reiniciar o download durante o clique.
       }
 
@@ -966,75 +902,10 @@
         }, 200);
       }
 
-      function tempoEsperadoMusica() {
-        const inicio = Number(CONFIG.inicioMusica || 0);
-        const atraso = Math.max(0, Number(CONFIG.atrasoMusica || 0));
-        let esperado = Math.max(0, video.currentTime - atraso + inicio);
-
-        if (Number.isFinite(musica.duration) && musica.duration > 0) {
-          esperado %= musica.duration;
-        }
-
-        return esperado;
-      }
-
-      // Em navegadores móveis, play() de MP3 pode falhar temporariamente
-      // (NotAllowedError / AbortError) mesmo quando o vídeo já começou.
-      // Não transformar uma falha transitória em "som indisponível" permanente.
-      // O primeiro play ocorre no gesto da capa, depois de video.play().
-      function tentarMusicaExterna(origem, gestoDireto = false) {
-        if (!musicaSolicitada || !somLigado || document.hidden) return;
-        if (!musica.paused && !musica.ended) return;
-
-        const agora = Date.now();
-        if (!gestoDireto && agora - ultimaTentativaMusica < 1800) return;
-        ultimaTentativaMusica = agora;
-
-        if (musica.error) {
-          if (!gestoDireto) return;
-          try { musica.load(); } catch (erro) {
-            console.warn("[Libri] Erro ao recarregar música:", erro?.name || erro);
-            return;
-          }
-        }
-
-        musica.muted = false;
-        musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-        try {
-          const tentativa = musica.play();
-          if (tentativa && typeof tentativa.then === "function") {
-            tentativa.then(() => {
-              audioDisponivel = true;
-            }).catch((erro) => {
-              console.warn("[Libri] Música externa pendente de nova tentativa:", origem, erro?.name || erro);
-              // Permissão, buffering, troca de aba e AbortError podem se recuperar.
-              // Não desabilitar o som em erros transitórios de play().
-            });
-          }
-        } catch (erro) {
-          console.warn("[Libri] Música não iniciou:", origem, erro?.name || erro);
-        }
-      }
-
-      function iniciarMusicaExterna() {
-        // Music file is independent from MP4; never change user-approved volume.
-        musicaSolicitada = true;
-        musica.muted = !somLigado;
-        musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-        try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica || 0)); } catch (_) {}
-        tentarMusicaExterna("toque-na-capa", true);
-      }
-
-      // O MP3 continua no mesmo ponto ao passar para o Card Final.
+      // Música, vozes e SFX estão no MP4 (sem áudio paralelo).
       function transicaoSuaveAudio(aoFinalizar) {
-        cancelAnimationFrame(rafAudio);
-        video.muted = true;
+        // Nunca corta áudio antes de "ended"; ao pular, interrompe por escolha do convidado.
         video.pause();
-        if (musicaSolicitada && somLigado) {
-          musica.muted = false;
-          musica.volume = CONFIG.volumeMusica;
-          tentarMusicaExterna("card-final");
-        }
         setTimeout(aoFinalizar, Math.max(120, CONFIG.transicaoAudio));
       }
 
@@ -1042,12 +913,9 @@
         if (finalAtivo || finalizando) return;
         console.error("[Libri] Reprodução não iniciada:", erro, video.currentSrc);
         clearTimeout(timerPular);
-        cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
         video.pause();
         video.muted = false;
-        musica.pause();
-        musica.muted = true;
         videoTela.classList.remove("ativo", "saindo");
         videoTela.style.visibility = "hidden";
         capaTela.classList.remove("saindo");
@@ -1069,7 +937,6 @@
         videoTela.classList.add("ativo");
         video.volume = 1;
         video.muted = false;
-        musica.muted = !somLigado;
 
         let tentativaVideo;
         try {
@@ -1080,9 +947,6 @@
           restaurarCapaAposFalha(erro);
           return;
         }
-
-        // Audio externo toca em paralelo sem atrasar video.play().
-        iniciarMusicaExterna();
 
         // A capa permanece visível até o navegador realmente iniciar o vídeo.
         // Nenhum timeout arbitrário converte buffering em Card Final.
@@ -1123,38 +987,15 @@
                   pular.classList.remove("visivel");
                 }, CONFIG.tempoPular);
         
-                acompanharFinal();
       }
 
-      function acompanharFinal() {
-        cancelAnimationFrame(rafFim);
-
-        const verificar = () => {
-          if (finalizando || finalAtivo) return;
-
-
-          if (Number.isFinite(video.duration) && video.duration > 0) {
-            const restante = video.duration - video.currentTime;
-
-            if (restante > 0 && restante <= 0.45) {
-              finalizarVideo();
-              return;
-            }
-          }
-
-          rafFim = requestAnimationFrame(verificar);
-        };
-
-        rafFim = requestAnimationFrame(verificar);
-      }
-
+      // O Card Final só abre no evento real "ended" ou no clique em Pular.
       async function finalizarVideo() {
         if (finalizando || finalAtivo) return;
 
 
         finalizando = true;
         clearTimeout(timerPular);
-        cancelAnimationFrame(rafFim);
         pular.classList.remove("visivel");
 
         await carregarFinal().catch(() => false);
@@ -1173,10 +1014,6 @@
           finalAtivo = true;
           finalizando = false;
 
-          if (CONFIG.musicaArquivo) {
-            controleSom.classList.add("visivel");
-            controleSom.classList.toggle("mudo", !somLigado);
-          }
         });
       }
 
@@ -1285,39 +1122,20 @@
         }
       }
 
-      function alternarSom() {
-        somLigado = !somLigado;
-        musica.muted = !somLigado;
-        musica.volume = somLigado ? CONFIG.volumeMusica : 0;
-        controleSom.classList.toggle("mudo", !somLigado);
-        if (somLigado && musicaSolicitada) tentarMusicaExterna("controle-de-som", true);
-      }
-
       function tratarVisibilidade() {
         if (document.hidden) {
           videoEstavaTocando = !video.paused && !finalAtivo && !finalizando;
-          musicaEstavaTocando = musicaSolicitada && somLigado;
-
           if (videoEstavaTocando) video.pause();
-          if (!musica.paused) musica.pause();
           return;
         }
-
-        if (videoEstavaTocando && !finalAtivo) {
-          video.play().then(acompanharFinal).catch(() => {});
+        if (videoEstavaTocando && !finalAtivo && !finalizando) {
+          video.play().catch(() => {});
         }
-
-        if (musicaEstavaTocando) {
-          tentarMusicaExterna("retorno-ao-convite");
-        }
-
         videoEstavaTocando = false;
-        musicaEstavaTocando = false;
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
       pular.addEventListener("click", finalizarVideo);
-      controleSom.addEventListener("click", alternarSom);
 
       hotspotConfirmacao.addEventListener("click", abrirWhatsApp);
       hotspotLocalizacao.addEventListener("click", abrirLocalizacao);
@@ -1367,39 +1185,7 @@
         }
       });
 
-      musica.addEventListener("playing", () => {
-        audioDisponivel = true;
-        if (finalAtivo) controleSom.classList.add("visivel");
-      });
-
-      musica.addEventListener("canplay", () => {
-        if (musicaSolicitada && musica.paused) tentarMusicaExterna("mp3-pronto");
-      });
-
-      video.addEventListener("playing", () => {
-        if (musicaSolicitada && musica.paused) tentarMusicaExterna("video-iniciado");
-      });
-
-      // Um toque genuíno reativa a trilha, sem criar botão nem impedir os hotspots.
-      document.addEventListener("pointerdown", () => {
-        if (musicaSolicitada && somLigado && musica.paused) {
-          tentarMusicaExterna("novo-toque", true);
-        }
-      }, { capture: true });
-
-      musica.addEventListener("error", () => {
-        audioDisponivel = false;
-        console.warn("[Libri] MP3 não carregou; tentativa no próximo toque:", musica.error?.code);
-        // Falhas de rede devem permitir recuperação no próximo gesto.
-      });
-
       document.addEventListener("visibilitychange", tratarVisibilidade);
-
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted && musicaSolicitada && somLigado) {
-          tentarMusicaExterna("pageshow");
-        }
-      });
 
       document.addEventListener("contextmenu", (event) => {
         event.preventDefault();

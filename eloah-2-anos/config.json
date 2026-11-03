@@ -51,5 +51,8 @@
     "acento": "#D98AB6",
     "superficie": "#FFF9F1",
     "texto": "#4A285E"
-  }
+  },
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "volumeMusicaCard": 0.35
 }

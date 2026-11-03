@@ -71,5 +71,8 @@
     "superficie": "#F8FEFF",
     "texto": "#123A47"
   },
-  "linkRSVP": "https://confirmacao.libriconvites.com.br/e/davi-2-aninhos"
+  "linkRSVP": "https://confirmacao.libriconvites.com.br/e/davi-2-aninhos",
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "volumeMusicaCard": 0.35
 }

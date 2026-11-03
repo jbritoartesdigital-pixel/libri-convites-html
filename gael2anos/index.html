@@ -1273,7 +1273,7 @@
         hotspotConfirmacao.focus({ preventScroll: true });
       }
 
-      async function finalizarVideo(exibirAviso = false) {
+      async function finalizarVideo() {
         if (finalizando || finalAtivo) return;
 
 
@@ -1301,7 +1301,7 @@
           if (audioDisponivel) {
             controleSom.classList.add("visivel");
           }
-          if (exibirAviso) abrirAvisoGael();
+          abrirAvisoGael();
       }
 
       async function abrirLocalizacao() {
@@ -1474,7 +1474,7 @@
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
-      pular.addEventListener("click", () => finalizarVideo(false));
+      pular.addEventListener("click", finalizarVideo);
       controleSom.addEventListener("click", alternarSom);
 
       avisoGaelFechar.addEventListener("click", fecharAvisoGael);
@@ -1536,7 +1536,7 @@
         prepararFadeCardLibri(video.duration - video.currentTime);
       });
 
-      video.addEventListener("ended", () => finalizarVideo(true));
+      video.addEventListener("ended", finalizarVideo);
 
       video.addEventListener("error", () => {
         if (conviteAberto && !finalAtivo) {

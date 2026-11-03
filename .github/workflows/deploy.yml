@@ -62,11 +62,13 @@ jobs:
       # preview.png
       # preview.jpg
       # preview.jpeg
+      # preview.webp
       #
       # E SEMPRE GERA:
       # preview-otimizada.jpg
       #
       # O arquivo original NÃO é alterado.
+      # WebP é convertido para JPEG compatível com OG/WhatsApp.
       # ==================================================
       - name: Criar previews otimizadas
         run: |
@@ -82,7 +84,7 @@ jobs:
           FATOR_REDUCAO_EXTRA = 0.90
           LARGURA_MINIMA = 700
 
-          formatos_aceitos = {".png", ".jpg", ".jpeg"}
+          formatos_aceitos = {".png", ".jpg", ".jpeg", ".webp"}
 
           previews = [
               arquivo

@@ -1,0 +1,118 @@
+LIBRI CONVITES | COMPLEMENTO TÉCNICO WEB | REPRODUÇÃO DE VÍDEO V1.3 CUMULATIVA
+DECISÃO APROVADA EM 24/10/2026
+
+FUNÇÃO E ESCOPO
+Este é um complemento técnico pontual para convites Web da Libri que seguem o fluxo CAPA CLICÁVEL -> VÍDEO -> CARD FINAL. Sua finalidade é evitar que a demora da capa ou do primeiro quadro provoque um salto indevido ao Card Final.
+
+Não é uma segunda Bíblia criativa, não modifica os roteiros/visuais e não amplia o escopo de produto. Não se aplica automaticamente a modelos tecnicamente distintos, como convites em livro, GIFs ou interações próprias (por exemplo, arrastar sapatinho), sem auditoria e adaptação explícitas.
+
+FONTES RELACIONADAS
+- Mapa de Fontes RESTAURADO 65P V18: versão vigente à data desta decisão.
+- Libri_Web_Fontes_V1_11_COMPLETO: fonte técnica base.
+- index_libri_novo_padrao_OFICIAL_v1_7_UBER_DEEPLINK_SYNC_02: motor literal histórico de referência.
+- config_libri_novo_padrao_OFICIAL_v1_9_UBER_DEEPLINK_SYNC_02: esquema de configuração vigente.
+
+CORREÇÃO EXPLÍCITA
+Na seção 4, PRELOAD + FALLBACK VISUAL, da fonte Web V1.11, a orientação antiga “se vídeo falhar, preservar tela válida e cair para Card Final” está SUBSTITUÍDA, somente para o fluxo deste complemento, pela regra:
+
+ERRO, BLOQUEIO, BUFFERING OU DEMORA NO VÍDEO NUNCA SÃO O TÉRMINO DO VÍDEO.
+O Card Final somente aparece após o evento real de fim do vídeo (ended, com o acabamento já aprovado) OU depois de um toque explícito em “Pular abertura”. Nunca por timeout de carregamento, erro de rede, rejeição de play() ou ausência temporária de primeiro quadro.
+
+COMPORTAMENTO OBRIGATÓRIO
+1. A capa deve continuar sendo a primeira tela. O vídeo deve ter origem e URL reais previamente configuradas e receber preload apropriado, observando consumo de dados e particularidades do projeto.
+2. No toque real do botão da capa, iniciar video.play() SINCRONAMENTE, antes de qualquer await e antes de iniciar música, para preservar a ativação do usuário em navegadores móveis.
+3. NÃO aguardar previamente o carregamento da imagem de capa (await capaCarregada) dentro do handler de abertura.
+4. NÃO executar um novo video.load() ou musica.load() desnecessário no mesmo clique; isso pode abortar a tentativa de reprodução. Recarregar é aceitável apenas quando for necessário recuperar um estado de erro de mídia.
+5. Deixar a camada do vídeo ativa atrás da capa. A capa continua visível enquanto o navegador carrega, dá play e disponibiliza o primeiro quadro. Só retirá-la quando o vídeo realmente começou e há um quadro disponível; aguardar um frame de pintura para impedir flash preto.
+6. NÃO interpretar timeout rígido do primeiro quadro (ex.: 2.600 ms) como sinal para revelar o Card Final. Buffering e latência de rede são estados de carregamento, não de conclusão.
+7. O botão “Pular abertura” só aparece APÓS o início real do vídeo; sua janela padrão de visibilidade permanece em 7.000 ms, com fade-out conforme o mecanismo vigente.
+8. Preservar a música, seus offsets, o volume, o controle de áudio, o tratamento de volta do segundo plano, as configurações especiais do projeto e a transição ao Card Final.
+9. Em rejeição de play() ou erro efetivo de mídia, NÃO exibir mensagem/pop-up/aviso de travamento, NÃO pular ao Card Final. Preservar/restaurar a capa e permitir nova tentativa por toque, registrando o erro apenas no console técnico.
+10. O fim real do vídeo e o clique explícito no botão Pular continuam acionando o Card Final, conforme os recursos e efeitos aprovados.
+
+PRECAUÇÕES PARA IMPLEMENTAÇÃO
+- Fazer alteração mínima e específica no index.html de cada convite compatível, preservando configurações e hooks particulares: idioma, popup pós-vídeo, áudios, botões, presentes, RSVP, localização etc.
+- Não copiar o HTML completo de um cliente por cima do HTML de outro.
+- Em versões futuras do index oficial, incorporar esta correção literalmente antes de usar a versão como novo padrão. Um TXT descritivo não significa que o motor executável foi atualizado.
+- Avaliar custo de preload="auto" em redes móveis e tráfego de mídia. Um preload agressivo pode aumentar consumo de banda; escolher com consciência e medir o resultado, mantendo play() síncrono ao toque.
+- Erro de mídia que persiste após a correção pode indicar problema no próprio MP4, resposta HTTP do host, Content-Type, Range/206, cache, codec ou formato do arquivo; investigar a mídia, não criar um salto silencioso como solução.
+
+TESTES OBRIGATÓRIOS ANTES DE PUBLICAR
+[ ] Toque na capa em Android/Chrome, Android/WebView e iPhone/Safari (quando possível).
+[ ] Teste em Wi-Fi e internet móvel, inclusive conexão lenta.
+[ ] Primeiro quadro aparece depois do toque sem salto e sem tela preta.
+[ ] Capa demorada não bloqueia o play nem faz o convite cair no card.
+[ ] Buffering não revela Card Final.
+[ ] Erro de reprodução não revela Card Final nem cria aviso de erro visível.
+[ ] O botão Pular só aparece quando o vídeo realmente começar e some após 7 segundos.
+[ ] Fim real do vídeo revela o Card Final com os hotspots intactos.
+[ ] Música, pausa/retomada, seletores e eventos específicos continuam corretos.
+[ ] Rede e servidor R2 verificados para MP4 real; respostas e decodificação compatíveis.
+[ ] Apenas arquivos do escopo foram alterados; testes estáticos e de integração aprovados.
+[ ] Deploy exclusivamente pelo fluxo de publicação aprovado da Libri.
+
+HISTÓRICO DE APLICAÇÃO
+A falha foi identificada em projetos de Maitê e Antonella Jardim, e a correção foi estendida somente aos convites existentes que continham a mesma rotina de abertura Web. Testes automatizados de lógica e sintaxe não equivalem à confirmação visual de produção nem substituem testes de rede/MP4 real.
+
+REGRA DE HIERARQUIA
+Este documento registra uma decisão técnica posterior e explícita aprovada para o escopo indicado. Não substitui o Prompt Master 65P, as Correções Ativas V2.4, o Sistema Operacional V3.10 nem as demais regras Web. Quando for incorporado formalmente às fontes ativas, registrar este complemento no próximo Mapa de Fontes para evitar versões técnicas contraditórias.
+
+FIM | LIBRI WEB COMPLEMENTO REPRODUÇÃO V1.0
+
+
+ADENDO CUMULATIVO V1.1 | BOLINHA DE CARREGAMENTO E MÚSICA EXTERNA | 01/11/2026
+Preservados todos os critérios e diagnósticos da V1.0 acima.
+
+INDICADOR DE CARREGAMENTO
+- Depois do toque na capa, mostrar bolinha/anel girando discreto por cima da imagem já disponível.
+- Manter capa visível, nunca renderizar tela preta/escurecimento como 'loading'.
+- Esconder quando o vídeo de fato possui frame exibível. Em falha de play/MP4, ocultar bolinha e restaurar capa para novo toque, sem salto para Card Final.
+- Evitar a bolinha bloquear pointer/clicks.
+
+MÚSICA EXTERNA AUDÍVEL
+- A V1.0 dizia 'preservar música/offsets/volume'; esta V1.1 explicita o padrão novo: musica.mp3 EXTERNA em R2 é audível DESDE a abertura, toca junto de falas/SFX do MP4 e continua no Card Final, sem reinício.
+- video.play() SINCRÔNICO no gesto tem prioridade e continua ANTES da tentativa de tocar musica.play(); nunca await musical antes do vídeo.
+- Quando o navegador bloquear o áudio ou houver erro de faixa, o vídeo segue; registrar tecnicamente e permitir teste/diagnóstico, sem saltar ao Card Final.
+- Evitar duplicidade: vídeo exportado sem trilha musical embutida quando houver musica.mp3 por fora; vozes/SFX permanecem.
+- Manter inicioMusica=0.2 (offset INTERNO da música), atrasoMusica=0, volumeMusica=0.5, tempoPular=7000, salvo override aprovado.
+- Pular abre o Card Final, mas música não deve reiniciar nem dar salto audível; conferir mobile/Safari.
+
+OUTROS REQUISITOS WEB CUMULATIVOS
+- Modal Libri RSVP apenas em confirmação Libri RSVP; confirmação WhatsApp permanece alternativa exclusiva.
+- Popups de arte PNG alfa com shell transparente, X técnico no HTML, quando aplicáveis.
+- Requisitos detalhados em LIBRI_WEB_PADRAO_INDEX_ENTREGA_V1_0_CUMULATIVO.txt.
+
+NOTA DE INTEGRIDADE
+- A V1.0 menciona mapas/versões vigentes À ÉPOCA. A V1.1 não altera retrospectivamente esse histórico; a vigência atual é determinada pelo Mapa V21.
+- Esta fonte NÃO significa que todo index literal V1.7 já implementou música audível durante abertura ou spinner. Atualizar código + testar antes de declarar pronto.
+
+
+ADENDO CUMULATIVO V1.2 | DOIS MODOS DE MÚSICA SEM REGRESSÃO DO PLAYER | 03/11/2026
+Este adendo prevalece APENAS sobre as orientações da V1.1 que obrigavam música externa AUDÍVEL em todo convite com MP3. Todo o restante das regras V1.0 e V1.1, especialmente reprodução no toque, loading sobre capa, tratamento de buffering e bloqueio de salto ao Card Final, permanece válido.
+
+- MODO E: MP4 com voz/SFX, sem música embutida. MP3 externo do R2 é audível desde o primeiro toque e permanece tocando sem reinício ao entrar no Card Final. As frases históricas da V1.1 sobre música audível na abertura descrevem exclusivamente este modo.
+- MODO D: MP4 já exportado com música mixada, e o MP3 do R2 é a mesma faixa para continuar no Card Final. MP3 inicia em reprodução SILENCIOSA no toque (muted=true); o áudio audível antes do fim vem do MP4. Entrada do MP3 por fade antes do término real, com offset e volume específicos do projeto. Sem seek periódico, sem busca ou reset de volume no handoff, sem iniciar novo fade quando o Card Final surgir. Não esperar preload do card para ativar o MP3.
+- Se houver música externa e a condição do MP4 ainda for desconhecida, inspecionar mídia e NÃO impor silencioso ou audível por dedução de código. Produto e aprovação do projeto prevalecem.
+- O exemplo de Nicole (0.35 de volume, 1100 ms de rampa, 2800 ms de antecedência e inicioMusica=0.75) NÃO é configuração universal. Calibrar com os 8 segundos finais do vídeo de cada projeto e comparar com o MP3. Manter os defaults do config V1.10 quando não houver override aprovado.
+- Em ambos os modos: video.play() primeiro e síncrono ao toque, antes de awaits; música tenta iniciar na mesma interação sem bloquear o vídeo; spinner sobre capa até primeiro frame; falha ou buffering não mostram Card Final; Pular visível imediatamente no início REAL por 7000 ms, depois fade-out.
+- Testar Safari iOS e Chrome Android: MP3 paralelo pode sofrer restrições de volume e autoplay. CI/sintaxe não provam continuidade sonora. Testar Pular, alternância do botão de som e volta de aba.
+- Não alterar outro cliente, mixagem R2, Card Final, links, RSVP, fotos ou popups ao corrigir só o mecanismo de áudio. Não realizar deploy automático.
+
+FONTES ATIVAS: Mapa V23, Instruções Básicas V13, Padrão Index/Entrega V1.1, Complemento Áudio Dual V1.0; index literal V1.7 e config literal V1.10 seguem como fontes executáveis de referência, não implementação automática.
+REFERÊNCIAS HISTÓRICAS a V18/V21, Correções V2.4, Sistema V3.10, Config V1.9 e nomes antigos no texto preservado acima NÃO são vigência atual: usar Mapa V23.
+FIM | HISTÓRICO LIBRI WEB COMPLEMENTO REPRODUÇÃO V1.2 CUMULATIVA
+
+ATUALIZAÇÃO V1.3 | CROSSFADE SEM SALTO AO CARD | 03/11/2026
+A V1.3 preserva integralmente V1.2, inclusive abertura com clique, spinner real, falha de buffering sem auto-skip e Pular visível por 7 segundos desde o começo real do vídeo.
+REGRAS VIGENTES DE CROSSFADE MP4/MP3 (MODO D):
+- No Gael, a usuária aprovou em 03/11/2026 uma troca curta: o vídeo reduz seu volume enquanto o MP3 separado aumenta em rampa smoothstep. A antiga antecedência de 2800 ms, extraída da Nicole, causava sobreposição e subida sonora ruim no Gael.
+- Código validado para Gael e aplicado aos outros 24 índices Modo D compatíveis: volumeMusicaCard 0.35; antecedenciaFadeMusicaMs 650; fadeEntradaMusicaMs 500. Estes valores são baseline do teste aprovado, NÃO homologação musical universal.
+- A rampa deve reduzir video.volume e aumentar musica.volume simultaneamente. Reproduzir MP3 silenciosamente desde o clique, sincronizar sem seeks perto do final e nunca reiniciar MP3/fade no Card Final. O vídeo deve alcançar seu término real, a menos que a pessoa clique em Pular.
+- No caso de fala ou efeito essencial no último meio segundo, calibrar uma janela que não silencie a fala; comparar final do MP4 com o trecho do MP3, volume e fase musical antes de homologar. Arquivo musica.mp3 isolado não prova Modo D.
+- Nicole: preservar EXCLUSIVAMENTE sua configuração aprovada (inicioMusica 0.75; antecedenciaFadeMusicaMs 2800; fadeEntradaMusicaMs 1100; volumeMusicaCard 0.35). Não aplicar o crossfade curto indiscriminadamente à Nicole.
+- Modo E permanece MP4 sem música e MP3 audível desde a abertura. Não alterar Esther, Maryah Eduarda, Isadora/Laura/Júlia, Tardezinha da Vivi nem ativos sem comprovação da mixagem.
+- Controle de volume do navegador pode variar em Safari/iOS; testar celular. Verificação de sintaxe e GitHub não substituem audição real.
+- Master 65P, Correções V2.5, Sistema V3.11, Web Fontes V1.11, index literal V1.7, config literal V1.10 e módulos de produto não são substituídos por esta atualização.
+No handoff não antecipar o encerramento do MP4 antes de o crossfade atingir volume útil; a mudança para Card Final não reinicia a rampa nem interrompe a trilha.
+FONTES ATIVAS: Mapa V24, Instruções V14, Padrão Index/Entrega V1.2 e Áudio Dual V1.1.
+FIM | LIBRI WEB COMPLEMENTO REPRODUÇÃO V1.3 CUMULATIVA

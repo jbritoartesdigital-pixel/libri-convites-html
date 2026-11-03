@@ -1,0 +1,81 @@
+LIBRI CONVITES | COMPLEMENTO WEB | MÚSICA: MODOS EXCLUSIVOS E CONTINUIDADE MP4 → MP3 | V1.1 CUMULATIVA
+Data: 02/11/2026
+Natureza: fonte técnica complementar, escopo Web; não altera decisões já aprovadas em projetos específicos.
+
+1. HIERARQUIA / NÃO SUBSTITUIÇÃO
+Este complemento não substitui a Bíblia Master 65P, Correções Ativas V2.5, Sistema Operacional V3.11, Instruções V12, Libri_Web_Fontes_V1.11, index literal V1.7, config V1.10, Reprodução V1.1 ou Padrão de Index/Entrega V1.0. Ele se aplica SOMENTE ao áudio do fluxo capa → vídeo → Card Final e resolve a diferença entre dois modos que não podem ser misturados sem diagnóstico do MP4. O Mapa de Fontes V22 lista esta fonte. Aprovação explícita do projeto atual prevalece.
+
+2. ESCOLHER UM MODO POR CONVITE
+MODO E | TRILHA EXTERNA DESDE A ABERTURA (padrão vigente de Web V21)
+O MP4 contém vozes, locução e SFX, sem música de fundo embutida. O arquivo R2 musica.mp3 inicia AUDÍVEL no gesto de abrir, toca ao longo do vídeo e continua ininterruptamente no Card Final. Não silenciar o MP3 durante o vídeo, nem aplicar o fade somente no fim, porque isso deixaria a abertura sem música. Este modo corresponde à regra geral de Instruções V12 e complemento de reprodução V1.1. Exceções no projeto atual são respeitadas.
+
+MODO D | MP4 COM MÚSICA JÁ MIXADA + MP3 SEPARADO PARA CONTINUAR
+O MP4 exportado do CapCut já contém música misturada com a voz/SFX. A MESMA faixa está em musica.mp3 no R2. O MP3 começa silencioso, mas em reprodução, no mesmo gesto de abrir o vídeo; não duplicar som audível desde a abertura. No trecho final, iniciar a entrada gradual do MP3 ANTES do vídeo acabar. No Card Final, manter o MP3 no mesmo currentTime sem pause, seek, reset de volume ou novo fade. Este modo depende de confirmação do áudio real do MP4 e aprovação por projeto; não ativá-lo apenas porque existe musicaArquivo no JSON.
+
+3. PRESET DO MODO D, EXTRAÍDO DA NICOLE
+volumeMusicaCard: 0.35
+fadeEntradaMusicaMs: 1100
+antecedenciaFadeMusicaMs: 2800
+atrasoMusica: 0
+inicioMusica: manter o offset ESPECÍFICO do projeto. Na Nicole é 0.75 SEGUNDOS, mas este valor NUNCA é default global. Para novos projetos seguir o default técnico 0.2, até override aprovado e testado.
+
+Atenção: 2800 ms foi escolhido a partir do final de música fraco do vídeo de Nicole. NÃO é garantia universal. Se o MP4 ainda está alto nos últimos 2,8 s, a sobreposição pode dobrar o volume ou produzir eco. Calibrar por audição e medição de áudio em cada caso. O fade de 1100 ms começa 2800 ms antes do fim e, portanto, atinge volume-alvo cerca de 1700 ms antes de o MP4 acabar.
+
+4. FLUXO TÉCNICO DO MODO D
+Abertura: iniciar video.play() no toque ANTES de awaits e de musica.play(). Ainda no mesmo gesto, iniciar o MP3 com muted=true para respeitar política de autoplay. A capa só sai após primeiro frame real; buffering não autoriza pular direto ao card.
+Sincronização inicial: quando o vídeo e o MP3 estiverem carregados, fazer NO MÁXIMO um ajuste de currentTime enquanto o MP3 está mutado, em trecho seguro bem anterior ao final. Referência: video.currentTime - atrasoMusica + inicioMusica, respeitando duração da faixa. Não aplicar seek periódico nem seek nos últimos segundos.
+Entrada: acompanhar video.duration - video.currentTime; ao alcançar antecedenciaFadeMusicaMs/1000, ativar fade-in de MP3 (0 → volumeMusicaCard). Não reiniciar a faixa nem a rampa após ativar. A fala/SFX no MP4 continua até o fim real do clipe.
+Card Final: manter o MP3 rodando e com seu volume atual. Mudar somente apresentação visual e encerrar o áudio do elemento vídeo. Não esperar imagem final carregar para só então começar o áudio.
+Pular abertura: avançar ao card sem esperar os 2800 ms. Preservar a faixa no ponto atual, iniciando o fade caso ainda não tenha começado; não reiniciar do zero.
+Visibilidade e botão de som: pausar/retomar conscientemente ao trocar de aba e respeitar volume do card ao reativar o som. Não voltar a valores legados elevados ou sobrepor música duplicada.
+Falha de mídia: preservar vídeo/capa e registrar diagnóstico técnico. Não fazer auto-skip para Card Final.
+
+5. DISTINÇÃO DOS PARÂMETROS
+inicioMusica é deslocamento DENTRO do MP3, não espera real antes de tocar. Exemplo 0.75 significa buscar o segundo 0.75 do arquivo.
+atrasoMusica é atraso temporal da trilha em relação ao vídeo e, por padrão, 0.
+fadeEntradaMusicaMs é TEMPO DE RAMPA.
+antecedenciaFadeMusicaMs é QUANTO ANTES DO FIM DO MP4 a rampa começa.
+transicaoAudio é transição VISUAL; não pausar música por essa duração.
+tempoPular 7000 é visibilidade do botão desde o início REAL do vídeo, não delay para exibi-lo.
+
+6. COMPATIBILIDADE E SEGURANÇA
+O comportamento de HTMLMediaElement.volume pode variar no iPhone/Safari/webview; validar em dispositivos reais. Se não houver fade funcional, avaliar solução de gain via WebAudio ou edição de trilha com aprovação, sem prometer sincronização perfeita. Verificar latência, Range/206, Content-Type, duração e codec do R2. Nunca reexportar mídia, alterar arquivos R2, disparar deploy ou refatorar index oficial sem autorização e testes.
+Não tocar em hotspots, RSVP, confirmação WhatsApp, localização, Uber, OG, Presentes, card, imagem, spinner nem design ao corrigir somente áudio.
+
+7. EXCLUSÕES E PROTEÇÕES
+NÃO converter automaticamente Esther, Maryah Eduarda, Isadora/Laura/Júlia, Tardezinha da Vivi ou outro convite no Modo E ou com trilha externa já audível para Modo D. O index sozinho NÃO comprova a presença/ausência da música no MP4. Preservar decisões atuais. Também não converter produtos especiais com áudio ou mecânica próprias.
+Não exportar o offset 0.75 da Nicole para nenhum outro convite. Não impor fade de 2.8 s como padrão global sem inspeção do tail musical de cada MP4.
+
+8. CHECKLIST DE HOMOLOGAÇÃO
+[ ] Confirmar Modo E ou Modo D com inspeção do MP4.
+[ ] Confirmar que MP3 corresponde à mesma música da mixagem, no caso do Modo D.
+[ ] Conferir 8 segundos finais do MP4 original e registrar início de fade-out.
+[ ] Confirmar volume/antecedência/offset locais; não substituir aprovados.
+[ ] Executar JS syntax + testes GitHub Actions sem falhas.
+[ ] Ouvir abertura, últimos 5 segundos, troca para Card Final e 5 segundos posteriores.
+[ ] Testar Pular abertura, controle de som, retorno da aba e loop do MP3.
+[ ] Ouvir no Safari iPhone e Chrome Android; CI não prova audição real.
+[ ] Deploy só após autorização e preflight.
+
+9. EXEMPLO ESPECÍFICO, NÃO GLOBAL
+LIBRI-1048 | Nicole | nicole-3-aninhos:
+inicioMusica=0.75; atrasoMusica=0; volumeMusicaCard=0.35;
+fadeEntradaMusicaMs=1100; antecedenciaFadeMusicaMs=2800.
+Na gravação de Nicole, o áudio do MP4 cai significativamente antes de terminar, justificando antecipar o MP3. Revisões futuras exigem audição real.
+
+FIM | HISTÓRICO LIBRI WEB COMPLEMENTO ÁUDIO DUAL V1.0 CUMULATIVO
+
+10. ATUALIZAÇÃO V1.1 | CROSSFADE BALANCEADO | 03/11/2026
+A seção 3 da V1.0 sobre 2800ms da Nicole permanece como exceção específica; esta atualização não retira nenhuma regra válida dos modos E/D.
+REGRAS VIGENTES DE CROSSFADE MP4/MP3 (MODO D):
+- No Gael, a usuária aprovou em 03/11/2026 uma troca curta: o vídeo reduz seu volume enquanto o MP3 separado aumenta em rampa smoothstep. A antiga antecedência de 2800 ms, extraída da Nicole, causava sobreposição e subida sonora ruim no Gael.
+- Código validado para Gael e aplicado aos outros 24 índices Modo D compatíveis: volumeMusicaCard 0.35; antecedenciaFadeMusicaMs 650; fadeEntradaMusicaMs 500. Estes valores são baseline do teste aprovado, NÃO homologação musical universal.
+- A rampa deve reduzir video.volume e aumentar musica.volume simultaneamente. Reproduzir MP3 silenciosamente desde o clique, sincronizar sem seeks perto do final e nunca reiniciar MP3/fade no Card Final. O vídeo deve alcançar seu término real, a menos que a pessoa clique em Pular.
+- No caso de fala ou efeito essencial no último meio segundo, calibrar uma janela que não silencie a fala; comparar final do MP4 com o trecho do MP3, volume e fase musical antes de homologar. Arquivo musica.mp3 isolado não prova Modo D.
+- Nicole: preservar EXCLUSIVAMENTE sua configuração aprovada (inicioMusica 0.75; antecedenciaFadeMusicaMs 2800; fadeEntradaMusicaMs 1100; volumeMusicaCard 0.35). Não aplicar o crossfade curto indiscriminadamente à Nicole.
+- Modo E permanece MP4 sem música e MP3 audível desde a abertura. Não alterar Esther, Maryah Eduarda, Isadora/Laura/Júlia, Tardezinha da Vivi nem ativos sem comprovação da mixagem.
+- Controle de volume do navegador pode variar em Safari/iOS; testar celular. Verificação de sintaxe e GitHub não substituem audição real.
+- Master 65P, Correções V2.5, Sistema V3.11, Web Fontes V1.11, index literal V1.7, config literal V1.10 e módulos de produto não são substituídos por esta atualização.
+IMPLEMENTAÇÃO: ao iniciar a rampa, registrar video.volume e musica.volume. Calcular p entre 0 e 1, suave=p*p*(3-2*p), video.volume=videoInicial*(1-suave) e musica.volume=musicaInicial+(alvo-musicaInicial)*suave. A mudança para o Card Final NÃO deverá emitir um novo fade, pause, seek ou reset. Atenção à fala/SFX que ainda possa estar no fim da mixagem.
+MAPA ATIVO: Mapa_de_Fontes_Libri_RESTAURADO_65P_V24.txt.
+FIM | LIBRI WEB COMPLEMENTO ÁUDIO DUAL V1.1 CUMULATIVO

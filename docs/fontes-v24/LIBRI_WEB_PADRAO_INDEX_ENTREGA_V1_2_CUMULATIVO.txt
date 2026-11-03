@@ -1,0 +1,141 @@
+LIBRI CONVITES | PADRÃO TÉCNICO WEB | INDEX + ENTREGA | V1.2 CUMULATIVO
+APROVAÇÃO DE DIREÇÃO: 01/11/2026
+
+FUNÇÃO
+Complementar, sem apagar, Libri_Web_Fontes_V1_11_COMPLETO, o motor literal index V1.7, o config vigente e o complemento de Reprodução. Esta fonte define o resultado obrigatório dos próximos convites Web compatíveis e o contrato da entrega. NÃO É arquivo index executável: todo requisito não implementado no index precisa entrar no código e passar por teste antes do deploy.
+
+ESCOPO
+Fluxo Capa clicável -> Vídeo -> Card Final Interativo e respectivos pop-ups aprovados. Só ativar Web quando o produto exigir. Um produto single-art, GIF, Livro, Animado ou Infinito conserva seu motor próprio; adaptar apenas o que for compatível com o escopo real.
+
+ARQUITETURA DE PASTA
+<slug>/
+  index.html
+  config.json
+  imagens/
+    [arquivo de instruções do upload]
+    capa.png/jpg/webp (se aplicável)
+    final.png/jpg/webp (se aplicável)
+    presentes.png (somente se aplicável, preferir alfa)
+    manual.png (somente se aplicável, preferir alfa)
+    preview.png/jpg (16:9, OG próprio, se aplicável)
+    local.png/jpg/webp (foto REAL, se aplicável)
+Mídia externa no R2, no mesmo slug:
+  abertura.mp4
+  musica.mp3
+Não gerar arquivos de mídia falsos ou placeholders com conteúdo inventado. Não presumir imagens presentes para todo produto. Imagens/presente/manual = PNG alpha real quando operarem como popup de arte.
+
+PRÉ-PUBLICAÇÃO
+- Salvar index/config/pasta via GitHub com commits, verificar readback e links de edição.
+- Usuária enviará mídias posteriormente. A URL pública é PREVISTA, não publicada.
+- Não executar deploy até mídias disponíveis, URLs definitivas e preflight/testes aprovados.
+
+TÍTULO / SEO / OG
+- Título criativo, coerente com narrativa/tema, específico do convite. Nunca usar por default 'Nome faz X anos | Libri Convites' ou título burocrático.
+- Metatag OG/description curta e convidativa, SEM data/horário por default. Sem endereço, lista de presentes, confirmação ou quantidade; isso pertence a outros assets.
+- OG:image usa composição própria 16:9, nunca crop automático do Card Final, e endereço HTTPS verificado após upload/deploy.
+- Dados de data, hora e lugar permanecem no Card Final/config quando previstos; não se apagam por estarem ausentes da OG.
+
+WHATSAPP OU LIBRI RSVP | EXCLUSIVIDADE
+modoConfirmacao = whatsapp:
+  numeroWhatsapp = número comprovado do projeto (E.164 apenas dígitos).
+  mensagemWhatsapp = confirmação curta e natural, sem data/horário/quantidade por default.
+  Clicar abre wa.me com mensagem codificada. Não adivinhar/alterar número de destino.
+modoConfirmacao = libri-rsvp:
+  linkRSVP = URL REAL da experiência deste projeto em confirmacao.libriconvites.com.br/e/...
+  Clicar abre MODAL PADRÃO em overlay, iframe próprio com embed=1 se esse parâmetro for aceito pelo RSVP, X nativo funcional, fechamento por Escape/toque no fundo quando apropriado, fundo neutro e fallback 'Abrir em nova aba' para impossibilidade real de embed.
+  SEM abrir WhatsApp, SEM herdar número/mensagem e SEM popup duplicado.
+  Verificar a experiência real em tela pequena e as permissões da página (CSP/frame-ancestors) antes de dizer que o embed funciona.
+- Somente um modo ativo e um hotspot real para confirmação.
+
+BOLINHA DE CARREGAMENTO
+- Ao toque na capa, apresentar indicador circular discreto sobre a própria capa; tela não deve ficar preta nem parecer congelada.
+- Iniciar video.play() diretamente pelo toque antes de awaits e antes da tentativa de iniciar música, respeitando política de autoplay móvel.
+- A capa continua visível até play e primeiro frame disponível; spinner desaparece após frame real.
+- Falha de vídeo: preservar/restaurar capa, permitir novo toque. Não revelar Card Final por timeout/erro.
+- Não adicionar botão de ativar áudio separado sem solicitação.
+
+MÚSICA NO R2 | ESCOLHER UM MODO POR CONVITE
+- MODO E (trilha externa): MP4 com voz/SFX e SEM música; musica.mp3 do R2 começa AUDÍVEL no gesto inicial e continua sem reiniciar ou saltar de fase no Card Final.
+- MODO D (música mixada no MP4): o MP4 já inclui a música. O MESMO MP3 do R2 começa silencioso no gesto inicial, avança sincronizado e assume por fade ANTES do fim. Ao apresentar o Card Final, não reiniciar, buscar, pausar, zerar volume ou disparar outro fade.
+- Decidir E/D somente após verificar o MP4 e a decisão aprovada do projeto. Não inferir pelo fato de existir musicaArquivo. Não duplicar música audível durante todo o vídeo.
+- O vídeo tem play() prioridade síncrona; a música tenta iniciar na mesma interação, em seguida, sem bloquear o primeiro frame.
+- Defaults do config literal V1.10: inicioMusica=0.2 (offset da faixa), atrasoMusica=0, volumeMusica=0.5, tempoPular=7000, sujeitos a override local aprovado. Modo D admite volumeMusicaCard/fadeEntradaMusicaMs/antecedenciaFadeMusicaMs após implementação no index; a Nicole usa 0.35/1100/2800 e inicioMusica=0.75, SEM torná-los globais.
+- Fazer ducking durante locução SOMENTE se solicitado/aprovado ou se for necessário garantir inteligibilidade, com teste auditivo.
+- Tratar pause/resume ao sair/voltar da aba, erro de MP3 e bloqueios do navegador sem perder o vídeo. Não declarar sincronização perfeita sem testar.
+
+PULAR ABERTURA
+- Renderizar visível desde o início REAL do vídeo e manter por 7 segundos; depois fade-out.
+- NÃO interpretar 'pular aparece 7s' como 'esperar 7s para aparecer'.
+- Clique pular abre o Card Final e mantém MP3 contínuo.
+
+CARD FINAL + INTERAÇÕES
+- Usar o composite aprovado. Hotspots transparentes alinhados aos botões REAIS do asset, testados em mobile.
+- Feedback de clique visível e discreto (press/realce/haptic se permitido) ao tocar nos botões, sem reescrever o card.
+- Não adicionar botões, Pix, Localização, Presentes, filtros, Manuais ou outros recursos fora do escopo vendido/aprovado.
+- Localização inclui foto REAL do lugar, Maps, Waze e Uber apenas quando incluídos/aprovados e destino verificável.
+
+POPUPS DE IMAGEM COM FUNDO PNG
+- Para Presentes, Manual e qualquer popup de arte aprovado, PRODUZIR/UTILIZAR imagem PNG com transparência alfa real.
+- SHELL CSS TRANSPARENTE: background:transparent; remover borda/cartão/retângulo branco automático. A arte pode conter placas, papel ou fundo DESENHADOS dentro do PNG quando aprovados, mas a borda externa deve ser transparente.
+- IMG CSS: object-fit:contain, background:transparent, width responsiva, max-height que respeite safe areas.
+- Overlay de fundo escurecido translúcido é permitido para contraste; isso é diferente de fundo branco ao redor do PNG.
+- X de fechar é HTML, não escrito na arte. Acessibilidade e fechamento em iOS/Android.
+- PNG não deve ser substituído por JPG achando que preservará transparência. Testar alfa do arquivo.
+- Se o projeto atual já tiver arte aprovada sem alfa, não destruir/refazer sem aprovação explícita.
+
+HANDOFF DO RESULTADO AO USUÁRIO
+Entregar SOMENTE:
+1. TÍTULO criativo da página/OG.
+2. DESCRIÇÃO/metatag OG (sem data/horário).
+3. MENSAGEM WhatsApp simples (sem data/horário/quantidade) OU indicar 'Libri RSVP, modal padrão' no caso de confirmação própria.
+4. NOME EXATO DA PASTA.
+5. LINKS GH pasta, GH imagens, R2 vídeo, R2 música e URL pública PREVISTA (links aplicáveis).
+6. Uma observação curta para pendência impeditiva. Não despejar código se não solicitado.
+
+CHECKLIST OBRIGATÓRIO ANTES DO DEPLOY
+[ ] Produto correto; escopo e botões corretos
+[ ] index/config commitados e conferidos
+[ ] Sem dados de clientes anteriores ou placeholders reais
+[ ] OG título criativo, descrição sem data/horário, preview 16:9
+[ ] Capa, vídeo R2, MP3 R2, Card Final presentes/manual e foto real enviados
+[ ] Spinner só após toque e até primeiro frame, sem salto por erro
+[ ] Modo E ou D confirmado pelo MP4 e pelo projeto; no E, MP3 audível desde a abertura; no D, MP3 silencioso no início e fade calibrado antes do fim, sem corte, duplicação ou reinício no Card Final
+[ ] Pular aparece imediatamente no vídeo por 7000ms e some com fade
+[ ] WhatsApp correto OU modal RSVP próprio com X e fallback
+[ ] Popups de arte PNG alfa e shell transparente
+[ ] Hotspots de botões com feedback, localização, Waze/Uber e navegação OK
+[ ] Testes reais de Android/iOS e rede móvel
+[ ] Deploy manual somente após aprovação final
+
+HIERARQUIA
+Documentos de fontes designam exigência; NÃO substituem código testado. Se motor literal atual não suportar algum item, implementar correção mínima no index do projeto, sem importar código de outro cliente sem sanitização. Esta fonte é cumulativa e suplementa index V1.7 e Web V1.11 até futura versão executável nova inteiramente auditada e formalmente aprovada.
+
+
+ADENDO CUMULATIVO V1.1 | MODALIDADES DE ÁUDIO E ENTREGA | 03/11/2026
+- V1.1 substitui V1.0 como fonte ativa. Preserva integralmente o contrato de entrega, organização GitHub/R2, SEO/OG, modos de confirmação, spinner, botão Pular, Card Final, localização, hotspots, popups PNG alfa, preflight e deploy autorizado da V1.0.
+- O Modo E continua padrão técnico quando o MP4 NÃO tem música mixada e não houver decisão contrária do projeto. O Modo D é uma exceção deliberada e precisa de MP4 com a mesma música do MP3, verificação auditiva e implementação por projeto.
+- O delay interno inicioMusica é ponto de entrada no MP3; atrasoMusica é deslocamento temporal. Não confundi-los. O fade começa antes do fim do vídeo; a duração da rampa e a antecedência são variáveis diferentes.
+- Para Modo D, antecipar a sincronização, evitar seeks repetidos ou próximos ao fim, e preservar a continuidade no Card Final. O valor 2800 ms da Nicole é exemplo de um final mixado mais baixo, não regra para MP4 que permanece alto até o último frame.
+- Para Modo E, jamais mutar o MP3 durante a abertura só porque um index usa rotina de MP3 silencioso. Corrigir a modalidade específica sem alterar outros convites.
+- O index literal V1.7 e o config V1.10 podem não implementar novos campos. Adaptar e testar antes de publicar; documentação de requisito não é prova de código disponível.
+- No handoff ao usuário, entregar apenas links aplicáveis: se não houver musica.mp3 contratado/aprovado, não inventar nem apresentar link fictício. Nenhum deploy sem mídias/preflight/autorização.
+
+FONTE DE ÁUDIO DE AUTORIDADE: LIBRI_WEB_COMPLEMENTO_AUDIO_DUAL_V1_0_CUMULATIVO.txt.
+MAPA VIGENTE: Mapa_de_Fontes_Libri_RESTAURADO_65P_V23.txt.
+FIM | HISTÓRICO LIBRI WEB PADRÃO INDEX/ENTREGA V1.1 CUMULATIVA
+
+ATUALIZAÇÃO V1.2 | PASSAGEM DE MÚSICA MP4/MP3 | 03/11/2026
+A V1.2 preserva integralmente o padrão de entrega V1.1: index/config/pasta no GitHub, OG, links válidos, localização, RSVP, imagem PNG alfa, spinner e Pular.
+REGRAS VIGENTES DE CROSSFADE MP4/MP3 (MODO D):
+- No Gael, a usuária aprovou em 03/11/2026 uma troca curta: o vídeo reduz seu volume enquanto o MP3 separado aumenta em rampa smoothstep. A antiga antecedência de 2800 ms, extraída da Nicole, causava sobreposição e subida sonora ruim no Gael.
+- Código validado para Gael e aplicado aos outros 24 índices Modo D compatíveis: volumeMusicaCard 0.35; antecedenciaFadeMusicaMs 650; fadeEntradaMusicaMs 500. Estes valores são baseline do teste aprovado, NÃO homologação musical universal.
+- A rampa deve reduzir video.volume e aumentar musica.volume simultaneamente. Reproduzir MP3 silenciosamente desde o clique, sincronizar sem seeks perto do final e nunca reiniciar MP3/fade no Card Final. O vídeo deve alcançar seu término real, a menos que a pessoa clique em Pular.
+- No caso de fala ou efeito essencial no último meio segundo, calibrar uma janela que não silencie a fala; comparar final do MP4 com o trecho do MP3, volume e fase musical antes de homologar. Arquivo musica.mp3 isolado não prova Modo D.
+- Nicole: preservar EXCLUSIVAMENTE sua configuração aprovada (inicioMusica 0.75; antecedenciaFadeMusicaMs 2800; fadeEntradaMusicaMs 1100; volumeMusicaCard 0.35). Não aplicar o crossfade curto indiscriminadamente à Nicole.
+- Modo E permanece MP4 sem música e MP3 audível desde a abertura. Não alterar Esther, Maryah Eduarda, Isadora/Laura/Júlia, Tardezinha da Vivi nem ativos sem comprovação da mixagem.
+- Controle de volume do navegador pode variar em Safari/iOS; testar celular. Verificação de sintaxe e GitHub não substituem audição real.
+- Master 65P, Correções V2.5, Sistema V3.11, Web Fontes V1.11, index literal V1.7, config literal V1.10 e módulos de produto não são substituídos por esta atualização.
+Ao gerar um novo index, implementar e testar campos novos: código literal V1.7 e config V1.10 NÃO provam suporte prévio ao crossfade.
+MAPA ATIVO: Mapa_de_Fontes_Libri_RESTAURADO_65P_V24.txt.
+FONTE DE ÁUDIO: LIBRI_WEB_COMPLEMENTO_AUDIO_DUAL_V1_1_CUMULATIVO.txt.
+FIM | LIBRI WEB PADRÃO INDEX/ENTREGA V1.2 CUMULATIVA

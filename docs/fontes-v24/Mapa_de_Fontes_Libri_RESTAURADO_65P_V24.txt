@@ -1,0 +1,278 @@
+LIBRI CONVITES | MAPA DE FONTES | RESTAURAÇÃO MASTER 65P | V24
+
+REGRA DE HIGIENE DE FONTES
+No projeto de produção, manter anexadas/ativas SOMENTE as versões listadas neste mapa.
+Versões antigas não devem permanecer como fontes ativas, mesmo marcadas como histórico.
+Histórico pode ser guardado fora das fontes do projeto.
+
+FONTE PRINCIPAL
+1. Prompt_Master_Libri_Convites_65P_BASE_OFICIAL.docx
+   - Bíblia criativa principal.
+   - Manter INALTERADA.
+
+CORREÇÃO GLOBAL ATIVA
+2. Correcoes_Ativas_Pos_Master_65P_Libri_V2_5_CUMULATIVA.txt
+   - ÚNICA Correção Ativa.
+   - Cumulativa.
+   - Preserva todos os locks válidos da V2.0.
+   - Acrescenta: bonequinho forte, exemplos concretos nos gates, transição antes da duração, Mode B reference cleanup, Start/End sem morphing, direção física, estabilidade de texto, Reminder e produto de 1 cena.
+   - Sincroniza planejamento de imagens consecutivas FIRST/END, gates antes do Blueprint, progressão, múltiplos falantes no mesmo clipe e durações 6/10/15 escolhidas por beat.
+   - Substitui todas as Correções anteriores, inclusive V2.4.
+
+CAMADA OPERACIONAL
+3. Libri_Sistema_Operacional_de_Projetos_V3_11.txt
+   - Estado, Project Bible, Asset Ledger e roteamento.
+   - Atualiza Animation Preflight para resolver transição antes da duração.
+   - Acrescenta routers para exemplos concretos, bonequinho, cleanup de insert, Start/End, Reminder, produto de 1 cena e função do título da abertura.
+   - NÃO é segunda Bíblia.
+   - Atualiza o roteamento por produto e as escolhas de elenco/abertura/falas antes do Blueprint.
+   - Substitui versões anteriores do Sistema Operacional, inclusive V3.10.
+
+MÓDULO DE CLIENTE CONDICIONAL
+4. Modulo_Cliente_Enkantos_Libri_V4_4_RESTAURADO.txt
+   - Ativar SOMENTE quando o projeto estiver explicitamente marcado Enkantos/Jane.
+   - Briefing Jane = referência de conteúdo/direção, não storyboard rígido por default.
+   - Aproveitar ativamente textos/detalhes aprovados.
+   - Permanece vigente; não houve nova correção Jane-específica que justifique nova versão.
+
+INSTRUÇÕES DO PROJETO
+5. Instrucoes_Basicas_Projeto_Libri_RESTAURADO_65P_V14.txt
+   - Texto operacional V10 integralmente preservado nos pontos válidos; sincronizado com Correções V2.5, Sistema V3.11 e Complemento V1.2.
+   - V13 preserva V12 e todo seu conteúdo válido; corrige a obrigação de MP3 externo audível para admitir os modos E e D conforme o áudio real do MP4.
+   - Preserva entrega GitHub/R2, spinner, modos de confirmação, popups PNG alfa, Preflight e roteamento.
+   - Substitui V12 e versões anteriores.
+
+FONTES TÉCNICAS | SOMENTE QUANDO O PRODUCT / DELIVERY SCOPE USAR WEB
+6. Libri_Web_Fontes_V1_11_COMPLETO.txt
+   - Fonte técnica consolidada atual.
+   - Corrige referências internas ao motor literal vigente.
+   - Foto do local deve ser real; nunca gerar local artificial.
+   - inicioMusica default = 0.2 s como offset interno da faixa.
+   - atrasoMusica default = 0; atraso > 0 somente após teste real específico.
+
+7. index_libri_novo_padrao_OFICIAL_v1_7_UBER_DEEPLINK_SYNC_02.txt
+   - Motor Web literal atual.
+   - Foto do local + Uber Universal Deep Link.
+   - Suporta inicioMusica e atrasoMusica.
+   - Não refatorar silenciosamente.
+
+8. config_libri_novo_padrao_OFICIAL_v1_10_UBER_DEEPLINK_SYNC_02.txt
+   - Schema de configuração atualizado V1.10, com modoConfirmacao (whatsapp/libri-rsvp), linkRSVP e popupsImagem; preserva as demais chaves V1.9.
+   - inicioMusica = 0.2.
+   - atrasoMusica = 0.
+   - volumeMusica = 0.5.
+   - tempoPular = 7000.
+   - local.fotoArquivo = imagens/local.
+   - botoes.uber + linkUber vigentes.
+   - Substituir placeholders por dados reais; não inventar número WhatsApp, pin, foto de local ou RSVP.
+   - A presença de campos novos no JSON NÃO significa suporte automático pelo index V1.7: adaptar/testar index do convite.
+
+COMPLEMENTO TÉCNICO WEB | REPRODUÇÃO NO TOQUE | APENAS NO ESCOPO WEB COMPATÍVEL
+9. LIBRI_WEB_COMPLEMENTO_REPRODUCAO_VIDEO_V1_3_APROVADO.txt
+   - Complemento V1.2 cumulativo: preserva playback no gesto, buffering sem salto, capa e spinner; distingue Modo E (MP3 audível desde a abertura) de Modo D (MP3 silencioso com entrada antecipada).
+   - Aplica-se ao fluxo CAPA -> VÍDEO -> CARD FINAL em convites Web compatíveis.
+   - Corrige explicitamente APENAS a seção 4, item 5, de Libri_Web_Fontes_V1_11_COMPLETO: falha/buffering de vídeo não autoriza saltar automaticamente ao Card Final.
+   - play() ocorre no toque, antes de awaits e da música; capa permanece até o vídeo realmente iniciar; sem timeout fixo que pularia a abertura.
+   - No erro de mídia, preservar/restaurar capa, permitir novo toque e registrar erro só tecnicamente, sem aviso visível.
+   - Card Final apenas no encerramento real do vídeo ou no clique explícito em Pular abertura.
+   - Não substitui o motor literal index V1.7. V1.1 sobrepõe apenas os pontos explícitos de experiência sonora e loading; implementar e verificar no novo index.
+   - Não altera mecanismo de convites com interações próprias (livro/GIF/sapatinho etc.) sem auditoria.
+
+COMPLEMENTO TÉCNICO WEB | PADRÃO DE INDEX E ENTREGA | SOMENTE PARA WEB COMPATÍVEL
+15. LIBRI_WEB_PADRAO_INDEX_ENTREGA_V1_2_CUMULATIVO.txt
+   - Fonte cumulativa V1.1 de index/entrega, preservando todo o padrão de 01/11/2026 e diferenciando os modos E/D.
+   - Entrega em GitHub de index/config e pasta imagens/ antes do upload, sem deploy antecipado.
+   - Resposta de entrega curta: título criativo, OG sem data/horário, confirmação WhatsApp sem data/horário/quantidade (ou indicar Libri RSVP), slug e links.
+   - Bolinha de carregamento, música no Modo E ou D validado no MP4, continuidade no card, Pular 7s no início real, modal RSVP padrão quando aplicável e hotspots com feedback.
+   - Popups de arte Presentes/Manual/etc.: PNG alfa com shell transparente, X HTML; sem criar extra não contratado.
+   - Essa fonte especifica requisitos; não é index executável nem substitui a fonte literal index V1.7.
+
+COMPLEMENTO TÉCNICO WEB | CONTINUIDADE DE MÚSICA | SOMENTE WEB COMPATÍVEL
+16. LIBRI_WEB_COMPLEMENTO_AUDIO_DUAL_V1_1_CUMULATIVO.txt
+   - Fonte técnica complementar nova que separa Modo E (MP3 externo audível desde abertura, MP4 sem trilha musical) e Modo D (MP4 já possui música; MP3 separado inicia silencioso e faz fade antes do Card Final).
+   - Modo E da fonte Web V21 continua padrão na ausência de decisão explícita. Modo D vale apenas para mixagens equivalentes e continuidade aprovada por projeto.
+   - Preset Modo D derivado da Nicole: volume do card 0.35, fade 1100ms, entrada 2800ms antes do término; antecipação deve ser calibrada pela música real de cada MP4. inicioMusica 0.75 é exclusivo da Nicole.
+   - Não substitui Web V1.11, index literal V1.7 ou config V1.10; comportamento requer implementação e teste reais.
+
+COMPLEMENTO CRIATIVO / OPERACIONAL CUMULATIVO
+11. Libri_Complemento_Oficial_Pos_V18_V1_2_CUMULATIVO.txt
+   - Complemento aprovado. Preserva o conteúdo da V1.1 e prevalece apenas nos ajustes adicionais expressos.
+   - First/End entre imagens consecutivas planejado JÁ no roteiro, sem gerar END interno de cada cena.
+   - Progresso real entre beats, referências por função, conferência pós-arte, múltiplos falantes no mesmo clipe e durações variáveis 6/10/15.
+   - Mapa de falas, elenco e abertura/envelope escolhidos antes do Blueprint.
+   - NÃO substitui o Master nem a Correção Ativa; é uma camada de detalhamento.
+
+MÓDULOS DE PRODUTOS | SOMENTE QUANDO O PRODUTO REAL FOR APLICÁVEL
+12. Libri_Modulo_Produto_Interativo_Essencial_Envelope_Arte_Unica_V1_0.txt
+   - SINGLE-ART: envelope fechado, arte principal interativa, abertura por CSS/JS no modelo aprovado; não converter em Cinematográfico ou Card Final.
+13. LIBRI_PADRAO_OFICIAL_CONVITE_LIVRO.txt
+   - Livro: páginas, virada de página, hotspots, lógica própria de experiência.
+14. LIBRI_Modulo_Produto_Convite_Infinito_Premium_V1_0.txt
+   - Infinito Premium: seções contínuas, scroll/interações próprios; não confundir com Infinito comum ou Livro.
+   - Ativar apenas o módulo do produto efetivamente contratado; nenhum módulo autoriza criar funcionalidades não vendidas.
+
+RSVP | SOMENTE QUANDO O PRODUTO USAR LIBRI RSVP
+10. Libri_RSVP_Referencia_de_Personalizacao_Aprovada_V2.txt
+   - Campos reais conhecidos e regras vigentes.
+   - Livre, Lista Estrita/Flexível e limites total/composição.
+   - Permanece vigente.
+
+HIERARQUIA PRÁTICA
+DECISÕES APROVADAS DO PROJETO ATUAL
+-> Correções Ativas V2.5
+-> PROJECT BIBLE vigente
+-> módulo específico ativo
+-> Master 65P
+-> fonte técnica atual somente na fase técnica
+-> preferências inferidas
+
+REGRA DE CAPACIDADE TÉCNICA
+Documentação de comportamento não prova implementação.
+Na fase Web:
+- fonte Web define o que DEVE acontecer;
+- index/config literal definem o que o motor JÁ CONSEGUE fazer.
+Se um recurso aprovado ainda não existir literalmente no motor:
+atualizar + testar antes do deploy.
+
+ARQUIVOS A REMOVER/DESATIVAR DAS FONTES ATIVAS
+- Correções anteriores à V2.5
+- Sistema Operacional anterior à V3.11
+- Enkantos anterior à V4.4
+- Instruções anteriores à V14
+- Mapas anteriores ao V24
+- Libri_Web_Fontes anteriores à V1.11
+- RSVP anterior à V2
+- index diferente da fonte literal 7; config diferente da fonte 8; a fonte 15 é obrigatória para index novos no escopo Web, sem inventar que o motor histórico já suporta tudo
+- Prompt Masters antigos/testes
+- módulos separados antigos de Envelope/Nome/Execução Ativa que tenham sido substituídos; manter apenas os módulos de PRODUTO especificamente listados acima, ativados conforme escopo
+
+ATUALIZAÇÕES V15
+Promovidos somente aprendizados reutilizáveis/comprovados recentes:
+- “Desenho/bonequinho” = 3D fortemente estilizado, não semi-realista por default.
+- Pacotes de 5 opções precisam conter exemplos concretos aplicados ao projeto.
+- Título de abertura precisa funcionar como título real de convite/evento.
+- Transição/integracão é escolhida antes de fechar a duração.
+- Modo B ganha REFERENCE CLEANUP explícito para não importar background/efeitos/props da imagem-fonte.
+- Start/End Frame ganha bloqueio explícito contra morphing, substitution e identity drift.
+- Movimento respeita a orientação física do frame; sem giro/moonwalk desnecessário.
+- Texto aprovado permanece estável durante animação, salvo animação textual aprovada.
+- Reminder/Lembrete passa a ter boundary e router próprios.
+- Produto de 1 cena não pode ser fragmentado em várias cenas narrativas.
+- Web V1.11 corrige referência interna antiga de versões e reforça foto REAL do local.
+- Mapa V15 foi limpo para remover histórico contraditório/superado.
+
+REGRA DE OURO
+Não criar regra nova para cada tropeço.
+Promover somente correção recorrente/comprovada ou decisão explicitamente transformada em padrão Libri.
+Toda futura Correção Ativa deve continuar CUMULATIVA.
+
+
+ATUALIZAÇÕES V16 | RESTAURAÇÃO DO PLANEJAMENTO MESTRE
+- Restaurado o PLANEJAMENTO VISUAL + NARRATIVO como primeira etapa criativa de projeto novo.
+- A primeira resposta útil após briefing suficiente deve mostrar DIREÇÃO MESTRE: Style Lock, World Lock, paleta, contraste, materiais, luz, design language, mundo, personagem, obrigatórios/proibidos e direção narrativa.
+- Depois, 5 propostas de roteiro realmente diferentes, com cena a cena e recomendação.
+- Opening Proposal Router deixa de poder atropelar o roteiro/Creative Direction.
+- Ordem restaurada: Planejamento Mestre -> roteiro -> locução -> abertura exata -> locuções finais -> Suno -> CR -> imagens.
+- “Asset Brief Curto” continua existindo, mas somente antes de um prompt específico e nunca substitui a direção global.
+- Enkantos V4.2 apenas alinha compatibilidade com as novas versões globais; regras Jane V4.1 foram preservadas.
+
+
+ATUALIZAÇÕES V17 | ROTEIRO PRIMEIRO + CADEIA DE CENAS
+- Corrigida a regressão da V16: Direção Mestre abstrata não vem mais antes do roteiro.
+- A primeira decisão criativa visível volta a ser 5 ROTEIROS concretos, cena por cena.
+- Cada cena do roteiro precisa trazer local, ação, elenco, fala/silêncio, enquadramento/escala, estado de entrada, estado de saída e conexão com a próxima.
+- Depois da escolha, entra o SCENE CHAIN BLUEPRINT antes de qualquer imagem.
+- O blueprint trava visual, geografia, camera/scale map, Start/End intent, speaker map e Mode B map.
+- Nenhuma Cena 1 pode nascer isolada sem arquitetura básica das cenas seguintes.
+- Escala da criança ganha padrão objetivo: mundo respirando, aproximadamente 30–40% em establishing/worldbuilding/Modo B quando aplicável; ação média normalmente abaixo de 45–50% sem motivo.
+- Imagem estática passa a ser planejada explicitamente como futuro anchor de animação.
+- Sugestões de Presentes ganha router próprio: arte limpa, sem pessoas/figuras/UI por default, categorias exatas, roupas/calçados isolados e sem copiar outfit da festa automaticamente.
+- A regra antiga do Master que cita “Voltar” na arte de Presentes fica explicitamente superada pela Correção Ativa V2.3 quando o asset for popup Web.
+
+
+ATUALIZAÇÃO V18 | PRESENTES + CR
+Correção pontual:
+- ROUPA em Sugestões de Presentes copia por default a roupa EXATA do Character Reference aprovado.
+- CALÇADO em Sugestões de Presentes copia por default o calçado EXATO do Character Reference aprovado.
+- Ambos continuam isolados, sem criança, manequim, corpo, pernas ou pés.
+- Referência específica de presente aprovada pode sobrescrever SOMENTE o item correspondente.
+Todo o restante da arquitetura V17 permanece igual.
+
+
+ATUALIZAÇÃO V19 | CORREÇÃO DE REPRODUÇÃO WEB
+- Acrescentada apenas uma fonte técnica complementar, sem mexer na Bíblia principal, nas Correções Ativas V2.4, no Sistema V3.10, no módulo Enkantos ou em outras fontes.
+- A regra mais recente elimina o salto automático ao Card Final por falha no carregamento/reprodução de vídeo em convites Web compatíveis.
+- Mantidos inalterados os defaults de config, o significado de inicioMusica/atrasoMusica e a visibilidade de Pular durante 7000 ms após início real do vídeo.
+- O mapa V19 SUBSTITUI o mapa V18 como índice de fontes ativas, sem remover as demais fontes.
+- Anexar também LIBRI_WEB_COMPLEMENTO_REPRODUCAO_VIDEO_V1_0_APROVADO.txt; apenas o mapa não contém o detalhamento completo.
+
+ATUALIZAÇÃO V20 | SINCRONIZAÇÃO GLOBAL DE PRODUÇÃO | 28/10/2026
+- Esta versão deriva do Mapa V19 de REPRODUÇÃO DE VÍDEO, preservando integralmente a correção Web aprovada em 24/10/2026. Não regredir ao V18 nem trocar os indexes/config literal V1.7/V1.9.
+- Ativar apenas Correções V2.5, Sistema V3.11, Instruções V11 e Complemento Pós-V18 V1.2 CUMULATIVO; versões substituídas ficam fora das fontes ativas.
+- Os módulos comerciais Essencial, Livro e Infinito Premium permanecem específicos e condicionais; Enkantos V4.4 só nos trabalhos explicitamente Jane/Enkantos.
+- Gate de 5 roteiros SOMENTE para NARRATIVOS quando ainda indefinidos; as propostas já demonstram cadeia de imagens consecutivas FIRST/END e progressão física/narrativa.
+- Escolher elenco, mecanismo de abertura, quem aparece e onde fica o envelope, locuções e mapa de falas ANTES de fechar o Scene Chain Blueprint.
+- Não há obrigatoriedade de falante único: vários falantes podem conversar no mesmo clipe com turnos claros. EXTEND não é exigido por mudança de voz.
+- Para Grok PC, 6/10/15 s escolhidos de acordo com cada clipe; 15 s não é padrão universal.
+- Preservar aprovação anterior, referências, falas, textos, identidade, continuidade e geografia; corrigir somente o componente solicitado sem alterar outros assets.
+- Histórico V15–V19 mantido acima para integridade DOCUMENTAL; ordens antigas de pré-visual e proibição de diálogo múltiplo são superadas EXCLUSIVAMENTE pelas fontes ativas V20. Não usar uma nota histórica como comando contra decisão vigente.
+- Esta atualização NÃO modifica Master 65P, módulos específicos, Index, Config ou RSVP. Não autoriza mídia nem publicação técnica.
+
+
+ATUALIZAÇÃO V21 | PADRÃO WEB DE PREPARAÇÃO/ENTREGA | 01/11/2026
+- DERIVA INTEGRALMENTE do Mapa V20 (todo o histórico acima foi preservado); substitui SOMENTE inventário vigente, complementos técnicos e instruções explicitamente atualizados neste bloco.
+- Instruções Básicas V12 substituem V11; config V1.10 substitui V1.9; Reprodução V1.1 substitui V1.0.
+- ADICIONAR fonte nova LIBRI_WEB_PADRAO_INDEX_ENTREGA_V1_0_CUMULATIVO.txt.
+- MANTER inalterados Master 65P, Correções V2.5, Sistema V3.11, Enkantos V4.4 condicional, complemento pós-V18 V1.2 e módulos de produtos/RSVP V2, salvo outra decisão expressa.
+- MANTER a fonte técnica Web V1.11 e o index literal V1.7 por falta de substitutos executáveis integralmente auditados. O index gerado para novos convites Web deve aplicar os requisitos complementares, testar funcionamento e não proclamar 'novo motor oficial V1.8' sem validação.
+- WEB compatível: preparar index/config/pasta imagens no GitHub; mídia vídeo/música no R2; SEM deploy até mídias + preflight; entregar SOMENTE título, OG, confirmação se WhatsApp (ou RSVP no modal), pasta e links.
+- Título criativo. OG SEM data/horário. Mensagem de confirmação WhatsApp SEM data/horário e SEM campo de quantidade de pessoas por default.
+- Música externa audível desde início real do vídeo até Card Final, spinner real sobre a capa, Pular visível desde o frame inicial por 7s, modal RSVP padrão no modo Libri RSVP, popups com arte PNG alfa/shell transparente/X técnico.
+- Regra de projeto atual e escopo vendido prevalece; nenhuma nova mídia ou deploy é autorizado por este mapa.
+- Nomes de arquivos do Mapa são canônicos SEM sufixos como (1) ou (2); sufixos de download não criam novas versões de fonte.
+
+ATUALIZAÇÃO V22 | AUDIO DUAL MP4 E MP3 | 02/11/2026
+- DERIVA INTEGRALMENTE do Mapa V21, preservando todos seus itens, sua hierarquia e suas correções válidas. A única fonte adicional ativa é 16.
+- MODALIDADES MUTUAMENTE EXCLUSIVAS por projeto: Modo E = trilha MP3 externa audível desde a abertura, sem música no MP4; Modo D = música mixada no MP4 e MP3 separado para continuar no Card Final com fade iniciado antes do fim.
+- O Modo D é exceção deliberada ao padrão externo da V21 quando a música já está mixada no vídeo. Nunca ativá-lo sem verificar o MP4.
+- O lead-in 2800ms é baseline derivado da Nicole, não ajuste universal; manter volumes, início e correções específicos já aprovados.
+- MANTER inalterados Master 65P, Correções Ativas V2.5, Sistema V3.11, Enkantos V4.4 condicional, Instruções V12, Web V1.11, index V1.7, config V1.10, Reprodução V1.1, padrão de Index/Entrega V1.0 e demais módulos.
+- Mapa V22 SUBSTITUI V21 nas fontes ativas. V21 pode ser arquivado fora da lista ativa. Não manter mapas simultâneos.
+- Esta fonte define o comportamento esperado; NÃO prova que todo convite executa o modo corretamente, NÃO autoriza modificar mídia ou fazer deploy.
+FIM | HISTÓRICO MAPA V22 (A SEÇÃO V23 ABAIXO DEFINE A VIGÊNCIA ATUAL)
+
+
+ATUALIZAÇÃO V23 | COMPATIBILIDADE DAS FONTES WEB COM MODOS E/D | 03/11/2026
+- O Mapa V23 SUBSTITUI o V22 nas fontes ativas. V22 e versões anteriores devem ficar fora das fontes ativas; podem ser arquivadas fora do projeto.
+- Atualizações cumulativas, conservando material anterior válido: Instruções Básicas V13 SUBSTITUI V12; Reprodução V1.2 SUBSTITUI V1.1; Padrão Index/Entrega V1.1 SUBSTITUI V1.0.
+- Complemento Áudio Dual V1.0 permanece ativo e NÃO muda de versão; seus apontamentos internos para Mapa V22, Instruções V12, Reprodução V1.1 e Padrão V1.0 são referências ao contexto histórico de 02/11/2026 e NÃO exigem que fontes antigas permaneçam ativas. Seus requisitos dos modos E e D continuam válidos nesta edição.
+- Todas as menções históricas a versões V10–V22 contidas nas seções de atualização deste mapa são histórico documental, NÃO inventário ativo. Para saber o que anexar, ler os itens numerados principais já atualizados para V23.
+- MODO E (MP3 externo audível desde a abertura; MP4 sem música mixada) e MODO D (MP4 com música; mesma faixa MP3 silenciosa no toque e fade antecipado até Card Final) são modalidades mutuamente exclusivas por projeto. NÃO inferir modalidade apenas por musicaArquivo, slug ou index. Inspecionar MP4 e aprovações.
+- Nicole (LIBRI-1048) é EXEMPLO LOCAL: volume 0.35, fade 1100 ms, antecedência 2800 ms e inicioMusica 0.75. NÃO aplicar esses valores globalmente sem conferir a música exportada de cada MP4; 2800 ms pode causar soma/eco em outro vídeo.
+- A fonte Web V1.11, index literal V1.7 e config literal V1.10 permanecem intocados; fonte descritiva nova não implementa campos automaticamente em código. Modificações no index são específicas e exigem readback, testes estáticos, audição mobile e preflight de publicação.
+- São mantidos SEM ALTERAÇÃO: Master 65P, Correções Ativas V2.5, Sistema Operacional V3.11, Enkantos V4.4 somente quando aplicável, Complemento Pós-V18 V1.2, módulos Essencial/Livro/Infinito e Libri RSVP V2.
+- IDs de fontes 1–16 são identificadores persistentes no catálogo; não devem ser interpretados como ordem linear quando o inventário os agrupa por escopo.
+
+FONTES SUBSTITUÍDAS / EXCLUIR DO CONJUNTO ATIVO:
+  Instrucoes_Basicas_Projeto_Libri_RESTAURADO_65P_V12.txt
+  LIBRI_WEB_COMPLEMENTO_REPRODUCAO_VIDEO_V1_1_APROVADO.txt
+  LIBRI_WEB_PADRAO_INDEX_ENTREGA_V1_0_CUMULATIVO.txt
+  Mapa_de_Fontes_Libri_RESTAURADO_65P_V22.docx
+Manter somente as versões mais recentes listadas nos itens 5, 9, 15 e no título principal desta edição.
+
+FIM | HISTÓRICO MAPA V23 | 03/11/2026
+
+ATUALIZAÇÃO V24 | CROSSFADE APROVADO NO GAEL | 03/11/2026
+O inventário principal desta edição substitui integralmente o V23. Os apontamentos históricos anteriores não devem ser interpretados como fontes ativas.
+REGRAS VIGENTES DE CROSSFADE MP4/MP3 (MODO D):
+- No Gael, a usuária aprovou em 03/11/2026 uma troca curta: o vídeo reduz seu volume enquanto o MP3 separado aumenta em rampa smoothstep. A antiga antecedência de 2800 ms, extraída da Nicole, causava sobreposição e subida sonora ruim no Gael.
+- Código validado para Gael e aplicado aos outros 24 índices Modo D compatíveis: volumeMusicaCard 0.35; antecedenciaFadeMusicaMs 650; fadeEntradaMusicaMs 500. Estes valores são baseline do teste aprovado, NÃO homologação musical universal.
+- A rampa deve reduzir video.volume e aumentar musica.volume simultaneamente. Reproduzir MP3 silenciosamente desde o clique, sincronizar sem seeks perto do final e nunca reiniciar MP3/fade no Card Final. O vídeo deve alcançar seu término real, a menos que a pessoa clique em Pular.
+- No caso de fala ou efeito essencial no último meio segundo, calibrar uma janela que não silencie a fala; comparar final do MP4 com o trecho do MP3, volume e fase musical antes de homologar. Arquivo musica.mp3 isolado não prova Modo D.
+- Nicole: preservar EXCLUSIVAMENTE sua configuração aprovada (inicioMusica 0.75; antecedenciaFadeMusicaMs 2800; fadeEntradaMusicaMs 1100; volumeMusicaCard 0.35). Não aplicar o crossfade curto indiscriminadamente à Nicole.
+- Modo E permanece MP4 sem música e MP3 audível desde a abertura. Não alterar Esther, Maryah Eduarda, Isadora/Laura/Júlia, Tardezinha da Vivi nem ativos sem comprovação da mixagem.
+- Controle de volume do navegador pode variar em Safari/iOS; testar celular. Verificação de sintaxe e GitHub não substituem audição real.
+- Master 65P, Correções V2.5, Sistema V3.11, Web Fontes V1.11, index literal V1.7, config literal V1.10 e módulos de produto não são substituídos por esta atualização.
+Substituir no conjunto ativo: Mapa V23 por V24, Instruções Básicas V13 por V14, Reprodução V1.2 por V1.3, Padrão Index/Entrega V1.1 por V1.2 e Áudio Dual V1.0 por V1.1. Não manter versões simultâneas.
+CÓDIGO: 25 índices Modo D com crossfade curto, incluindo Gael, e Nicole com ajuste individual já aprovado. Código editado no GitHub, sem deploy disparado nesta rodada; 25 MP4s não foram individualmente homologados.
+FIM | MAPA V24 | 03/11/2026

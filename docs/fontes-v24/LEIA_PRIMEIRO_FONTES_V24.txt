@@ -1,0 +1,12 @@
+LIBRI | INSTRUÇÕES DE SUBSTITUIÇÃO DE FONTES | V24 | 03/11/2026
+ARQUIVOS TXT ATIVOS (substituir versões antigas no projeto):
+1. Mapa_de_Fontes_Libri_RESTAURADO_65P_V24.txt -> substitui V23
+2. Instrucoes_Basicas_Projeto_Libri_RESTAURADO_65P_V14.txt -> substitui V13
+3. LIBRI_WEB_COMPLEMENTO_REPRODUCAO_VIDEO_V1_3_APROVADO.txt -> substitui V1.2
+4. LIBRI_WEB_PADRAO_INDEX_ENTREGA_V1_2_CUMULATIVO.txt -> substitui V1.1
+5. LIBRI_WEB_COMPLEMENTO_AUDIO_DUAL_V1_1_CUMULATIVO.txt -> substitui V1.0
+
+Preservar: Master 65P, Correções V2.5, Sistema V3.11, fontes técnicas Web V1.11, index literal V1.7, config literal V1.10, módulos de produto e RSVP.
+Modo E: MP3 audível desde abertura, MP4 sem música. Modo D: música já no MP4 com MP3 correspondente silencioso até crossfade para o Card.
+Gael e 24 outros: baseline 650ms de antecedência, rampa 500ms, volume 0.35. Nicole preserva 2800/1100, offset 0.75.
+Os índices receberam alterações no GitHub. Testes auditivos individuais e deploy ficam pendentes.

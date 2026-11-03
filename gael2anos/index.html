@@ -659,6 +659,23 @@
       .rsvp-modal, .rsvp-shell { transition: none; }
     }
 
+
+    /* GAEL | Aviso tematico pos-video, independente dos hotspots */
+    .aviso-gael{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));background:rgba(24,13,11,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s,visibility .22s}
+    .aviso-gael.aberto{opacity:1;visibility:visible;pointer-events:auto}
+    .aviso-gael-card{position:relative;width:min(100%,390px);max-height:calc(100dvh - 36px);overflow-y:auto;padding:32px 23px 24px;text-align:center;color:#36241b;background:linear-gradient(160deg,#fff9e8,#fff0d1);border:3px solid #f5bd30;border-radius:23px;box-shadow:0 6px 0 #971d19,0 24px 72px #0006;transform:translateY(12px) scale(.98);transition:transform .22s}
+    .aviso-gael.aberto .aviso-gael-card{transform:none}
+    .aviso-gael-card:before{content:"";position:absolute;inset:0 0 auto;height:13px;background:conic-gradient(#221b1b 25%,#fff 0 50%,#221b1b 0 75%,#fff 0) 0 0/26px 26px;border-radius:19px 19px 0 0}
+    .aviso-gael-x{position:absolute;right:12px;top:18px;width:36px;height:36px;border:1px solid #b9867444;border-radius:50%;background:#fffdf4;color:#74332b;font-size:24px;cursor:pointer}
+    .aviso-gael-selo{display:inline-block;margin:7px 0 12px;padding:7px 12px;border-radius:50px;background:#bf2522;color:white;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .aviso-gael h2{margin:0 0 12px;color:#a91f1b;font-size:clamp(25px,7vw,32px);line-height:1.12;font-weight:900}
+    .aviso-gael-texto{margin:0 auto 12px;max-width:320px;font-size:clamp(16px,4.3vw,19px);line-height:1.42;font-weight:700}
+    .aviso-gael-data{display:inline-block;margin:0 2px;padding:2px 7px;background:#c52625;color:#fff;border-radius:6px;white-space:nowrap}
+    .aviso-gael-apoio{margin:0 auto 19px;max-width:320px;color:#65483d;font-size:13px;line-height:1.5}
+    .aviso-gael-ok{width:100%;min-height:46px;border:2px solid #8b1815;border-radius:12px;background:linear-gradient(#e13a2c,#bc1d1e);color:white;font-size:15px;font-weight:800;box-shadow:0 4px 0 #7d1716;cursor:pointer}
+    .aviso-gael-ok:active{transform:translateY(2px);box-shadow:0 2px 0 #7d1716}
+    .aviso-gael button:focus-visible{outline:3px solid #ffbc31;outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){.aviso-gael,.aviso-gael-card{transition:none}}
   </style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
@@ -793,6 +810,19 @@
     </div>
   </div>
 
+
+  <!-- GAEL | Aviso de confirmacao exibido apenas no encerramento natural do video -->
+  <div id="avisoGael" class="aviso-gael" role="dialog" aria-modal="true" aria-labelledby="avisoGaelTitulo" aria-hidden="true">
+    <div class="aviso-gael-card">
+      <button type="button" class="aviso-gael-x" id="avisoGaelFechar" aria-label="Fechar aviso">&times;</button>
+      <span class="aviso-gael-selo">🏁 Aviso da direção de prova</span>
+      <h2 id="avisoGaelTitulo">Atenção, pilotos!</h2>
+      <p class="aviso-gael-texto">Confirme sua presença até <strong class="aviso-gael-data">27/11</strong> para garantir seu lugar nessa grande corrida!</p>
+      <p class="aviso-gael-apoio">Sua confirmação é muito importante para prepararmos tudo com carinho para os 2 aninhos do Gael.</p>
+      <button type="button" class="aviso-gael-ok" id="avisoGaelEntendi">Entendi! 🏎️</button>
+    </div>
+  </div>
+
   <audio id="musica" preload="metadata" loop></audio>
 
   <script>
@@ -834,6 +864,9 @@
       const modalRsvp = document.getElementById("modalRsvp");
       const rsvpFrame = document.getElementById("rsvpFrame");
       const fecharRsvp = document.getElementById("fecharRsvp");
+      const avisoGael = document.getElementById("avisoGael");
+      const avisoGaelFechar = document.getElementById("avisoGaelFechar");
+      const avisoGaelEntendi = document.getElementById("avisoGaelEntendi");
       // Presentes não faz parte do produto contratado.
       hotspotPresentes.style.display = "none";
 
@@ -1226,7 +1259,21 @@
         rafFim = requestAnimationFrame(verificar);
       }
 
-      async function finalizarVideo() {
+      function abrirAvisoGael() {
+        if (avisoGael.classList.contains("aberto")) return;
+        avisoGael.classList.add("aberto");
+        avisoGael.setAttribute("aria-hidden", "false");
+        avisoGaelEntendi.focus({ preventScroll: true });
+      }
+
+      function fecharAvisoGael() {
+        if (!avisoGael.classList.contains("aberto")) return;
+        avisoGael.classList.remove("aberto");
+        avisoGael.setAttribute("aria-hidden", "true");
+        hotspotConfirmacao.focus({ preventScroll: true });
+      }
+
+      async function finalizarVideo(exibirAviso = false) {
         if (finalizando || finalAtivo) return;
 
 
@@ -1254,6 +1301,7 @@
           if (audioDisponivel) {
             controleSom.classList.add("visivel");
           }
+          if (exibirAviso) abrirAvisoGael();
       }
 
       async function abrirLocalizacao() {
@@ -1426,8 +1474,14 @@
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
-      pular.addEventListener("click", finalizarVideo);
+      pular.addEventListener("click", () => finalizarVideo(false));
       controleSom.addEventListener("click", alternarSom);
+
+      avisoGaelFechar.addEventListener("click", fecharAvisoGael);
+      avisoGaelEntendi.addEventListener("click", fecharAvisoGael);
+      avisoGael.addEventListener("click", (event) => {
+        if (event.target === avisoGael) fecharAvisoGael();
+      });
 
       hotspotConfirmacao.addEventListener("click", abrirRsvp);
       fecharRsvp.addEventListener("click", fecharRsvpModal);
@@ -1463,6 +1517,8 @@
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
 
+        if (avisoGael.classList.contains("aberto")) { fecharAvisoGael(); return; }
+
         if (modalRsvp.classList.contains("aberto")) { fecharRsvpModal(); return; }
 
         if (modalPresentes.classList.contains("aberto")) {
@@ -1480,7 +1536,7 @@
         prepararFadeCardLibri(video.duration - video.currentTime);
       });
 
-      video.addEventListener("ended", finalizarVideo);
+      video.addEventListener("ended", () => finalizarVideo(true));
 
       video.addEventListener("error", () => {
         if (conviteAberto && !finalAtivo) {

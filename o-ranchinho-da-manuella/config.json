@@ -97,5 +97,8 @@
       "width": "50.70%",
       "height": "33.71%"
     }
-  }
+  },
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "volumeMusicaCard": 0.35
 }

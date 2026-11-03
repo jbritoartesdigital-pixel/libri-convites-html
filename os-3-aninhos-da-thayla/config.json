@@ -68,5 +68,8 @@
     "titulo": "Um recadinho para a festa",
     "roupaBanho": "Leve roupa de banho para aproveitar bastante a diversão! 💦",
     "bebidas": "Não serão servidas bebidas alcoólicas. Se desejar consumir, fique à vontade para levar a sua."
-  }
+  },
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "volumeMusicaCard": 0.35
 }

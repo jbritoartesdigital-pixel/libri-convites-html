@@ -17,13 +17,13 @@
   "haptico": true,
   "hapticoDuracao": 14,
   "numeroWhatsapp": "5514996725489",
-  "mensagemWhatsapp": "Ol\u00e1! Quero confirmar minha presen\u00e7a no anivers\u00e1rio de 1 aninho do Ravi. \ud83c\udfc1",
+  "mensagemWhatsapp": "Olá! Quero confirmar minha presença no aniversário de 1 aninho do Ravi. 🏁",
   "chavePix": "",
   "local": {
     "nome": "Buffet Gulas",
     "linha1": "Av. Pinheiro Machado, 69",
     "linha2": "Jardim Bela Vista",
-    "linha3": "Bauru - SP \u2022 17060-810",
+    "linha3": "Bauru - SP • 17060-810",
     "fotoArquivo": "imagens/local"
   },
   "botoes": {
@@ -61,5 +61,8 @@
     "acento": "#1676C8",
     "superficie": "#FFF8E9",
     "texto": "#3A2418"
-  }
+  },
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "volumeMusicaCard": 0.35
 }

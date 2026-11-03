@@ -1103,12 +1103,20 @@
         cancelAnimationFrame(rafFadeCardLibri);
         if (!somLigado || musica.muted) return;
         const nivelFinal = Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.35)));
-        const duracao = Math.max(400, Number(CONFIG.fadeEntradaMusicaMs ?? 1100));
+        const duracao = Math.max(400, Number(CONFIG.fadeEntradaMusicaMs ?? 500));
         const inicio = performance.now(), nivelInicial = musica.volume;
+        // Apenas no Gael: crossfade entre a trilha mixada do MP4 e o MP3 do Card.
+        // Não sobrepor duas músicas com volume cheio por vários segundos.
+        const videoEmExecucao = !video.paused && !video.ended && !finalizando;
+        const volumeInicialVideo = videoEmExecucao ? video.volume : 0;
         const atualizar = (agora) => {
           if (musica.muted || musica.paused || !somLigado || document.hidden) return;
           const p = Math.min(1, (agora - inicio) / duracao);
-          musica.volume = nivelInicial + (nivelFinal - nivelInicial) * p * p * (3 - 2 * p);
+          const suave = p * p * (3 - 2 * p);
+          musica.volume = nivelInicial + (nivelFinal - nivelInicial) * suave;
+          if (videoEmExecucao && !video.paused && !video.ended) {
+            video.volume = volumeInicialVideo * (1 - suave);
+          }
           if (p < 1) rafFadeCardLibri = requestAnimationFrame(atualizar);
         };
         rafFadeCardLibri = requestAnimationFrame(atualizar);

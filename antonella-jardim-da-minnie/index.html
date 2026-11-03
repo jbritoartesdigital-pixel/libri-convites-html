@@ -957,14 +957,17 @@
         cancelAnimationFrame(rafFadeCardLibri);
         if (!somLigado || musica.muted) return;
         const nivelFinal = Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.35)));
-        const duracao = Math.max(400, Number(CONFIG.fadeEntradaMusicaMs ?? 1100));
-        const inicio = performance.now();
-        const nivelInicial = musica.volume;
+        const duracao = Math.max(400, Number(CONFIG.fadeEntradaMusicaMs ?? 500));
+        const inicio = performance.now(), nivelInicial = musica.volume;
+        // Crossfade: a musica do MP4 desce enquanto a mesma faixa externa entra.
+        const videoEmExecucao = !video.paused && !video.ended && !finalizando;
+        const volumeInicialVideo = videoEmExecucao ? video.volume : 0;
         const atualizar = (agora) => {
           if (musica.muted || musica.paused || !somLigado || document.hidden) return;
           const p = Math.min(1, (agora - inicio) / duracao);
           const suave = p * p * (3 - 2 * p);
           musica.volume = nivelInicial + (nivelFinal - nivelInicial) * suave;
+          if (videoEmExecucao && !video.paused && !video.ended) video.volume = volumeInicialVideo * (1 - suave);
           if (p < 1) rafFadeCardLibri = requestAnimationFrame(atualizar);
         };
         rafFadeCardLibri = requestAnimationFrame(atualizar);

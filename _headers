@@ -1,0 +1,16 @@
+# LIBRI | Gael 2 aninhos | Evitar entrega de versões antigas após atualizações
+# Escopo EXCLUSIVO: /gael2anos; não altera o cache de outros convites.
+/gael2anos
+  Cache-Control: no-store, max-age=0, must-revalidate
+
+/gael2anos/
+  Cache-Control: no-store, max-age=0, must-revalidate
+
+/gael2anos/index.html
+  Cache-Control: no-store, max-age=0, must-revalidate
+
+/gael2anos/config.json
+  Cache-Control: no-store, max-age=0, must-revalidate
+
+/gael2anos/imagens/*
+  Cache-Control: public, max-age=0, must-revalidate

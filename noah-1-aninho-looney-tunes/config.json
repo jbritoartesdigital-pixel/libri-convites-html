@@ -5,10 +5,11 @@
   "description": "Uma festa cheia de cor, sorrisos e brincadeiras espera por você!",
   "slug": "noah-1-aninho-looney-tunes",
   "assets": {
-    "cover": "imagens/capa.jpg",
+    "cover": "imagens/capa.webp",
     "loop": "https://midia.libriconvites.com.br/noah-1-aninho-looney-tunes/loop.mp4",
     "music": "https://midia.libriconvites.com.br/noah-1-aninho-looney-tunes/musica.mp3",
-    "gifts": "imagens/presentes.png"
+    "gifts": "imagens/presentes.webp",
+    "preview": "imagens/preview.webp"
   },
   "musicVolume": 0.35,
   "confirmation": {

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#1b5636">
+  <link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+  <title>Noah e a Turminha no Quintal da Vovó</title>
+  <meta name="description" content="Uma festa cheia de cor, sorrisos e brincadeiras espera por você!">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Noah e a Turminha no Quintal da Vovó">
+  <meta property="og:description" content="Uma festa cheia de cor, sorrisos e brincadeiras espera por você!">
+  <meta property="og:url" content="https://libriconvites.com.br/noah-1-aninho-looney-tunes/">
+  <style>
+    :root{color-scheme:light;--ink:#183b58;--blue:#1761b4;--sky:#e9f8ff;--yellow:#ffcf53}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+    body{display:grid;place-items:center;background:radial-gradient(ellipse,#b8e7b1,#257247 90%)}
+    .stage{position:relative;aspect-ratio:9/16;width:min(100vw,calc(100dvh * 9 / 16));max-height:100dvh;overflow:hidden;background:#a5d4ee;isolation:isolate}
+    .media{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+    #video{opacity:0;visibility:hidden;transition:opacity .2s ease;z-index:2}
+    #video.active{opacity:1;visibility:visible}
+    #cover{z-index:3;transition:opacity .25s ease}
+    #cover.hide{opacity:0;pointer-events:none}
+    #enter{position:absolute;inset:0;z-index:5;display:grid;place-items:end center;padding-bottom:12%;border:0;background:transparent;cursor:pointer}
+    #enterLabel{padding:10px 18px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(9,42,60,.75);color:#fff;font-weight:700;box-shadow:0 5px 24px rgba(0,0,0,.2);backdrop-filter:blur(7px)}
+    .hotspot{position:absolute;z-index:6;display:none;border:0;background:transparent;border-radius:18px;cursor:pointer;touch-action:manipulation}
+    .hotspot.active{display:block}
+    .hotspot:active{background:rgba(255,255,255,.22);transform:scale(.97)}
+    .hotspot:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+    #spinner{position:absolute;top:50%;left:50%;z-index:7;display:none;width:38px;height:38px;margin:-19px;border:4px solid rgba(255,255,255,.55);border-top-color:#1c6fb8;border-radius:50%;animation:spin .8s linear infinite;pointer-events:none}
+    #spinner.on{display:block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .overlay{position:fixed;inset:0;z-index:15;display:none;place-items:center;padding:20px;background:rgba(5,20,28,.66)}
+    .overlay.open{display:grid}
+    .dialog{position:relative;width:min(94vw,440px);max-height:92dvh;border-radius:22px;padding:24px 20px;background:linear-gradient(#fffef0,#ddf1ff);box-shadow:0 15px 65px rgba(0,0,0,.4);text-align:center;color:var(--ink);overflow:auto}
+    .dialog h2{font-size:24px;margin:8px 42px 12px}
+    .dialog p{font-size:15px;line-height:1.5;white-space:pre-line}
+    .action{display:inline-block;margin:10px 0 2px;padding:12px 18px;border-radius:14px;background:var(--blue);color:white;font-weight:700;text-decoration:none}
+    .close{position:absolute;top:7px;right:9px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(18,48,75,.12);color:var(--ink);font-size:28px;cursor:pointer}
+    .giftDialog{position:relative;max-width:min(92vw,480px);width:100%;max-height:92dvh;display:flex;align-items:center;justify-content:center;background:transparent;border:0}
+    .giftDialog img{width:100%;max-height:86dvh;object-fit:contain;background:transparent}
+    .giftDialog .close{right:0;top:0;background:rgba(5,20,28,.8);color:white;z-index:1}
+    [hidden]{display:none!important}
+    @media(prefers-reduced-motion:reduce){#spinner{animation-duration:1.8s}}
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Convite interativo do Noah">
+    <video id="video" class="media" muted playsinline loop preload="metadata" aria-label="Animação do aniversário de Noah"></video>
+    <img id="cover" class="media" alt="Convite de Noah, 1 aninho">
+    <button id="enter" type="button" aria-label="Abrir convite"><span id="enterLabel">Clique para entrar</span></button>
+    <span id="spinner" aria-label="Carregando vídeo" role="status"></span>
+    <button class="hotspot" data-action="localizacao" aria-label="Abrir localização"></button>
+    <button class="hotspot" data-action="confirmacao" aria-label="Confirmar presença pelo WhatsApp"></button>
+    <button class="hotspot" data-action="presentes" aria-label="Ver sugestões de presentes"></button>
+  </main>
+
+  <section id="locationOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Localização" aria-hidden="true">
+    <div class="dialog">
+      <button class="close" data-close type="button" aria-label="Fechar localização">×</button>
+      <h2>Localização</h2>
+      <p id="placeInfo"></p>
+      <a id="mapsLink" class="action" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+    </div>
+  </section>
+
+  <section id="giftsOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Sugestões de presentes" aria-hidden="true">
+    <div class="giftDialog">
+      <button class="close" data-close type="button" aria-label="Fechar sugestões de presentes">×</button>
+      <img id="giftsImage" alt="Roupinhas tamanho 2 anos, calçados número 22 e brinquedos">
+    </div>
+  </section>
+
+  <script>
+    (async function(){
+      'use strict';
+      const cfg = await fetch('./config.json',{cache:'no-store'}).then(r => {
+        if(!r.ok) throw Error('config.json indisponível');
+        return r.json();
+      });
+      const el=id=>document.getElementById(id);
+      const video=el('video'), cover=el('cover'), enter=el('enter'), spinner=el('spinner');
+      const hotspotButtons=[...document.querySelectorAll('.hotspot')];
+      const loc=el('locationOverlay'), gifts=el('giftsOverlay');
+      const music=cfg.assets.music?new Audio(cfg.assets.music):null;
+      let playingBeforeOverlay=false, resumingVideo=false;
+      let previousFocus=null;
+      cover.src=cfg.assets.cover;
+      video.src=cfg.assets.loop;
+      video.muted=true;
+      video.playsInline=true;
+      video.loop=true;
+      el('giftsImage').src=cfg.assets.gifts;
+      el('placeInfo').textContent=[cfg.location.name,cfg.location.address].filter(Boolean).join('\n');
+      el('mapsLink').href=cfg.location.googleMaps;
+      if(music){music.loop=true;music.preload='auto';music.volume=Math.min(1,Math.max(0,Number(cfg.musicVolume??0.35)));}
+      for(const button of hotspotButtons){
+        const p=cfg.hotspots[button.dataset.action];
+        if(!p) continue;
+        for(const k of ['left','top','width','height'])button.style[k]=p[k];
+      }
+      const active=x=>hotspotButtons.forEach(b=>b.classList.toggle('active',x));
+      function openOverlay(node){
+        previousFocus=document.activeElement;
+        playingBeforeOverlay=!video.paused;
+        node.classList.add('open');node.setAttribute('aria-hidden','false');
+        node.querySelector('.close').focus();
+      }
+      function closeOverlay(){
+        for(const node of [loc,gifts]){node.classList.remove('open');node.setAttribute('aria-hidden','true');}
+        if(previousFocus && previousFocus.focus)previousFocus.focus();
+      }
+      document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeOverlay));
+      for(const overlay of [loc,gifts])overlay.addEventListener('click',e=>{if(e.target===overlay)closeOverlay();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOverlay();});
+      const whatsapp='https://wa.me/'+cfg.confirmation.number+'?text='+encodeURIComponent(cfg.confirmation.message);
+      hotspotButtons.forEach(button=>button.addEventListener('click',()=>{
+        const action=button.dataset.action;
+        if(action==='confirmacao'){window.location.href=whatsapp;return;}
+        if(action==='localizacao')openOverlay(loc);
+        if(action==='presentes')openOverlay(gifts);
+      }));
+      function readyFrame(){
+        return new Promise(resolve=>{
+          let resolved=false;
+          const done=()=>{if(resolved)return;resolved=true;resolve();};
+          if(typeof video.requestVideoFrameCallback==='function')video.requestVideoFrameCallback(done);
+          else if(video.readyState>=2)requestAnimationFrame(done);
+          else video.addEventListener('loadeddata',()=>requestAnimationFrame(done),{once:true});
+        });
+      }
+      enter.addEventListener('click',()=>{
+        enter.hidden=true;spinner.classList.add('on');
+        const frame=readyFrame();
+        // Play must happen synchronously inside the user's gesture.
+        const attempt=video.play();
+        if(music)music.play().catch(e=>console.info('Áudio externo indisponível',e));
+        Promise.resolve(attempt).then(()=>frame).then(()=>{
+          video.classList.add('active');
+          requestAnimationFrame(()=>{
+            cover.classList.add('hide');
+            spinner.classList.remove('on');
+            active(true);
+          });
+        }).catch(e=>{
+          console.warn('Loop não iniciou',e);
+          spinner.classList.remove('on');video.classList.remove('active');
+          cover.classList.remove('hide');enter.hidden=false;
+          active(false);
+          if(music&&!music.paused)music.pause();
+        });
+      });
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden){
+          resumingVideo=!video.paused;
+          if(!video.paused)video.pause();
+          if(music&&!music.paused){music.datasetResume=true;music.pause();}
+        }else{
+          if(resumingVideo){video.play().catch(()=>{});resumingVideo=false;}
+          if(music&&music.datasetResume){music.play().catch(()=>{});music.datasetResume=false;}
+        }
+      });
+    })().catch(e=>console.error('Falha na inicialização do convite',e));
+  </script>
+</body>
+</html>

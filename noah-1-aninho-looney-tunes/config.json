@@ -1,0 +1,44 @@
+{
+  "product": "Interativo GIF",
+  "eventName": "Noah",
+  "title": "Noah e a Turminha no Quintal da Vovó",
+  "description": "Uma festa cheia de cor, sorrisos e brincadeiras espera por você!",
+  "slug": "noah-1-aninho-looney-tunes",
+  "assets": {
+    "cover": "imagens/capa.jpg",
+    "loop": "https://midia.libriconvites.com.br/noah-1-aninho-looney-tunes/loop.mp4",
+    "music": "https://midia.libriconvites.com.br/noah-1-aninho-looney-tunes/musica.mp3",
+    "gifts": "imagens/presentes.png"
+  },
+  "musicVolume": 0.35,
+  "confirmation": {
+    "mode": "whatsapp",
+    "number": "5538998241721",
+    "message": "Olá! 💛 Quero confirmar minha presença no aniversário de 1 aninho do Noah! 🎉"
+  },
+  "location": {
+    "name": "Espaço Prime",
+    "address": "Avenida Djalma de Freitas, 815, Vila Castelo Branco",
+    "googleMaps": "https://maps.app.goo.gl/fsk2oLQ1Zqk9sqm6A?g_st=ic"
+  },
+  "hotspots": {
+    "localizacao": {
+      "left": "3.6%",
+      "top": "79.0%",
+      "width": "28.6%",
+      "height": "9.8%"
+    },
+    "confirmacao": {
+      "left": "33.1%",
+      "top": "78.7%",
+      "width": "28.7%",
+      "height": "10.1%"
+    },
+    "presentes": {
+      "left": "63.7%",
+      "top": "79.0%",
+      "width": "29.8%",
+      "height": "9.8%"
+    }
+  }
+}

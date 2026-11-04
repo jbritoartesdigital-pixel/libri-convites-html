@@ -1,7 +1,7 @@
 {
   "product": "Interativo GIF",
   "eventName": "Noah",
-  "title": "Noah e a Turminha no Quintal da Vovó",
+  "title": "Noah | 1 aninho",
   "description": "Uma festa cheia de cor, sorrisos e brincadeiras espera por você!",
   "slug": "noah-1-aninho-looney-tunes",
   "assets": {
@@ -20,26 +20,28 @@
   "location": {
     "name": "Espaço Prime",
     "address": "Avenida Djalma de Freitas, 815, Vila Castelo Branco",
-    "googleMaps": "https://maps.app.goo.gl/fsk2oLQ1Zqk9sqm6A?g_st=ic"
+    "googleMaps": "https://maps.app.goo.gl/fsk2oLQ1Zqk9sqm6A?g_st=ic",
+    "waze": "https://www.waze.com/ul?q=Espa%C3%A7o%20Prime%2C%20Avenida%20Djalma%20de%20Freitas%2C%20815%2C%20Vila%20Castelo%20Branco&navigate=yes",
+    "uber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D=Espa%C3%A7o%20Prime&dropoff%5Bformatted_address%5D=Avenida%20Djalma%20de%20Freitas%2C%20815%2C%20Vila%20Castelo%20Branco"
   },
   "hotspots": {
     "localizacao": {
-      "left": "3.6%",
-      "top": "79.0%",
-      "width": "28.6%",
-      "height": "9.8%"
+      "left": "3.67%",
+      "top": "82.98%",
+      "width": "29.86%",
+      "height": "11.89%"
     },
     "confirmacao": {
-      "left": "33.1%",
-      "top": "78.7%",
-      "width": "28.7%",
-      "height": "10.1%"
+      "left": "34.72%",
+      "top": "82.87%",
+      "width": "29.46%",
+      "height": "11.89%"
     },
     "presentes": {
-      "left": "63.7%",
-      "top": "79.0%",
-      "width": "29.8%",
-      "height": "9.8%"
+      "left": "66.57%",
+      "top": "83.15%",
+      "width": "30.06%",
+      "height": "11.66%"
     }
   }
 }

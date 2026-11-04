@@ -1,0 +1,35 @@
+LIBRI-1055 | NOAH | Interativo GIF | MÍDIAS PENDENTES
+
+Pasta: noah-1-aninho-looney-tunes
+GitHub: https://github.com/jbritoartesdigital-pixel/libri-convites-html/tree/main/noah-1-aninho-looney-tunes
+URL pública PREVISTA (NÃO PUBLICADA): https://libriconvites.com.br/noah-1-aninho-looney-tunes/
+
+Este produto utiliza capa clicável -> vídeo MP4 mudo em loop -> hotspots sobre o loop.
+Não existe Card Final cinematográfico separado.
+
+IMAGENS A ENVIAR A ESTA PASTA:
+- imagens/capa.jpg : composição final 9:16 APROVADA com Noah, personagens, informações e 3 botões. Deve corresponder ao layout do loop.
+- imagens/presentes.png : arte de presentes aprovada com canal alfa REAL. Não usar JPG.
+A prévia 16:9/OG é um asset distinto; ainda não foi aprovada/fornecida, portanto nenhuma og:image foi configurada.
+
+R2 A ENVIAR:
+- noah-1-aninho-looney-tunes/loop.mp4 : vídeo final 9:16 de 6 segundos, sem trilha, loop contínuo.
+- noah-1-aninho-looney-tunes/musica.mp3 : música instrumental aprovada, em loop.
+
+LINKS E CONFIRMAÇÃO:
+- Confirmação WhatsApp: (38) 99824-1721 -> 5538998241721 (CORRIGIDO pela usuária).
+- Local: Espaço Prime, Avenida Djalma de Freitas, 815, Vila Castelo Branco.
+- Google Maps: https://maps.app.goo.gl/fsk2oLQ1Zqk9sqm6A?g_st=ic
+
+HOTSPOTS:
+Três áreas medidas provisoriamente sobre o composite 1008x1792 fornecido:
+- Localização: esquerda.
+- Confirmar presença: centro.
+- Presentes: direita.
+Revalidar os percentuais no MP4 FINAL, pois qualquer crop/alteração de proporção muda os hotspots.
+
+RESTRIÇÕES:
+- NÃO executar workflow de deploy antes de os arquivos existirem e os links responderem.
+- NÃO anunciar URL publicada.
+- NÃO inventar Waze, Uber, foto real de local ou recursos extras sem confirmação.
+- Conferir loop e som em celular Android/iOS antes da publicação.

@@ -13,6 +13,9 @@
   <meta property="og:title" content="Noah e a Turminha no Quintal da Vovó">
   <meta property="og:description" content="Uma festa cheia de cor, sorrisos e brincadeiras espera por você!">
   <meta property="og:url" content="https://libriconvites.com.br/noah-1-aninho-looney-tunes/">
+  <meta property="og:image" content="https://libriconvites.com.br/noah-1-aninho-looney-tunes/imagens/preview-otimizada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://libriconvites.com.br/noah-1-aninho-looney-tunes/imagens/preview-otimizada.jpg">
   <style>
     :root{color-scheme:light;--ink:#183b58;--blue:#1761b4;--sky:#e9f8ff;--yellow:#ffcf53}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -25,7 +28,28 @@
     #cover{z-index:3;transition:opacity .25s ease}
     #cover.hide{opacity:0;pointer-events:none}
     #enter{position:absolute;inset:0;z-index:5;display:grid;place-items:end center;padding-bottom:12%;border:0;background:transparent;cursor:pointer}
-    #enterLabel{padding:10px 18px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(9,42,60,.75);color:#fff;font-weight:700;box-shadow:0 5px 24px rgba(0,0,0,.2);backdrop-filter:blur(7px)}
+    
+
+    /* Abertura visual do envelope com CSS: movimento sobre o envelope de capa,
+       sem afirmar reconstrução física perfeita da aba a partir de um raster. */
+    #openingFX{position:absolute;inset:0;z-index:4;visibility:hidden;pointer-events:none;perspective:1050px;overflow:hidden}
+    #openingFX.play{visibility:visible}
+    #flapFX{position:absolute;inset:0;background-position:center;background-size:100% 100%;background-repeat:no-repeat;clip-path:polygon(7% 29%,93% 29%,93% 45%,50% 56%,7% 45%);transform-origin:50% 29%;backface-visibility:hidden;will-change:transform,filter}
+    #openingFX.play #flapFX{animation:libri-flap-opening .85s cubic-bezier(.24,.66,.2,1) .15s both}
+    #openingGlow{position:absolute;left:21%;top:35%;width:58%;height:27%;border-radius:50%;opacity:0;filter:blur(24px);background:radial-gradient(ellipse,rgba(255,255,230,.87),rgba(255,232,121,.48) 40%,transparent 74%)}
+    #openingFX.play #openingGlow{animation:libri-envelope-light 1.25s ease .2s both}
+    #cover.opening{transition:opacity .65s ease .6s;opacity:0}
+    @keyframes libri-flap-opening{
+      0%{transform:perspective(1050px) rotateX(0deg);filter:brightness(1)}
+      40%{transform:perspective(1050px) rotateX(38deg) translateY(-2%);filter:brightness(1.09)}
+      100%{transform:perspective(1050px) rotateX(78deg) translateY(-8%);filter:brightness(1.18)}
+    }
+    @keyframes libri-envelope-light{
+      0%{opacity:0;transform:scale(.35)}
+      45%{opacity:.76;transform:scale(.85)}
+      80%{opacity:.5;transform:scale(1.2)}
+      100%{opacity:0;transform:scale(1.5)}
+    }
     .hotspot{position:absolute;z-index:6;display:none;border:0;background:transparent;border-radius:18px;cursor:pointer;touch-action:manipulation}
     .hotspot.active{display:block}
     .hotspot:active{background:rgba(255,255,255,.22);transform:scale(.97)}
@@ -51,7 +75,8 @@
   <main class="stage" aria-label="Convite interativo do Noah">
     <video id="video" class="media" muted playsinline loop preload="metadata" aria-label="Animação do aniversário de Noah"></video>
     <img id="cover" class="media" alt="Convite de Noah, 1 aninho">
-    <button id="enter" type="button" aria-label="Abrir convite"><span id="enterLabel">Clique para entrar</span></button>
+    <div id="openingFX" aria-hidden="true"><div id="flapFX"></div><div id="openingGlow"></div></div>
+    <button id="enter" type="button" aria-label="Clique para abrir o envelope e entrar no convite"></button>
     <span id="spinner" aria-label="Carregando vídeo" role="status"></span>
     <button class="hotspot" data-action="localizacao" aria-label="Abrir localização"></button>
     <button class="hotspot" data-action="confirmacao" aria-label="Confirmar presença pelo WhatsApp"></button>
@@ -84,11 +109,13 @@
       const el=id=>document.getElementById(id);
       const video=el('video'), cover=el('cover'), enter=el('enter'), spinner=el('spinner');
       const hotspotButtons=[...document.querySelectorAll('.hotspot')];
+      const openingFX=el('openingFX'), flapFX=el('flapFX');
       const loc=el('locationOverlay'), gifts=el('giftsOverlay');
       const music=cfg.assets.music?new Audio(cfg.assets.music):null;
       let playingBeforeOverlay=false, resumingVideo=false;
       let previousFocus=null;
       cover.src=cfg.assets.cover;
+      flapFX.style.backgroundImage='url('+JSON.stringify(cfg.assets.cover)+')';
       video.src=cfg.assets.loop;
       video.muted=true;
       video.playsInline=true;
@@ -141,14 +168,16 @@
         Promise.resolve(attempt).then(()=>frame).then(()=>{
           video.classList.add('active');
           requestAnimationFrame(()=>{
-            cover.classList.add('hide');
+            openingFX.classList.add('play');
+            cover.classList.add('opening');
             spinner.classList.remove('on');
-            active(true);
+            // Hotspots become actionable after the envelope opening reveal.
+            setTimeout(()=>{cover.classList.add('hide');openingFX.classList.remove('play');active(true);},1300);
           });
         }).catch(e=>{
           console.warn('Loop não iniciou',e);
           spinner.classList.remove('on');video.classList.remove('active');
-          cover.classList.remove('hide');enter.hidden=false;
+          cover.classList.remove('hide','opening');openingFX.classList.remove('play');enter.hidden=false;
           active(false);
           if(music&&!music.paused)music.pause();
         });

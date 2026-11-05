@@ -15,26 +15,26 @@
   "transicaoAudio": 260,
   "tempoPular": 7000,
   "preloadInteligente": true,
-  "numeroWhatsapp": "553484000971",
+  "numeroWhatsapp": "5534984000971",
   "mensagemWhatsapp": "Olá! Quero confirmar minha presença no aniversário de 1 aninho do Anthony Ravy.",
   "chavePix": "",
   "local": {
     "fotoArquivo": "imagens/local",
     "nome": "Espaço Espanha",
-    "linha1": "",
-    "linha2": "",
-    "linha3": ""
+    "linha1": "Avenida Vereador José Osório Guimarães, 609",
+    "linha2": "Jardim Espanha",
+    "linha3": "Uberaba - MG, CEP 38051-544"
   },
   "botoes": {
     "mapa": "Abrir no Google Maps",
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "",
-  "linkWaze": "",
+  "linkMapa": "https://maps.app.goo.gl/qQUTpEFdENU3PY2SA",
+  "linkWaze": "https://www.waze.com/ul?q=Avenida%20Vereador%20Jos%C3%A9%20Os%C3%B3rio%20Guimar%C3%A3es%2C%20609%2C%20Jardim%20Espanha%2C%20Uberaba%20-%20MG%2C%20Brasil&navigate=yes",
   "linkUber": "",
   "uberDestinoNome": "Espaço Espanha",
-  "uberDestinoEndereco": "",
+  "uberDestinoEndereco": "Avenida Vereador José Osório Guimarães, 609, Jardim Espanha, Uberaba - MG, Brasil",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {

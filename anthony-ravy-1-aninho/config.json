@@ -15,7 +15,7 @@
   "transicaoAudio": 260,
   "tempoPular": 7000,
   "preloadInteligente": true,
-  "numeroWhatsapp": "",
+  "numeroWhatsapp": "553484000971",
   "mensagemWhatsapp": "Olá! Quero confirmar minha presença no aniversário de 1 aninho do Anthony Ravy.",
   "chavePix": "",
   "local": {
@@ -38,23 +38,23 @@
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
-    "localizacao": {
-      "left": "0%",
-      "top": "0%",
-      "width": "0%",
-      "height": "0%"
-    },
     "confirmacao": {
-      "left": "0%",
-      "top": "0%",
-      "width": "0%",
-      "height": "0%"
+      "left": "7.8%",
+      "top": "84.6%",
+      "width": "26.4%",
+      "height": "14.0%"
+    },
+    "localizacao": {
+      "left": "36.9%",
+      "top": "84.6%",
+      "width": "26.3%",
+      "height": "14.0%"
     },
     "presentes": {
-      "left": "0%",
-      "top": "0%",
-      "width": "0%",
-      "height": "0%"
+      "left": "65.8%",
+      "top": "84.6%",
+      "width": "26.4%",
+      "height": "14.0%"
     }
   },
   "hotspotPresentes": {
@@ -75,5 +75,6 @@
   },
   "antecedenciaFadeMusicaMs": 650,
   "fadeEntradaMusicaMs": 500,
-  "volumeMusicaCard": 0.35
+  "volumeMusicaCard": 0.35,
+  "modoConfirmacao": "whatsapp"
 }

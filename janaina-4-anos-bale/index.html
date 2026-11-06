@@ -698,11 +698,16 @@
     }
     #chaveInterativa.arrastando {
       cursor: grabbing;
-      animation: none;
-      transform: translate(-50%, -50%) rotate(8deg) scale(1.06);
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      animation: janainaChaveArraste 1.15s ease-in-out infinite;
     }
     #chaveInterativa.encaixada {
       animation: none;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
       transition: transform 180ms ease, opacity 180ms ease;
       transform: translate(-50%, -50%) scale(.23);
       opacity: .4;
@@ -727,6 +732,21 @@
     @keyframes janainaChavePulse {
       0%, 100% { transform: translate(-50%, -50%) rotate(8deg) scale(1); }
       50% { transform: translate(-50%, -50%) rotate(8deg) scale(1.055); }
+    }
+    /* Durante o arraste, só a chave PNG fica visível: sem a bolha branca. */
+    @keyframes janainaChaveArraste {
+      0%, 100% {
+        transform: translate(-50%, -50%) rotate(8deg) scale(1.02);
+        filter: drop-shadow(0 0 4px rgba(255,240,165,.92))
+                drop-shadow(0 0 9px rgba(255,213,101,.65))
+                drop-shadow(0 6px 7px rgba(86,38,48,.38));
+      }
+      50% {
+        transform: translate(-50%, -50%) rotate(8deg) scale(1.10);
+        filter: drop-shadow(0 0 6px rgba(255,250,200,1))
+                drop-shadow(0 0 16px rgba(255,206,86,.94))
+                drop-shadow(0 7px 9px rgba(86,38,48,.40));
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       #chaveInterativa { animation: none; }

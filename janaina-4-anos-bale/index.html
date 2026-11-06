@@ -634,25 +634,104 @@
     }
 
 
-    /* Janaína: controles da capa mantendo a arte original intacta */
+    /* Janaína | chave é a interação principal, CTA é alternativa discreta */
     #abrirConvite {
-      inset:auto;left:19%;bottom:5%;width:62%;height:auto;min-height:48px;
-      padding:11px 14px;border-radius:999px;border:1px solid #fce9d7;
-      background:rgba(110,47,71,.93);color:#fffaf7;
-      font:700 clamp(13px,3.7vw,18px) Georgia,serif;text-align:center;
-      box-shadow:0 8px 25px rgba(60,25,35,.23);touch-action:manipulation;
+      inset: auto;
+      left: 50%;
+      bottom: 3.2%;
+      width: auto;
+      min-width: 0;
+      height: auto;
+      min-height: 40px;
+      padding: 7px 15px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      border: 1px solid rgba(125, 76, 95, .24);
+      background: rgba(255, 250, 247, .88);
+      color: #783e53;
+      font: 600 clamp(11px, 2.8vw, 14px) Georgia, serif;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(87, 48, 57, .12);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 300ms ease, visibility 300ms ease;
+      touch-action: manipulation;
+      white-space: nowrap;
     }
-    #abrirConvite:disabled{opacity:.65;pointer-events:none}
+    #abrirConvite.disponivel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #abrirConvite:active { transform: translateX(-50%) scale(.97); }
+    #abrirConvite:disabled { opacity: .65; pointer-events: none; }
     #chaveInterativa {
-      position:absolute;z-index:130;left:78%;top:61%;width:21%;height:auto;
-      transform:translate(-50%,-50%) rotate(-12deg);cursor:grab;
-      touch-action:none;user-select:none;-webkit-user-select:none;
-      filter:drop-shadow(0 5px 6px rgba(59,31,34,.3));
+      position: absolute;
+      z-index: 130;
+      left: 83%;
+      top: 58%;
+      width: 24%;
+      height: auto;
+      padding: 8px;
+      border: 1px solid rgba(125, 76, 95, .23);
+      border-radius: 47%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 253, 248, .99) 0%,
+        rgba(255, 249, 244, .94) 50%,
+        rgba(255, 243, 237, .64) 72%,
+        rgba(255, 241, 234, .28) 100%
+      );
+      transform: translate(-50%, -50%) rotate(8deg);
+      transform-origin: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      filter: drop-shadow(0 3px 2px rgba(106, 54, 67, .45))
+              drop-shadow(0 8px 10px rgba(69, 31, 45, .30));
+      animation: janainaChavePulse 1.8s ease-in-out infinite;
+      box-sizing: border-box;
     }
-    #chaveInterativa.arrastando{cursor:grabbing}
-    #chaveInterativa.encaixada{transition:transform 180ms ease,opacity 180ms ease;transform:translate(-50%,-50%) scale(.23);opacity:.4}
-    #chaveInterativa[hidden],#dicaChave[hidden]{display:none}
-    #dicaChave{position:absolute;z-index:128;left:54%;top:75%;width:42%;padding:6px 8px;color:#783e53;background:rgba(255,248,247,.88);border-radius:12px;font:600 11px/1.35 Georgia,serif;text-align:center;pointer-events:none}
+    #chaveInterativa.arrastando {
+      cursor: grabbing;
+      animation: none;
+      transform: translate(-50%, -50%) rotate(8deg) scale(1.06);
+    }
+    #chaveInterativa.encaixada {
+      animation: none;
+      transition: transform 180ms ease, opacity 180ms ease;
+      transform: translate(-50%, -50%) scale(.23);
+      opacity: .4;
+    }
+    #chaveInterativa[hidden], #dicaChave[hidden] { display: none; }
+    #dicaChave {
+      position: absolute;
+      z-index: 128;
+      left: 68%;
+      top: 73%;
+      width: 31%;
+      padding: 7px 9px;
+      border-radius: 14px;
+      color: #783e53;
+      background: rgba(255, 248, 247, .95);
+      border: 1px solid rgba(125, 76, 95, .12);
+      box-shadow: 0 5px 14px rgba(87, 48, 57, .12);
+      font: 700 11px/1.35 Georgia, serif;
+      text-align: center;
+      pointer-events: none;
+    }
+    @keyframes janainaChavePulse {
+      0%, 100% { transform: translate(-50%, -50%) rotate(8deg) scale(1); }
+      50% { transform: translate(-50%, -50%) rotate(8deg) scale(1.055); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #chaveInterativa { animation: none; }
+      #abrirConvite { transition: none; }
+    }
     #fechaduraAlvo{position:absolute;left:49.4%;top:63.6%;transform:translate(-50%,-50%);width:11%;aspect-ratio:1;border-radius:50%;z-index:125;pointer-events:none}
     #fechaduraAlvo.destaque{outline:2px solid #ffe8a4;outline-offset:4px;box-shadow:0 0 0 7px rgba(255,233,177,.2)}
     #carregando,#buffering{position:absolute;z-index:175;left:50%;top:85%;transform:translate(-50%,-50%);pointer-events:none}
@@ -743,7 +822,7 @@
       <div id="fechaduraAlvo" aria-hidden="true"></div>
       <img id="chaveInterativa" src="imagens/chave.png?v=1" alt="Arraste a chave dourada até a fechadura" draggable="false">
       <div id="dicaChave">Arraste a chave até a fechadura</div>
-      <button id="abrirConvite" type="button" aria-label="Clique para abrir o convite">Clique para abrir</button>
+      <button id="abrirConvite" type="button" aria-label="Ou toque para abrir o convite">ou toque para abrir</button>
       <div id="carregando" hidden role="status" aria-label="Carregando o espetáculo"><span></span></div>
     </div>
   </section>
@@ -828,7 +907,7 @@
       const carregando = document.getElementById("carregando");
       const buffering = document.getElementById("buffering");
       const modoAudioE = CONFIG.modoAudio !== "D";
-      const chaveInicio={x:78,y:61};
+      const chaveInicio={x:83,y:58};
       let chavePos={...chaveInicio};
       const hotspotLocalizacao = document.getElementById("hotspotLocalizacao");
       const hotspotConfirmacao = document.getElementById("hotspotConfirmacao");
@@ -1133,7 +1212,7 @@
       }
 
       function restaurarCapaAposFalha(erro) {
-        carregando.hidden=true;buffering.hidden=true;abrirConvite.disabled=false;
+        carregando.hidden=true;buffering.hidden=true;abrirConvite.disabled=false;abrirConvite.classList.add("disponivel");
         chaveInterativa.classList.remove("encaixada");chaveInterativa.style.left=chaveInicio.x+"%";chaveInterativa.style.top=chaveInicio.y+"%";
         chavePos={...chaveInicio};
         if (finalAtivo || finalizando) return;
@@ -1155,7 +1234,7 @@
       async function iniciarConvite() {
         if (conviteAberto || finalAtivo) return;
         conviteAberto = true;
-        carregando.hidden=false;abrirConvite.disabled=true;
+        carregando.hidden=false;abrirConvite.disabled=true;abrirConvite.classList.remove("disponivel");
 
         // Este play é iniciado diretamente pelo clique. A imagem da capa
         // continua carregando em paralelo, sem bloquear a ativação do vídeo.
@@ -1481,6 +1560,10 @@
       chaveInterativa.addEventListener("pointercancel",()=>{idChave=null;resetChave()});
       video.addEventListener("waiting",()=>{if(conviteAberto&&!finalAtivo&&capaTela.classList.contains("saindo"))buffering.hidden=false});
       video.addEventListener("playing",()=>{buffering.hidden=true});
+      // A chave e a dica ficam visíveis primeiro. O toque alternativo surge após 2 s.
+      setTimeout(() => {
+        if (!conviteAberto && !finalAtivo) abrirConvite.classList.add("disponivel");
+      }, 2000);
       abrirConvite.addEventListener("click", iniciarConvite);
       pular.addEventListener("click", finalizarVideo);
       controleSom.addEventListener("click", alternarSom);

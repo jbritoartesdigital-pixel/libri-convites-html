@@ -1,0 +1,70 @@
+{
+  "tituloPagina": "O Sonho de Janaína | Um Espetáculo de Balé",
+  "pastaCliente": "janaina-4-anos-bale",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "chaveArquivo": "imagens/chave.png",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "modoAudio": "E",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoConfirmacao": "libri-rsvp",
+  "linkRSVP": "https://confirmacao.libriconvites.com.br/e/janaina-4-anos",
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "",
+  "evento": {
+    "nome": "Janaína",
+    "data": "20/11/2026",
+    "horario": "16:00"
+  },
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Edifício Olhar, Salão de Festas",
+    "linha1": "Alameda das Catabas, nº 320",
+    "linha2": "Caminho das Árvores",
+    "linha3": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "",
+  "linkWaze": "",
+  "linkUber": "",
+  "uberDestinoNome": "Edifício Olhar, Salão de Festas",
+  "uberDestinoEndereco": "Alameda das Catabas, nº 320, Caminho das Árvores",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "5.8%",
+      "top": "81.0%",
+      "width": "43.2%",
+      "height": "13.9%"
+    },
+    "localizacao": {
+      "left": "51.0%",
+      "top": "81.0%",
+      "width": "43.1%",
+      "height": "13.9%"
+    }
+  },
+  "hotspotsProvisorios": true,
+  "tema": {
+    "escuro": "#694053",
+    "principal": "#C37C95",
+    "claro": "#F7E7ED",
+    "acento": "#DFB78C",
+    "superficie": "#FFF9F4",
+    "texto": "#583444"
+  }
+}

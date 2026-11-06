@@ -1,0 +1,42 @@
+LIBRI | JANAÍNA 4 ANOS | BALÉ ENCANTADO
+BRANCH DE ENTREGA: main (SEM DEPLOY)
+
+ARQUIVOS QUE VOCÊ VAI SUBIR NESTA PASTA imagens/:
+  capa.png       -> capa 9:16 original com a caixinha musical fechada
+  final.png      -> Card Final 9:16 aprovado, com EXATAMENTE 2 botões
+  preview.png    -> Preview 16:9 já produzido por você (OG WhatsApp)
+  chave.png      -> chave dourada PNG com ALFA transparente gerada no chat
+  local.jpg      -> foto REAL do Edifício Olhar / salão (obrigatória antes do deploy)
+
+ARQUIVOS QUE VÃO PARA O R2, NÃO PARA ESTA PASTA:
+  https://midia.libriconvites.com.br/janaina-4-anos-bale/abertura.mp4
+  https://midia.libriconvites.com.br/janaina-4-anos-bale/musica.mp3
+
+O VIDEO abertura.mp4 é o compilado final do espetáculo, e não apenas o clipe de abertura.
+MODO E em config.json é PREPARATÓRIO: exige MP4 sem música mixada e MP3 externo audível desde o começo.
+Se a exportação final tiver música embutida, INSPECIONAR a mixagem e ajustar modo aprovado antes do deploy.
+
+O workflow manual prepara imagens/preview-otimizada.jpg a partir de preview.png.
+NÃO recortar o Card para formar o Preview.
+Ao fazer upload de outra extensão da capa/final, ajustar o nome ou usar o carregador sem extensão.
+
+MEDIDAS DE HOTSPOTS DO CARD: foram verificadas a partir da ARTE ORIGINAL APROVADA,
+não de qualquer arte arquivada no GitHub. Confirmar encaixe após upload, na resolução final.
+Botões: Confirmar Presença (Libri RSVP) e Localização somente.
+
+A abertura usa chave arrastável com drop real na fechadura da caixinha,
+ou CTA 'Clique para abrir'. O destino da chave vem de config.chaveAlvo.
+Conferir o encaixe no celular após subir a CAPA ORIGINAL exata.
+
+PENDENCIAS PARA HOMOLOGACAO:
+[ ] capa/final/preview/chave/local reais enviados;
+[ ] MP4 e MP3 finais enviados e inspecionados (modo E/D);
+[ ] screenshot da capa e do Card reais em Android/iPhone;
+[ ] medir/validar hotspots e destino da chave na arte final;
+[ ] validar localizacao Maps/Waze/Uber + foto REAL;
+[ ] testar embed RSVP (linkRSVP), fechamento por X e música no Card;
+[ ] testar play no toque, spinner, retry sem salto no erro, Pular 7s desde início real;
+[ ] validar preview OG e os metadados;
+[ ] autorizar deploy manual explicitamente.
+
+SEM DEPLOY ATÉ HOMOLOGAÇÃO E AUTORIZAÇÃO.

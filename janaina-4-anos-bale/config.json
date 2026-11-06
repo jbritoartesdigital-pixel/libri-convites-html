@@ -30,18 +30,18 @@
     "nome": "Edifício Olhar, Salão de Festas",
     "linha1": "Alameda das Catabas, nº 320",
     "linha2": "Caminho das Árvores",
-    "linha3": ""
+    "linha3": "Salvador - BA"
   },
   "botoes": {
     "mapa": "Abrir no Google Maps",
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "",
-  "linkWaze": "",
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Edif%C3%ADcio%20Olhar%2C%20Alameda%20das%20Catabas%2C%20320%2C%20Caminho%20das%20%C3%81rvores%2C%20Salvador%20-%20BA%2C%2041820-440",
+  "linkWaze": "https://www.waze.com/ul?q=Edif%C3%ADcio%20Olhar%2C%20Alameda%20das%20Catabas%2C%20320%2C%20Caminho%20das%20%C3%81rvores%2C%20Salvador%20-%20BA%2C%2041820-440&navigate=yes",
   "linkUber": "",
   "uberDestinoNome": "Edifício Olhar, Salão de Festas",
-  "uberDestinoEndereco": "Alameda das Catabas, nº 320, Caminho das Árvores",
+  "uberDestinoEndereco": "Alameda das Catabas, 320, Caminho das Árvores, Salvador - BA, 41820-440",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {

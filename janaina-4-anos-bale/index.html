@@ -698,10 +698,14 @@
     }
     #chaveInterativa.arrastando {
       cursor: grabbing;
-      background: transparent;
-      border-color: transparent;
+      /* Ao levantar a chave, a placa clara desaparece por completo. */
+      background: none;
+      border: 0;
+      padding: 0;
       box-shadow: none;
+      /* Apenas o recorte PNG pulsa com uma aura dourada. */
       animation: janainaChaveArraste 1.15s ease-in-out infinite;
+      will-change: transform, filter;
     }
     #chaveInterativa.encaixada {
       animation: none;

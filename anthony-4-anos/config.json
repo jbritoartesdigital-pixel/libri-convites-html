@@ -1,0 +1,84 @@
+{
+  "tituloPagina": "Operação 4 Anos do Anthony | Você foi convocado!",
+  "pastaCliente": "anthony-4-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "previewArquivo": "imagens/preview.jpg",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "modoAudio": "E",
+  "modoAudioPendenteVerificacao": true,
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "volumeMusicaCard": 0.35,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "haptico": true,
+  "hapticoDuracao": 14,
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "numeroWhatsapp": "5547991362371",
+  "mensagemWhatsapp": "Olá! Estou confirmando minha presença na festa de 4 aninhos do Anthony! 💙🦸‍♂️",
+  "chavePix": "",
+  "evento": {
+    "nome": "Anthony",
+    "idade": 4,
+    "data": "06/01/2027",
+    "horario": "20h"
+  },
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Dream Magic",
+    "linha1": "Rua 456, nº 306",
+    "linha2": "Jardim Praia Mar",
+    "linha3": "Itapema - SC"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Dream%20Magic%20Rua%20456%2C%20n%C2%BA%20306%2C%20Jardim%20Praia%20Mar%2C%20Itapema%2C%20SC",
+  "linkWaze": "https://www.waze.com/ul?q=Rua%20456%2C%20n%C2%BA%20306%2C%20Jardim%20Praia%20Mar%2C%20Itapema%2C%20SC&navigate=yes",
+  "linkUber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D=Dream%20Magic&dropoff%5Bformatted_address%5D=Rua%20456%2C%20n%C2%BA%20306%2C%20Jardim%20Praia%20Mar%2C%20Itapema%2C%20SC",
+  "uberDestinoNome": "Dream Magic",
+  "uberDestinoEndereco": "Rua 456, nº 306, Jardim Praia Mar, Itapema, SC",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "5.2%",
+      "top": "76.9%",
+      "width": "27.8%",
+      "height": "11.7%"
+    },
+    "confirmacao": {
+      "left": "35.7%",
+      "top": "76.9%",
+      "width": "29.7%",
+      "height": "11.7%"
+    },
+    "presentes": {
+      "left": "67.3%",
+      "top": "76.9%",
+      "width": "28.7%",
+      "height": "11.7%"
+    }
+  },
+  "hotspotsProvisorios": false,
+  "tema": {
+    "escuro": "#0A1F44",
+    "principal": "#16529B",
+    "claro": "#EAF5FF",
+    "acento": "#DDAA28",
+    "superficie": "#F8FCFF",
+    "texto": "#12335C"
+  },
+  "tokenCacheVideo": "anthony1056-v1"
+}

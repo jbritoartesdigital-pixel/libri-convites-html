@@ -1286,7 +1286,7 @@
           return;
         }
 
-        // Modo E: MP3 audível no gesto e contínuo no Card. Modo D só após inspeção do MP4.
+        // Modo E: MP3 audível no gesto e contínuo no Card. Modo D ativo para exportação CapCut com música; verificar mesmo MP3 e alinhamento real antes do deploy.
         if(modoAudioE){
           musica.muted=false;musica.volume=Math.max(0,Math.min(1,Number(CONFIG.volumeMusica??0.5)));
           try{musica.currentTime=Math.max(0,Number(CONFIG.inicioMusica??0.2))}catch(_){}

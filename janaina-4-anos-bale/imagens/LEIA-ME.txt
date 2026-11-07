@@ -13,8 +13,9 @@ ARQUIVOS QUE VÃO PARA O R2, NÃO PARA ESTA PASTA:
   https://midia.libriconvites.com.br/janaina-4-anos-bale/musica.mp3
 
 O VIDEO abertura.mp4 é o compilado final do espetáculo, e não apenas o clipe de abertura.
-MODO E em config.json é PREPARATÓRIO: exige MP4 sem música mixada e MP3 externo audível desde o começo.
-Se a exportação final tiver música embutida, INSPECIONAR a mixagem e ajustar modo aprovado antes do deploy.
+MODO D ATIVO: abertura.mp4 com música incorporada no CapCut; musica.mp3 precisa ser a MESMA faixa, no MESMO ponto de entrada.
+O MP3 inicia silencioso, faz crossfade perto do final do vídeo e segue tocando no Card.
+Offset da música (inicioMusica=0) e duração do crossfade são provisórios até validar a exportação FINAL no celular.
 
 O workflow manual prepara imagens/preview-otimizada.jpg a partir de preview.png.
 NÃO recortar o Card para formar o Preview.

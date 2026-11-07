@@ -562,16 +562,7 @@
       }
     }
 
-    /* LIBRI-1056 | CTA da capa, feedback e popup PNG alfa */
-    #abrirConvite::after {
-      content:"Clique para abrir";position:absolute;bottom:12%;left:50%;
-      transform:translateX(-50%);white-space:nowrap;
-      color:#fff3d0;font:800 clamp(15px,3.4vw,22px)/1.2 system-ui,sans-serif;
-      padding:13px 23px;background:linear-gradient(120deg,rgba(6,36,90,.91),rgba(107,27,26,.92));
-      border:2px solid #e8b84b;border-radius:999px;
-      box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;
-    }
-    #abrirConvite.carregando::after {content:"Abrindo convite..."}
+    /* LIBRI-1056 | Capa original aprovada, feedback e popup PNG alfa */
     #abrirConvite.carregando::before {
       content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;
       border:3px solid rgba(255,255,255,.35);border-top-color:#fff;

@@ -22,8 +22,8 @@ NÃO colocar endereço no Card Final.
 Somente RSVP e Localização, sem presentes/PIX/WhatsApp de confirmação.
 Título, data, hora e monograma são partes da arte aprovada.
 
-IMPORTANTE: a música final ainda não foi inspecionada; a configuração inicial está MODO E.
-O controle do áudio D só pode ser escolhido com MP4 final inspecionado.
+IMPORTANTE: configuração agora está no MODO D porque a música é incorporada ao vídeo pelo CapCut.
+O mesmo MP3 deve estar no R2 com o início alinhado; validar crossfade e offset no MP4 final antes do deploy.
 Mapas/Waze configurados como busca pelo endereço verificado, e não pin oficial.
 A foto REAL do local deve ser anexada antes da homologação.
 NENHUM DEPLOY EFETUADO.

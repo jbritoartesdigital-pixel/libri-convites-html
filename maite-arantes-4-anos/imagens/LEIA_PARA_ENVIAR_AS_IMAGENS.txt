@@ -2,11 +2,11 @@ LIBRI-1060 | PASTA DE IMAGENS | MAITÊ ARANTES
 Envie os seguintes arquivos reais para esta pasta:
 - capa.png — envelope fechado 9:16 aprovado (selo MA)
 - final.png — arte PRINCIPAL 9:16 aprovada (Maitê real + cinco Rosa 3D)
-- preview.png — miniatura horizontal 16:9 já feita pela usuária
+- preview.webp — miniatura horizontal 16:9 já feita pela usuária
 - local.jpg — fotografia REAL do estabelecimento, se houver
 
 O index aceita capa/final/local em .png/.jpg/.jpeg/.webp/.avif (uma extensão por nome).
-O preview PRECISA chamar-se preview.png, pois a URL OG aponta literalmente para ele.
+O preview deve chamar-se preview.webp, conforme o arquivo real no GitHub e a metatag OG.
 A música não fica nesta pasta. Faça upload para R2:
 https://midia.libriconvites.com.br/maite-arantes-4-anos/musica.mp3
 

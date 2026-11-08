@@ -253,6 +253,16 @@ jobs:
           print("Otimização concluída.")
           PYTHON
 
+      # Previews podem ser .png/.jpg/.jpeg/.webp no GitHub.
+      # O JPG otimizado existe apenas no build, antes de publicar.
+      # Ajustar OG/Twitter ao arquivo gerado para evitar previews quebrados
+      # quando a extensao enviada e diferente da prevista no index.
+      # Preservar index que use imagem OG personalizada fora desse padrao.
+      - name: Sincronizar metatags de preview OG e WhatsApp
+        run: |
+          python scripts/sync-preview-og.py
+          python -m unittest discover -s tests -p 'test_preview_og.py' -v
+
       # ==================================================
       # 5. PREPARAR WRANGLER UMA VEZ E REAPROVEITAR CACHE
       #

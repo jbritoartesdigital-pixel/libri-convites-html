@@ -1,0 +1,55 @@
+{
+  "tituloPagina": "O Show da Maitê | Uma Festa com os Rosa 🎤",
+  "descricaoOG": "O palco está preparado para uma comemoração cheia de cor, música e diversão! Venha celebrar os 4 aninhos da Maitê.",
+  "pastaCliente": "maite-arantes-4-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "modoEssencial": true,
+  "capaArquivo": "imagens/capa",
+  "finalArquivo": "imagens/final",
+  "previewArquivo": "imagens/preview.png",
+  "fotoLocalArquivo": "imagens/local",
+  "videoArquivo": "",
+  "musicaArquivo": "musica.mp3",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "modoConfirmacao": "whatsapp",
+  "numeroWhatsapp": "5511999483805",
+  "mensagemWhatsapp": "Olá! Quero confirmar minha presença no aniversário da Maitê! 💗",
+  "local": {
+    "nome": "World Espaço de Lazer",
+    "nomeNoBriefing": "Espaço word",
+    "endereco": "Rua São João Batista, 649",
+    "bairro": "Vila Santa Libânia",
+    "cidade": "Bragança Paulista",
+    "uf": "SP",
+    "cep": "12904-170"
+  },
+  "linkMapa": "",
+  "linkWaze": "",
+  "linkUber": "",
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "6.48%",
+      "top": "83.72%",
+      "width": "42.19%",
+      "height": "7.30%"
+    },
+    "confirmacao": {
+      "left": "50.58%",
+      "top": "83.72%",
+      "width": "42.72%",
+      "height": "7.30%"
+    }
+  },
+  "tema": {
+    "escuro": "#45164E",
+    "principal": "#ED2BA8",
+    "claro": "#FFF1FB",
+    "acento": "#A42BD2",
+    "superficie": "#FFF5FC",
+    "texto": "#41174C"
+  }
+}

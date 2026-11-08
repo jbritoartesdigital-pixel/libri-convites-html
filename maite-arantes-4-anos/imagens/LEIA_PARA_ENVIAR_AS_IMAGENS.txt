@@ -1,0 +1,18 @@
+LIBRI-1060 | PASTA DE IMAGENS | MAITÊ ARANTES
+Envie os seguintes arquivos reais para esta pasta:
+- capa.png — envelope fechado 9:16 aprovado (selo MA)
+- final.png — arte PRINCIPAL 9:16 aprovada (Maitê real + cinco Rosa 3D)
+- preview.png — miniatura horizontal 16:9 já feita pela usuária
+- local.jpg — fotografia REAL do estabelecimento, se houver
+
+O index aceita capa/final/local em .png/.jpg/.jpeg/.webp/.avif (uma extensão por nome).
+O preview PRECISA chamar-se preview.png, pois a URL OG aponta literalmente para ele.
+A música não fica nesta pasta. Faça upload para R2:
+https://midia.libriconvites.com.br/maite-arantes-4-anos/musica.mp3
+
+Observações:
+1. NÃO enviar MP4: Interativo Essencial com transição CSS.
+2. Endereço de confirmação é WhatsApp 5511999483805, sem Libri RSVP.
+3. World Espaço de Lazer foi identificado a partir do briefing "Espaço word"; validar nome e foto real antes do deploy.
+4. Hotspots medidos sobre a arte aprovada local 941x1671: localização x6.48% y83.72% w42.19% h7.30%, confirmação x50.58% y83.72% w42.72% h7.30%. Não trocar/requadrar a arte sem conferir.
+5. GitHub COMMIT não é DEPLOY. Não publicar até mídias e testes.

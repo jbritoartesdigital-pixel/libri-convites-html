@@ -1,0 +1,23 @@
+LIBRI-1059 | Benjamin Andrade
+
+PASTA GH: benjamin-andrade-4-anos
+CAPA APROVADA: imagens/capa.jpg (copiar a arte original aprovada; não recortar)
+CARD FINAL APROVADO: imagens/final.png (copiar a arte original aprovada; não recortar)
+LOCAL: imagens/local.jpg ou .webp, foto REAL da unidade da Rua Icaraí, 270, se disponibilizada.
+
+MIDIAS R2 (não colocar no GitHub):
+https://midia.libriconvites.com.br/benjamin-andrade-4-anos/abertura.mp4
+https://midia.libriconvites.com.br/benjamin-andrade-4-anos/musica.mp3
+
+PENDENCIAS DE HOMOLOGACAO:
+- Confirmar numero WhatsApp de 13 digitos; o número original do pedido tem somente 12 e foi deixado vazio no config.
+- Enviar artes aprovadas para imagens/ (capa e final) sem edições.
+- Verificar foto real do buffet.
+- Confirmar disponibilidade HTTP/Range/codec do MP4 e do MP3 no R2.
+- Auditar hotspots da arte original e crossfade do Modo D em Safari/Chrome.
+- OG:image 16:9 NÃO configurado, sem preview 16:9 aprovado.
+- Sem deploy autorizado.
+
+TITULO: Operação Superaniversário do Benjamin!
+OG: Os super-heróis têm uma missão especial e você está convocado! Abra o convite e descubra essa aventura.
+WHATSAPP: Olá! Quero confirmar minha presença no aniversário do Benjamin! 🦸

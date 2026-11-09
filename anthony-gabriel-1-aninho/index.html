@@ -638,6 +638,7 @@
         draggable="false"
       >
 
+      <div id="spinnerCapa" class="capa-spinner" hidden aria-label="Carregando abertura"><span></span></div>
       <button
         id="abrirConvite"
         type="button"
@@ -681,6 +682,16 @@
     </div>
   </div>
 
+  <div id="modalRecado" class="recado-modal" role="dialog" aria-modal="true" aria-labelledby="tituloRecado">
+    <div class="recado-card">
+      <button id="fecharRecado" class="modal-fechar recado-fechar" type="button" aria-label="Fechar recadinho">&times;</button>
+      <div class="recado-selo" aria-hidden="true">★</div>
+      <h2 id="tituloRecado">Um recadinho especial!</h2>
+      <p class="recado-linha"><span aria-hidden="true">🥤</span>Traga sua bebida!</p>
+      <p class="recado-linha recado-linha-dois"><span aria-hidden="true">✦</span>Convidado não convida.</p>
+      <div class="recado-rodape" aria-hidden="true">★ ✦ ★</div>
+    </div>
+  </div>
   <audio id="musica" preload="metadata" loop></audio>
 
   <script>
@@ -712,6 +723,10 @@
       const musica = document.getElementById("musica");
 
       const abrirConvite = document.getElementById("abrirConvite");
+      const spinnerCapa=document.getElementById("spinnerCapa");
+      const modalRecado=document.getElementById("modalRecado");
+      const fecharRecado=document.getElementById("fecharRecado");
+      let recadoExibido=false;
       const pular = document.getElementById("pular");
       const controleSom = document.getElementById("controleSom");
       const hotspotLocalizacao = document.getElementById("hotspotLocalizacao");
@@ -927,7 +942,17 @@
         return esperado;
       }
 
-      function iniciarMusicaSilenciosa() {
+      function iniciarMusicaConformeModo() {
+        if (String(CONFIG.modoAudio || "E").toUpperCase() === "E") {
+          musica.muted = false;
+          musica.volume = Math.max(0,Math.min(1,Number(CONFIG.volumeMusica ?? 0.5)));
+          try { musica.currentTime = Math.max(0,Number(CONFIG.inicioMusica ?? 0.2)); } catch (_) {}
+          const tentativa = musica.play();
+          if (tentativa && typeof tentativa.catch === "function") tentativa.catch(e => {
+            audioDisponivel=false;console.warn("[Libri] Falha no MP3:",e?.name||e);
+          });
+          return;
+        }
         // Safari iOS: volume nao silencia. muted evita trilhas duplicadas.
         // Inicia com o gesto de abertura, com a musica totalmente muda.
         musica.muted = true;
@@ -969,6 +994,7 @@
       // Buscar no MP3 apenas uma vez, enquanto inaudível e longe do fim.
       // Começar o fade com antecedência para levar a mesma trilha ao Card Final.
       function prepararFadeCardLibri(restante) {
+        if (String(CONFIG.modoAudio || "E").toUpperCase() !== "D") return;
         if (!audioDisponivel || !somLigado || fadeCardAntecipado ||
             document.hidden || video.paused) return;
         if (!fadeCardSincronizado && restante > 5 && restante <= 7.5 &&
@@ -991,6 +1017,11 @@
       }
 
       function transicaoSuaveAudio(aoFinalizar) {
+        if (String(CONFIG.modoAudio || "E").toUpperCase() === "E") {
+          video.muted=true;video.pause();
+          setTimeout(aoFinalizar,Math.max(120,Number(CONFIG.transicaoAudio||260)));
+          return;
+        }
         cancelAnimationFrame(rafAudio);
         // Não buscar, zerar, pausar nem reiniciar a música na troca de tela.
         video.muted = true;
@@ -1023,11 +1054,13 @@
         capaTela.classList.remove("saindo");
         capaTela.style.visibility = "visible";
         conviteAberto = false;
+        spinnerCapa.hidden=true;
       }
 
       async function iniciarConvite() {
         if (conviteAberto || finalAtivo) return;
         conviteAberto = true;
+        spinnerCapa.hidden=false;
 
         // Este play é iniciado diretamente pelo clique. A imagem da capa
         // continua carregando em paralelo, sem bloquear a ativação do vídeo.
@@ -1050,7 +1083,7 @@
         }
 
         // Manter o áudio original e sua sincronização, mas sem atrasar play().
-        iniciarMusicaSilenciosa();
+        iniciarMusicaConformeModo();
 
         // A capa permanece visível até o navegador realmente iniciar o vídeo.
         // Nenhum timeout arbitrário converte buffering em Card Final.
@@ -1081,6 +1114,7 @@
 
         carregarFinal().catch(() => false);
                 carregarPresentes().catch(() => false);
+        spinnerCapa.hidden=true;
         esconderCapa();
 
         /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
@@ -1114,6 +1148,7 @@
 
       async function finalizarVideo() {
         if (finalizando || finalAtivo) return;
+        const terminouNaturalmente=video.ended;
 
 
         finalizando = true;
@@ -1136,6 +1171,9 @@
         finalAtivo = true;
         finalizando = false;
         if (audioDisponivel) controleSom.classList.add("visivel");
+        if (terminouNaturalmente&&!recadoExibido){
+          recadoExibido=true;modalRecado.classList.add("aberto");fecharRecado.focus();
+        }
       }
 
       async function abrirLocalizacao() {
@@ -1213,6 +1251,12 @@
 
       function alternarSom() {
         if (!audioDisponivel) return;
+        if (String(CONFIG.modoAudio || "E").toUpperCase() === "E") {
+          somLigado=!somLigado;musica.muted=!somLigado;
+          musica.volume=somLigado?Math.max(0,Math.min(1,Number(CONFIG.volumeMusica??0.5))):0;
+          controleSom.classList.toggle("mudo",!somLigado);
+          return;
+        }
 
         somLigado = !somLigado;
         musica.muted = !somLigado;
@@ -1249,6 +1293,9 @@
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
+      fecharRecado.addEventListener("click",()=>modalRecado.classList.remove("aberto"));
+      modalRecado.addEventListener("click",e=>{if(e.target===modalRecado)modalRecado.classList.remove("aberto")});
+      [hotspotLocalizacao,hotspotConfirmacao,hotspotPresentes].forEach(b=>b.addEventListener("pointerdown",()=>{if(navigator.vibrate)navigator.vibrate(12)}));
       pular.addEventListener("click", finalizarVideo);
       controleSom.addEventListener("click", alternarSom);
 
@@ -1280,6 +1327,7 @@
 
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
+        if(modalRecado.classList.contains("aberto")){modalRecado.classList.remove("aberto");return}
 
         if (modalPresentes.classList.contains("aberto")) {
           fecharPresentesModal();
@@ -1314,7 +1362,7 @@
       window.addEventListener("pageshow", (event) => {
         if (event.persisted && finalAtivo && audioDisponivel) {
           musica.muted = !somLigado;
-          musica.volume = somLigado ? Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.35))) : 0;
+          musica.volume = somLigado ? Math.max(0,Math.min(1,Number(String(CONFIG.modoAudio||'E').toUpperCase()==='E'?(CONFIG.volumeMusica??0.5):(CONFIG.volumeMusicaCard??0.35)))) : 0;
           musica.play().catch(() => {});
         }
       });

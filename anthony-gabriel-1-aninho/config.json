@@ -9,11 +9,11 @@
   "presentesArquivo": "imagens/presentes.png",
   "versaoArquivos": "1",
   "versaoMidia": "1",
-  "modoAudio": "E",
+  "modoAudio": "D",
   "inicioMusica": 0.2,
   "atrasoMusica": 0,
   "volumeMusica": 0.5,
-  "volumeMusicaCard": 0.5,
+  "volumeMusicaCard": 0.35,
   "transicaoAudio": 260,
   "tempoPular": 7000,
   "preloadInteligente": true,
@@ -71,5 +71,7 @@
     "superficie": "#FFF7DC",
     "texto": "#174C84"
   },
-  "popupsImagem": {}
+  "popupsImagem": {},
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500
 }

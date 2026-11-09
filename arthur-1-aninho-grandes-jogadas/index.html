@@ -869,7 +869,15 @@
 
       let timerPular = null;
       let rafFim = null;
-      // Sincronização pontual no primeiro "playing", sem seeks periódicos.
+      let rafCrossfade = null;
+      let crossfadeIniciado = false;
+      let crossfadeConcluido = false;
+      let crossfadeProgresso = 0;
+      let crossfadeUltimoFrame = null;
+      let volumeOriginalVideo = 1;
+      let volumeOriginalMp3 = 0;
+      let mp3Sincronizado = false;
+      // MODO D LIBRI-1057: MP4 com música. MP3 silencioso até a troca para o Card.
 
       let videoEstavaTocando = false;
       let musicaEstavaTocando = false;
@@ -1058,23 +1066,30 @@
         }, 200);
       }
 
-      // LIBRI-1057: MP3 separado a 30% desde o vídeo até o Card Final.
-      // O play inicial dos dois elementos ocorre no mesmo clique, sem await intermediário.
-      // Musica externa MP3 inicia DESMUTADA no toque real.
-      // No Safari, desmutar depois do evento "playing" pode ser bloqueado.
-      function iniciarMusicaComVideo() {
+      // MODO D: o MP4 já contém música, narração e efeitos.
+      // O mesmo MP3 externo começa MUTADO no toque e assume o som
+      // somente na passagem final por crossfade simultâneo.
+      function tempoEsperadoMusica() {
+        const offset = Math.max(0, Number(CONFIG.inicioMusica ?? 0.2));
+        const atraso = Math.max(0, Number(CONFIG.atrasoMusica ?? 0));
+        let esperado = Math.max(0, (Number(video.currentTime) || 0) - atraso + offset);
+        if (Number.isFinite(musica.duration) && musica.duration > 0) {
+          esperado %= musica.duration;
+        }
+        return esperado;
+      }
+
+      function iniciarMusicaSilenciosa() {
         if (!audioDisponivel) return;
-        musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
-        musica.muted = false;
-        try { musica.currentTime = 0; } catch (_) {}
+        // .muted, além de volume=0, impede dupla música no iPhone/Safari.
+        musica.muted = true;
+        musica.volume = 0;
+        try { musica.currentTime = Math.max(0, Number(CONFIG.inicioMusica ?? 0.2)); } catch (_) {}
         const tentativa = musica.play();
         if (tentativa && typeof tentativa.catch === "function") {
           tentativa.catch((erro) => {
-            console.warn("[Libri LIBRI-1057] Falha no play direto da trilha:", erro, musica.currentSrc);
-            // Não marcar como arquivo inexistente em caso de bloqueio de autoplay.
-            if (erro.name !== "NotAllowedError" && erro.name !== "AbortError") {
-              audioDisponivel = false;
-            }
+            console.warn("[Libri LIBRI-1057] MP3 silencioso não iniciou:", erro?.name || erro);
+            audioDisponivel = false;
           });
         }
       }
@@ -1082,22 +1097,86 @@
       function acompanharMusicaAoIniciarVideo() {
         if (!conviteAberto || finalizando || finalAtivo || !audioDisponivel) return;
         if (video.paused || video.readyState < 2) return;
-        // Somente retomar se o vídeo saiu do buffering. Nunca dar seek repetido no MP3.
-        musica.muted = false;
-        musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
-        if (musica.paused) {
+        // Não desmutar, não subir volume, não reiniciar nem buscar a faixa.
+        if (musica.paused && !crossfadeIniciado) {
           musica.play().catch((erro) => {
-            console.warn("[Libri LIBRI-1057] Falha ao retomar trilha:", erro);
+            console.warn("[Libri LIBRI-1057] MP3 silencioso não retomou:", erro?.name || erro);
           });
         }
       }
 
-      // A trilha separada nao deve cortar quando o video aguarda dados.
+      function sincronizarMp3UmaVez(restante) {
+        if (mp3Sincronizado || !audioDisponivel || musica.paused ||
+            musica.readyState < 2 || restante > 7.5 || restante <= 5) return;
+        mp3Sincronizado = true;
+        // Ajuste ÚNICO, ainda mutado e longe da transição; nunca buscar no Card.
+        try {
+          const desejado = tempoEsperadoMusica();
+          if (Math.abs(musica.currentTime - desejado) > 0.35) musica.currentTime = desejado;
+        } catch (_) {}
+      }
+
+      function quadroCrossfade(agora) {
+        if (!crossfadeIniciado || crossfadeConcluido) return;
+        if (document.hidden || musica.paused || !audioDisponivel) {
+          rafCrossfade = null;
+          return;
+        }
+        if (crossfadeUltimoFrame === null) crossfadeUltimoFrame = agora;
+        const duracao = Math.max(120, Number(CONFIG.fadeEntradaMusicaMs ?? 500));
+        const passo = Math.max(0, agora - crossfadeUltimoFrame);
+        crossfadeUltimoFrame = agora;
+        crossfadeProgresso = Math.min(1, crossfadeProgresso + passo / duracao);
+        const p = crossfadeProgresso;
+        const suave = p * p * (3 - 2 * p); // smoothstep
+        const alvo = Math.max(0, Math.min(1, Number(CONFIG.volumeMusicaCard ?? 0.35)));
+        musica.volume = volumeOriginalMp3 + (alvo - volumeOriginalMp3) * suave;
+        if (!video.paused && !video.ended) {
+          video.volume = volumeOriginalVideo * (1 - suave);
+        }
+        if (p < 1) rafCrossfade = requestAnimationFrame(quadroCrossfade);
+        else { crossfadeConcluido = true; rafCrossfade = null; }
+      }
+
+      function retomarCrossfade() {
+        if (!crossfadeIniciado || crossfadeConcluido || document.hidden ||
+            musica.paused || !audioDisponivel || rafCrossfade !== null) return;
+        crossfadeUltimoFrame = null;
+        rafCrossfade = requestAnimationFrame(quadroCrossfade);
+      }
+
+      function iniciarCrossfade() {
+        if (crossfadeIniciado || !audioDisponivel || musica.paused ||
+            musica.readyState < 2 || document.hidden) return false;
+        crossfadeIniciado = true;
+        volumeOriginalVideo = video.volume;
+        volumeOriginalMp3 = musica.volume;
+        musica.muted = false;
+        // Não chamar musica.play() nem zerar o MP3: ele já tocava silenciosamente.
+        retomarCrossfade();
+        return true;
+      }
+
+      function prepararCrossfade(restante) {
+        if (finalizando || finalAtivo || !audioDisponivel || video.paused ||
+            !Number.isFinite(restante) || restante <= 0) return;
+        sincronizarMp3UmaVez(restante);
+        const antecedencia = Math.max(120, Number(CONFIG.antecedenciaFadeMusicaMs ?? 650)) / 1000;
+        if (restante <= antecedencia && !crossfadeIniciado) iniciarCrossfade();
+      }
 
       function encerrarMusicaEmFalha() {
         // Apenas se o vídeo não puder iniciar, para evitar áudio solto na capa.
+        cancelAnimationFrame(rafCrossfade);
+        rafCrossfade = null;
+        crossfadeIniciado = false;
+        crossfadeConcluido = false;
+        crossfadeProgresso = 0;
+        crossfadeUltimoFrame = null;
+        mp3Sincronizado = false;
         musica.pause();
         musica.muted = true;
+        musica.volume = 0;
         try { musica.currentTime = 0; } catch (_) {}
       }
 
@@ -1130,8 +1209,8 @@
         videoTela.style.visibility = "visible";
         videoTela.classList.remove("saindo");
         videoTela.classList.add("ativo");
-        // Os efeitos e demais sons originais do MP4 permanecem ativos.
-        // A musica do R2 toca separadamente do MP4, sem substituir os efeitos e falas originais.
+        // Modo D: música, fala e SFX do MP4 íntegros até o crossfade.
+        // O MP3 do R2 continua mudo durante a abertura.
         video.volume = 1;
         video.muted = false;
 
@@ -1140,11 +1219,9 @@
           if (video.error) video.load();
           if (video.currentTime > 0) video.currentTime = 0;
 
-          // Ambas as mídias recebem play() dentro do mesmo clique, sem awaits.
-          // Desmutar a trilha somente depois não funciona de modo confiável no Safari.
+          // video.play() antes de qualquer await; MP3 mutado no MESMO gesto.
           tentativaVideo = video.play();
-          // As duas chamadas ocorrem no mesmo gesto, priorizando o MP4.
-          iniciarMusicaComVideo();
+          iniciarMusicaSilenciosa();
         } catch (erro) {
           restaurarCapaAposFalha(erro);
           return;
@@ -1277,7 +1354,17 @@
       }
 
       function acompanharFinal() {
-        // Eventos ended/timeupdate substituem polling continuo a 60fps.
+        cancelAnimationFrame(rafFim);
+        // Examinar a aproximação do fim com precisão de quadro (fade curto).
+        // Nunca encerrar vídeo por tempo: apenas ended real ou clique em Pular.
+        const verificar = () => {
+          if (finalizando || finalAtivo || !conviteAberto) return;
+          if (!video.paused && Number.isFinite(video.duration) && video.duration > 0) {
+            prepararCrossfade(video.duration - video.currentTime);
+          }
+          rafFim = requestAnimationFrame(verificar);
+        };
+        rafFim = requestAnimationFrame(verificar);
       }
 
       async function finalizarVideo() {
@@ -1290,19 +1377,13 @@
         pular.classList.remove("visivel");
         pararMonitorVideo();
 
-        // Som original do vídeo termina; música do R2 NÃO é interrompida.
-        // O áudio continua exatamente do ponto em que estava, inclusive ao pular.
+        // O MP3 segue no MESMO ponto. Sem reiniciar, buscar ou refazer fade.
+        // Ao clicar Pular antes do trecho final, iniciar a rampa imediatamente.
+        if (audioDisponivel && !crossfadeIniciado) iniciarCrossfade();
         video.pause();
         video.muted = true;
-        if (audioDisponivel) {
-          musica.muted = false;
-          musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
-          if (musica.paused) {
-            musica.play().catch((erro) => {
-              console.warn("[Libri LIBRI-1057] Não foi possível continuar a música:", erro);
-            });
-          }
-        }
+        // A rampa do MP3 já iniciou em quadroCrossfade e continua no Card.
+        if (crossfadeIniciado && !crossfadeConcluido) retomarCrossfade();
         // Se a imagem estiver lenta, sinalizar carregamento; nunca deixar
         // um frame congelado sem feedback ao espectador.
         let aguardandoArte = null;
@@ -1352,8 +1433,7 @@
           video.volume = 1;
           finalAtivo = true;
           finalizando = false;
-          // O Card Final permanece com a mesma trilha ambiente a 30%.
-          // Sem novo play/restart/seek neste handoff.
+          // Card Final mantém MP3 no ponto/volume atingido, sem novo play/seek/fade.
           controleSom.classList.remove("visivel");
         }, Math.max(120, Number(CONFIG.transicaoAudio || 260)));
       }
@@ -1514,7 +1594,9 @@
         // Retomar a música no mesmo ponto ao voltar ao aplicativo/aba,
         // inclusive quando o Card Final já estiver aberto.
         if (musicaEstavaTocando && audioDisponivel && musica.paused) {
-          musica.play().catch(() => {});
+          musica.play().then(retomarCrossfade).catch(() => {});
+        } else {
+          retomarCrossfade();
         }
 
         videoEstavaTocando = false;
@@ -1589,6 +1671,12 @@
       video.addEventListener("stalled", () => {
         console.warn("[Libri LIBRI-1057] Stalled:", video.currentTime, video.networkState);
       });
+      video.addEventListener("timeupdate", () => {
+        if (!finalizando && !finalAtivo && !video.paused &&
+            Number.isFinite(video.duration) && video.duration > 0) {
+          prepararCrossfade(video.duration - video.currentTime);
+        }
+      });
       video.addEventListener("ended", finalizarVideo);
 
       video.addEventListener("error", () => {
@@ -1600,6 +1688,9 @@
       musica.addEventListener("error", () => {
         console.error("[Libri LIBRI-1057] MP3 indisponível:", musica.currentSrc, musica.error && musica.error.code);
         audioDisponivel = false;
+        cancelAnimationFrame(rafCrossfade);
+        rafCrossfade = null;
+        if (!video.paused && !video.ended) video.volume = 1;
         controleSom.classList.remove("visivel");
       });
 
@@ -1607,10 +1698,12 @@
 
       window.addEventListener("pageshow", (event) => {
         // Ao retornar de cache de navegação, continuar a música onde parou.
-        if (event.persisted && finalAtivo && audioDisponivel && !document.hidden) {
+        if (event.persisted && finalAtivo && audioDisponivel && !document.hidden &&
+            crossfadeIniciado) {
+          // Restaurar estado existente, nunca sobrescrever com volumeMusica.
           musica.muted = false;
-          musica.volume = Number(CONFIG.volumeMusica ?? 0.3);
-          if (musica.paused) musica.play().catch(() => {});
+          if (musica.paused) musica.play().then(retomarCrossfade).catch(() => {});
+          else retomarCrossfade();
         }
       });
 

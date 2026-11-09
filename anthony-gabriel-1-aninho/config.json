@@ -45,22 +45,22 @@
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
     "localizacao": {
-      "left": "5.5%",
-      "top": "77.8%",
-      "width": "28.1%",
-      "height": "11.4%"
+      "left": "3.2%",
+      "top": "80.8%",
+      "width": "30.4%",
+      "height": "8.1%"
     },
     "confirmacao": {
-      "left": "35.2%",
-      "top": "77.8%",
+      "left": "35.3%",
+      "top": "80.8%",
       "width": "29.3%",
-      "height": "11.4%"
+      "height": "8.1%"
     },
     "presentes": {
-      "left": "66.2%",
-      "top": "77.8%",
-      "width": "29.0%",
-      "height": "11.4%"
+      "left": "66.4%",
+      "top": "80.8%",
+      "width": "30.6%",
+      "height": "8.1%"
     }
   },
   "tema": {

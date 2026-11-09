@@ -1,0 +1,71 @@
+{
+  "tituloPagina": "Arthur: 1 Aninho de Grandes Jogadas",
+  "pastaCliente": "arthur-1-aninho-grandes-jogadas",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "20261109-preparacao-v1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "PENDENTE_VALIDACAO_MP4",
+  "modoConfirmacao": "libri-rsvp",
+  "linkRSVP": "",
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "",
+  "chavePix": "",
+  "evento": {
+    "nome": "Arthur",
+    "idade": 1,
+    "data": "29/11/2026",
+    "horario": "15:00"
+  },
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Solar Crioulo",
+    "linha1": "Rua Sátiro Dias, 74",
+    "linha2": "",
+    "linha3": "Alagoinhas - BA • CEP 48060-105"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.google.com/maps/place//data=!4m2!3m1!1s0x716bc46400a2b4b:0x5e5bd7a547d39479?entry=s&sa=X&ved=2ahUKEwiZ663Pp_SXAxXDkZUCHZftH48Q4kB6BAgWEAA&hl=pt",
+  "linkWaze": "https://www.waze.com/ul?q=Solar%20Crioulo%2C%20Rua%20S%C3%A1tiro%20Dias%2C%2074%2C%20Alagoinhas%2C%20Bahia%2C%20Brasil&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Solar Crioulo",
+  "uberDestinoEndereco": "Rua Sátiro Dias, 74, Alagoinhas, BA 48060-105, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "8.2%",
+      "top": "72.3%",
+      "width": "83.8%",
+      "height": "7.4%"
+    },
+    "localizacao": {
+      "left": "8.0%",
+      "top": "80.7%",
+      "width": "84.0%",
+      "height": "7.6%"
+    }
+  },
+  "tema": {
+    "escuro": "#142F59",
+    "principal": "#F18418",
+    "claro": "#FFF1D5",
+    "acento": "#E8AB29",
+    "superficie": "#FFF8EB",
+    "texto": "#153A63"
+  }
+}

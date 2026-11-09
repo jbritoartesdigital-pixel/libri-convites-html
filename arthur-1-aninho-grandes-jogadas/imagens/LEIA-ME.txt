@@ -18,5 +18,5 @@ PENDÊNCIAS ANTES DO DEPLOY:
 1. Conferir upload das três imagens obrigatórias (capa, final, preview), do MP4 e do MP3. Foto do local não é necessária.
 2. Obter o link REAL do evento na Libri RSVP (modo Livre) e preencher linkRSVP no config.json. Não usar WhatsApp.
 3. Validar se o MP4 tem música embutida: Modo E = MP4 sem trilha musical, MP3 externo audível; Modo D = MP4 mixado com a MESMA música, crossfade MP4->MP3. modoAudio está pendente de validação de mídia, portanto o index ainda não está homologado para publicação.
-4. Após os arquivos, aferir hotspots na arte final e confirmar endereço/Maps/Waze/Uber em aparelho real. Corrigir SOLAR CRIOULO para SOLAR CRIOLLO na própria imagem do Card Final, sem mexer nos demais elementos.
+4. Após os arquivos, aferir hotspots na arte final e confirmar endereço/Maps/Waze/Uber em aparelho real. Manter a grafia SOLAR CRIOULO na arte final e no pop-up, conforme dados fornecidos e decisão da cliente. As rotas continuam apontando para o endereço validado.
 5. Deploy SOMENTE após autorização da Libri. Commit no GitHub NÃO é deploy.

@@ -1,0 +1,75 @@
+{
+  "tituloPagina": "Anthony Gabriel | 1 Aninho",
+  "pastaCliente": "anthony-gabriel-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "modoAudio": "E",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "volumeMusicaCard": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "haptico": true,
+  "hapticoDuracao": 12,
+  "modoConfirmacao": "whatsapp",
+  "numeroWhatsapp": "5511967300240",
+  "mensagemWhatsapp": "Olá! 💙 Quero confirmar minha presença no aniversário de 1 aninho do Anthony Gabriel!",
+  "linkRSVP": "",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Plano B",
+    "linha1": "Rua Guian, 238",
+    "linha2": "Jardim Campestre",
+    "linha3": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/nZv1gnVQBCN3dC7e9?g_st=ic",
+  "linkWaze": "https://www.waze.com/ul?q=Plano%20B%2C%20Rua%20Guian%2C%20238%2C%20Jardim%20Campestre&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Plano B",
+  "uberDestinoEndereco": "Rua Guian, 238, Jardim Campestre",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "5.5%",
+      "top": "77.8%",
+      "width": "28.1%",
+      "height": "11.4%"
+    },
+    "confirmacao": {
+      "left": "35.2%",
+      "top": "77.8%",
+      "width": "29.3%",
+      "height": "11.4%"
+    },
+    "presentes": {
+      "left": "66.2%",
+      "top": "77.8%",
+      "width": "29.0%",
+      "height": "11.4%"
+    }
+  },
+  "tema": {
+    "escuro": "#205D91",
+    "principal": "#409AE4",
+    "claro": "#E7F6FF",
+    "acento": "#A6D96D",
+    "superficie": "#FFF7DC",
+    "texto": "#174C84"
+  },
+  "popupsImagem": {}
+}

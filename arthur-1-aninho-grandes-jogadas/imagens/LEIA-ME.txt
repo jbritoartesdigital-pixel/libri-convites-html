@@ -6,7 +6,7 @@ OBRIGATÓRIOS:
 - capa.png / capa.jpg / capa.webp : capa 9:16 aprovada, com CTA de clique
 - final.png / final.jpg / final.webp : Card Final Interativo 9:16 aprovado, com exatamente dois botões
 - preview.png / preview.jpg / preview.webp : preview próprio 16:9 para WhatsApp / Open Graph
-- local.jpg / local.png / local.webp : fotografia REAL do Solar Crioulo (não criar imagem artificial)
+- local.jpg / local.png / local.webp : OPCIONAL. Sem foto, o pop-up de localização mostra somente endereço e rotas. Não criar imagem artificial.
 
 NÃO ENVIE presentes, manual, filtro ou outros extras: não fazem parte do LIBRI-1057.
 
@@ -15,8 +15,8 @@ https://midia.libriconvites.com.br/arthur-1-aninho-grandes-jogadas/abertura.mp4
 https://midia.libriconvites.com.br/arthur-1-aninho-grandes-jogadas/musica.mp3
 
 PENDÊNCIAS ANTES DO DEPLOY:
-1. Conferir upload das quatro imagens, do MP4 e do MP3.
+1. Conferir upload das três imagens obrigatórias (capa, final, preview), do MP4 e do MP3. Foto do local não é necessária.
 2. Obter o link REAL do evento na Libri RSVP (modo Livre) e preencher linkRSVP no config.json. Não usar WhatsApp.
 3. Validar se o MP4 tem música embutida: Modo E = MP4 sem trilha musical, MP3 externo audível; Modo D = MP4 mixado com a MESMA música, crossfade MP4->MP3. modoAudio está pendente de validação de mídia, portanto o index ainda não está homologado para publicação.
-4. Após os arquivos, aferir hotspots na arte final e confirmar foto/Maps/Waze/Uber em aparelho real.
+4. Após os arquivos, aferir hotspots na arte final e confirmar endereço/Maps/Waze/Uber em aparelho real. Corrigir SOLAR CRIOULO para SOLAR CRIOLLO na própria imagem do Card Final, sem mexer nos demais elementos.
 5. Deploy SOMENTE após autorização da Libri. Commit no GitHub NÃO é deploy.

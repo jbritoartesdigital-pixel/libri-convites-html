@@ -1,0 +1,88 @@
+{
+  "tituloPagina": "Operação Superaniversário do Benjamin!",
+  "pastaCliente": "benjamin-andrade-4-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.jpg",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.png",
+  "presentesArquivo": "",
+  "versaoArquivos": "20261109-benjamin-1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoConfirmacao": "whatsapp",
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "Olá! Quero confirmar minha presença no aniversário do Benjamin! 🦸",
+  "chavePix": "",
+  "evento": {
+    "nome": "Benjamin Andrade",
+    "idade": 4,
+    "data": "09/01/2027",
+    "horario": "12:00"
+  },
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Pique Pega Buffet Infantil",
+    "linha1": "Rua Icaraí, 270",
+    "linha2": "Copacabana",
+    "linha3": "Uberlândia - MG"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/TUWmWnr5Rs8wEPk79?g_st=ic",
+  "linkWaze": "https://www.waze.com/ul?q=Pique%20Pega%20Buffet%20Infantil%2C%20Rua%20Icara%C3%AD%2C%20270%2C%20Copacabana%2C%20Uberl%C3%A2ndia%20-%20MG&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Pique Pega Buffet Infantil",
+  "uberDestinoEndereco": "Pique Pega Buffet Infantil, Rua Icaraí, 270, Copacabana, Uberlândia - MG",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "33.4%",
+      "top": "53.2%",
+      "width": "52.2%",
+      "height": "7.0%"
+    },
+    "confirmacao": {
+      "left": "33.4%",
+      "top": "60.9%",
+      "width": "52.2%",
+      "height": "7.5%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#07152F",
+    "principal": "#125EC4",
+    "claro": "#F0F7FF",
+    "acento": "#FFC64B",
+    "superficie": "#E6F3FF",
+    "texto": "#132C51"
+  },
+  "volumeMusicaCard": 0.35,
+  "fadeEntradaMusicaMs": 500,
+  "antecedenciaFadeMusicaMs": 650,
+  "linkRSVP": "",
+  "popupsImagem": {}
+}

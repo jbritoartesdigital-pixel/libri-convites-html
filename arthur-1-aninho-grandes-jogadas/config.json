@@ -28,22 +28,22 @@
     "horario": "15:00"
   },
   "local": {
-    "fotoArquivo": "imagens/local",
-    "nome": "Solar Crioulo",
+    "fotoArquivo": "",
+    "nome": "Solar Criollo",
     "linha1": "Rua Sátiro Dias, 74",
-    "linha2": "",
-    "linha3": "Alagoinhas - BA • CEP 48060-105"
+    "linha2": "Jardim Pedro Braga",
+    "linha3": "Alagoinhas - BA"
   },
   "botoes": {
     "mapa": "Abrir no Google Maps",
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://maps.google.com/maps/place//data=!4m2!3m1!1s0x716bc46400a2b4b:0x5e5bd7a547d39479?entry=s&sa=X&ved=2ahUKEwiZ663Pp_SXAxXDkZUCHZftH48Q4kB6BAgWEAA&hl=pt",
-  "linkWaze": "https://www.waze.com/ul?q=Solar%20Crioulo%2C%20Rua%20S%C3%A1tiro%20Dias%2C%2074%2C%20Alagoinhas%2C%20Bahia%2C%20Brasil&navigate=yes",
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Solar%20Criollo%2C%20Rua%20S%C3%A1tiro%20Dias%2C%2074%2C%20Jardim%20Pedro%20Braga%2C%20Alagoinhas%2C%20Bahia%2C%20Brasil",
+  "linkWaze": "https://www.waze.com/ul?q=Solar%20Criollo%2C%20Rua%20S%C3%A1tiro%20Dias%2C%2074%2C%20Jardim%20Pedro%20Braga%2C%20Alagoinhas%2C%20Bahia%2C%20Brasil&navigate=yes",
   "linkUber": "",
-  "uberDestinoNome": "Solar Crioulo",
-  "uberDestinoEndereco": "Rua Sátiro Dias, 74, Alagoinhas, BA 48060-105, Brasil",
+  "uberDestinoNome": "Solar Criollo",
+  "uberDestinoEndereco": "Rua Sátiro Dias, 74, Jardim Pedro Braga, Alagoinhas, BA, Brasil",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {

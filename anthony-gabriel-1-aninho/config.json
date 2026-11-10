@@ -28,7 +28,7 @@
     "fotoArquivo": "imagens/local",
     "nome": "Plano B",
     "linha1": "Rua Guian, 238",
-    "linha2": "Jardim Campestre",
+    "linha2": "Vila Campestre",
     "linha3": ""
   },
   "botoes": {
@@ -37,10 +37,10 @@
     "uber": "Chamar Uber"
   },
   "linkMapa": "https://maps.app.goo.gl/nZv1gnVQBCN3dC7e9?g_st=ic",
-  "linkWaze": "https://www.waze.com/ul?q=Plano%20B%2C%20Rua%20Guian%2C%20238%2C%20Jardim%20Campestre&navigate=yes",
+  "linkWaze": "https://www.waze.com/ul?q=Plano%20B%2C%20Rua%20Guian%2C%20238%2C%20Vila%20Campestre&navigate=yes",
   "linkUber": "",
   "uberDestinoNome": "Plano B",
-  "uberDestinoEndereco": "Rua Guian, 238, Jardim Campestre",
+  "uberDestinoEndereco": "Rua Guian, 238, Vila Campestre",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {

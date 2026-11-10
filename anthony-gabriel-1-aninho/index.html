@@ -35,7 +35,7 @@
 
   <script>
     /* LIBRI WEB | HTML + JSON SEPARADOS */
-    window.CONFIG_PROMISE = fetch("config.json", { cache: "no-store" })
+    window.CONFIG_PROMISE = fetch("config.json?v=20261109-anthony-cache-v2", { cache: "no-store" })
       .then((resposta) => {
         if (!resposta.ok) throw new Error(`Falha ao carregar config.json: ${resposta.status}`);
         return resposta.json();

@@ -307,7 +307,6 @@
     #controleSom.mudo .som-on { display: none; }
     #controleSom.mudo .som-off { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     #controleSom:focus-visible {
@@ -323,7 +322,9 @@
         transition-duration: 1ms !important;
       }
     }
-  </style>
+    /* The template must not draw white outlines over invisible button surfaces. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed #63375d; outline-offset: -2px; } }
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 

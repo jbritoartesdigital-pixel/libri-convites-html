@@ -265,7 +265,6 @@
     #controleSom.mudo #iconeSom { display: none; }
     #controleSom.mudo #iconeMudo { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     #controleSom:focus-visible,
@@ -642,17 +641,18 @@
         transition-duration: 1ms !important;
       }
     }
-    .hotspot::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: 2px solid rgba(255,255,255,.75);
-      border-radius: 14px;
-      background: rgba(255,255,255,.13);
-      opacity: 0;
-      pointer-events: none;
+    /* Áreas invisíveis: sem borda branca, sombra, pseudo-elemento ou flash ao toque. */
+    .hotspot, .hotspot:active, .hotspot:focus {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .hotspot:active::after { opacity: 1; }
+    /* Acessibilidade: somente navegação real por teclado, sem destaque em telas touch. */
+    @media (hover: hover) and (pointer: fine) {
+      .hotspot:focus-visible { outline: 2px solid rgba(126, 67, 117, .8); outline-offset: -2px; }
+    }
   
     /* LIBRI-1066: quatro hotspots medidos na arte oficial 941x1672 */
     /* Spinner sobre a própria capa durante a tentativa de reprodução. */
@@ -660,11 +660,9 @@
     #capaTela.carregando #carregandoSophya { display:grid; }
     #carregandoSophya::after { content:""; width:40px; height:40px; border:3px solid rgba(255,255,255,.38); border-top-color:#fff; border-radius:50%; animation:rodarSophya .75s linear infinite; box-shadow:0 0 18px #163b6e66; }
     @keyframes rodarSophya { to { transform:rotate(360deg); } }
-    .hotspot:active { filter:brightness(1.08); }
       .presentes-shell { background:transparent!important; border:0!important; box-shadow:none!important; overflow:visible!important; }
     #presentesImagem { background:transparent!important; object-fit:contain; }
     #hotspotPix, #toastPix { display:none!important; pointer-events:none!important; }
-    #rsvpFallback { position:absolute; z-index:11; right:58px; top:13px; font:600 12px Arial,sans-serif; color:#603550; padding:6px 8px; background:rgba(255,249,251,.94); border-radius:10px; }
   </style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
@@ -802,7 +800,6 @@
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
       ></iframe>
-      <a id="rsvpFallback" href="https://confirmacao.libriconvites.com.br/e/maria-sophya-15-anos" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
     </div>
   </div>
 
@@ -1508,7 +1505,6 @@
           return;
         }
         if (CONFIG.modoConfirmacao === "libri-rsvp" && urlRSVP) {
-          document.getElementById("rsvpFallback").href=urlRSVP;
           const urlIncorporada = new URL(urlRSVP, window.location.href);
           // O Libri RSVP habilita frame-ancestors do nosso domínio apenas com embed=1.
           if (urlIncorporada.hostname === "confirmacao.libriconvites.com.br") {

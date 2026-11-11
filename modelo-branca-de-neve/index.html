@@ -261,7 +261,6 @@
       pointer-events: auto;
     }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible {
       outline: 2px solid #fff;
@@ -277,7 +276,9 @@
         transition-duration: 1ms !important;
       }
     }
-  </style>
+    /* The template must not draw white outlines over invisible button surfaces. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed #63375d; outline-offset: -2px; } }
+</style>
 </head>
 
 <body>

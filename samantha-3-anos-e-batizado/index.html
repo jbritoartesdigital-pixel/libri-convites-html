@@ -39,8 +39,8 @@ button{cursor:pointer;font:inherit}
 #coverScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
 #open{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;touch-action:manipulation}
 .hotspot{position:absolute;z-index:3;border:0;padding:0;background:transparent;border-radius:15px;touch-action:manipulation}
-.hotspot:active{background:rgba(255,255,255,.20)}
-.hotspot:focus-visible,#open:focus-visible,.modal a:focus-visible,.modal button:focus-visible{outline:3px solid var(--principal);outline-offset:2px}
+.hotspot:active{background:transparent;}
+#open:focus-visible,.modal a:focus-visible,.modal button:focus-visible{outline:3px solid var(--principal);outline-offset:2px}
 #sound{position:fixed;z-index:30;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border:1px solid #cebbb5;background:rgba(255,249,242,.94);color:var(--escuro);border-radius:50%;font:22px Arial;display:none;align-items:center;justify-content:center;box-shadow:0 2px 12px #0002}
 #sound.show{display:flex}
 .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(49,34,35,.58);backdrop-filter:blur(5px)}
@@ -100,6 +100,8 @@ button{cursor:pointer;font:inherit}
   #coverScreen,#coverScreen #coverImage{transition:none!important}
   #coverScreen.revealing #coverImage{transform:none;filter:none}
 }
+  /* Keep keyboard focus, but prevent touch outlines on invisible hotspots. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
 </style>
 </head>
 <body>

@@ -269,7 +269,6 @@
     #controleSom.mudo #iconeSom { display: none; }
     #controleSom.mudo #iconeMudo { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     #controleSom:focus-visible,
@@ -646,18 +645,9 @@
         transition-duration: 1ms !important;
       }
     }
-    .hotspot::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: 2px solid rgba(255,255,255,.75);
-      border-radius: 14px;
-      background: rgba(255,255,255,.13);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .hotspot:active::after { opacity: 1; }
-  </style>
+      /* Keyboard only: preserve visible accessibility focus without white touch borders. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 

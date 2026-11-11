@@ -267,7 +267,6 @@
     #controleSom.mudo #iconeSom { display: none; }
     #controleSom.mudo #iconeMudo { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     .som-fallback:focus-visible,
@@ -701,10 +700,6 @@
       display: none;
     }
 
-    .rsvp-fallback {
-      display: none;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       #capaTela,
       #videoTela,
@@ -718,7 +713,9 @@
         transition-duration: 1ms !important;
       }
     }
-  </style>
+    /* Keyboard only: preserve visible accessibility focus without white touch borders. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 
@@ -852,15 +849,7 @@
         referrerpolicy="strict-origin-when-cross-origin"
       ></iframe>
 
-      <a
-        id="rsvpFallback"
-        class="rsvp-fallback"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-hidden="true"
-        tabindex="-1"
-      >Abrir confirma&#231;&#227;o em nova p&#225;gina</a>
-    </div>
+      </div>
   </div>
 
   <div
@@ -955,7 +944,7 @@
       const modalRsvp = document.getElementById("modalRsvp");
       const rsvpFrame = document.getElementById("rsvpFrame");
       const rsvpLoading = document.getElementById("rsvpLoading");
-      const rsvpFallback = document.getElementById("rsvpFallback");
+
       const fecharRsvp = document.getElementById("fecharRsvp");
 
       const modalLembreteFinal = document.getElementById("modalLembreteFinal");
@@ -1441,7 +1430,6 @@
 
         rsvpLoading.classList.remove("oculto");
         rsvpFrame.classList.remove("pronto");
-        rsvpFallback.href = CONFIG.linkConfirmacao;
 
         modalRsvp.classList.add("aberto");
         fecharRsvp.focus();

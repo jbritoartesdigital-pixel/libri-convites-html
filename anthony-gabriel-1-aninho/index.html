@@ -269,7 +269,6 @@
     #controleSom.mudo #iconeSom { display: none; }
     #controleSom.mudo #iconeMudo { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     #controleSom:focus-visible,
@@ -594,7 +593,9 @@
     .recado-rodape{margin-top:28px;font-size:22px;color:#f9b63d;letter-spacing:16px}
     @media(prefers-reduced-motion:reduce){.capa-spinner span{animation:none}.recado-modal,.recado-card{transition:none}}
 
-  </style>
+    /* Keyboard only focus; no white touch outline on invisible hotspots. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 

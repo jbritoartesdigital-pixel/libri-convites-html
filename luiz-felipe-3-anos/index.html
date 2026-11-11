@@ -49,7 +49,7 @@
     #tap{position:absolute;inset:0;z-index:40;border:0;background:transparent}
     .hotspot{position:absolute;z-index:50;border:0;border-radius:14px;background:transparent;padding:0;touch-action:manipulation;display:none}
     .hotspot.active{display:block}
-    .hotspot:active{background:rgba(255,255,255,.17)}
+    .hotspot:active{background:transparent;}
     #skip{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:90;border:1px solid #ffffff92;border-radius:999px;background:#16110FB8;color:white;padding:10px 15px;font-size:13px;backdrop-filter:blur(7px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
     #skip.show{opacity:1;visibility:visible;pointer-events:auto}
     #sound{position:fixed;z-index:95;right:max(13px,env(safe-area-inset-right));top:max(13px,env(safe-area-inset-top));width:44px;height:44px;display:none;align-items:center;justify-content:center;border:1px solid #fff6;border-radius:50%;background:#25120DAA;color:#fff;font-size:22px;box-shadow:0 3px 13px #0005;backdrop-filter:blur(6px)}
@@ -153,9 +153,11 @@
       .rsvp-modal{padding:max(8px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
       .rsvp-shell{width:100%;height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));border-radius:24px}
     }
-    .hotspot:focus-visible,#tap:focus-visible,#skip:focus-visible,#sound:focus-visible,.modal-fechar:focus-visible,.modal-acoes a:focus-visible{outline:3px solid var(--tema-acento);outline-offset:2px}
+    #tap:focus-visible,#skip:focus-visible,#sound:focus-visible,.modal-fechar:focus-visible,.modal-acoes a:focus-visible{outline:3px solid var(--tema-acento);outline-offset:2px}
     @media(prefers-reduced-motion:reduce){#final,#cover,#skip,.modal,.modal-card,.rsvp-modal,.rsvp-shell{transition:none!important}.rsvp-spinner{animation:none}}
-  </style>
+    /* Keep keyboard focus, but prevent touch outlines on invisible hotspots. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
 </head>
 <body>
   <main class="screen">

@@ -1,0 +1,23 @@
+LIBRI-1066 | MARIA SOPHYA | IMAGENS
+Pasta preparada na branch main. Envie as MIDIAS REAIS, sem mudar os nomes:
+
+imagens/capa.webp (ou .png/.jpg/.jpeg) — capa aprovada com CTA "Clique para abrir"
+imagens/final.webp (ou .png/.jpg/.jpeg) — Card Final aprovado; os hotspots foram medidos nesta arte de 941x1672
+imagens/presentes.png — popup aprovado com TRANSPARENCIA ALFA
+imagens/local.jpg (ou .webp/.png) — fotografia REAL da Casa Mágica, não gerar artificialmente
+imagens/preview-otimizada.jpg — preview 16:9 próprio, já produzido pela Libri
+
+MÍDIAS NO R2, PREFIXO: maria-sophya-15-anos/
+abertura.mp4 — vídeo final contendo a música (MODO D)
+musica.mp3 — a MESMA trilha, para a continuidade de áudio
+
+RSVP LIBRI:
+https://confirmacao.libriconvites.com.br/e/maria-sophya-15-anos
+
+FILTRO INSTAGRAM:
+O botão da imagem FINAL leva ao link enviado pela cliente, configurado no config.json.
+A plaquinha A5 para QR Code é um asset separado, não uma página intermediária.
+
+IMAGENS AINDA NÃO ENVIADAS = NÃO PUBLICAR.
+Após subir: testar capa / MP4 / MP3 / card / 4 hotspots / localização foto real / maps / waze / uber / RSVP embed / presentes alfa / filtro / OG / iOS / Android.
+Commit != deploy != homologação.

@@ -269,7 +269,6 @@
     #controleSom.mudo #iconeSom { display: none; }
     #controleSom.mudo #iconeMudo { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     #controleSom:focus-visible,
@@ -676,7 +675,9 @@
     .aviso-gael-ok:active{transform:translateY(2px);box-shadow:0 2px 0 #7d1716}
     .aviso-gael button:focus-visible{outline:3px solid #ffbc31;outline-offset:3px}
     @media(prefers-reduced-motion:reduce){.aviso-gael,.aviso-gael-card{transition:none}}
-  </style>
+    /* Keyboard only: no white outline on touch hotspots. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 

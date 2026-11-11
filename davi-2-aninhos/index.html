@@ -269,7 +269,6 @@
     #controleSom.mudo #iconeSom { display: none; }
     #controleSom.mudo #iconeMudo { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     #controleSom:focus-visible,
@@ -453,25 +452,6 @@
       height: 100%;
       border: 0;
       background: var(--tema-superficie);
-    }
-
-    .rsvp-fallback {
-      position: absolute;
-      left: 50%;
-      bottom: 12px;
-      z-index: 3;
-      transform: translateX(-50%);
-      padding: 8px 12px;
-      border-radius: 999px;
-      color: var(--tema-texto);
-      background: color-mix(in srgb, var(--tema-superficie) 88%, transparent);
-      border: 1px solid color-mix(in srgb, var(--tema-principal) 24%, transparent);
-      font: inherit;
-      font-size: 12px;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0,0,0,.14);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
     }
 
     .modal-conteudo {
@@ -665,7 +645,9 @@
         transition-duration: 1ms !important;
       }
     }
-  </style>
+    /* Keyboard only: preserve visible accessibility focus without white touch borders. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 
@@ -800,14 +782,7 @@
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
       ></iframe>
-      <a
-        id="rsvpFallback"
-        class="rsvp-fallback"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Abrir em nova aba</a>
-    </div>
+      </div>
   </div>
 
 
@@ -862,7 +837,7 @@
       const modalRSVP = document.getElementById("modalRSVP");
       const fecharRSVP = document.getElementById("fecharRSVP");
       const rsvpFrame = document.getElementById("rsvpFrame");
-      const rsvpFallback = document.getElementById("rsvpFallback");
+
       const presentesImagem = document.getElementById("presentesImagem");
       const hotspotPix = document.getElementById("hotspotPix");
       const fecharPresentes = document.getElementById("fecharPresentes");
@@ -1338,7 +1313,6 @@
           rsvpFrame.src = url;
         }
 
-        rsvpFallback.href = url;
         modalRSVP.classList.add("aberto");
         fecharRSVP.focus();
       }

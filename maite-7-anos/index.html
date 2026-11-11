@@ -269,7 +269,6 @@
     #controleSom.mudo #iconeSom { display: none; }
     #controleSom.mudo #iconeMudo { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     #controleSom:focus-visible,
@@ -749,7 +748,9 @@
         transition-duration: 1ms !important;
       }
     }
-  </style>
+    /* Keyboard-only focus preserved, no white outlines on touch surfaces. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 

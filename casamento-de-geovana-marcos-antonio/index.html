@@ -371,7 +371,7 @@
 
     .hotspot{position:absolute;border:0;background:transparent;padding:0;margin:0;z-index:20;cursor:pointer;touch-action:manipulation}
     .hotspot:active{background:rgba(185,155,105,.06);border-radius:16px}
-    .hotspot:focus-visible,.nav:focus-visible,.modal-close:focus-visible,#sound:focus-visible,#openCover:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+    .nav:focus-visible,.modal-close:focus-visible,#sound:focus-visible,#openCover:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
 
     .countdown{
       position:absolute;
@@ -479,7 +479,9 @@
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}
     }
-  </style>
+    /* Keep keyboard focus, but prevent touch outlines on invisible hotspots. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
 </head>
 <body>
   <main class="app" id="app">

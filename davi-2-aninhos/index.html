@@ -1309,8 +1309,13 @@
         const url = String(CONFIG.linkRSVP || "").trim();
         if (!url) return;
 
-        if (rsvpFrame.src !== url) {
-          rsvpFrame.src = url;
+        const urlIncorporada = new URL(url, window.location.href);
+        if (urlIncorporada.hostname === "confirmacao.libriconvites.com.br") {
+          urlIncorporada.searchParams.set("embed", "1");
+        }
+        const destino = urlIncorporada.href;
+        if (rsvpFrame.src !== destino) {
+          rsvpFrame.src = destino;
         }
 
         modalRSVP.classList.add("aberto");

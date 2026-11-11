@@ -269,7 +269,6 @@
     #controleSom.mudo #iconeSom { display: none; }
     #controleSom.mudo #iconeMudo { display: block; }
 
-    .hotspot:focus-visible,
     #abrirConvite:focus-visible,
     #pular:focus-visible,
     #controleSom:focus-visible,
@@ -762,7 +761,9 @@
     #carregando[hidden],#buffering[hidden]{display:none}
     #carregando span,#buffering span{display:block;width:34px;height:34px;border:3px solid rgba(255,255,255,.65);border-top-color:#8b4860;border-radius:50%;background:rgba(255,255,255,.46);animation:libriSpin 750ms linear infinite}
     @keyframes libriSpin{to{transform:rotate(360deg)}}
-  </style>
+    /* Keyboard focus only; hotspots remain visually invisible on touch. */
+  @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 

@@ -1,0 +1,20 @@
+LIBRI-1071 | HELENA SANTANA | ARQUIVOS A ENVIAR
+Interativo Essencial: SEM VIDEO e SEM Card Final cinematografico.
+
+Colocar nesta pasta imagens/:
+- capa.png ou capa.webp : envelope aprovado, vertical 9:16, completamente fechado.
+- final.png ou final.webp : ARTE PRINCIPAL UNICA aprovada, vertical 9:16.
+- presentes.png : arte de presentes aprovada COM CANAL ALFA REAL.
+- preview.png ou preview.jpg : preview social INDEPENDENTE 16:9 criado pela usuaria.
+
+Colocar no R2 no mesmo slug:
+- musica.mp3 : a musica que a usuaria ja baixou; URL prevista
+  https://midia.libriconvites.com.br/helena-santana-2-aninhos/musica.mp3
+
+IMPORTANTE:
+- Nao subir foto artificial da Casa na Arvore. A cliente aprovou popup SEM FOTO.
+- Manter tres botoes exatos: Localizacao, Confirmar Presenca (WhatsApp), Presentes.
+- A abertura e zoom sutil + fade CSS, nao um MP4.
+- Hotspots sao medidas PRELIMINARES tiradas da arte aprovada; conferir pelo arquivo exato e nos celulares ANTES DE PUBLICAR.
+- Somente publicar apos upload completo, verificacao de audio/OG/navegacao e autorizacao explicita.
+- Commit em main nao significa que ocorreu deploy.

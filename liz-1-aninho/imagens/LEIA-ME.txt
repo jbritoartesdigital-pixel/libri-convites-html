@@ -1,0 +1,43 @@
+LIBRI-1069 | LIZ | INTERATIVO ESSENCIAL | PENDENTE DE MÍDIAS E PUBLICAÇÃO
+
+Pasta: liz-1-aninho/
+URL prevista (NÃO PUBLICADA): https://libriconvites.com.br/liz-1-aninho/
+
+SUBIR IMAGENS APROVADAS NO GITHUB (DENTRO DE imagens/):
+- capa.png : envelope vertical fechado, selo L, CTA Clique para abrir
+- final.png : ARTE PRINCIPAL ÚNICA 9:16 com Liz, Moranguinho Bebê e 3 botões
+- presentes.png : PNG com ALFA real, tamanho 9:16, arte de roupinhas e calçados
+- preview.png : preview horizontal 16:9 já criado pela usuária, arquivo ainda a enviar
+- local.png : FOTO REAL do Edifício Solar da Colina; nunca gerar fachada fictícia (pendente)
+
+No config.json a chave "finalArquivo" é somente um NOME TÉCNICO legado: este produto não possui Card Final de vídeo.
+Não há vídeo.mp4 ou botão Pular neste convite.
+
+SUBIR MÚSICA AO R2:
+https://midia.libriconvites.com.br/liz-1-aninho/musica.mp3
+A música selecionada foi "A Bênção", gravação comercial. Verificar direitos de reprodução/distribuição antes de hospedar e publicar.
+O áudio começa no toque no envelope e continua na arte principal e nos popups.
+
+CONFIRMAÇÃO:
+WhatsApp aprovado da Mariana: 5571984546967.
+SEM LIBRI RSVP. Somente 3 hotspots: Localização / Confirmar presença / Sugestões de presentes.
+
+ENDEREÇO:
+Edifício Solar da Colina
+Rua Francisco Jorge, 115, Luís Anselmo
+Maps informado no pedido: https://maps.app.goo.gl/ti36imyuTVTHUV3v5?g_st=ac
+Conferir cidade/UF, link Waze e destino Uber em dispositivo real.
+FOTO REAL do local ainda pendente.
+
+HOTSPOTS:
+Coordenadas medidas preliminarmente SOBRE a arte aprovada 941x1672.
+Antes de publicar, validar os 3 toques em celular; não alterar a arte nem importar coordenadas de outro convite.
+
+TÍTULO: O Doce Primeiro Aninho da Liz 🍓
+OG: Um jardim encantado, uma história de amor e uma celebração muito especial. Abra o convite da Liz!
+WhatsApp: Olá! 🍓 Gostaria de confirmar minha presença na festa surpresa de 1 aninho da Liz! 💕
+
+ESTADO:
+Commit de HTML/config não equivale a deploy.
+Publicação SOMENTE quando as mídias reais estiverem nos caminhos definidos, pré-deploy aprovado e autorização explícita da usuária.
+Não acionar GitHub Actions automaticamente.

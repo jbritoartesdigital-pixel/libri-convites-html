@@ -30,6 +30,11 @@ button{cursor:pointer}
 .screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--claro)}
 .stage{position:relative;width:min(100vw,56.25vh);height:min(100vh,177.7778vw);flex:none;overflow:hidden;background:var(--claro)}
 @supports(height:100dvh){.stage{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw)}}
+/* LIBRI-1069 | MOBILE PORTRAIT: a arte inteira ocupa a viewport sem faixas nem recortes; os hotspots seguem as mesmas coordenadas relativas. */
+@media (orientation:portrait) and (max-width:600px){
+.stage{width:100vw;height:100vh}
+@supports(height:100dvh){.stage{height:100dvh}}
+}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 #mainScreen{z-index:10;visibility:hidden}
 #mainScreen.ready{visibility:visible}

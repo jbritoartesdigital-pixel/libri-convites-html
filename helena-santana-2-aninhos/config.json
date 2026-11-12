@@ -16,6 +16,10 @@
   "versaoMidia": "1",
   "modoConfirmacao": "whatsapp",
   "numeroWhatsapp": "5571992108632",
+  "whatsappConfirmacao": {
+    "mae": "5571992529814",
+    "pai": "5571992108632"
+  },
   "mensagemWhatsapp": "Olá! Confirmo minha presença no aniversário da Helena! 🐚💗",
   "localizacoes": [
     {

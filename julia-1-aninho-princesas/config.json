@@ -1,0 +1,85 @@
+{
+  "tituloPagina": "O Encantado Aniversário da Princesa Júlia",
+  "pastaCliente": "julia-1-aninho-princesas",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "modoAudio": "D",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "volumeMusicaCard": 0.35,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "haptico": true,
+  "hapticoDuracao": 12,
+  "modoConfirmacao": "whatsapp",
+  "numeroWhatsapp": "5551985758149",
+  "mensagemWhatsapp": "Olá! 💗 Gostaria de confirmar minha presença no aniversário da Júlia! 👑",
+  "linkRSVP": "",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Zoeira Festas",
+    "linha1": "Av. Polar, 354",
+    "linha2": "Jardim Floresta",
+    "linha3": "Porto Alegre - RS"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/Z9FMseKvD8x5eod29?g_st=ic",
+  "linkWaze": "https://www.waze.com/ul?q=Zoeira%20Festas%2C%20Av.%20Polar%2C%20354%2C%20Jardim%20Floresta%2C%20Porto%20Alegre%2C%20RS%2C%20Brasil&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Zoeira Festas",
+  "uberDestinoEndereco": "Av. Polar, 354, Jardim Floresta, Porto Alegre, RS, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "6.9%",
+      "top": "82.6%",
+      "width": "40.3%",
+      "height": "8.5%"
+    },
+    "localizacao": {
+      "left": "51.5%",
+      "top": "82.6%",
+      "width": "41.1%",
+      "height": "8.5%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#73334A",
+    "principal": "#D9799B",
+    "claro": "#FFF0F5",
+    "acento": "#D3A04D",
+    "superficie": "#FFF7F2",
+    "texto": "#6B2F49"
+  },
+  "popupsImagem": {},
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500
+}

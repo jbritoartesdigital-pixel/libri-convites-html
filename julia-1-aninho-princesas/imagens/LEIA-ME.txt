@@ -1,0 +1,18 @@
+LIBRI-1070 | JÚLIA | ENVIO DE MÍDIAS (PENDENTE)
+PASTA NO GITHUB: julia-1-aninho-princesas/imagens/
+
+Enviar AS ARTES APROVADAS, sem recriar:
+- capa.webp (capa da abertura aprovada, com CTA Clique para descobrir)
+- final.webp (Card Final aprovado com somente Júlia e dois botões)
+- preview.jpg (OG próprio 16:9, NÃO recortar o Card; pendente)
+Nenhuma foto do local: decisão aprovada; popup terá somente endereço e rotas.
+
+R2: https://midia.libriconvites.com.br/julia-1-aninho-princesas/
+- abertura.mp4 (vídeo final com música MIXADA — Modo D)
+- musica.mp3 (MESMA música usada no MP4, para continuidade)
+
+STATUS: código preparado, MÍDIAS NÃO VERIFICADAS.
+Metadados OG apontam para preview-otimizada.jpg (gerada pelo pipeline após receber preview.jpg).
+Não publicar até verificar arquivos reais, hotspots no celular, fluxo capa→vídeo→card, e sincronismo do áudio.
+CROSSFADE PRELIMINAR 650/500ms: valores a calibrar no vídeo real; não são homologação automática.
+Confirmar funcionamento do mapa, Waze, Uber e WhatsApp da Franciele.

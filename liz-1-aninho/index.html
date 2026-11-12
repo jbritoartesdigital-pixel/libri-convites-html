@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- LIBRI-1069 | Liz | Interativo Essencial | Envelope -> Arte principal | SEM VÍDEO -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#FCEBD8">
+<link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+<title>O Doce Primeiro Aninho da Liz 🍓</title>
+<meta name="description" content="Um jardim encantado, uma história de amor e uma celebração muito especial. Abra o convite da Liz!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="O Doce Primeiro Aninho da Liz 🍓">
+<meta property="og:description" content="Um jardim encantado, uma história de amor e uma celebração muito especial. Abra o convite da Liz!">
+<meta property="og:url" content="https://libriconvites.com.br/liz-1-aninho/">
+<meta property="og:image" content="https://libriconvites.com.br/liz-1-aninho/imagens/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O Doce Primeiro Aninho da Liz 🍓">
+<meta name="twitter:description" content="Um jardim encantado, uma história de amor e uma celebração muito especial. Abra o convite da Liz!">
+<meta name="twitter:image" content="https://libriconvites.com.br/liz-1-aninho/imagens/preview.png">
+<style>
+:root{--escuro:#8F1730;--principal:#C72B48;--claro:#FCEBD8;--acento:#6C8E46;--superficie:#FFF7E9;--texto:#6A2330}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--claro)}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--texto)}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--claro)}
+.stage{position:relative;width:min(100vw,56.25vh);height:min(100vh,177.7778vw);flex:none;overflow:hidden;background:var(--claro)}
+@supports(height:100dvh){.stage{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw)}}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+#mainScreen{z-index:10;visibility:hidden}
+#mainScreen.ready{visibility:visible}
+#coverScreen{z-index:20;opacity:1;visibility:visible;transition:opacity 920ms cubic-bezier(.34,.05,.20,1),visibility 920ms}
+#coverImage{transform:scale(1);transition:transform 920ms cubic-bezier(.22,.60,.28,1),filter 920ms ease}
+#coverScreen.revealing{opacity:0;visibility:hidden;pointer-events:none}
+#coverScreen.revealing #coverImage{transform:scale(1.018);filter:brightness(1.035)}
+#open{position:absolute;inset:0;border:0;width:100%;height:100%;background:transparent;touch-action:manipulation}
+.hotspot{position:absolute;z-index:3;border:0;padding:0;background:transparent;border-radius:21px;touch-action:manipulation;transition:background-color 120ms ease,transform 120ms ease}
+.hotspot:active,.hotspot.pressed{background:rgba(255,248,229,.28);transform:scale(.975)}
+.hotspot:focus-visible,#open:focus-visible,.close:focus-visible,#sound:focus-visible{outline:3px solid var(--principal);outline-offset:-3px}
+#sound{position:fixed;z-index:40;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border:1px solid #ebbbc2;background:rgba(255,248,235,.95);color:var(--escuro);border-radius:50%;font:22px Arial;display:none;align-items:center;justify-content:center;box-shadow:0 3px 14px #561a2927}
+#sound.show{display:flex}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:rgba(48,22,33,.67);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.modal .sheet{position:relative;width:min(96vw,485px);max-height:min(88vh,770px);max-height:min(88dvh,770px);overflow:auto;border-radius:24px;padding:24px 18px 20px;background:linear-gradient(155deg,#fff9ee,#fbe3e6);border:2px solid #f1aaba;box-shadow:0 25px 65px #2c06183c}
+.close{position:absolute;right:9px;top:9px;z-index:4;display:grid;place-items:center;width:40px;height:40px;border:1px solid #d591a0;background:#fff9f2;color:var(--escuro);border-radius:50%;font:28px/1 Arial;box-shadow:0 3px 12px #45162a30}
+.sheet h2{margin:8px 34px 18px;color:var(--escuro);text-align:center;font:600 27px/1.2 Georgia}
+.venue{text-align:center;font:bold 20px/1.3 Georgia;margin:0 0 8px;color:var(--escuro)}
+.address{text-align:center;font:15px/1.5 Arial;margin:0 0 17px;user-select:text}
+.decor{text-align:center;font-size:24px;letter-spacing:8px;margin:4px auto 7px}
+.venuePhoto{display:none;width:100%;max-height:210px;object-fit:cover;border-radius:14px;margin:0 auto 17px;border:2px solid #e8c7b4}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.links a{min-height:70px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:10px 4px;text-decoration:none;border:1px solid #e4b6be;border-radius:16px;background:#fff9f4;color:var(--escuro);font:600 12px/1.15 Arial;box-shadow:0 2px 7px #5c253116;text-align:center}
+.links a:active{transform:scale(.96);filter:brightness(.97)}
+.links a svg{width:23px;height:23px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.links a.uber{color:#fff;background:#111;border-color:#111}
+#giftModal{background:rgba(37,22,29,.72)}
+#giftModal .giftShell{position:relative;display:flex;align-items:center;justify-content:center;width:min(96vw,535px);height:min(91vh,880px);height:min(91dvh,880px);background:transparent;border:0;box-shadow:none}
+#giftImage{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:transparent;filter:drop-shadow(0 8px 20px #0004)}
+#giftModal .close{right:0;top:0}
+#status{position:fixed;z-index:55;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:90vw;padding:12px 16px;border:1px solid #e6b8c0;border-radius:15px;background:#fff6ed;color:var(--escuro);font:14px/1.4 Arial;display:none;text-align:center;box-shadow:0 2px 14px #46112233}
+#status.show{display:block}
+@media(prefers-reduced-motion:reduce){#coverScreen,#coverImage,.hotspot{transition:none!important}#coverScreen.revealing #coverImage{transform:none;filter:none}}
+</style>
+</head>
+<body>
+<section id="mainScreen" class="screen" aria-label="Convite interativo do primeiro aninho da Liz">
+  <div class="stage">
+    <img id="mainImage" class="art" alt="Arte principal do aniversário da Liz com a Moranguinho Bebê" draggable="false">
+    <button class="hotspot" id="location" type="button" aria-label="Abrir localização da festa"></button>
+    <button class="hotspot" id="confirm" type="button" aria-label="Confirmar presença pelo WhatsApp"></button>
+    <button class="hotspot" id="gifts" type="button" aria-label="Abrir sugestões de presentes"></button>
+  </div>
+</section>
+<section id="coverScreen" class="screen" aria-label="Envelope fechado do convite da Liz">
+  <div class="stage">
+    <img id="coverImage" class="art" alt="Envelope rosa de moranguinhos com selo L e Clique para abrir" draggable="false">
+    <button id="open" type="button" aria-label="Clique para abrir o convite da Liz"></button>
+  </div>
+</section>
+<button id="sound" type="button" aria-label="Silenciar música" title="Ativar ou silenciar música">♫</button>
+<div id="locationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="locationTitle" aria-hidden="true">
+  <div class="sheet">
+    <button type="button" class="close" id="closeLocation" aria-label="Fechar localização">×</button>
+    <div class="decor" aria-hidden="true">🍓 🌸 🍓</div>
+    <h2 id="locationTitle">Onde vamos celebrar?</h2>
+    <img id="venuePhoto" class="venuePhoto" alt="Foto real do Edifício Solar da Colina">
+    <p id="venueName" class="venue"></p>
+    <p id="venueAddress" class="address"></p>
+    <nav id="navLinks" class="links" aria-label="Como chegar"></nav>
+  </div>
+</div>
+<div id="giftModal" class="modal" role="dialog" aria-modal="true" aria-label="Sugestões de presentes da Liz" aria-hidden="true">
+  <div class="giftShell">
+    <img id="giftImage" alt="Roupinhas de 1 a 2 anos e calçados 17/18, conforme sugestões de presentes">
+    <button type="button" class="close" id="closeGifts" aria-label="Fechar sugestões de presentes">×</button>
+  </div>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<audio id="music" preload="none" loop></audio>
+<script>
+(async function(){
+  'use strict';
+  const get=id=>document.getElementById(id);
+  const cover=get('coverImage'),main=get('mainImage'),status=get('status');
+  function notify(message){status.textContent=message;status.classList.add('show');setTimeout(()=>status.classList.remove('show'),5000);}
+  let C;
+  try{const res=await fetch('./config.json',{cache:'no-store'});if(!res.ok)throw Error('Config HTTP '+res.status);C=await res.json();}
+  catch(error){console.error(error);notify('Não foi possível carregar a configuração do convite.');return;}
+  const styleMap={escuro:'--escuro',principal:'--principal',claro:'--claro',acento:'--acento',superficie:'--superficie',texto:'--texto'};
+  for(const key in styleMap){if(C.tema&&C.tema[key])document.documentElement.style.setProperty(styleMap[key],C.tema[key]);}
+  const formats=['.png','.jpg','.jpeg','.webp','.avif'];
+  function candidates(base){
+    if(!base)return [];
+    const paths=/\.(png|jpe?g|webp|avif)$/i.test(base)?[base]:formats.map(ext=>base+ext);
+    return paths.map(p=>p+(p.includes('?')?'&':'?')+'v='+encodeURIComponent(C.versaoArquivos||'1'));
+  }
+  function probe(url){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>im.naturalWidth?resolve(url):reject(Error('Arquivo de imagem vazio'));im.onerror=()=>reject(Error('Imagem indisponível'));im.src=url;});}
+  async function resolveImage(base){for(const url of candidates(base)){try{return await probe(url);}catch(e){}}throw Error('Imagem ausente: '+base);}
+  function place(id,rect){
+    const element=get(id);if(!rect){element.style.display='none';return;}
+    for(const attr of ['left','top','width','height']){if(rect[attr])element.style[attr]=rect[attr];}
+  }
+  place('location',C.hotspotsFinal&&C.hotspotsFinal.localizacao);
+  place('confirm',C.hotspotsFinal&&C.hotspotsFinal.confirmacao);
+  place('gifts',C.hotspotsFinal&&C.hotspotsFinal.presentes);
+  const coverReady=resolveImage(C.capaArquivo).then(url=>{cover.src=url;return url;}).catch(e=>{console.warn(e);notify('A capa ainda não está disponível.');return null;});
+  const mainReady=resolveImage(C.finalArquivo).then(async url=>{main.src=url;try{if(main.decode)await main.decode();}catch(_){}return url;}).catch(e=>{console.warn(e);return null;});
+  const giftReady=resolveImage(C.presentesArquivo).then(url=>{get('giftImage').src=url;return url;}).catch(e=>{console.warn(e);return null;});
+  const local=C.local||{};
+  get('venueName').textContent=local.nome||'Local da festa';
+  const fullAddress=[local.endereco,local.bairro,local.cidadeUf,local.cep].filter(Boolean).join(', ');
+  get('venueAddress').textContent=fullAddress;
+  if(local.fotoArquivo){
+    resolveImage(local.fotoArquivo).then(url=>{get('venuePhoto').src=url;get('venuePhoto').style.display='block';}).catch(e=>{console.info('Foto real do local ainda não anexada.',e);});
+  }
+  const mapUrl=local.linkMapa||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((local.nome||'')+', '+fullAddress));
+  const wazeUrl='https://www.waze.com/ul?q='+encodeURIComponent(fullAddress)+'&navigate=yes';
+  const uberUrl='https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D='+encodeURIComponent(fullAddress)+'&dropoff%5Bnickname%5D='+encodeURIComponent(local.nome||'Local');
+  const glyphs={
+    maps:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7 8-12a8 8 0 0 0-16 0c0 5 8 12 8 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    waze:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16c-1-2-1-4 1-7 2-3 8-5 12-1 4 5-1 10-5 10H5Z"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>',
+    uber:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V9h16v7H4Z"/><path d="M7 9l2-3h6l2 3"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>'
+  };
+  for(const [text,url,key] of [['Google Maps',mapUrl,'maps'],['Waze',wazeUrl,'waze'],['Uber',uberUrl,'uber']]){
+    const link=document.createElement('a');link.className=key;link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Abrir '+text+' para '+(local.nome||'a festa'));
+    link.innerHTML=glyphs[key];const label=document.createElement('span');label.textContent=text;link.append(label);get('navLinks').append(link);
+  }
+  const music=get('music'),sound=get('sound'),track=String(C.musicaArquivo||'').trim();
+  if(track){
+    const cdn=String(C.hostMidia||'https://midia.libriconvites.com.br').replace(/\/$/,'');
+    music.src=/^https?:\/\//i.test(track)?track:cdn+'/'+encodeURIComponent(C.pastaCliente)+'/'+track.split('/').map(encodeURIComponent).join('/')+'?v='+encodeURIComponent(C.versaoMidia||'1');
+    music.preload='auto';music.volume=Math.min(1,Math.max(0,Number(C.volumeMusica??0.5)));
+    music.addEventListener('error',()=>{sound.classList.remove('show');console.warn('MP3 indisponível no R2.');});
+    sound.onclick=()=>{
+      if(music.paused){music.play().catch(e=>console.warn('Áudio bloqueado',e));}
+      else{music.muted=!music.muted;}
+      sound.textContent=music.muted?'♪':'♫';sound.setAttribute('aria-label',music.muted?'Ativar música':'Silenciar música');
+    };
+  }
+  let opened=false,resume=false,activeModal=null,restoreFocus=null;
+  const coverScreen=get('coverScreen');
+  get('open').onclick=async()=>{
+    if(opened)return;opened=true;
+    // Reproduzir durante o gesto real de toque, antes de qualquer await.
+    if(track){
+      try{music.currentTime=Math.max(0,Number(C.inicioMusica??0.2));}catch(_){}
+      music.play().then(()=>sound.classList.add('show')).catch(e=>{console.warn('MP3 não iniciou',e);sound.classList.add('show');});
+    }
+    const [mainUrl,coverUrl]=await Promise.all([mainReady,coverReady]);
+    if(!mainUrl){
+      opened=false;if(track)music.pause();notify('A arte principal ainda não está disponível.');return;
+    }
+    get('mainScreen').classList.add('ready');get('open').disabled=true;
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!coverUrl||reduced){coverScreen.classList.add('revealing');return;}
+    void coverScreen.offsetWidth;coverScreen.classList.add('revealing');
+  };
+  function openModal(id,button){
+    if(activeModal)closeModal();
+    const el=get(id);activeModal=el;restoreFocus=button;el.classList.add('open');el.setAttribute('aria-hidden','false');
+    const close=el.querySelector('.close');if(close)close.focus();
+  }
+  function closeModal(){
+    if(!activeModal)return;
+    activeModal.classList.remove('open');activeModal.setAttribute('aria-hidden','true');
+    activeModal=null;if(restoreFocus)restoreFocus.focus();restoreFocus=null;
+  }
+  for(const id of ['location','gifts','confirm']){
+    get(id).addEventListener('pointerdown',()=>{get(id).classList.add('pressed');setTimeout(()=>get(id).classList.remove('pressed'),150);});
+  }
+  get('location').onclick=()=>openModal('locationModal',get('location'));
+  get('gifts').onclick=async()=>{
+    const url=await giftReady;if(!url){notify('A arte de presentes ainda não está disponível.');return;}
+    openModal('giftModal',get('gifts'));
+  };
+  get('confirm').onclick=()=>{
+    const number=String(C.numeroWhatsapp||'').replace(/\D/g,'');
+    if(!/^55\d{10,11}$/.test(number)){notify('Confirmação em preparação.');return;}
+    const message=encodeURIComponent(String(C.mensagemWhatsapp||''));
+    const link='https://wa.me/'+number+'?text='+message;
+    window.open(link,'_blank','noopener,noreferrer');
+  };
+  get('closeLocation').onclick=closeModal;
+  get('closeGifts').onclick=closeModal;
+  for(const id of ['locationModal','giftModal']){
+    get(id).addEventListener('click',event=>{if(event.target===get(id))closeModal();});
+  }
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal();});
+  document.addEventListener('visibilitychange',()=>{
+    if(!track)return;
+    if(document.hidden){resume=!music.paused;if(resume)music.pause();}
+    else if(resume&&opened){music.play().catch(e=>console.warn('Retomada bloqueada',e));resume=false;}
+  });
+  document.addEventListener('contextmenu',event=>{if(event.target instanceof HTMLImageElement)event.preventDefault();});
+})().catch(error=>{console.error('Falha do convite da Liz',error);});
+</script>
+</body>
+</html>

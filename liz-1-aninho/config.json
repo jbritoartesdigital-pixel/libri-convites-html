@@ -1,0 +1,57 @@
+{
+  "tituloPagina": "O Doce Primeiro Aninho da Liz 🍓",
+  "pastaCliente": "liz-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "modoEssencial": true,
+  "capaArquivo": "imagens/capa",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "previewArquivo": "imagens/preview.png",
+  "musicaArquivo": "musica.mp3",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "preloadInteligente": true,
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "modoConfirmacao": "whatsapp",
+  "numeroWhatsapp": "5571984546967",
+  "mensagemWhatsapp": "Olá! 🍓 Gostaria de confirmar minha presença na festa surpresa de 1 aninho da Liz! 💕",
+  "local": {
+    "nome": "Edifício Solar da Colina",
+    "endereco": "Rua Francisco Jorge, 115",
+    "bairro": "Luís Anselmo",
+    "cidadeUf": "",
+    "cep": "",
+    "fotoArquivo": "imagens/local",
+    "linkMapa": "https://maps.app.goo.gl/ti36imyuTVTHUV3v5?g_st=ac"
+  },
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "7.2%",
+      "top": "84.5%",
+      "width": "25.1%",
+      "height": "10.5%"
+    },
+    "confirmacao": {
+      "left": "35.7%",
+      "top": "84.5%",
+      "width": "28.3%",
+      "height": "10.5%"
+    },
+    "presentes": {
+      "left": "66.9%",
+      "top": "84.5%",
+      "width": "25.7%",
+      "height": "10.5%"
+    }
+  },
+  "tema": {
+    "escuro": "#8F1730",
+    "principal": "#C72B48",
+    "claro": "#FCEBD8",
+    "acento": "#6C8E46",
+    "superficie": "#FFF7E9",
+    "texto": "#6A2330"
+  }
+}

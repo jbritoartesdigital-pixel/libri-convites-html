@@ -1,0 +1,58 @@
+{
+  "tituloPagina": "Helena | Uma Festa Encantada no Fundo do Mar",
+  "pastaCliente": "helena-santana-2-aninhos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "modoEssencial": true,
+  "capaArquivo": "imagens/capa",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes",
+  "videoArquivo": "",
+  "musicaArquivo": "musica.mp3",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "preloadInteligente": true,
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "modoConfirmacao": "whatsapp",
+  "numeroWhatsapp": "5571992529814",
+  "mensagemWhatsapp": "Olá! Confirmo minha presença no aniversário da Helena! 🐚💗",
+  "localizacoes": [
+    {
+      "titulo": "Localização",
+      "nome": "Casa na Árvore",
+      "endereco": "Estrada Ministro Antônio Carlos Magalhães, 1501",
+      "bairro": "Shopping Costa do Joanes, Buraquinho",
+      "cidadeUf": "Lauro de Freitas - BA",
+      "cep": "42710-400"
+    }
+  ],
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "2%",
+      "top": "76.5%",
+      "width": "31%",
+      "height": "12.0%"
+    },
+    "confirmacao": {
+      "left": "34.2%",
+      "top": "76.5%",
+      "width": "30.8%",
+      "height": "12.0%"
+    },
+    "presentes": {
+      "left": "66.3%",
+      "top": "76.5%",
+      "width": "31.2%",
+      "height": "12.0%"
+    }
+  },
+  "tema": {
+    "escuro": "#164D79",
+    "principal": "#E5A2C8",
+    "claro": "#E6F8FD",
+    "acento": "#71CBD9",
+    "superficie": "#FFF9FB",
+    "texto": "#174878"
+  }
+}

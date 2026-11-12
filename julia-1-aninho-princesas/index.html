@@ -576,22 +576,7 @@
     .capa-spinner[hidden]{display:none!important}
     .capa-spinner span{display:block;width:35px;height:35px;border:5px solid #8bd9f1;border-top-color:#ffb835;border-right-color:#7bcf65;border-radius:50%;animation:libriGira .8s linear infinite}
     @keyframes libriGira{to{transform:rotate(360deg)}}
-    .recado-modal{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:18px 14px;background:#102d58ad;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s,visibility .28s}
-    .recado-modal.aberto{opacity:1;visibility:visible;pointer-events:auto}
-    .recado-card{position:relative;width:min(92vw,420px);max-height:90dvh;background:linear-gradient(153deg,#fffdf2,#fff1cb 69%,#e7f9ff);border:8px solid #89c9f6;outline:4px solid #ffd36e;outline-offset:-16px;border-radius:38px;box-shadow:0 22px 0 -12px #6fabdb,0 25px 70px #081e48a6,inset 0 3px 1px #fff;padding:54px 22px 30px;text-align:center;transform:translateY(18px) scale(.95);transition:transform .3s cubic-bezier(.2,1.4,.4,1.04)}
-    .recado-modal.aberto .recado-card{transform:translateY(0) scale(1)}
-    .recado-card::before,.recado-card::after{content:"✦";position:absolute;font:900 34px/1 Arial;color:#ffc344;text-shadow:0 3px #eaa83b}
-    .recado-card::before{top:51px;left:16px;transform:rotate(-16deg)}
-    .recado-card::after{right:16px;bottom:40px;font-size:24px;color:#78cb68}
-    .recado-fechar{top:-18px;right:-12px;background:#fff;color:#216dac;border:3px solid #80c6f8;box-shadow:0 4px 0 #428abd}
-    .recado-selo{position:absolute;top:-25px;left:50%;transform:translateX(-50%);width:66px;height:66px;display:grid;place-items:center;background:linear-gradient(#ffde7a,#ffa928);border:5px solid #fff;border-radius:21px;font-size:35px;color:white;text-shadow:0 3px 0 #d6941c;box-shadow:0 5px 0 #e39a30}
-    .recado-card h2{margin:12px 26px 25px;font:900 clamp(22px,6vw,29px)/1.12 system-ui,Arial,sans-serif;color:#226ea6;text-shadow:0 2px 0 #fff}
-    .recado-linha{display:flex;gap:12px;align-items:center;justify-content:center;padding:18px 12px;border-radius:22px;border:3px solid #d9f0ff;background:#fff;box-shadow:0 7px 0 #b7d4e9;color:#21608e;font:800 clamp(16px,4.7vw,21px)/1.25 system-ui,Arial,sans-serif}
-    .recado-linha+.recado-linha{margin-top:17px}
-    .recado-linha span{font-size:27px;flex:0 0 32px}
-    .recado-linha-dois{background:#efffe8;border-color:#c5e9a1;box-shadow:0 7px 0 #a7cc82;color:#3d713d}
-    .recado-rodape{margin-top:28px;font-size:22px;color:#f9b63d;letter-spacing:16px}
-    @media(prefers-reduced-motion:reduce){.capa-spinner span{animation:none}.recado-modal,.recado-card{transition:none}}
+    @media(prefers-reduced-motion:reduce){.capa-spinner span{animation:none}}
 
     /* Keyboard only focus; no white touch outline on invisible hotspots. */
   @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
@@ -719,16 +704,6 @@
     </div>
   </div>
 
-  <div id="modalRecado" class="recado-modal" role="dialog" aria-modal="true" aria-labelledby="tituloRecado">
-    <div class="recado-card">
-      <button id="fecharRecado" class="modal-fechar recado-fechar" type="button" aria-label="Fechar recadinho">&times;</button>
-      <div class="recado-selo" aria-hidden="true">★</div>
-      <h2 id="tituloRecado">Um recadinho especial!</h2>
-      <p class="recado-linha"><span aria-hidden="true">🥤</span>Traga sua bebida!</p>
-      <p class="recado-linha recado-linha-dois"><span aria-hidden="true">✦</span>Convidado não convida.</p>
-      <div class="recado-rodape" aria-hidden="true">★ ✦ ★</div>
-    </div>
-  </div>
   <audio id="musica" preload="metadata" loop></audio>
 
   <script>
@@ -761,10 +736,7 @@
 
       const abrirConvite = document.getElementById("abrirConvite");
       const spinnerCapa=document.getElementById("spinnerCapa");
-      const modalRecado=document.getElementById("modalRecado");
-      const fecharRecado=document.getElementById("fecharRecado");
-      let recadoExibido=false;
-      const pular = document.getElementById("pular");
+const pular = document.getElementById("pular");
       const controleSom = document.getElementById("controleSom");
       const hotspotLocalizacao = document.getElementById("hotspotLocalizacao");
       const hotspotConfirmacao = document.getElementById("hotspotConfirmacao");
@@ -1208,9 +1180,7 @@
         finalAtivo = true;
         finalizando = false;
         if (audioDisponivel) controleSom.classList.add("visivel");
-        if (terminouNaturalmente&&!recadoExibido){
-          recadoExibido=true;modalRecado.classList.add("aberto");fecharRecado.focus();
-        }
+
       }
 
       async function abrirLocalizacao() {
@@ -1330,9 +1300,7 @@
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
-      fecharRecado.addEventListener("click",()=>modalRecado.classList.remove("aberto"));
-      modalRecado.addEventListener("click",e=>{if(e.target===modalRecado)modalRecado.classList.remove("aberto")});
-      [hotspotLocalizacao,hotspotConfirmacao,hotspotPresentes].forEach(b=>b.addEventListener("pointerdown",()=>{if(navigator.vibrate)navigator.vibrate(12)}));
+[hotspotLocalizacao,hotspotConfirmacao,hotspotPresentes].forEach(b=>b.addEventListener("pointerdown",()=>{if(navigator.vibrate)navigator.vibrate(12)}));
       pular.addEventListener("click", finalizarVideo);
       controleSom.addEventListener("click", alternarSom);
 
@@ -1364,9 +1332,7 @@
 
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
-        if(modalRecado.classList.contains("aberto")){modalRecado.classList.remove("aberto");return}
-
-        if (modalPresentes.classList.contains("aberto")) {
+if (modalPresentes.classList.contains("aberto")) {
           fecharPresentesModal();
           return;
         }

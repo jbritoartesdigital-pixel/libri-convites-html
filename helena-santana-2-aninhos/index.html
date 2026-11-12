@@ -126,6 +126,31 @@ button{cursor:pointer;font:inherit}
   #locationModal .sheet h2{margin-left:38px;margin-right:38px}
 }
 @media(prefers-reduced-motion:reduce){#locationModal .links a{transition:none}}
+
+/* Libri-1071: escolha de WhatsApp no mesmo hotspot, popup exclusivo sem RSVP adicional. */
+.confirm-choice-modal{position:fixed;inset:0;z-index:88;display:none;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));background:rgba(14,36,60,.61);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.confirm-choice-modal.open{display:flex}
+.confirm-choice-sheet{position:relative;width:min(100%,455px);max-height:min(90vh,640px);max-height:min(90dvh,640px);overflow-y:auto;border:2px solid #E9BCD0;border-radius:27px;background:linear-gradient(155deg,#FFFCFA 0%,#FFF6F8 65%,#F3FAFD 100%);box-shadow:0 23px 65px #05263D55;padding:26px 19px 21px;text-align:center;color:#174D78}
+.confirm-choice-close{position:absolute;right:12px;top:12px;z-index:3;display:grid;place-items:center;width:45px;height:45px;border-radius:50%;border:1px solid #E5B8CB;background:#FFFDFD;color:#A34E78;font:29px/1 Arial,sans-serif;box-shadow:0 3px 12px #633B4B1E}
+.confirm-choice-close:active{transform:scale(.96)}
+.confirm-choice-ornament{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 46px 11px;font:23px/1.1 Arial,sans-serif}
+.confirm-choice-ornament span{color:#76C4CE;font-size:18px}
+.confirm-choice-sheet h2{margin:0 34px 11px;color:#174D78;font:700 clamp(23px,5.6vw,28px)/1.18 Georgia,"Times New Roman",serif}
+.confirm-choice-sheet #confirmChoiceDescription{margin:0 auto 20px;max-width:350px;color:#6B6370;font:13.5px/1.47 Arial,sans-serif}
+.confirm-choice-options{display:grid;grid-template-columns:1fr;gap:11px}
+.confirm-choice-link{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border:1px solid #EAC8D8;border-radius:17px;background:#FFFDFE;box-shadow:0 4px 15px #60364C12;color:#194C73;text-align:left;text-decoration:none;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.confirm-choice-link.father{border-color:#C9E1E8;background:#F7FCFD}
+.confirm-choice-link:active{transform:scale(.97);box-shadow:inset 0 2px 7px #0C426B16}
+.confirm-choice-link:focus-visible,.confirm-choice-close:focus-visible{outline:3px solid #54B9D0;outline-offset:2px}
+.confirm-choice-link .confirm-choice-icon{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:50%;background:#F9DEEA;color:#AD5780;font:700 23px/1 Arial,sans-serif}
+.confirm-choice-link.father .confirm-choice-icon{background:#DFF3F7;color:#247D95}
+.confirm-choice-label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.confirm-choice-label strong{font:700 15px/1.22 Arial,sans-serif}
+.confirm-choice-label small{font:12px/1.25 Arial,sans-serif;color:#6F7481}
+.confirm-choice-link[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.confirm-choice-footnote{margin:17px auto 0;color:#776C79;font:11.5px/1.4 Arial,sans-serif}
+@media(max-width:355px){.confirm-choice-sheet{padding:24px 12px 17px}.confirm-choice-link{padding:11px}.confirm-choice-label strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.confirm-choice-link{transition:none}}
 </style>
 </head>
 <body>
@@ -151,6 +176,25 @@ button{cursor:pointer;font:inherit}
     <div class="location-ornament" aria-hidden="true"><span>🐚</span><span class="location-pearl">✦</span><span>🐚</span></div>
     <h2 id="modalTitle">Onde vamos celebrar?</h2>
     <div id="destinations"></div>
+  </div>
+</div>
+<div id="confirmChoiceModal" class="confirm-choice-modal" role="dialog" aria-modal="true" aria-labelledby="confirmChoiceTitle" aria-describedby="confirmChoiceDescription" aria-hidden="true">
+  <div class="confirm-choice-sheet">
+    <button type="button" id="closeConfirmChoice" class="confirm-choice-close" aria-label="Fechar confirmação">×</button>
+    <div class="confirm-choice-ornament" aria-hidden="true">🐚 <span>✦</span> 🐚</div>
+    <h2 id="confirmChoiceTitle">Com quem deseja confirmar?</h2>
+    <p id="confirmChoiceDescription">Escolha um dos contatos para enviar sua confirmação de presença pelo WhatsApp.</p>
+    <div class="confirm-choice-options">
+      <a id="confirmMother" class="confirm-choice-link mother" target="_blank" rel="noopener noreferrer" aria-label="Confirmar com a mamãe Erica pelo WhatsApp">
+        <span class="confirm-choice-icon" aria-hidden="true">♡</span>
+        <span class="confirm-choice-label"><strong>Confirmar com a mamãe</strong><small class="recipient-phone">WhatsApp da Erica</small></span>
+      </a>
+      <a id="confirmFather" class="confirm-choice-link father" target="_blank" rel="noopener noreferrer" aria-label="Confirmar com o papai pelo WhatsApp">
+        <span class="confirm-choice-icon" aria-hidden="true">♡</span>
+        <span class="confirm-choice-label"><strong>Confirmar com o papai</strong><small class="recipient-phone">WhatsApp do papai</small></span>
+      </a>
+    </div>
+    <p class="confirm-choice-footnote">A confirmação será enviada apenas para o contato escolhido.</p>
   </div>
 </div>
 <div id="giftsModal" class="gifts-modal" role="dialog" aria-modal="true" aria-label="Sugestões de Presentes" aria-hidden="true">
@@ -215,14 +259,51 @@ button{cursor:pointer;font:inherit}
   position($('confirm'),C.hotspotsFinal&&C.hotspotsFinal.confirmacao);
   position($('location'),C.hotspotsFinal&&C.hotspotsFinal.localizacao);
   position($('gifts'),C.hotspotsFinal&&C.hotspotsFinal.presentes);
-  // Confirmação comum: WhatsApp aprovado; nenhum RSVP adicional contratado.
-  const whatsapp=String(C.numeroWhatsapp||'').replace(/\D/g,'');
-  const confirmationMessage=String(C.mensagemWhatsapp||'');
+  // Libri-1071: um único hotspot de confirmação oferece dois destinatários, sem RSVP pago.
+  const confirmationMessage=String(C.mensagemWhatsapp||'').trim();
+  const confirmModal=$('confirmChoiceModal');
+  const numbers=C.whatsappConfirmacao||{};
+  function configureRecipient(anchorId,rawPhone){
+    const a=$(anchorId);
+    const phone=String(rawPhone||'').replace(/\D/g,'');
+    if(!/^55\d{10,11}$/.test(phone)){
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled','true');
+      return false;
+    }
+    a.href='https://wa.me/'+phone+'?text='+encodeURIComponent(confirmationMessage);
+    a.querySelector('.recipient-phone').textContent=phone.length===13?
+      '('+phone.slice(2,4)+') '+phone.slice(4,9)+'-'+phone.slice(9):
+      phone;
+    a.removeAttribute('aria-disabled');
+    return true;
+  }
+  const motherReady=configureRecipient('confirmMother',numbers.mae);
+  const fatherReady=configureRecipient('confirmFather',numbers.pai);
+  function closeConfirmChoice(){
+    confirmModal.classList.remove('open');
+    confirmModal.setAttribute('aria-hidden','true');
+    $('confirm').focus();
+  }
   $('confirm').addEventListener('click',()=>{
-    if(!/^\d{11,15}$/.test(whatsapp)){notify('Número para confirmação indisponível.');return;}
-    const waUrl='https://wa.me/'+whatsapp+'?text='+encodeURIComponent(confirmationMessage);
-    window.open(waUrl,'_blank','noopener,noreferrer');
+    if(!motherReady||!fatherReady||!confirmationMessage){
+      notify('Contatos para confirmação indisponíveis.');
+      return;
+    }
+    confirmModal.classList.add('open');
+    confirmModal.setAttribute('aria-hidden','false');
+    $('closeConfirmChoice').focus();
   });
+  $('closeConfirmChoice').addEventListener('click',closeConfirmChoice);
+  confirmModal.addEventListener('click',event=>{
+    if(event.target===confirmModal)closeConfirmChoice();
+  });
+  for(const id of ['confirmMother','confirmFather']){
+    $(id).addEventListener('click',()=>{
+      // O clique em um link real abre SOMENTE o destinatário escolhido.
+      closeConfirmChoice();
+    });
+  }
   const music=$('music'),sound=$('sound');
   const track=String(C.musicaArquivo||'').trim();
   if(track){
@@ -320,7 +401,8 @@ button{cursor:pointer;font:inherit}
   modal.onclick=e=>{if(e.target===modal)close();};
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
-    if(giftsModal.classList.contains('open'))closeGifts();
+    if(confirmModal.classList.contains('open'))closeConfirmChoice();
+    else if(giftsModal.classList.contains('open'))closeGifts();
     else if(modal.classList.contains('open'))close();
   });
   document.addEventListener('visibilitychange',()=>{

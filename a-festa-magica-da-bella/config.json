@@ -1,0 +1,82 @@
+{
+  "tituloPagina": "A Festa Mágica dos 2 Aninhos da Bella",
+  "pastaCliente": "a-festa-magica-da-bella",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "volumeMusicaCard": 0.35,
+  "modoConfirmacao": "whatsapp",
+  "numeroWhatsapp": "5511992905636",
+  "mensagemWhatsapp": "Olá! Gostaria de confirmar minha presença na festinha da Bella! 🎀",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Buffet Trem da Folia",
+    "linha1": "Av. Eng. Caetano Álvares, 3834",
+    "linha2": "Imirim",
+    "linha3": "São Paulo - SP"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/place/Trem+da+Folia+-+Av.+Eng.+Caetano+%C3%81lvares,+3834+-+Imirim,+S%C3%A3o+Paulo+-+SP,+02413-000/@-23.488766,-46.650571,15z/data=!4m6!3m5!1s0x94cef7bd656d7abb:0x35c62efcef41a4a8!8m2!3d-23.488766!4d-46.650571!16s%2Fg%2F1ptvsnr21?hl=pt",
+  "linkWaze": "https://waze.com/ul?ll=-23.488766%2C-46.650571&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Buffet Trem da Folia",
+  "uberDestinoEndereco": "Av. Eng. Caetano Álvares, 3834, Imirim, São Paulo - SP",
+  "uberDestinoLatitude": -23.488766,
+  "uberDestinoLongitude": -46.650571,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "4.8%",
+      "top": "80.8%",
+      "width": "43.4%",
+      "height": "11.5%"
+    },
+    "localizacao": {
+      "left": "50.0%",
+      "top": "80.8%",
+      "width": "46.2%",
+      "height": "11.5%"
+    },
+    "presentes": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "popupsImagem": {},
+  "tema": {
+    "escuro": "#291A1C",
+    "principal": "#B91C26",
+    "claro": "#FFF8ED",
+    "acento": "#E4AA29",
+    "superficie": "#FFF8ED",
+    "texto": "#5C1E20"
+  }
+}

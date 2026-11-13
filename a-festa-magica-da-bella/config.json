@@ -35,13 +35,13 @@
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://www.google.com/maps/place/Trem+da+Folia+-+Av.+Eng.+Caetano+%C3%81lvares,+3834+-+Imirim,+S%C3%A3o+Paulo+-+SP,+02413-000/@-23.488766,-46.650571,15z/data=!4m6!3m5!1s0x94cef7bd656d7abb:0x35c62efcef41a4a8!8m2!3d-23.488766!4d-46.650571!16s%2Fg%2F1ptvsnr21?hl=pt",
-  "linkWaze": "https://waze.com/ul?ll=-23.488766%2C-46.650571&navigate=yes",
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Eng.%20Caetano%20%C3%81lvares%2C%203834%2C%20Imirim%2C%20S%C3%A3o%20Paulo%20-%20SP",
+  "linkWaze": "https://waze.com/ul?q=Av.%20Eng.%20Caetano%20%C3%81lvares%2C%203834%2C%20Imirim%2C%20S%C3%A3o%20Paulo%20-%20SP&navigate=yes",
   "linkUber": "",
   "uberDestinoNome": "Buffet Trem da Folia",
   "uberDestinoEndereco": "Av. Eng. Caetano Álvares, 3834, Imirim, São Paulo - SP",
-  "uberDestinoLatitude": -23.488766,
-  "uberDestinoLongitude": -46.650571,
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
   "hotspotsFinal": {
     "confirmacao": {
       "left": "4.8%",

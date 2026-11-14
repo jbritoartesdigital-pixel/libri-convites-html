@@ -1,0 +1,53 @@
+LIBRI CONVITES | LEMBRETE INTERATIVO GIF | FAZENDINHA DA MEL
+
+Pasta GitHub (MAIN):
+https://github.com/jbritoartesdigital-pixel/libri-convites-html/tree/main/lembrete-fazendinha-da-mel
+Pasta de imagens:
+https://github.com/jbritoartesdigital-pixel/libri-convites-html/tree/main/lembrete-fazendinha-da-mel/imagens
+URL pública PREVISTA, AINDA NÃO PUBLICADA:
+https://libriconvites.com.br/lembrete-fazendinha-da-mel/
+
+ESCOPO APROVADO
+- Um lembrete, NÃO novo convite narrativo e NÃO Card Final cinematográfico.
+- Envelope estático em tela cheia com selo M -> abertura CSS -> MP4 em loop MUDO -> 3 hotspots.
+- Contagem regressiva dinâmica no HTML até 28/11/2026 às 16h (UTC-3).
+- Três ações reais SOBRE O LOOP: CONFIRMAR PRESENÇA (esquerda), LOCALIZAÇÃO (centro), PRESENTES (direita).
+- Confirmação HTML: "Sim, já confirmei" -> agradecimento; "Ainda não confirmei" -> WhatsApp.
+- Localização HTML: Espaço Tutu Festas, Luziânia - GO, Maps/Waze/Uber. SEM arte de localização em PNG.
+- Presentes: PNG aprovado com alfa e botão HTML "Copiar chave Pix" com feedback, sem chave impressa.
+- MP3 externo tocando durante o loop e pop-ups, sem reinício. NÃO colocar música no loop.mp4 (vídeo permanece mudo).
+
+SUBIR NO GITHUB /main:
+- lembrete-fazendinha-da-mel/imagens/capa.png  (envelope vertical totalmente fechado, selo M, CTA)
+- lembrete-fazendinha-da-mel/imagens/presentes.png (arte PNG aprovada; FUNDO EXTERNO TRANSPARENTE REAL)
+- lembrete-fazendinha-da-mel/imagens/local.jpg (FOTO REAL do Espaço Tutu Festas, se disponível; oculta no popup se ausente)
+- Preview 16:9 próprio de compartilhamento/OG SOMENTE após aprovação; não criar crop do card
+
+SUBIR NO R2, DENTRO DE lembrete-fazendinha-da-mel/:
+- https://midia.libriconvites.com.br/lembrete-fazendinha-da-mel/loop.mp4
+- https://midia.libriconvites.com.br/lembrete-fazendinha-da-mel/musica.mp3
+
+MUITO IMPORTANTE:
+- loop.mp4 é o vídeo animado SEM música, com repetição programada no HTML.
+- musica.mp3 é um arquivo separado que começa no toque no envelope e permanece tocando nos pop-ups.
+- O GIF NÃO precisa ser enviado como arquivo .gif; o produto Interativo GIF usa MP4 mudo otimizado, como Noah/Looney Tunes.
+- Se o arquivo de origem tiver música/locução, exportar uma versão mudo do loop para não duplicar áudio.
+- A arte do lembrete já aprovada foi gerada em 941x1672; percentuais dos hotspots estão calibrados preliminarmente nela.
+- Reavaliar exatos hotspots dos 3 botões e posição dos 4 números DEPOIS de subir o MP4 definitivo, em celular.
+- A arte original, capa e PNG de presentes permanecem visualmente aprovados, sem regeneração nem alteração pelo HTML.
+- Pix: não aparece escrito na arte/pop-up; o clique copia a chave configurada no JSON. O JSON no navegador não é armazenamento secreto.
+- Dados Pix e nome da titular devem ser conferidos no app bancário antes da divulgação.
+- WhatsApp de confirmação aprovado: +55 61 99189-0102.
+- LOCALIZAÇÃO: o endereço textual da Rua Machado de Assis, Parque Estrela Dalva II é provisório; CONFIRMAR PIN/ENTRADA/ENDEREÇO com o estabelecimento antes do deploy. Links atuais fazem busca textual, não garantem portão exato.
+- Foto REAL do local é pendência opcional de layout, porém a publicação só deve ocorrer após verificar que o popup não mostra foto fictícia ou ícone de foto quebrada.
+- SEO/OG: título e descrição personalizados; sem og:image até existir preview horizontal próprio aprovado.
+- Abrir a capa só após clique; não saltar à tela final por erro de mídia.
+- No mobile, primeiro quadro do MP4 precisa estar disponível antes da retirada da capa.
+- Conferir áudio R2 com resposta 206/Range/Content-Type/codec e dispositivo real.
+- Testar iPhone/Safari e Android/Chrome, popup Pix copy, voltar do WhatsApp, Maps/Waze/Uber e teclas de acessibilidade.
+- Commits MAIN não equivalem a deploy. NÃO acionar workflow nem publicar sem mídias/testes/aprovação expressa.
+
+CONFIGURAÇÃO:
+lembrete-fazendinha-da-mel/config.json
+CÓDIGO:
+lembrete-fazendinha-da-mel/index.html

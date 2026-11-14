@@ -697,7 +697,7 @@
         type="button"
         aria-label="Ver sugest&#245;es de presentes"
       ></button>
-      <button id="hotspotFiltroInstagram" class="hotspot" type="button" aria-label="Abrir filtro no Instagram"></button>
+      <button id="hotspotFiltroInstagram" class="hotspot" type="button" aria-label="Abrir filtro no Libri Moments"></button>
 
       <button
         id="controleSom"
@@ -1616,9 +1616,18 @@
       hotspotLocalizacao.addEventListener("click", abrirLocalizacao);
       hotspotPresentes.addEventListener("click", abrirPresentes);
       hotspotFiltroInstagram.addEventListener("click", () => {
-        const url=String(CONFIG.linkFiltroInstagram||"").trim();
-        if(/^https:\/\/www\.instagram\.com\//i.test(url)) abrirDestino(url);
-        else console.warn("[LIBRI-1066] Link Instagram pendente ou inválido.");
+        const url=String(CONFIG.linkMoments||"").trim();
+        try {
+          const destino = new URL(url);
+          if (destino.protocol !== "https:" ||
+              destino.hostname !== "momentos.libriconvites.com.br" ||
+              !destino.pathname.startsWith("/e/")) {
+            throw new Error("Destino Libri Moments inválido");
+          }
+          abrirDestino(destino.href);
+        } catch (erro) {
+          console.warn("[LIBRI-1066] Link do Libri Moments indisponível.", erro);
+        }
       });
       hotspotPix.addEventListener("click", copiarChavePix);
 

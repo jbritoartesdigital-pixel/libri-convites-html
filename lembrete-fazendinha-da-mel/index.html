@@ -10,6 +10,9 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="theme-color" content="#FBE7E8">
 <link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <title>A Fazendinha da Mel está te esperando! 🐮💗</title>
 <meta name="description" content="A contagem regressiva começou! 🎀🐮 Abra o lembrete especial da Mel e prepare-se para um dia cheio de alegria e carinho! 💗">
 <meta property="og:type" content="website">
@@ -34,13 +37,13 @@ button{cursor:pointer}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-select:none;pointer-events:none}
 #loop{z-index:1;opacity:0;visibility:hidden;transition:opacity .35s ease}
 #loop.active{opacity:1;visibility:visible}
-#cover{z-index:4;transition:opacity .45s ease}
+#cover{z-index:4;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .45s ease}
 #cover.hidden-cover{opacity:0;visibility:hidden}
 #enter{position:absolute;z-index:7;inset:0;background:transparent;border:0;width:100%;height:100%;touch-action:manipulation}
 #enter:focus-visible{outline:4px solid #ff4f90;outline-offset:-5px}
 #openingFX{position:absolute;z-index:5;inset:0;visibility:hidden;pointer-events:none;perspective:1200px}
 #openingFX.running{visibility:visible}
-#flap{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;
+#flap{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;
  clip-path:polygon(0 23%,100% 23%,100% 36%,53% 55%,47% 55%,0 36%);
  transform-origin:50% 23%;backface-visibility:hidden;will-change:transform,filter}
 #openingFX.running #flap{animation:flapOpen 1s cubic-bezier(.12,.68,.23,1) .10s both}
@@ -51,8 +54,13 @@ button{cursor:pointer}
 #spinner{position:absolute;z-index:9;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:4px solid #fff8;border-top-color:#e94c89;border-radius:50%;display:none;animation:spin .9s linear infinite;pointer-events:none;filter:drop-shadow(0 2px 3px #0003)}
 #spinner.active{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
-.countdown{position:absolute;z-index:3;left:6.35%;top:36.3%;width:87.8%;height:6.5%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6%;align-items:center;pointer-events:none}
-.countdown span{display:grid;place-items:center;height:100%;font:900 clamp(21px,5.7vw,41px)/1 "Trebuchet MS",Arial,sans-serif;letter-spacing:-.04em;color:#bd3664;text-shadow:0 1px #fff,1px 2px #fff,0 3px #fff5}
+/* Quatro valores posicionados pelo CENTRO de cada plaquinha da arte 941x1672. */
+.countdown{position:absolute;z-index:3;inset:0;pointer-events:none}
+.countdown span{position:absolute;top:39.90%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:18%;height:6.4%;font-family:"Fredoka","Trebuchet MS",sans-serif;font-size:clamp(21px,6.1vw,39px);font-weight:600;line-height:1;letter-spacing:.005em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";color:#b84368;text-shadow:0 1px 0 #fffaf6,0 2px 1px #ffeff5}
+.countdown span:nth-child(1){left:17.3%}
+.countdown span:nth-child(2){left:39.5%}
+.countdown span:nth-child(3){left:61.7%}
+.countdown span:nth-child(4){left:83.8%}
 @supports(width:1cqw){.scene{container-type:inline-size}.countdown span{font-size:6.6cqw}}
 .hotspot{position:absolute;z-index:3;display:none;border:0;border-radius:22px;background:transparent;touch-action:manipulation;transition:background .12s ease,transform .12s ease}
 .hotspot.active{display:block}
@@ -84,9 +92,18 @@ button{cursor:pointer}
 .giftsDialog{position:relative;display:grid;place-items:center;width:min(93vw,67.5dvh);aspect-ratio:1111/1416;max-height:86dvh}
 .giftsDialog img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 24px #321c2850)}
 .giftsDialog .close{right:-4px;top:-4px;z-index:4;background:#f78fb4}
-.pixButton{position:absolute;z-index:2;top:79.2%;left:19%;width:62%;height:7.2%;border-radius:25px;border:2px solid #fff;background:linear-gradient(#fba2c5,#eb5b93);color:#702f50;font-weight:900;font-size:clamp(12px,3.3vw,16px);box-shadow:0 3px 0 #cf6492;touch-action:manipulation}
-.pixButton:active{transform:translateY(2px);box-shadow:0 1px 0 #cf6492}
-.pixButton:focus-visible{outline:3px solid #853459}
+/* Pix: o PNG já possui a plaquinha. O HTML acrescenta somente texto e área de toque. */
+.pixButton{position:absolute;z-index:2;top:78.15%;left:18.4%;width:63.2%;height:8.5%;display:flex;justify-content:center;align-items:center;gap:.35em;border:0;border-radius:999px;background:transparent;box-shadow:none;color:#98506a;font:700 clamp(13px,3.35vw,18px)/1.1 "Fredoka","Trebuchet MS",sans-serif;text-align:center;text-shadow:0 1px 1px #fff8;white-space:nowrap;touch-action:manipulation}
+.pixButton:active{transform:scale(.974);background:#fff4}
+.pixButton:focus-visible{outline:3px solid #ae4977;outline-offset:-3px}
+#musicToggle{position:absolute;z-index:8;right:2.7%;top:2.3%;width:43px;height:43px;display:flex;align-items:center;justify-content:center;border:2px solid #f2a8c1;border-radius:50%;background:#fff8e9ee;color:#a74872;box-shadow:0 4px 0 #c77b9750,0 3px 12px #61412f30;touch-action:manipulation}
+#musicToggle:active{transform:translateY(2px);box-shadow:0 2px 0 #c77b9750}
+#musicToggle:focus-visible{outline:3px solid #a74872;outline-offset:2px}
+#musicToggle svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#musicToggle.paused{background:#ffedf3f5;color:#995e78}
+#musicToggle .iconPause{display:none}
+#musicToggle.paused .iconMusic{display:none}
+#musicToggle.paused .iconPause{display:block}
 #thanksView{padding:4px}
 #thanksView .iconBubble{margin-top:12px}
 @media(max-height:620px){.dialog{padding:18px 16px}.iconBubble{width:45px;height:45px;font-size:23px}.dialog h2{font-size:21px}.dialog p{font-size:14px}.navGrid{margin:8px 0}.locationPhoto{max-height:100px}}
@@ -103,11 +120,16 @@ button{cursor:pointer}
     <button class="hotspot" data-action="confirmacao" type="button" aria-label="Confirmar presença"></button>
     <button class="hotspot" data-action="localizacao" type="button" aria-label="Abrir localização"></button>
     <button class="hotspot" data-action="presentes" type="button" aria-label="Abrir sugestões de presentes e Pix"></button>
-    <img class="art" id="cover" alt="Envelope fechado: Lembrete Especial da Mel, selo M, clique para abrir">
-    <div id="openingFX" aria-hidden="true"><div id="flap"></div><div id="envelopeLight"></div></div>
-    <button id="enter" type="button" aria-label="Clique para abrir o envelope e ver o lembrete"></button>
-    <span id="spinner" role="status" aria-label="Carregando lembrete"></span>
+    <button id="musicToggle" type="button" aria-label="Pausar música" aria-pressed="true" hidden>
+      <svg class="iconMusic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <svg class="iconPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9 9V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </button>
   </div>
+  <!-- Envelope is viewport-sized, independent of the preserved 9:16 video composition. -->
+  <img class="art" id="cover" alt="Envelope fechado: Lembrete Especial da Mel, selo M, clique para abrir">
+  <div id="openingFX" aria-hidden="true"><div id="flap"></div><div id="envelopeLight"></div></div>
+  <button id="enter" type="button" aria-label="Clique para abrir o envelope e ver o lembrete"></button>
+  <span id="spinner" role="status" aria-label="Carregando lembrete"></span>
 </main>
 
 <section class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-label="Confirmação de presença" aria-hidden="true">
@@ -165,10 +187,11 @@ button{cursor:pointer}
   const $=id=>document.getElementById(id);
   const cfg=await fetch('./config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Config indisponível');return r.json()});
   const video=$('loop'), cover=$('cover'), music=$('music'), enter=$('enter'), spinner=$('spinner');
-  const scene=$('scene'), opening=$('openingFX'), countdown=$('countdown');
+  const scene=$('scene'), opening=$('openingFX'), countdown=$('countdown'), musicToggle=$('musicToggle');
   const overlays=[...document.querySelectorAll('.overlay')];
   const spots=[...document.querySelectorAll('.hotspot')];
-  let entered=false,starting=false,wasPlayingBeforeHidden=false,previousFocus=null;
+  let entered=false,starting=false,wasPlayingBeforeHidden=false,musicWasPlayingBeforeHidden=false,previousFocus=null;
+  let userMusicEnabled=true,offsetReady=false;
   const setSpinner=on=>spinner.classList.toggle('active',!!on);
   const mediaUrl=(p)=>new URL(p,document.baseURI).href;
   const safeLink=(url)=>typeof url==='string'&&url.startsWith('https://')?url:'#';
@@ -178,15 +201,56 @@ button{cursor:pointer}
   scene.parentElement.style.setProperty('--cover-background','url("'+mediaUrl(cfg.assets.cover)+'")');
   video.src=cfg.assets.loop;
   video.muted=true; video.loop=true; video.playsInline=true;
+  const musicOffset=Math.max(0,Number(cfg.musicStartSeconds)||0);
+  const musicVolume=Math.max(0,Math.min(1,Number.isFinite(Number(cfg.musicVolume))?Number(cfg.musicVolume):0.35));
   music.src=cfg.assets.music;
-  music.loop=true;music.preload='none';
-  music.volume=Math.max(0,Math.min(1,Number(cfg.musicVolume)||0.35));
-  if(Number(cfg.musicStartSeconds)>0){
-    music.addEventListener('loadedmetadata',()=>{
-      const n=Number(cfg.musicStartSeconds)||0;
-      if(music.currentTime===0&&n<music.duration-0.1)music.currentTime=n;
-    },{once:true});
+  music.loop=false; // Relança do segundo 5, nunca da introdução.
+  music.preload='metadata';
+  music.volume=musicOffset>0?0:musicVolume; // Evita vazar os primeiros 5s antes do seek.
+  offsetReady=musicOffset===0;
+  function reflectMusicButton(){
+    musicToggle.classList.toggle('paused',!userMusicEnabled);
+    musicToggle.setAttribute('aria-label',userMusicEnabled?'Pausar música':'Retomar música');
+    musicToggle.setAttribute('title',userMusicEnabled?'Pausar música':'Retomar música');
+    musicToggle.setAttribute('aria-pressed',String(userMusicEnabled));
   }
+  function activateOffsetAudio(){
+    if(offsetReady)return;
+    const duration=music.duration;
+    if(Number.isFinite(duration)&&duration<musicOffset+.15){
+      console.warn('[Mel] MP3 menor que offset solicitado; iniciando sem corte.');
+      offsetReady=true;
+    }else if(music.currentTime>=musicOffset-.15){
+      offsetReady=true;
+    }
+    if(offsetReady)music.volume=userMusicEnabled?musicVolume:0;
+  }
+  function seekMusicOffset(){
+    if(offsetReady)return;
+    try{
+      if(musicOffset>0 && (!Number.isFinite(music.duration)||music.duration>musicOffset+.15)){
+        music.currentTime=musicOffset;
+      }
+      activateOffsetAudio();
+    }catch(e){console.warn('[Mel] Aguardando MP3 aceitar seek para segundo '+musicOffset,e)}
+  }
+  music.addEventListener('loadedmetadata',seekMusicOffset);
+  music.addEventListener('canplay',seekMusicOffset);
+  music.addEventListener('seeked',activateOffsetAudio);
+  music.addEventListener('timeupdate',activateOffsetAudio);
+  music.addEventListener('ended',()=>{
+    if(!entered||!userMusicEnabled)return;
+    // Repetição desde o ponto de entrada, sem reproduzir os 5 segundos iniciais.
+    try{music.currentTime=musicOffset}catch(e){console.warn('[Mel] Loop seek:',e)}
+    music.play().catch(e=>console.warn('[Mel] Loop do MP3 bloqueado:',e));
+  });
+  reflectMusicButton();
+  musicToggle.addEventListener('click',()=>{
+    userMusicEnabled=!userMusicEnabled;
+    reflectMusicButton();
+    if(!userMusicEnabled)music.pause();
+    else if(entered){seekMusicOffset();music.play().catch(e=>console.warn('[Mel] Retomada manual da música:',e))}
+  });
 
   // Coordinates measured from the APPROVED 941×1672 main artwork, recheck on final MP4.
   spots.forEach(el=>{
@@ -220,11 +284,14 @@ button{cursor:pointer}
       opening.classList.remove('running');
       countdown.hidden=false;
       spots.forEach(x=>x.classList.add('active'));
+      musicToggle.hidden=false;
+      reflectMusicButton();
     }));
   }
   function restoreCover(){
     if(entered)return;
     starting=false;setSpinner(false);opening.classList.remove('running');
+    music.pause();
     enter.hidden=false; cover.classList.remove('hidden-cover');
     console.warn('[Mel] Loop indisponível. Preserve a capa e permita nova tentativa.');
   }
@@ -235,7 +302,7 @@ button{cursor:pointer}
     // MUST run play() in the actual user gesture, before awaits or audio.
     const playPromise=video.play();
     // MP3 on the same gesture, separate from mute video loop.
-    music.play().catch(err=>console.warn('[Mel] Música indisponível:',err));
+    music.play().catch(err=>{console.warn('[Mel] Música indisponível:',err);userMusicEnabled=false;reflectMusicButton()});
     if(playPromise&&typeof playPromise.catch==='function')playPromise.catch(err=>{console.warn('[Mel] video.play falhou:',err);restoreCover()});
     revealVideo();
   });
@@ -325,12 +392,13 @@ button{cursor:pointer}
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){
       wasPlayingBeforeHidden=entered&&!video.paused;
+      musicWasPlayingBeforeHidden=entered&&userMusicEnabled&&!music.paused;
       if(!video.paused)video.pause();
       if(!music.paused)music.pause();
-    }else if(entered&&wasPlayingBeforeHidden){
-      video.play().catch(e=>console.warn('[Mel] Retomada vídeo:',e));
-      music.play().catch(e=>console.warn('[Mel] Retomada música:',e));
-      wasPlayingBeforeHidden=false;
+    }else if(entered){
+      if(wasPlayingBeforeHidden)video.play().catch(e=>console.warn('[Mel] Retomada vídeo:',e));
+      if(userMusicEnabled&&musicWasPlayingBeforeHidden)music.play().catch(e=>console.warn('[Mel] Retomada música:',e));
+      wasPlayingBeforeHidden=false;musicWasPlayingBeforeHidden=false;
     }
   });
   document.addEventListener('dragstart',e=>{if(e.target instanceof HTMLImageElement)e.preventDefault()});

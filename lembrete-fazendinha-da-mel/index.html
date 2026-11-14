@@ -1,0 +1,344 @@
+<!doctype html>
+<!-- LIBRI | Fazendinha da Mel | Lembrete Interativo GIF
+     Referência funcional: Noah (Looney Tunes), SEM herdar dados ou artes.
+     Capa clicável -> MP4 mudo em loop -> 3 hotspots, contador HTML e MP3 externo.
+     PENDENTE DE MÍDIAS / PIN EXATO / TESTES / DEPLOY. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#FBE7E8">
+<link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
+<title>A Fazendinha da Mel está te esperando! 🐮💗</title>
+<meta name="description" content="A contagem regressiva começou! 🎀🐮 Abra o lembrete especial da Mel e prepare-se para um dia cheio de alegria e carinho! 💗">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="A Fazendinha da Mel está te esperando! 🐮💗">
+<meta property="og:description" content="A contagem regressiva começou! 🎀🐮 Abra o lembrete especial da Mel e prepare-se para um dia cheio de alegria e carinho! 💗">
+<meta property="og:url" content="https://libriconvites.com.br/lembrete-fazendinha-da-mel/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- OG:image: apenas após existir PREVIEW 16:9 próprio, aprovado e hospedado. -->
+<style>
+:root{color-scheme:light;--pink:#e94c89;--rose:#fa83ac;--cream:#fff8e9;--roseLight:#ffe5ed;--wood:#88502e;--leaf:#71a34e;--dark:#723c35}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;width:100%;margin:0;overflow:hidden}
+body{position:fixed;inset:0;font-family:"Trebuchet MS",Arial,sans-serif;background:#fbe7e8;color:var(--dark)}
+button,a{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.stage{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,#c2e9ed,#fff2d0 51%,#f6c4da)}
+.stage:before{content:"";position:absolute;inset:-25px;background-image:var(--cover-background);background-size:cover;background-position:center;filter:blur(20px) saturate(1.14);opacity:.75}
+.scene{position:absolute;left:50%;top:50%;width:min(100vw,56.28vh);height:min(100vh,177.68vw);transform:translate(-50%,-50%);overflow:hidden;isolation:isolate;box-shadow:0 0 40px #6b365335;background:#fce8ee}
+@supports(height:100dvh){.stage{height:100dvh}.scene{width:min(100vw,56.28dvh);height:min(100dvh,177.68vw)}}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-select:none;pointer-events:none}
+#loop{z-index:1;opacity:0;visibility:hidden;transition:opacity .35s ease}
+#loop.active{opacity:1;visibility:visible}
+#cover{z-index:4;transition:opacity .45s ease}
+#cover.hidden-cover{opacity:0;visibility:hidden}
+#enter{position:absolute;z-index:7;inset:0;background:transparent;border:0;width:100%;height:100%;touch-action:manipulation}
+#enter:focus-visible{outline:4px solid #ff4f90;outline-offset:-5px}
+#openingFX{position:absolute;z-index:5;inset:0;visibility:hidden;pointer-events:none;perspective:1200px}
+#openingFX.running{visibility:visible}
+#flap{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;
+ clip-path:polygon(0 23%,100% 23%,100% 36%,53% 55%,47% 55%,0 36%);
+ transform-origin:50% 23%;backface-visibility:hidden;will-change:transform,filter}
+#openingFX.running #flap{animation:flapOpen 1s cubic-bezier(.12,.68,.23,1) .10s both}
+#envelopeLight{position:absolute;top:28%;left:15%;width:70%;height:38%;border-radius:50%;opacity:0;background:radial-gradient(ellipse,#fff4dbb5,#ffc1c277 47%,transparent 72%);filter:blur(24px)}
+#openingFX.running #envelopeLight{animation:lightReveal 1.25s ease .22s both}
+@keyframes flapOpen{0%{transform:rotateX(0);filter:brightness(1)}60%{transform:rotateX(56deg) translateY(-1.5%);filter:brightness(1.06)}100%{transform:rotateX(83deg) translateY(-5%);filter:brightness(1.1)}}
+@keyframes lightReveal{0%{opacity:0;transform:scale(.45)}50%{opacity:.7;transform:scale(.95)}100%{opacity:0;transform:scale(1.5)}}
+#spinner{position:absolute;z-index:9;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:4px solid #fff8;border-top-color:#e94c89;border-radius:50%;display:none;animation:spin .9s linear infinite;pointer-events:none;filter:drop-shadow(0 2px 3px #0003)}
+#spinner.active{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.countdown{position:absolute;z-index:3;left:6.35%;top:36.3%;width:87.8%;height:6.5%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6%;align-items:center;pointer-events:none}
+.countdown span{display:grid;place-items:center;height:100%;font:900 clamp(21px,5.7vw,41px)/1 "Trebuchet MS",Arial,sans-serif;letter-spacing:-.04em;color:#bd3664;text-shadow:0 1px #fff,1px 2px #fff,0 3px #fff5}
+@supports(width:1cqw){.scene{container-type:inline-size}.countdown span{font-size:6.6cqw}}
+.hotspot{position:absolute;z-index:3;display:none;border:0;border-radius:22px;background:transparent;touch-action:manipulation;transition:background .12s ease,transform .12s ease}
+.hotspot.active{display:block}
+.hotspot:active{background:#fff5;transform:scale(.97);box-shadow:inset 0 0 0 2px #fff9}
+.hotspot:focus-visible{outline:3px solid #ae346e;outline-offset:-2px}
+.overlay{position:fixed;z-index:15;inset:0;display:none;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(62,28,36,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.overlay.open{display:grid}
+.dialog{position:relative;width:min(94vw,430px);max-height:91dvh;overflow:auto;overscroll-behavior:contain;text-align:center;border-radius:32px;border:5px solid #f6a6c5;outline:4px solid #fff3dc;background:linear-gradient(180deg,#fffdf4,#ffebef 65%,#fce1e7);color:var(--dark);box-shadow:0 18px 0 #ae49653a,0 32px 72px #411f3270;padding:28px 18px 22px}
+.dialog:before{content:"";position:absolute;inset:8px;border:2px dashed #ef8daf;border-radius:23px;pointer-events:none}
+.dialog > *{position:relative}
+.close{position:absolute;right:7px;top:6px;z-index:3;width:40px;height:40px;display:grid;place-items:center;border:2px solid white;border-radius:50%;background:#f78eb0;color:#733a4b;box-shadow:0 3px 6px #8a456132;font-size:24px;line-height:1}
+.eyebrow{margin:0 auto 10px;display:inline-block;padding:6px 14px;background:#fff8e6;border:2px solid #eab0c4;border-radius:999px;color:#9c4a6c;font-size:12px;font-weight:900;letter-spacing:.045em}
+.iconBubble{margin:0 auto 12px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle,#ffeff6,#fca5c8);box-shadow:0 5px 0 #e487a4;font-size:28px}
+.dialog h2{margin:10px 25px 11px;font-size:clamp(23px,6vw,30px);line-height:1.14;color:#a74464}
+.dialog p{font-size:15px;line-height:1.5}
+.dialog .lead{margin:8px 0 18px}
+.flower{font-size:18px;letter-spacing:8px;color:#cb6190;margin:8px 0}
+.actions{display:grid;gap:11px;margin-top:18px}
+.action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:49px;padding:10px 14px;border-radius:17px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:900;font-size:15px;background:linear-gradient(#ed7eac,#df4788);box-shadow:0 5px 0 #b33d72}
+.action:active{transform:translateY(3px);box-shadow:0 2px 0 #b33d72}
+.action.secondary{background:linear-gradient(#fffaf1,#ffe9eb);color:#99526b;border:2px solid #e9b4c4;box-shadow:0 4px 0 #ecc1c9}
+.action:focus-visible,.close:focus-visible{outline:3px solid #a74d6f;outline-offset:2px}
+.locationPhoto{width:100%;aspect-ratio:16/9;max-height:170px;object-fit:cover;border-radius:17px;border:3px solid white;background:#f5d9e6;box-shadow:0 4px 12px #873d6330;margin:8px 0}
+.locationAddress{margin:8px auto 15px;font-size:14px!important;color:#82505d;max-width:325px}
+.navGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 3px}
+.navGrid a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;border-radius:14px;color:white;font-size:14px;font-weight:800;border:2px solid #fff8;box-shadow:0 3px 0 #52253350}
+.navGrid a:active{transform:translateY(2px)}
+.navGrid .maps{background:#4285f4}.navGrid .waze{background:#38a6d5}.navGrid .uber{grid-column:1/-1;background:#30343c}
+.giftsDialog{position:relative;display:grid;place-items:center;width:min(93vw,calc(86dvh * 1111 / 1416));aspect-ratio:1111/1416;max-height:86dvh}
+.giftsDialog img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 24px #321c2850)}
+.giftsDialog .close{right:-4px;top:-4px;z-index:4;background:#f78fb4}
+.pixButton{position:absolute;z-index:2;top:79.2%;left:19%;width:62%;height:7.2%;border-radius:25px;border:2px solid #fff;background:linear-gradient(#fba2c5,#eb5b93);color:#702f50;font-weight:900;font-size:clamp(12px,3.3vw,16px);box-shadow:0 3px 0 #cf6492;touch-action:manipulation}
+.pixButton:active{transform:translateY(2px);box-shadow:0 1px 0 #cf6492}
+.pixButton:focus-visible{outline:3px solid #853459}
+#thanksView{padding:4px}
+#thanksView .iconBubble{margin-top:12px}
+@media(max-height:620px){.dialog{padding:18px 16px}.iconBubble{width:45px;height:45px;font-size:23px}.dialog h2{font-size:21px}.dialog p{font-size:14px}.navGrid{margin:8px 0}.locationPhoto{max-height:100px}}
+@media(prefers-reduced-motion:reduce){#openingFX.running #flap,#openingFX.running #envelopeLight{animation-duration:.01ms}.hotspot,.action,#loop,#cover{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Lembrete interativo da Fazendinha da Mel">
+  <div class="scene" id="scene">
+    <video id="loop" class="art" playsinline muted loop preload="metadata" aria-label="Animação em loop da Fazendinha da Mel"></video>
+    <div class="countdown" id="countdown" aria-label="Contagem regressiva para a festa" hidden>
+      <span id="days">00</span><span id="hours">00</span><span id="minutes">00</span><span id="seconds">00</span>
+    </div>
+    <button class="hotspot" data-action="confirmacao" type="button" aria-label="Confirmar presença"></button>
+    <button class="hotspot" data-action="localizacao" type="button" aria-label="Abrir localização"></button>
+    <button class="hotspot" data-action="presentes" type="button" aria-label="Abrir sugestões de presentes e Pix"></button>
+    <img class="art" id="cover" alt="Envelope fechado: Lembrete Especial da Mel, selo M, clique para abrir">
+    <div id="openingFX" aria-hidden="true"><div id="flap"></div><div id="envelopeLight"></div></div>
+    <button id="enter" type="button" aria-label="Clique para abrir o envelope e ver o lembrete"></button>
+    <span id="spinner" role="status" aria-label="Carregando lembrete"></span>
+  </div>
+</main>
+
+<section class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-label="Confirmação de presença" aria-hidden="true">
+  <div class="dialog">
+    <button class="close" type="button" data-close aria-label="Fechar">×</button>
+    <div id="confirmQuestion">
+      <span class="eyebrow">🎀 FAZENDINHA DA MEL 🎀</span>
+      <div class="iconBubble" aria-hidden="true">💗</div>
+      <h2>Você já confirmou sua presença?</h2>
+      <p class="lead">Minha festinha está chegando e quero muito comemorar com você!</p>
+      <div class="actions">
+        <button type="button" class="action" id="alreadyConfirmed">💗 Sim, já confirmei!</button>
+        <a class="action secondary" id="confirmWhatsApp" target="_blank" rel="noopener noreferrer">Ainda não confirmei</a>
+      </div>
+      <div class="flower" aria-hidden="true">✿ ♡ ✿</div>
+    </div>
+    <div id="thanksView" hidden>
+      <span class="eyebrow">🎀 QUE ALEGRIA! 🎀</span>
+      <div class="iconBubble" aria-hidden="true">🐮</div>
+      <h2>Ebaaa! Nos vemos na fazendinha!</h2>
+      <p>Que alegria saber que você estará comigo! Estamos preparando tudo com muito carinho e esperando você para esse dia especial! 💕</p>
+      <button type="button" class="action" id="thanksClose" style="width:100%">Voltar ao lembrete</button>
+    </div>
+  </div>
+</section>
+
+<section class="overlay" id="locationOverlay" role="dialog" aria-modal="true" aria-label="Localização da festa" aria-hidden="true">
+  <div class="dialog">
+    <button class="close" type="button" data-close aria-label="Fechar localização">×</button>
+    <span class="eyebrow">🌼 NOS ENCONTRAMOS AQUI 🌼</span>
+    <div class="iconBubble" aria-hidden="true">📍</div>
+    <h2 id="placeName">Espaço Tutu Festas</h2>
+    <p class="locationAddress" id="placeAddress"></p>
+    <img class="locationPhoto" id="locationPhoto" alt="Foto real do Espaço Tutu Festas" hidden>
+    <nav class="navGrid" aria-label="Navegação até a festa">
+      <a class="maps" id="mapsLink" target="_blank" rel="noopener noreferrer">🗺️ Maps</a>
+      <a class="waze" id="wazeLink" target="_blank" rel="noopener noreferrer">🚙 Waze</a>
+      <a class="uber" id="uberLink" target="_blank" rel="noopener noreferrer">🚗 Chamar Uber</a>
+    </nav>
+    <div class="flower" aria-hidden="true">🌸 ✿ 🌸</div>
+  </div>
+</section>
+
+<section class="overlay" id="giftsOverlay" role="dialog" aria-modal="true" aria-label="Sugestões de presentes" aria-hidden="true">
+  <div class="giftsDialog">
+    <img id="giftsImage" alt="Sugestões de presentes: roupinhas tamanho 2 e brinquedos educativos. Opção de presentear por Pix.">
+    <button class="pixButton" id="copyPix" type="button">Copiar chave Pix 💗</button>
+    <button class="close" type="button" data-close aria-label="Fechar presentes">×</button>
+  </div>
+</section>
+<audio id="music" preload="none" loop></audio>
+<script>
+(async()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const cfg=await fetch('./config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Config indisponível');return r.json()});
+  const video=$('loop'), cover=$('cover'), music=$('music'), enter=$('enter'), spinner=$('spinner');
+  const scene=$('scene'), opening=$('openingFX'), countdown=$('countdown');
+  const overlays=[...document.querySelectorAll('.overlay')];
+  const spots=[...document.querySelectorAll('.hotspot')];
+  let entered=false,starting=false,wasPlayingBeforeHidden=false,previousFocus=null;
+  const setSpinner=on=>spinner.classList.toggle('active',!!on);
+  const mediaUrl=(p)=>new URL(p,document.baseURI).href;
+  const safeLink=(url)=>typeof url==='string'&&url.startsWith('https://')?url:'#';
+
+  // All media are user uploads; 404 does not trigger a false card transition.
+  cover.src=mediaUrl(cfg.assets.cover);
+  scene.parentElement.style.setProperty('--cover-background','url("'+mediaUrl(cfg.assets.cover)+'")');
+  video.src=cfg.assets.loop;
+  video.muted=true; video.loop=true; video.playsInline=true;
+  music.src=cfg.assets.music;
+  music.loop=true;music.preload='none';
+  music.volume=Math.max(0,Math.min(1,Number(cfg.musicVolume)||0.35));
+  if(Number(cfg.musicStartSeconds)>0){
+    music.addEventListener('loadedmetadata',()=>{
+      const n=Number(cfg.musicStartSeconds)||0;
+      if(music.currentTime===0&&n<music.duration-0.1)music.currentTime=n;
+    },{once:true});
+  }
+
+  // Coordinates measured from the APPROVED 941×1672 main artwork, recheck on final MP4.
+  spots.forEach(el=>{
+    const s=cfg.hotspots[el.dataset.action];
+    if(!s)return;
+    Object.assign(el.style,{left:s.left,top:s.top,width:s.width,height:s.height});
+  });
+
+  const targetMs=Date.parse(cfg.eventStartsAt);
+  function updateTimer(){
+    const left=Math.max(0,targetMs-Date.now());
+    const d=Math.floor(left/86400000),h=Math.floor((left%86400000)/3600000);
+    const m=Math.floor((left%3600000)/60000),s=Math.floor((left%60000)/1000);
+    $('days').textContent=String(d).padStart(2,'0');
+    $('hours').textContent=String(h).padStart(2,'0');
+    $('minutes').textContent=String(m).padStart(2,'0');
+    $('seconds').textContent=String(s).padStart(2,'0');
+    countdown.setAttribute('aria-label',left===0?'A data da festa chegou!':d+' dias, '+h+' horas, '+m+' minutos e '+s+' segundos para a festa');
+  }
+  updateTimer();
+  setInterval(updateTimer,1000);
+
+  function revealVideo(){
+    if(entered||!starting||video.paused||video.readyState<2)return;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(entered||video.paused)return;
+      entered=true;starting=false;setSpinner(false);
+      video.classList.add('active');
+      cover.classList.add('hidden-cover');
+      enter.hidden=true;
+      opening.classList.remove('running');
+      countdown.hidden=false;
+      spots.forEach(x=>x.classList.add('active'));
+    }));
+  }
+  function restoreCover(){
+    if(entered)return;
+    starting=false;setSpinner(false);opening.classList.remove('running');
+    enter.hidden=false; cover.classList.remove('hidden-cover');
+    console.warn('[Mel] Loop indisponível. Preserve a capa e permita nova tentativa.');
+  }
+  enter.addEventListener('click',()=>{
+    if(starting||entered)return;
+    starting=true;setSpinner(true);
+    opening.classList.add('running');
+    // MUST run play() in the actual user gesture, before awaits or audio.
+    const playPromise=video.play();
+    // MP3 on the same gesture, separate from mute video loop.
+    music.play().catch(err=>console.warn('[Mel] Música indisponível:',err));
+    if(playPromise&&typeof playPromise.catch==='function')playPromise.catch(err=>{console.warn('[Mel] video.play falhou:',err);restoreCover()});
+    revealVideo();
+  });
+  video.addEventListener('playing',revealVideo);
+  video.addEventListener('loadeddata',revealVideo);
+  video.addEventListener('canplay',revealVideo);
+  video.addEventListener('error',restoreCover);
+  cover.addEventListener('error',()=>console.warn('[Mel] Capa ainda não enviada ao GitHub.'));
+
+  const closeAll=()=>{
+    overlays.forEach(x=>{x.classList.remove('open');x.setAttribute('aria-hidden','true')});
+    if(previousFocus&&document.contains(previousFocus))previousFocus.focus({preventScroll:true});
+    previousFocus=null;
+  };
+  const openModal=id=>{
+    previousFocus=document.activeElement;
+    closeAll();
+    const overlay=$(id);
+    overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+    const close=overlay.querySelector('[data-close]');if(close)close.focus({preventScroll:true});
+  };
+  document.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeAll));
+  overlays.forEach(overlay=>overlay.addEventListener('click',e=>{if(e.target===overlay)closeAll()}));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')closeAll();
+    if(e.key!=='Tab')return;
+    const active=overlays.find(x=>x.classList.contains('open'));
+    if(!active)return;
+    const nodes=[...active.querySelectorAll('button:not([hidden]),a[href]:not([hidden])')].filter(x=>!x.closest('[hidden]'));
+    if(!nodes.length)return;
+    const first=nodes[0],last=nodes[nodes.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  });
+
+  $('confirmWhatsApp').href='https://wa.me/'+String(cfg.confirmation.number||'').replace(/\D/g,'')+'?text='+encodeURIComponent(cfg.confirmation.message||'');
+  $('alreadyConfirmed').addEventListener('click',()=>{
+    $('confirmQuestion').hidden=true;
+    $('thanksView').hidden=false;
+    $('thanksClose').focus({preventScroll:true});
+  });
+  $('thanksClose').addEventListener('click',closeAll);
+
+  $('placeName').textContent=cfg.location.name;
+  $('placeAddress').textContent=cfg.location.address;
+  $('mapsLink').href=safeLink(cfg.location.googleMaps);
+  $('wazeLink').href=safeLink(cfg.location.waze);
+  $('uberLink').href=safeLink(cfg.location.uber);
+  const venuePhoto=$('locationPhoto');
+  if(cfg.assets.locationPhoto){
+    venuePhoto.src=mediaUrl(cfg.assets.locationPhoto);
+    venuePhoto.addEventListener('load',()=>venuePhoto.hidden=false);
+    venuePhoto.addEventListener('error',()=>venuePhoto.hidden=true);
+  }
+  $('giftsImage').src=mediaUrl(cfg.assets.gifts);
+  $('giftsImage').addEventListener('error',()=>console.warn('[Mel] Arte de presentes ainda não enviada.'));
+  async function copyPix(){
+    const b=$('copyPix'),original='Copiar chave Pix 💗';
+    const key=String(cfg.gifts.pixKey||'').replace(/\D/g,'');
+    if(!key){b.textContent='Pix indisponível';return}
+    try{
+      if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(key)}
+      else{
+        const inp=document.createElement('textarea');inp.value=key;
+        inp.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(inp);inp.focus();inp.select();
+        const ok=document.execCommand('copy');inp.remove();if(!ok)throw Error('Clipboard fallback indisponível');
+      }
+      b.textContent='Chave Pix copiada! 💗';
+      setTimeout(()=>{b.textContent=original},2500);
+    }catch(e){
+      b.textContent='Não foi possível copiar';console.warn('[Mel] Clipboard:',e);
+      setTimeout(()=>{b.textContent=original},2500);
+    }
+  }
+  $('copyPix').addEventListener('click',copyPix);
+
+  spots.forEach(x=>x.addEventListener('click',()=>{
+    const type=x.dataset.action;
+    if(type==='confirmacao'){
+      $('confirmQuestion').hidden=false;$('thanksView').hidden=true;openModal('confirmOverlay');
+    }
+    if(type==='localizacao')openModal('locationOverlay');
+    if(type==='presentes')openModal('giftsOverlay');
+  }));
+
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      wasPlayingBeforeHidden=entered&&!video.paused;
+      if(!video.paused)video.pause();
+      if(!music.paused)music.pause();
+    }else if(entered&&wasPlayingBeforeHidden){
+      video.play().catch(e=>console.warn('[Mel] Retomada vídeo:',e));
+      music.play().catch(e=>console.warn('[Mel] Retomada música:',e));
+      wasPlayingBeforeHidden=false;
+    }
+  });
+  document.addEventListener('dragstart',e=>{if(e.target instanceof HTMLImageElement)e.preventDefault()});
+  document.addEventListener('contextmenu',e=>{if(e.target instanceof HTMLImageElement)e.preventDefault()});
+})().catch(err=>{
+ console.error('[Mel] Falha de inicialização (sem salto automático):',err);
+ document.getElementById('spinner')?.classList.remove('active');
+});
+</script>
+</body>
+</html>

@@ -34,6 +34,9 @@ button{cursor:pointer}
 .stage:before{content:"";position:absolute;inset:-25px;background-image:var(--cover-background);background-size:cover;background-position:center;filter:blur(20px) saturate(1.14);opacity:.75}
 .scene{position:absolute;left:50%;top:50%;width:max(100vw,56.28vh);height:max(100vh,177.68vw);transform:translate(-50%,-50%);overflow:hidden;isolation:isolate;box-shadow:0 0 40px #6b365335;background:#fce8ee}
 @supports(height:100dvh){.stage{height:100dvh}.scene{width:max(100vw,56.28dvh);height:max(100dvh,177.68vw)}}
+/* On wide screens retain the full 9:16 composition and all three action buttons. */
+@media(min-aspect-ratio:9/16){.scene{width:min(100vw,56.28vh);height:min(100vh,177.68vw)}}
+@supports(height:100dvh){@media(min-aspect-ratio:9/16){.scene{width:min(100vw,56.28dvh);height:min(100dvh,177.68vw)}}}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-select:none;pointer-events:none}
 #loop{z-index:1;opacity:0;visibility:hidden;transition:opacity .35s ease}
 #loop.active{opacity:1;visibility:visible}
@@ -96,7 +99,7 @@ button{cursor:pointer}
 .pixButton{position:absolute;z-index:2;top:79.6%;left:18.4%;width:63.2%;height:8.5%;display:flex;justify-content:center;align-items:center;gap:.35em;border:0;border-radius:999px;background:transparent;box-shadow:none;color:#98506a;font:700 clamp(13px,3.35vw,18px)/1.1 "Fredoka","Trebuchet MS",sans-serif;text-align:center;text-shadow:0 1px 1px #fff8;white-space:nowrap;touch-action:manipulation}
 .pixButton:active{transform:scale(.974);background:#fff4}
 .pixButton:focus-visible{outline:3px solid #ae4977;outline-offset:-3px}
-#musicToggle{position:absolute;z-index:8;right:2.7%;top:2.3%;width:43px;height:43px;display:flex;align-items:center;justify-content:center;border:2px solid #f2a8c1;border-radius:50%;background:#fff8e9ee;color:#a74872;box-shadow:0 4px 0 #c77b9750,0 3px 12px #61412f30;touch-action:manipulation}
+#musicToggle{position:absolute;z-index:8;right:max(12px,3.2%);top:max(12px,2.3%);width:43px;height:43px;display:flex;align-items:center;justify-content:center;border:2px solid #f2a8c1;border-radius:50%;background:#fff8e9ee;color:#a74872;box-shadow:0 4px 0 #c77b9750,0 3px 12px #61412f30;touch-action:manipulation}
 #musicToggle:active{transform:translateY(2px);box-shadow:0 2px 0 #c77b9750}
 #musicToggle:focus-visible{outline:3px solid #a74872;outline-offset:2px}
 #musicToggle svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
@@ -120,11 +123,12 @@ button{cursor:pointer}
     <button class="hotspot" data-action="confirmacao" type="button" aria-label="Confirmar presença"></button>
     <button class="hotspot" data-action="localizacao" type="button" aria-label="Abrir localização"></button>
     <button class="hotspot" data-action="presentes" type="button" aria-label="Abrir sugestões de presentes e Pix"></button>
-    <button id="musicToggle" type="button" aria-label="Pausar música" aria-pressed="true" hidden>
-      <svg class="iconMusic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      <svg class="iconPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9 9V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-    </button>
   </div>
+  <!-- Music control anchored to the viewport, never cropped with a zoomed 9:16 loop. -->
+  <button id="musicToggle" type="button" aria-label="Pausar música" aria-pressed="true" hidden>
+    <svg class="iconMusic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    <svg class="iconPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9 9V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
   <!-- Envelope is viewport-sized, independent of the preserved 9:16 video composition. -->
   <img class="art" id="cover" alt="Envelope fechado: Lembrete Especial da Mel, selo M, clique para abrir">
   <div id="openingFX" aria-hidden="true"><div id="flap"></div><div id="envelopeLight"></div></div>

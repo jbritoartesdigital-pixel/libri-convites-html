@@ -29,11 +29,14 @@ SUBIR NO R2, DENTRO DE lembrete-fazendinha-da-mel/:
 
 MUITO IMPORTANTE:
 - loop.mp4 é o vídeo animado SEM música, com repetição programada no HTML.
-- musica.mp3 é um arquivo separado que começa no toque no envelope e permanece tocando nos pop-ups.
+- musica.mp3 é um arquivo separado que começa no toque no envelope A PARTIR DO SEGUNDO 5 (musicStartSeconds=5), continua nos pop-ups e possui botão de pausar/retomar no canto superior direito.
 - O GIF NÃO precisa ser enviado como arquivo .gif; o produto Interativo GIF usa MP4 mudo otimizado, como Noah/Looney Tunes.
 - Se o arquivo de origem tiver música/locução, exportar uma versão mudo do loop para não duplicar áudio.
 - A arte do lembrete já aprovada foi gerada em 941x1672; percentuais dos hotspots estão calibrados preliminarmente nela.
 - Reavaliar exatos hotspots dos 3 botões e posição dos 4 números DEPOIS de subir o MP4 definitivo, em celular.
+- Capa aprovada é full-bleed na altura e largura do viewport. Loop MP4 preserva proporção própria 9:16.
+- Quatro números com fonte Fredoka, posições centralizadas individualmente nas plaquinhas de contagem regressiva.
+- Botão Pix usa a própria plaquinha desenhada no PNG como fundo, adicionando somente texto e hotspot HTML.
 - A arte original, capa e PNG de presentes permanecem visualmente aprovados, sem regeneração nem alteração pelo HTML.
 - Pix: não aparece escrito na arte/pop-up; o clique copia a chave configurada no JSON. O JSON no navegador não é armazenamento secreto.
 - Dados Pix e nome da titular devem ser conferidos no app bancário antes da divulgação.

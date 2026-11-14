@@ -14,9 +14,10 @@ musica.mp3 — a MESMA trilha, para a continuidade de áudio
 RSVP LIBRI:
 https://confirmacao.libriconvites.com.br/e/maria-sophya-15-anos
 
-FILTRO INSTAGRAM:
-O botão da imagem FINAL leva ao link enviado pela cliente, configurado no config.json.
-A plaquinha A5 para QR Code é um asset separado, não uma página intermediária.
+LIBRI MOMENTS:
+O quarto hotspot do Card Final leva diretamente a https://momentos.libriconvites.com.br/e/maria-sophya-15-anos.
+A arte atual do Card Final ainda traz o texto impresso "Filtro Instagram" e deve ser revisada separadamente, com autorização de edição da mídia.
+A plaquinha A5 com QR Code é um asset separado e deverá usar o destino real do Moments.
 
 IMAGENS AINDA NÃO ENVIADAS = NÃO PUBLICAR.
 Após subir: testar capa / MP4 / MP3 / card / 4 hotspots / localização foto real / maps / waze / uber / RSVP embed / presentes alfa / filtro / OG / iOS / Android.

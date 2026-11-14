@@ -220,7 +220,7 @@ button{cursor:pointer}
     if(Number.isFinite(duration)&&duration<musicOffset+.15){
       console.warn('[Mel] MP3 menor que offset solicitado; iniciando sem corte.');
       offsetReady=true;
-    }else if(music.currentTime>=musicOffset-.15){
+    }else if(!music.seeking&&music.currentTime>=musicOffset-.15){
       offsetReady=true;
     }
     if(offsetReady)music.volume=userMusicEnabled?musicVolume:0;

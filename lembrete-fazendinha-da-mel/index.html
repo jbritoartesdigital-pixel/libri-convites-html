@@ -32,8 +32,8 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 .stage{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,#c2e9ed,#fff2d0 51%,#f6c4da)}
 .stage:before{content:"";position:absolute;inset:-25px;background-image:var(--cover-background);background-size:cover;background-position:center;filter:blur(20px) saturate(1.14);opacity:.75}
-.scene{position:absolute;left:50%;top:50%;width:min(100vw,56.28vh);height:min(100vh,177.68vw);transform:translate(-50%,-50%);overflow:hidden;isolation:isolate;box-shadow:0 0 40px #6b365335;background:#fce8ee}
-@supports(height:100dvh){.stage{height:100dvh}.scene{width:min(100vw,56.28dvh);height:min(100dvh,177.68vw)}}
+.scene{position:absolute;left:50%;top:50%;width:max(100vw,56.28vh);height:max(100vh,177.68vw);transform:translate(-50%,-50%);overflow:hidden;isolation:isolate;box-shadow:0 0 40px #6b365335;background:#fce8ee}
+@supports(height:100dvh){.stage{height:100dvh}.scene{width:max(100vw,56.28dvh);height:max(100dvh,177.68vw)}}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-select:none;pointer-events:none}
 #loop{z-index:1;opacity:0;visibility:hidden;transition:opacity .35s ease}
 #loop.active{opacity:1;visibility:visible}
@@ -93,7 +93,7 @@ button{cursor:pointer}
 .giftsDialog img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 24px #321c2850)}
 .giftsDialog .close{right:-4px;top:-4px;z-index:4;background:#f78fb4}
 /* Pix: o PNG já possui a plaquinha. O HTML acrescenta somente texto e área de toque. */
-.pixButton{position:absolute;z-index:2;top:78.15%;left:18.4%;width:63.2%;height:8.5%;display:flex;justify-content:center;align-items:center;gap:.35em;border:0;border-radius:999px;background:transparent;box-shadow:none;color:#98506a;font:700 clamp(13px,3.35vw,18px)/1.1 "Fredoka","Trebuchet MS",sans-serif;text-align:center;text-shadow:0 1px 1px #fff8;white-space:nowrap;touch-action:manipulation}
+.pixButton{position:absolute;z-index:2;top:79.6%;left:18.4%;width:63.2%;height:8.5%;display:flex;justify-content:center;align-items:center;gap:.35em;border:0;border-radius:999px;background:transparent;box-shadow:none;color:#98506a;font:700 clamp(13px,3.35vw,18px)/1.1 "Fredoka","Trebuchet MS",sans-serif;text-align:center;text-shadow:0 1px 1px #fff8;white-space:nowrap;touch-action:manipulation}
 .pixButton:active{transform:scale(.974);background:#fff4}
 .pixButton:focus-visible{outline:3px solid #ae4977;outline-offset:-3px}
 #musicToggle{position:absolute;z-index:8;right:2.7%;top:2.3%;width:43px;height:43px;display:flex;align-items:center;justify-content:center;border:2px solid #f2a8c1;border-radius:50%;background:#fff8e9ee;color:#a74872;box-shadow:0 4px 0 #c77b9750,0 3px 12px #61412f30;touch-action:manipulation}

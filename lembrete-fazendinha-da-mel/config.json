@@ -13,7 +13,7 @@
     "locationPhoto": "imagens/local.jpg"
   },
   "musicVolume": 0.35,
-  "musicStartSeconds": 0,
+  "musicStartSeconds": 5,
   "loopMuted": true,
   "confirmation": {
     "mode": "whatsapp",

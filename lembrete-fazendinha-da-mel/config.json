@@ -1,0 +1,66 @@
+{
+  "product": "Lembrete Interativo GIF",
+  "eventName": "Mel",
+  "eventStartsAt": "2026-11-28T16:00:00-03:00",
+  "title": "A Fazendinha da Mel está te esperando! 🐮💗",
+  "description": "A contagem regressiva começou! 🎀🐮 Abra o lembrete especial da Mel e prepare-se para um dia cheio de alegria e carinho! 💗",
+  "slug": "lembrete-fazendinha-da-mel",
+  "assets": {
+    "cover": "imagens/capa.png",
+    "loop": "https://midia.libriconvites.com.br/lembrete-fazendinha-da-mel/loop.mp4",
+    "music": "https://midia.libriconvites.com.br/lembrete-fazendinha-da-mel/musica.mp3",
+    "gifts": "imagens/presentes.png",
+    "locationPhoto": "imagens/local.jpg"
+  },
+  "musicVolume": 0.35,
+  "musicStartSeconds": 0,
+  "loopMuted": true,
+  "confirmation": {
+    "mode": "whatsapp",
+    "number": "5561991890102",
+    "message": "Olá! 💗 Ainda não havia confirmado, mas quero confirmar minha presença no aniversário da Mel! 🐮🎀"
+  },
+  "location": {
+    "name": "Espaço Tutu Festas",
+    "address": "Rua Machado de Assis, Parque Estrela Dalva II, Luziânia - GO",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o%20Tutu%20Festas%2C%20Rua%20Machado%20de%20Assis%2C%20Parque%20Estrela%20Dalva%20II%2C%20Luzi%C3%A2nia%20-%20GO",
+    "waze": "https://www.waze.com/ul?q=Espa%C3%A7o%20Tutu%20Festas%2C%20Rua%20Machado%20de%20Assis%2C%20Parque%20Estrela%20Dalva%20II%2C%20Luzi%C3%A2nia%20-%20GO&navigate=yes",
+    "uber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D=Espa%C3%A7o%20Tutu%20Festas&dropoff%5Bformatted_address%5D=Rua%20Machado%20de%20Assis%2C%20Parque%20Estrela%20Dalva%20II%2C%20Luzi%C3%A2nia%20-%20GO",
+    "exactPinVerified": false
+  },
+  "gifts": {
+    "pixKey": "05547721166",
+    "pixHolder": "Karine Yohane Freitas Wolf"
+  },
+  "countdown": {
+    "day": "28 de novembro de 2026",
+    "hour": "16h",
+    "timezone": "America/Sao_Paulo"
+  },
+  "hotspots": {
+    "confirmacao": {
+      "left": "2.5%",
+      "top": "85.9%",
+      "width": "31.4%",
+      "height": "7.9%"
+    },
+    "localizacao": {
+      "left": "34.7%",
+      "top": "85.9%",
+      "width": "30.4%",
+      "height": "7.9%"
+    },
+    "presentes": {
+      "left": "65.8%",
+      "top": "85.9%",
+      "width": "31.6%",
+      "height": "7.9%"
+    }
+  },
+  "status": {
+    "preview16x9": "pending",
+    "venuePhoto": "pending",
+    "userUploadsMedia": true,
+    "deployAuthorized": false
+  }
+}

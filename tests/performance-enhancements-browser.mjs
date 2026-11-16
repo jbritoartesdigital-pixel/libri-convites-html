@@ -6,6 +6,8 @@ import {chromium} from 'playwright';
 const html=readFileSync('painel-desempenho/index.html');
 const enhancements=readFileSync('painel-desempenho/analytics-enhancements.js');
 const passkeys=readFileSync('painel-desempenho/admin-passkeys.js');
+const multisistemas=readFileSync('painel-desempenho/multisistemas.js');
+const multiCss=readFileSync('painel-desempenho/multisistemas.css');
 const MB=1024*1024;
 const invites=[
  {title:'Convite menor',path:'/menor/',visits:30,requests:70,bytes:10*MB,mbPerVisit:0.3,consumption:{key:'light',label:'Leve'}},
@@ -46,6 +48,15 @@ const server=createServer(async(req,res)=>{
  if(path.pathname==='/painel-desempenho/convites-validos.json'){
   return reply(200,{version:1,slugs:['maior','menor']});
  }
+ if(path.pathname==='/api/desempenho/rsvp')return reply(200,{totals:{events:1,yes:3,no:0,pending:2},events:[{title:'Festa de teste',yes:3,no:0,pending:2,adults:3,children:0,recent:1}]});
+ if(path.pathname==='/api/desempenho/presentes')return reply(200,{totals:{lists:1,items:2,reserved:1,confirmedCents:0},lists:[]});
+ if(path.pathname==='/api/desempenho/pedidos')return reply(200,{totals:{orders:2,storeOrders:2,paidOrders:1,awaitingPayment:1},statuses:[{source:'store',status:'awaiting_payment',total:1,paid:0}],funnel:{instrumented:false}});
+ if(path.pathname==='/painel-desempenho/multisistemas.css'){
+  res.writeHead(200,{'content-type':'text/css'});return res.end(multiCss);
+ }
+ if(path.pathname==='/painel-desempenho/multisistemas.js'){
+  res.writeHead(200,{'content-type':'text/javascript'});return res.end(multisistemas);
+ }
  if(path.pathname==='/painel-desempenho/analytics-enhancements.js'){
   res.writeHead(200,{'content-type':'text/javascript'});return res.end(enhancements);
  }
@@ -68,6 +79,14 @@ try {
  await page.locator('#dashboardView:not(.hidden)').waitFor();
  await page.waitForFunction(()=>document.querySelector('#comparisonList')?.textContent.includes('Visitas hoje'));
  await page.waitForFunction(()=>document.querySelector('#alertLimit')?.value==='20');
+ assert.equal(await page.locator('#desMultiTabs [role="tab"]').count(),5);
+ await page.locator('#desMultiTabs [data-tab="rsvp"]').click();
+ await page.locator('#des-rows-rsvp').getByText('Festa de teste').waitFor();
+ await page.locator('#desMultiTabs [data-tab="presentes"]').click();
+ await page.locator('#des-kpis-presentes').getByText('Listas').waitFor();
+ await page.locator('#desMultiTabs [data-tab="pedidos"]').click();
+ await page.locator('#des-funnel').getByText(/Coleta de etapas ainda não disponível/).waitFor();
+ await page.locator('#desMultiTabs [data-tab="convites"]').click();
  assert.equal(await page.locator('details#mediaDetails').getAttribute('open'),null);
  assert.equal(await page.locator('#alertsList').getByText(/Pico de dados/).count(),1);
  assert.equal(await page.locator('#alertsList').getByText(/Pico de 1h/).count(),1);

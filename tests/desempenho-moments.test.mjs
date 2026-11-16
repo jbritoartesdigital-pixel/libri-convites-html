@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {Script} from "node:vm";
 
 const html=readFileSync(new URL("../painel-desempenho/index.html",import.meta.url),"utf8");
 
@@ -23,4 +24,13 @@ test("Moments metrics load independently of invitation analytics and reuse date 
   assert.match(html,/formatNumber\(total.filters\|\|0\)/);
   assert.match(html,/function renderTable\(/,"Original invitation ranking stays");
   assert.match(html,/function renderMoments\(/,"Moment rankings are separate");
+});
+
+test("Dashboard inline JavaScript remains syntactically valid",()=>{
+  const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
+    .map(match=>match[1]).filter(code=>code.trim());
+  assert.ok(scripts.length>0);
+  for(const script of scripts){
+    assert.doesNotThrow(()=>new Script(script,{filename:"painel-desempenho/index.html"}));
+  }
 });

@@ -1,0 +1,22 @@
+LIBRI-1078 | ANTHONNY JOSÉ | ENVIO DE MÍDIAS
+=========================================
+Esta pasta contém SOMENTE arquivos de arte do convite atual. Não reutilizar arquivos de outros clientes.
+
+IMAGENS:
+- capa.png / capa.jpg / capa.webp: CAPA FINAL APROVADA, com "Clique para abrir o convite".
+- final.png / final.jpg / final.webp: Card Final INTERATIVO aprovado (9:16).
+- presentes.png: arte aprovada de presentes, OBRIGATORIAMENTE com canal alfa real (PNG transparente).
+- preview.jpg: composição horizontal 16:9 própria para OG; exportar em JPEG e manter este nome.
+- local.jpg / local.png / local.webp: FOTO REAL do Bambolê Festas. Nunca usar cenário gerado por IA.
+
+Os nomes acima são apenas nomes esperados; não há mídias falsas nesta pasta. O motor resolve extensão de capa, final e local dinamicamente; presentes.png e preview.jpg têm nomes fixados.
+
+MÍDIAS NO R2 (fora do GitHub):
+https://midia.libriconvites.com.br/anthonny-jose-1-aninho/abertura.mp4
+https://midia.libriconvites.com.br/anthonny-jose-1-aninho/musica.mp3
+
+MODO D:
+A música está mixada no MP4 e o MESMO MP3 mantém o áudio no Card Final por crossfade. Confirmar a mixagem real antes do deploy.
+
+STATUS DE PUBLICAÇÃO:
+Somente preparação em main; NÃO DEPLOYADO. Fazer preflight real de áudio, imagem e interação em Android/iPhone, medir hotspots sobre as artes efetivamente enviadas e validar foto/localização/links antes de publicar.

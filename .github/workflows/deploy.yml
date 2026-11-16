@@ -2,10 +2,7 @@ name: Publicar Libri Convites
 # Release solicitado pelo chat: envelope e lista compartilhada da Bárbara.
 
 on:
-  # Publicacao excepcional, aprovada pelo usuario: somente esta atualizacao do painel.
-  push:
-    branches: [main]
-    paths: ['painel-desempenho/multisistemas.js']
+  # Somente acionamento manual (GitHub Actions > Run workflow).
   workflow_dispatch:
 
 jobs:

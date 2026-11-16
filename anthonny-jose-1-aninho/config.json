@@ -1,0 +1,84 @@
+{
+  "tituloPagina": "O Tempo Voa... ✈️ A Primeira Grande Aventura de Anthonny José",
+  "pastaCliente": "anthonny-jose-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "versaoArquivos": "20261116-a1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5531991097111",
+  "mensagemWhatsapp": "Olá! Confirmo minha presença no primeiro aninho do Anthonny José! 💙✈️",
+  "chavePix": "+5531991097111",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Bambolê Festas",
+    "linha1": "Rua Úrsula Paulino, 2328",
+    "linha2": "Betânia",
+    "linha3": "Belo Horizonte - MG, 30580-002"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Bambol%C3%AA%20Festas%2C%20Rua%20%C3%9Arsula%20Paulino%2C%202328%2C%20Bet%C3%A2nia%2C%20Belo%20Horizonte%20-%20MG%2C%2030580-002%2C%20Brasil",
+  "linkWaze": "https://www.waze.com/ul?q=Bambol%C3%AA%20Festas%2C%20Rua%20%C3%9Arsula%20Paulino%2C%202328%2C%20Bet%C3%A2nia%2C%20Belo%20Horizonte%2C%20MG%2C%20Brasil&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Bambolê Festas",
+  "uberDestinoEndereco": "Bambolê Festas, Rua Úrsula Paulino, 2328, Betânia, Belo Horizonte - MG, 30580-002, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "13.8%",
+      "top": "68.8%",
+      "width": "72.4%",
+      "height": "6.7%"
+    },
+    "localizacao": {
+      "left": "13.8%",
+      "top": "76.1%",
+      "width": "72.4%",
+      "height": "6.7%"
+    },
+    "presentes": {
+      "left": "13.8%",
+      "top": "83.3%",
+      "width": "72.4%",
+      "height": "6.7%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "14%",
+      "top": "82.7%",
+      "width": "72%",
+      "height": "10.7%"
+    }
+  },
+  "tema": {
+    "escuro": "#264968",
+    "principal": "#72B9E7",
+    "claro": "#FFF3DA",
+    "acento": "#DEB875",
+    "superficie": "#FFF9EC",
+    "texto": "#362F2B"
+  },
+  "volumeMusicaCard": 0.35,
+  "fadeEntradaMusicaMs": 500,
+  "antecedenciaFadeMusicaMs": 650,
+  "modoAudio": "D",
+  "modoConfirmacao": "whatsapp",
+  "mensagemWhatsappNao": "Olá! Infelizmente não poderei comparecer, mas desejo uma comemoração linda para o Anthonny José! 💙",
+  "tipoChavePix": "telefone",
+  "popupsImagem": {}
+}

@@ -881,6 +881,28 @@
     .advanced-detail{overflow-wrap:anywhere;min-width:0;}
     @media(max-width:680px){.advanced-fields{grid-template-columns:minmax(0,1fr);}
       .advanced-insights summary{padding:13px 12px;}.advanced-body{padding:0 12px 12px;}}
+
+    /* Libri Moments is a separate product family; invite totals remain intact. */
+    #momentsSection{margin-top:18px;}
+    .moments-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+    .moments-kpi{border:1px solid var(--border);background:var(--surface-strong);border-radius:13px;padding:12px;min-width:0}
+    .moments-kpi small{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-bottom:5px}
+    .moments-kpi strong{display:block;font-size:22px;line-height:1.15;color:var(--text);font-variant-numeric:tabular-nums}
+    .moments-type{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+    .moments-type.album{color:#4e406c;background:#f0ebfb}
+    .moments-type.filter{color:#245e56;background:#e3f5ef}
+    #momentsSection .table-wrap{overflow-x:auto}
+    #momentsSection table{min-width:690px}
+    #momentsSection td:first-child{min-width:140px;max-width:260px}
+    #momentsSection td:first-child a{font-weight:800;text-decoration:none;color:var(--accent-dark);overflow-wrap:anywhere}
+    #momentsSection td:first-child a:hover{text-decoration:underline}
+    #momentsSection td.number{font-variant-numeric:tabular-nums}
+    #momentsState{color:var(--muted);font-size:12px;line-height:1.45;min-height:18px;padding-top:6px}
+    @media(max-width:680px){
+      .moments-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #momentsSection .table-tools{gap:8px}
+      #momentsSection .table-tools>*{max-width:100%}
+    }
   </style>
 </head>
 
@@ -1268,6 +1290,42 @@
 
       </section>
 
+
+      <section class="panel table-card" id="momentsSection" aria-labelledby="momentsTitle">
+        <div class="panel-header">
+          <div>
+            <h2 id="momentsTitle" class="panel-title">Libri Moments | Álbuns e filtros</h2>
+            <div class="panel-description">Experiências independentes. Filtros são eventos próprios, mesmo sem álbum. Acessos são aberturas registradas, não pessoas únicas.</div>
+          </div>
+          <div class="table-tools">
+            <select id="momentsKind" class="table-select" aria-label="Mostrar tipo de experiência">
+              <option value="all">Álbuns e filtros</option>
+              <option value="album">Somente álbuns</option>
+              <option value="filter">Somente filtros</option>
+            </select>
+            <input id="momentsSearch" class="search" type="search" autocomplete="off" placeholder="Buscar evento…" aria-label="Buscar álbum ou filtro">
+          </div>
+        </div>
+        <div class="moments-kpis" aria-label="Resumo do Libri Moments">
+          <div class="moments-kpi"><small>Álbuns cadastrados</small><strong id="momentsAlbums">—</strong></div>
+          <div class="moments-kpi"><small>Filtros independentes</small><strong id="momentsFilters">—</strong></div>
+          <div class="moments-kpi"><small>Acessos no período</small><strong id="momentsAccesses">—</strong></div>
+          <div class="moments-kpi"><small>Compartilhamentos no período</small><strong id="momentsShares">—</strong></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Experiência</th><th>Tipo</th><th>Acessos</th><th>Via QR</th>
+              <th>Álbum aberto</th><th>Envios</th><th>Downloads</th><th>Compart.</th>
+            </tr></thead>
+            <tbody id="momentsBody">
+              <tr><td colspan="8">Carregando álbuns e filtros…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="momentsState" role="status" aria-live="polite">Período e atualização seguem o seletor acima. Eventos ainda em teste não entram neste relatório.</p>
+      </section>
+
     </main>
 
   </div>
@@ -1341,6 +1399,70 @@
       const criticalLimit = document.getElementById("criticalLimit");
       const limitsSave = document.getElementById("limitsSave");
       const limitsStatus = document.getElementById("limitsStatus");
+
+      const momentsBody=document.getElementById("momentsBody");
+      const momentsKind=document.getElementById("momentsKind");
+      const momentsSearch=document.getElementById("momentsSearch");
+      const momentsState=document.getElementById("momentsState");
+      const momentsAlbums=document.getElementById("momentsAlbums");
+      const momentsFilters=document.getElementById("momentsFilters");
+      const momentsAccesses=document.getElementById("momentsAccesses");
+      const momentsShares=document.getElementById("momentsShares");
+      let momentsData=null;
+      function renderMoments() {
+        const values=momentsData?.events||[];
+        const kind=momentsKind.value;
+        const search=momentsSearch.value.toLocaleLowerCase("pt-BR").trim();
+        const rows=values.filter(item=>
+          (kind==="all"||item.kind===kind) &&
+          (!search||String(item.title||"").toLocaleLowerCase("pt-BR").includes(search))
+        );
+        if(!rows.length){
+          momentsBody.innerHTML='<tr><td colspan="8">Nenhuma experiência encontrada para esta seleção.</td></tr>';
+          return;
+        }
+        momentsBody.innerHTML=rows.map(item=>{
+          const type=item.kind==="filter"
+            ? '<span class="moments-type filter">Filtro</span>'
+            : '<span class="moments-type album">Álbum</span>';
+          const metric=n=>formatNumber(Number(n)||0);
+          return '<tr>'+
+            '<td><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.title)+'</a></td>'+
+            '<td>'+type+'</td>'+
+            '<td class="number">'+metric(item.eventViews)+'</td>'+
+            '<td class="number">'+metric(item.qrViews)+'</td>'+
+            '<td class="number">'+(item.kind==="album"?metric(item.albumViews):"—")+'</td>'+
+            '<td class="number">'+(item.kind==="album"?metric(item.uploads):"—")+'</td>'+
+            '<td class="number">'+metric(item.downloads)+'</td>'+
+            '<td class="number">'+metric(item.shares)+'</td>'+
+          '</tr>';
+        }).join("");
+      }
+      async function loadMomentsData(period,version) {
+        momentsState.textContent="Atualizando álbuns e filtros…";
+        momentsBody.innerHTML='<tr><td colspan="8">Buscando experiências…</td></tr>';
+        try{
+          const data=await api("/moments?periodo="+encodeURIComponent(period));
+          if(version!==loadVersion || dashboardView.classList.contains("hidden"))return;
+          momentsData=data;
+          const total=data.totals||{};
+          momentsAlbums.textContent=formatNumber(total.albums||0);
+          momentsFilters.textContent=formatNumber(total.filters||0);
+          momentsAccesses.textContent=formatNumber(total.accesses||0);
+          momentsShares.textContent=formatNumber(total.shares||0);
+          momentsState.textContent="Dados registrados pelo Libri Moments, sem misturar com visitas de convites. Álbuns e filtros em teste não entram.";
+          renderMoments();
+        }catch(error){
+          if(version!==loadVersion || dashboardView.classList.contains("hidden"))return;
+          momentsData=null;
+          momentsBody.innerHTML='<tr><td colspan="8">Dados dos álbuns e filtros indisponíveis. Os convites continuam funcionando normalmente.</td></tr>';
+          momentsState.textContent=error.message||"Erro ao consultar Libri Moments.";
+          for(const cell of [momentsAlbums,momentsFilters,momentsAccesses,momentsShares])cell.textContent="—";
+        }
+      }
+      momentsKind.addEventListener("change",renderMoments);
+      momentsSearch.addEventListener("input",renderMoments);
+
       let performanceSettings = tools.normalizedSettings({});
       let configLoaded = false;
       let configPromise = null;
@@ -1869,6 +1991,8 @@
         clearError();
         setLoading();
         const period = currentPeriod;
+        // Independent endpoint: if Moments is unavailable, invite analytics still render.
+        void loadMomentsData(period,version);
         const fetchPeriod = async value => api(
           "/resumo?periodo=" + encodeURIComponent(value)
         );

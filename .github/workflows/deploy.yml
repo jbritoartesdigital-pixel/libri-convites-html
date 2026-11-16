@@ -2,10 +2,7 @@ name: Publicar Libri Convites
 # Release solicitado pelo chat: envelope e lista compartilhada da Bárbara.
 
 on:
-  # Release corretivo solicitado em 15/11, apenas para o teste de navegador.
-  push:
-    branches: [main]
-    paths: ['tests/performance-enhancements-browser.mjs']
+  # Somente acionamento manual (GitHub Actions > Run workflow).
   workflow_dispatch:
 
 jobs:

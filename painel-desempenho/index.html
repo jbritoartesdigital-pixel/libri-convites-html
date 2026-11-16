@@ -904,6 +904,7 @@
       #momentsSection .table-tools>*{max-width:100%}
     }
   </style>
+  <link rel="stylesheet" href="/painel-desempenho/multisistemas.css?v=1">
 </head>
 
 <body>
@@ -1343,6 +1344,7 @@
   </dialog>
 
   <script src="/painel-desempenho/analytics-enhancements.js?v=3"></script>
+  <script src="/painel-desempenho/multisistemas.js?v=1"></script>
   <script>
     (() => {
       "use strict";
@@ -1991,6 +1993,7 @@
         clearError();
         setLoading();
         const period = currentPeriod;
+        window.dispatchEvent(new CustomEvent("libri:desempenho-period",{detail:{period,version}}));
         // Independent endpoint: if Moments is unavailable, invite analytics still render.
         void loadMomentsData(period,version);
         const fetchPeriod = async value => api(

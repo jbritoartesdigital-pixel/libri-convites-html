@@ -1,0 +1,21 @@
+name: Validar dashboard multissistemas
+on:
+  pull_request:
+    paths:
+      - 'painel-desempenho/index.html'
+      - 'painel-desempenho/multisistemas.js'
+      - 'painel-desempenho/multisistemas.css'
+      - 'tests/desempenho-multisistemas.test.mjs'
+      - '.github/workflows/validar-desempenho-multisistemas.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/desempenho-multisistemas.test.mjs tests/desempenho-moments.test.mjs

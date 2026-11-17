@@ -1,0 +1,85 @@
+{
+  "tituloPagina": "Théo Luís na Pista dos 2 Anos!",
+  "pastaCliente": "theo-luis-2-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.png",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.png",
+  "presentesArquivo": "imagens/presentes.png",
+  "previewArquivo": "imagens/preview.png",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "volumeMusicaCard": 0.35,
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "numeroWhatsapp": "5521988644677",
+  "mensagemWhatsapp": "Olá! 🏁 Confirmo minha presença na festa de 2 aninhos do Théo Luís! ❤️",
+  "mensagemWhatsappNao": "Olá! ❤️ Muito obrigado pelo convite! Infelizmente não poderei participar da festa do Théo Luís, mas desejo uma comemoração linda e cheia de alegria! 🏁",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Salão Gi Festas e Eventos",
+    "linha1": "Rua Paulo Barreto, 22",
+    "linha2": "Laranjal",
+    "linha3": "São Gonçalo - RJ, 24720-010"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/place/Sal%C3%A3o+Gi+Festas+e+Eventos+-+R.+Paulo+Barreto,+22+-+Laranjal,+S%C3%A3o+Gon%C3%A7alo+-+RJ,+24720-010/@-22.8145046,-42.997398,15z/data=!4m6!3m5!1s0x9990ea62ef6789:0xc91c9a6b4d0d0f37!8m2!3d-22.8145046!4d-42.997398!16s%2Fg%2F11gx_nctv7",
+  "linkWaze": "https://waze.com/ul?ll=-22.8145046%2C-42.997398&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Salão Gi Festas e Eventos",
+  "uberDestinoEndereco": "Rua Paulo Barreto, 22, Laranjal, São Gonçalo - RJ, 24720-010",
+  "uberDestinoLatitude": -22.8145046,
+  "uberDestinoLongitude": -42.997398,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "9.0%",
+      "top": "63.2%",
+      "width": "79.0%",
+      "height": "7.7%"
+    },
+    "confirmacao": {
+      "left": "8.1%",
+      "top": "72.2%",
+      "width": "82.0%",
+      "height": "8.2%"
+    },
+    "presentes": {
+      "left": "8.1%",
+      "top": "82.2%",
+      "width": "82.0%",
+      "height": "8.3%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "popupsImagem": {},
+  "tema": {
+    "escuro": "#451A11",
+    "principal": "#C92017",
+    "claro": "#FFF9EE",
+    "acento": "#FFCF39",
+    "superficie": "#FFF8E9",
+    "texto": "#3E2319"
+  }
+}

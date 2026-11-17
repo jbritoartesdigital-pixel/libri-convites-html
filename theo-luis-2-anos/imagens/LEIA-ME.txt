@@ -1,10 +1,10 @@
 LIBRI-1079 | THÉO LUÍS | ARQUIVOS ESPERADOS
 
 GitHub theo-luis-2-anos/imagens:
-- capa.png (imagem abertura vertical 9:16 com CTA Clique para entrar no Box 95)
-- final.png (Card Final 941 x 1672, com 3 botoes)
+- capa.webp (imagem abertura vertical 9:16 com CTA Clique para entrar no Box 95)
+- final.webp (Card Final 941 x 1672, com 3 botoes)
 - presentes.png (painel com PNG transparente)
-- preview.png (preview horizontal 16:9 ja produzido; workflow MANUAL cria preview-otimizada.jpg)
+- preview.webp (preview horizontal 16:9 ja produzido; workflow MANUAL cria preview-otimizada.jpg)
 
 R2 theo-luis-2-anos/:
 - abertura.mp4 (video COMPLETO com musica incorporada, MODO D)
@@ -15,7 +15,7 @@ Localizacao HTML: SEM FOTO. A ausencia da foto e aprovacao do projeto.
 Confirmacao: popup HTML Sim/Nao que abre WhatsApp. Numero validado no briefing: 5521988644677.
 Recadinho: popup HTML apos video real ou Pular, com X.
 
-Arquivos acima sao NOMES DE UPLOAD ESPERADOS, nao comprovam que ja existem. Se subir com outra extensao, atualizar config/OG.
+Artes conferidas na main: capa.webp, final.webp, presentes.png e preview.webp. A imagem preview-otimizada.jpg ainda depende do workflow MANUAL. Se subir com outra extensao, atualizar config/OG.
 ANTES DO DEPLOY: confirmar arquivos, mixagem Modo D, offsets e crossfade, primeiro frame, Pular 7 segundos, hotspots sobre a arte, Maps/Waze/Uber, popups e navegadores iOS/Android.
 
 NAO EXECUTAR DEPLOY SEM AUTORIZACAO.

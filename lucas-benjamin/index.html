@@ -658,7 +658,7 @@
     .presentes-shell .modal-fechar{top:0;right:0}
     .rsvp-shell{display:flex;flex-direction:column}
     .rsvp-frame{flex:1;min-height:0;height:auto}
-    .rsvp-fallback{display:block;flex-shrink:0;padding:11px 54px 12px 18px;color:var(--tema-principal);text-align:center;font:600 13px system-ui,sans-serif;text-decoration:underline;background:var(--tema-superficie)}
+
     .aviso-prazo{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;z-index:1500;padding:20px;background:#0c0404c7;backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,visibility .18s}
     .aviso-prazo.aberto{opacity:1;visibility:visible;pointer-events:auto}
     .aviso-prazo-cartao{width:min(92vw,390px);position:relative;text-align:center;background:linear-gradient(155deg,#fff8e8,#ffefd0);color:#38241b;border:4px solid #dbaa36;box-shadow:0 22px 65px #0008;border-radius:26px;padding:32px 23px 23px;font:500 16px/1.5 system-ui,sans-serif}
@@ -805,7 +805,6 @@
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
       ></iframe>
-      <a id="abrirRsvpExterno" class="rsvp-fallback" href="https://confirmacao.libriconvites.com.br/e/lucas-benjamin-1-aninho" target="_blank" rel="noopener noreferrer">Abrir confirmação em nova aba</a>
       </div>
   </div>
 
@@ -816,7 +815,7 @@
       <div class="aviso-prazo-flag" aria-hidden="true">🏁</div>
       <h2 id="avisoPrazoTitulo">Atenção, pilotos!</h2>
       <p>Para organizar essa corrida tão especial, pedimos que confirme sua presença até:</p>
-      <strong>10/12/2026</strong>
+      <strong>05/12/2026</strong>
       <p>É só utilizar o botão <b>Confirmar Presença</b> no convite.</p>
       <button id="entendiPrazo" class="aviso-prazo-ok" type="button">Entendi!</button>
     </div>
@@ -876,7 +875,6 @@
       const entendiPrazo = document.getElementById("entendiPrazo");
       const fecharRSVP = document.getElementById("fecharRSVP");
       const rsvpFrame = document.getElementById("rsvpFrame");
-      const abrirRsvpExterno = document.getElementById("abrirRsvpExterno");
 
       const presentesImagem = document.getElementById("presentesImagem");
 
@@ -1365,7 +1363,6 @@
           urlIncorporada.searchParams.set("embed", "1");
         }
         const destino = urlIncorporada.href;
-        abrirRsvpExterno.href = url;
         if (rsvpFrame.src !== destino) {
           rsvpFrame.src = destino;
         }

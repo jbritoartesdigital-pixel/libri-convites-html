@@ -1,0 +1,15 @@
+LIBRI-1081 | Lucas Benjamin | Pasta imagens
+
+Subir aqui:
+capa.png / capa.jpg / capa.webp = abertura fechada com CTA
+final.png / final.jpg / final.webp = Card Final aprovado com três botões
+presentes.png = arte transparente das Sugestões de Presentes
+preview.png / preview.jpg / preview.webp = prévia própria 16:9
+local.png / local.jpg / local.webp = foto REAL da Escola Municipal João Marques de Araújo
+
+R2 (NÃO nesta pasta):
+https://midia.libriconvites.com.br/lucas-benjamin/abertura.mp4
+https://midia.libriconvites.com.br/lucas-benjamin/musica.mp3
+
+MP4 com música (Modo D); MP3 da mesma faixa. Ajustar crossfade após testar mídias reais.
+Sem deploy nesta etapa. Testar mobile, links de mapas, foto real, OG, hot spots, RSVP e áudio antes de autorizar publicar.

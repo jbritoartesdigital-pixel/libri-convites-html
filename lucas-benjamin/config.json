@@ -39,22 +39,22 @@
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
     "localizacao": {
-      "left": "10.0%",
-      "top": "70.8%",
-      "width": "80.0%",
-      "height": "6.3%"
+      "left": "9.0%",
+      "top": "70.65%",
+      "width": "81.5%",
+      "height": "6.7%"
     },
     "confirmacao": {
-      "left": "9.0%",
-      "top": "78.7%",
-      "width": "82.0%",
-      "height": "6.3%"
+      "left": "8.0%",
+      "top": "78.5%",
+      "width": "84.0%",
+      "height": "6.7%"
     },
     "presentes": {
-      "left": "7.5%",
-      "top": "86.6%",
-      "width": "85.0%",
-      "height": "6.5%"
+      "left": "6.7%",
+      "top": "86.5%",
+      "width": "86.6%",
+      "height": "6.8%"
     }
   },
   "hotspotPresentes": {
@@ -79,5 +79,6 @@
   "fadeEntradaMusicaMs": 500,
   "modoConfirmacao": "libri-rsvp",
   "linkRSVP": "https://confirmacao.libriconvites.com.br/e/lucas-benjamin-1-aninho",
-  "popupsImagem": {}
+  "popupsImagem": {},
+  "prazoConfirmacao": "2026-12-05"
 }

@@ -191,6 +191,92 @@
       cursor: pointer;
     }
 
+    /* LIBRI-1083 | CTA LED da Carreta: apenas capa, sem alterar hotspots. */
+    #abrirConvite .cta-show {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(24px, 7.3%, 95px);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: max-content;
+      max-width: calc(100% - 34px);
+      min-height: 54px;
+      padding: 13px 20px;
+      border: 2px solid #ffe374;
+      border-radius: 999px;
+      background: linear-gradient(115deg, rgba(19,11,68,.96), rgba(52,12,95,.97) 52%, rgba(13,30,85,.96));
+      color: #fff6dc;
+      font: 900 clamp(13px, 3.4vw, 18px)/1.18 system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: .025em;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px #ff5deb, 0 0 15px rgba(255,71,220,.8);
+      box-shadow:
+        0 0 0 4px rgba(10,6,39,.76),
+        0 0 13px rgba(255,228,103,.94),
+        0 0 28px rgba(255,47,207,.65),
+        0 0 42px rgba(32,216,255,.48);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      animation: ctaShowPulse 1.8s ease-in-out infinite;
+      isolation: isolate;
+    }
+    #abrirConvite .cta-show::before,
+    #abrirConvite .cta-show::after {
+      content: "";
+      display: block;
+      flex: 0 0 9px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff9c2;
+      box-shadow: 0 0 0 2px #ffce46, 0 0 10px 4px #ff4acd, 0 0 17px #28e0ff;
+      animation: ctaShowLights 1.4s ease-in-out infinite alternate;
+    }
+    #abrirConvite .cta-show::after {
+      animation-delay: -.7s;
+    }
+    @keyframes ctaShowPulse {
+      0%,100% {
+        transform: translateX(-50%) scale(1);
+        filter: brightness(1);
+        box-shadow: 0 0 0 4px rgba(10,6,39,.76), 0 0 13px #ffe467, 0 0 28px rgba(255,47,207,.65), 0 0 42px rgba(32,216,255,.48);
+      }
+      50% {
+        transform: translateX(-50%) scale(1.055);
+        filter: brightness(1.18);
+        box-shadow: 0 0 0 4px rgba(10,6,39,.76), 0 0 20px #ffe467, 0 0 38px #ff39df, 0 0 52px rgba(32,216,255,.75);
+      }
+    }
+    @keyframes ctaShowLights {
+      from {
+        background: #45efff;
+        box-shadow: 0 0 0 2px #5acbff, 0 0 9px 4px #4adaff, 0 0 15px #ed45ff;
+      }
+      to {
+        background: #fff9c2;
+        box-shadow: 0 0 0 2px #ffce46, 0 0 10px 4px #ff4acd, 0 0 17px #28e0ff;
+      }
+    }
+    @media (max-width: 390px) {
+      #abrirConvite .cta-show {
+        padding: 13px 13px;
+        gap: 7px;
+        font-size: 12px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #abrirConvite .cta-show,
+      #abrirConvite .cta-show::before,
+      #abrirConvite .cta-show::after {
+        animation: none !important;
+      }
+    }
+
     #pular {
       position: fixed;
       right: max(16px, calc(env(safe-area-inset-right) + 16px));
@@ -676,8 +762,10 @@
       <button
         id="abrirConvite"
         type="button"
-        aria-label="Abrir convite"
-      ></button>
+        aria-label="Clique para começar o show"
+      >
+        <span class="cta-show" aria-hidden="true">Clique para começar o show</span>
+      </button>
     </div>
   </section>
 

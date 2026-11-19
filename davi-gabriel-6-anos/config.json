@@ -1,0 +1,85 @@
+{
+  "tituloPagina": "Davi Gabriel | 6 Anos no Ritmo da Carreta da Alegria",
+  "pastaCliente": "davi-gabriel-6-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "versaoArquivos": "20261119-a1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "556294021673",
+  "mensagemWhatsapp": "Olá! 🎉 Confirmo minha presença na festa de 6 anos do Davi Gabriel! 🚛💙",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "B eventos",
+    "linha1": "Rua Dona Gercina Borges Teixeira, 720, Qd. 55, Lt. 16",
+    "linha2": "Bairro Ilda",
+    "linha3": "Aparecida de Goiânia - GO, 74935-610"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=B%20eventos%2C%20Rua%20Dona%20Gercina%20Borges%20Teixeira%2C%20720%2C%20quadra%2055%20lote%2016%2C%20Bairro%20Ilda%2C%20Aparecida%20de%20Goi%C3%A2nia%2C%20GO%2C%20Brasil",
+  "linkWaze": "https://www.waze.com/ul?q=B%20eventos%2C%20Rua%20Dona%20Gercina%20Borges%20Teixeira%2C%20720%2C%20quadra%2055%20lote%2016%2C%20Bairro%20Ilda%2C%20Aparecida%20de%20Goi%C3%A2nia%2C%20GO%2C%20Brasil&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "B eventos",
+  "uberDestinoEndereco": "B eventos, Rua Dona Gercina Borges Teixeira, 720, quadra 55 lote 16, Bairro Ilda, Aparecida de Goiânia, GO, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "42.8%",
+      "top": "44.0%",
+      "width": "49.0%",
+      "height": "7.4%"
+    },
+    "localizacao": {
+      "left": "42.0%",
+      "top": "51.6%",
+      "width": "50.0%",
+      "height": "7.4%"
+    },
+    "presentes": {
+      "left": "41.0%",
+      "top": "59.0%",
+      "width": "51.0%",
+      "height": "7.5%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#0a1036",
+    "principal": "#FC3AF3",
+    "claro": "#FDF4C2",
+    "acento": "#FFD857",
+    "superficie": "#17134D",
+    "texto": "#FFFFFF"
+  },
+  "volumeMusicaCard": 0.35,
+  "fadeEntradaMusicaMs": 500,
+  "antecedenciaFadeMusicaMs": 650,
+  "modoAudio": "D",
+  "modoConfirmacao": "whatsapp",
+  "mensagemWhatsappNao": "Olá! Infelizmente não poderei ir à festa do Davi Gabriel, mas desejo uma comemoração linda e cheia de alegria! 💙",
+  "tipoChavePix": "",
+  "popupsImagem": {},
+  "linkRSVP": ""
+}

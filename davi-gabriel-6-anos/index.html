@@ -20,17 +20,17 @@
   <meta property="og:title" content="Davi Gabriel | 6 Anos no Ritmo da Carreta da Alegria">
   <meta property="og:description" content="A Carreta da Alegria chegou para celebrar os 6 anos do Davi Gabriel! 🚛🎉 Abra o convite e venha fazer parte dessa festa!">
   <meta property="og:url" content="https://libriconvites.com.br/davi-gabriel-6-anos/">
-  <meta property="og:image" content="https://libriconvites.com.br/davi-gabriel-6-anos/imagens/preview.png?v=20261119-a1">
-  <meta property="og:image:secure_url" content="https://libriconvites.com.br/davi-gabriel-6-anos/imagens/preview.png?v=20261119-a1">
+  <meta property="og:image" content="https://libriconvites.com.br/davi-gabriel-6-anos/imagens/preview.png?v=20261119-a2">
+  <meta property="og:image:secure_url" content="https://libriconvites.com.br/davi-gabriel-6-anos/imagens/preview.png?v=20261119-a2">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Davi Gabriel | 6 Anos no Ritmo da Carreta da Alegria">
   <meta name="twitter:description" content="A Carreta da Alegria chegou para celebrar os 6 anos do Davi Gabriel! 🚛🎉 Abra o convite e venha fazer parte dessa festa!">
-  <meta name="twitter:image" content="https://libriconvites.com.br/davi-gabriel-6-anos/imagens/preview.png?v=20261119-a1">
+  <meta name="twitter:image" content="https://libriconvites.com.br/davi-gabriel-6-anos/imagens/preview.png?v=20261119-a2">
 
   <script>
     /* LIBRI WEB | HTML + JSON SEPARADOS */
-    window.CONFIG_PROMISE = fetch("config.json?v=20261119-a1", { cache: "no-store" })
+    window.CONFIG_PROMISE = fetch("config.json?v=20261119-a2", { cache: "no-store" })
       .then((resposta) => {
         if (!resposta.ok) throw new Error(`Falha ao carregar config.json: ${resposta.status}`);
         return resposta.json();
@@ -268,8 +268,7 @@
     #pular:focus-visible,
     #controleSom:focus-visible,
     .modal button:focus-visible,
-    #fecharPresentes:focus-visible,
-    #hotspotPix:focus-visible {
+    #fecharPresentes:focus-visible {
       outline: 2px solid rgba(255,255,255,.96);
       outline-offset: -3px;
     }
@@ -544,35 +543,6 @@
       background: #fff;
     }
 
-    #hotspotPix {
-      z-index: 6;
-    }
-
-    #toastPix {
-      position: absolute;
-      left: 50%;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      z-index: 9;
-      transform: translate(-50%, 10px);
-      padding: 11px 16px;
-      border-radius: 999px;
-      background: rgba(112,75,58,.94);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 800;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    #toastPix.visivel {
-      opacity: 1;
-      visibility: visible;
-      transform: translate(-50%, 0);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       #capaTela,
       #videoTela,
@@ -580,8 +550,7 @@
       .modal,
       .modal-card,
       .presentes-modal,
-      #presentesImagem,
-      #toastPix {
+      #presentesImagem {
         transition-duration: 1ms !important;
       }
     }
@@ -596,7 +565,7 @@
     .confirmacao-cabecalho p {color:#604e40;margin:0;line-height:1.5;font-size:15px;}
     .presentes-shell {background:transparent!important;border:none!important;box-shadow:none!important;overflow:visible!important;}
     #presentesImagem {background:transparent!important;object-fit:contain;}
-    #hotspotPix:focus-visible,.hotspot:focus-visible {outline:2px dashed #275e88;outline-offset:-2px;}
+    .hotspot:focus-visible {outline:2px dashed #275e88;outline-offset:-2px;}
     /* Keyboard only: no white outline on touch hotspots. */
   @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
 
@@ -622,8 +591,7 @@
     .aviso-item { margin: 10px 0; padding: 14px 12px; border: 1px solid rgba(255,255,255,.26); border-radius: 14px; background: rgba(255,255,255,.08); font: 600 16px/1.45 system-ui,sans-serif; }
     #avisosEntendi { margin: 16px auto 0; min-height: 48px; padding: 10px 26px; border: 1px solid #ffe27c; border-radius: 999px; background: #ffe27c; color:#17133b; font: 800 17px system-ui,sans-serif; cursor: pointer; }
     #avisosEntendi:focus-visible, #avisosFechar:focus-visible { outline: 3px solid white; outline-offset: 3px; }
-    /* A arte aprovada de presentes não tem Pix: sem hotspot extra. */
-    #hotspotPix { display: none !important; pointer-events: none !important; }
+    /* Localização e Presentes são pop-ups HTML, sem Pix. */
 
   </style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
@@ -745,8 +713,6 @@
     <div class="presentes-shell">
       <button id="fecharPresentes" class="modal-fechar" type="button" aria-label="Fechar sugest&#245;es de presentes">&times;</button>
       <img id="presentesImagem" alt="Sugest&#245;es de presentes" draggable="false">
-      <button id="hotspotPix" class="hotspot" type="button" aria-label="Copiar chave Pix"></button>
-      <div id="toastPix" role="status" aria-live="polite">Chave Pix copiada!</div>
     </div>
   </div>
 
@@ -844,9 +810,7 @@
 
       const modalPresentes = document.getElementById("modalPresentes");
       const presentesImagem = document.getElementById("presentesImagem");
-      const hotspotPix = document.getElementById("hotspotPix");
       const fecharPresentes = document.getElementById("fecharPresentes");
-      const toastPix = document.getElementById("toastPix");
 
       let conviteAberto = false;
       let finalAtivo = false;
@@ -1009,7 +973,6 @@
       posicionar(hotspotConfirmacao, CONFIG.hotspotsFinal.confirmacao);
       posicionar(hotspotLocalizacao, CONFIG.hotspotsFinal.localizacao);
       posicionar(hotspotPresentes, CONFIG.hotspotsFinal.presentes);
-      posicionar(hotspotPix, CONFIG.hotspotPresentes.pix);
       tituloLocalizacao.textContent = CONFIG.local.nome;
       enderecoTexto.innerHTML = [
         CONFIG.local.linha1,
@@ -1345,38 +1308,6 @@
 
       function fecharPresentesModal() {
         modalPresentes.classList.remove("aberto");
-        toastPix.classList.remove("visivel");
-      }
-
-      async function copiarChavePix() {
-        const chave = String(CONFIG.chavePix || "");
-        if (!chave) return;
-
-        let copiou = false;
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(chave);
-            copiou = true;
-          } catch (_) {}
-        }
-
-        if (!copiou) {
-          const area = document.createElement("textarea");
-          area.value = chave;
-          area.setAttribute("readonly", "");
-          area.style.position = "fixed";
-          area.style.opacity = "0";
-          document.body.appendChild(area);
-          area.select();
-          try { copiou = document.execCommand("copy"); } catch (_) {}
-          area.remove();
-        }
-
-        if (copiou) {
-          toastPix.classList.add("visivel");
-          clearTimeout(copiarChavePix.timer);
-          copiarChavePix.timer = setTimeout(() => toastPix.classList.remove("visivel"), 1800);
-        }
       }
 
       function alternarSom() {
@@ -1434,7 +1365,6 @@
       modalConfirmacao.addEventListener("click", e => {if(e.target===modalConfirmacao) fecharConfirmacaoModal();});
       hotspotLocalizacao.addEventListener("click", abrirLocalizacao);
       hotspotPresentes.addEventListener("click", abrirPresentes);
-      hotspotPix.addEventListener("click", copiarChavePix);
 
       abrirGoogleMaps.addEventListener("click", () => abrirDestino(CONFIG.linkMapa));
       abrirWaze.addEventListener("click", () => abrirDestino(CONFIG.linkWaze));

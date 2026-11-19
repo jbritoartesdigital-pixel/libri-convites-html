@@ -206,15 +206,15 @@
       padding: 15px 18px;
       border: 3px solid #ffdf27;
       border-radius: 21px;
-      background: linear-gradient(115deg,#151045 0%,#50117d 45%,#15104d 100%);
+      background: linear-gradient(115deg,#051d36 0%,#075779 45%,#05253f 100%);
       color: #fffdf5;
       font: 900 clamp(12px, 3.5vw, 18px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
       text-transform: uppercase;
       letter-spacing: .03em;
       text-align: center;
       text-wrap: balance;
-      text-shadow: 0 2px 2px rgba(0,0,0,.9), 0 0 10px #ff40df, 0 0 18px #fb2db2;
-      box-shadow: 0 0 0 3px #230953,0 0 13px 3px #ffe444,0 0 27px 6px rgba(255,29,217,.95),0 0 40px 8px rgba(34,222,255,.72);
+      text-shadow: 0 2px 2px rgba(0,0,0,.9), 0 0 10px #1fe1fa, 0 0 18px #19b7f4;
+      box-shadow: 0 0 0 3px #031e31,0 0 13px 3px #ffe444,0 0 27px 6px rgba(64,221,160,.90),0 0 40px 8px rgba(34,222,255,.72);
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
@@ -230,7 +230,7 @@
       height: 10px;
       border-radius: 50%;
       background: #ffe344;
-      box-shadow: 0 0 0 2px #fff,0 0 13px 5px #ff33d5,0 0 20px 7px rgba(38,230,255,.7);
+      box-shadow: 0 0 0 2px #fff,0 0 13px 5px #8bed48,0 0 20px 7px rgba(38,230,255,.7);
       animation: libriCtaCarretaLeds 1.1s ease-in-out infinite alternate;
     }
     #abrirConvite .cta-show::after { animation-delay: -.55s; }
@@ -238,17 +238,17 @@
       0%,100% {
         transform: translateX(-50%) scale(1);
         border-color:#ffe34e;
-        box-shadow:0 0 0 3px #230953,0 0 13px 3px #ffe444,0 0 27px 6px rgba(255,29,217,.95),0 0 40px 8px rgba(34,222,255,.72);
+        box-shadow:0 0 0 3px #031e31,0 0 13px 3px #ffe444,0 0 27px 6px rgba(64,221,160,.90),0 0 40px 8px rgba(34,222,255,.72);
       }
       50% {
         transform: translateX(-50%) scale(1.07);
         border-color:#43ecff;
-        box-shadow:0 0 0 3px #230953,0 0 22px 5px #43ecff,0 0 34px 8px rgba(255,29,217,.95),0 0 49px 12px rgba(255,230,70,.85);
+        box-shadow:0 0 0 3px #031e31,0 0 22px 5px #43ecff,0 0 34px 8px rgba(64,221,160,.90),0 0 49px 12px rgba(255,230,70,.85);
       }
     }
     @keyframes libriCtaCarretaLeds {
-      from { background:#32e7ff;box-shadow:0 0 0 2px #fff,0 0 13px 5px #22e2ff,0 0 20px 7px #f132d2; }
-      to { background:#ffe344;box-shadow:0 0 0 2px #fff,0 0 13px 5px #ff33d5,0 0 20px 7px #ffe444; }
+      from { background:#32e7ff;box-shadow:0 0 0 2px #fff,0 0 13px 5px #22e2ff,0 0 20px 7px #ffe346; }
+      to { background:#ffe344;box-shadow:0 0 0 2px #fff,0 0 13px 5px #8bed48,0 0 20px 7px #ffe444; }
     }
     @media(max-width:390px) {
       #abrirConvite .cta-show { padding:13px 11px; gap:7px; font-size:clamp(12px,3.2vw,14px); }
@@ -490,32 +490,6 @@
       object-position: center;
     }
 
-    .localizacao-icone {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
-      border: 1px solid color-mix(in srgb, var(--tema-principal) 28%, transparent);
-      border-radius: 50%;
-      color: var(--tema-texto);
-      background:
-        linear-gradient(145deg,
-          color-mix(in srgb, var(--tema-claro) 78%, #fff),
-          color-mix(in srgb, var(--tema-acento) 22%, #fff));
-      box-shadow: 0 10px 26px color-mix(in srgb, var(--tema-principal) 14%, transparent);
-    }
-
-    .localizacao-icone svg {
-      width: 28px;
-      height: 28px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
     .modal-titulo {
       margin: 0 42px 10px;
       font-family: Georgia, "Times New Roman", serif;
@@ -665,101 +639,104 @@
     /* Localização e Presentes são pop-ups HTML, sem Pix. */
 
 
-    /* LIBRI-1083 | Alto contraste dos pop-ups HTML, inspirado nas luzes da carreta.
-       Não altera o Card Final nem os hotspots. */
+    /* LIBRI-1083 | Pop-ups da Carreta: azul noite, ciano, verde-limão e amarelo.
+       Contraste forte, sem lilás/rosa, foto do local preservada. */
     #modalLocalizacao .modal-card,
     #modalConfirmacao .modal-card {
-      color:#211244;
-      border:2px solid #ee2bd4;
-      background:linear-gradient(150deg,#eea1f6 0%,#ffe59b 42%,#fff0bf 76%,#e3b7ff 100%);
-      box-shadow:0 0 0 2px #3a176d,0 0 25px rgba(242,33,222,.5),0 20px 66px rgba(18,7,55,.58);
+      color:#f7fcff;
+      border:2px solid #25d9ef;
+      background:linear-gradient(150deg,#071b35 0%,#0a3457 48%,#08616b 100%);
+      box-shadow:0 0 0 2px #071326,0 0 22px rgba(26,214,255,.38),0 20px 64px rgba(0,10,28,.72);
     }
     #modalLocalizacao .modal-card::before,
     #modalLocalizacao .modal-card::after,
     #modalConfirmacao .modal-card::before,
-    #modalConfirmacao .modal-card::after { opacity:.18; }
+    #modalConfirmacao .modal-card::after { opacity:.15; }
     #modalLocalizacao .modal-conteudo,
     #modalConfirmacao .confirmacao-cabecalho,
     #modalConfirmacao .confirmacao-opcoes { position:relative;z-index:2; }
     #modalLocalizacao .modal-fechar,
     #modalConfirmacao .modal-fechar {
-      background:#3c1877;
+      background:#062c4e;
       color:#fff;
-      border:2px solid #ffda39;
-      box-shadow:0 3px 15px rgba(24,6,64,.38);
+      border:2px solid #ffe346;
+      box-shadow:0 3px 15px rgba(0,0,0,.4);
       opacity:1;
     }
+    #modalLocalizacao .modal-conteudo { padding-top:25px; }
     #modalLocalizacao .modal-titulo {
-      color:#201049;
+      color:#ffe346;
       font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
       font-weight:900;
       letter-spacing:-.03em;
-      text-shadow:0 1px 0 rgba(255,255,255,.3);
-    }
-    #modalLocalizacao .localizacao-icone {
-      color:#fff;
-      background:linear-gradient(140deg,#ee19be,#7a24db);
-      border:2px solid #ffe138;
-      box-shadow:0 0 0 3px rgba(98,20,144,.12),0 6px 22px rgba(221,23,179,.5);
+      text-shadow:0 2px 6px rgba(0,0,0,.5);
     }
     #modalLocalizacao .localizacao-divisor {
       height:4px;width:100px;opacity:1;
-      background:linear-gradient(90deg,#e91ac2,#6422c4,#ffd628);
+      background:linear-gradient(90deg,#29dfff,#8bed48,#ffe346);
     }
     #modalLocalizacao .endereco {
       color:#fff;
-      background:#321858;
-      border:2px solid #ad62f4;
-      box-shadow:0 7px 20px rgba(29,9,83,.2);
-      font-weight:600;
+      background:#09243d;
+      border:2px solid #22bcd6;
+      box-shadow:0 7px 20px rgba(0,0,0,.22);
+      font-weight:650;
       line-height:1.55;
     }
     #modalLocalizacao .acao-principal {
-      color:#fff;
-      background:linear-gradient(110deg,#ef17c8,#a61ee2);
-      border:1px solid #af149d;
-      box-shadow:0 4px 0 #771278,0 8px 20px rgba(188,18,170,.24);
+      color:#031a2e;
+      background:linear-gradient(110deg,#27e4fa,#10b7ee);
+      border:1px solid #0593bb;
+      box-shadow:0 4px 0 #08718a,0 8px 20px rgba(0,190,236,.23);
     }
     #modalLocalizacao .acao-rota {
-      color:#21103e;
-      background:linear-gradient(115deg,#ffe33b,#ffc629);
+      color:#17200e;
+      background:linear-gradient(115deg,#ffe75c,#ffce20);
       border:1px solid #d6a51a;
-      box-shadow:0 4px 0 #d19c17,0 8px 20px rgba(187,122,17,.17);
+      box-shadow:0 4px 0 #ad8112,0 8px 20px rgba(187,122,17,.17);
     }
     #modalLocalizacao .acao-uber {
       color:#fff;
-      background:#080808;
-      border:1px solid #080808;
-      box-shadow:0 4px 0 #412674,0 8px 20px rgba(0,0,0,.2);
+      background:#080c11;
+      border:1px solid #05080d;
+      box-shadow:0 4px 0 #061a2e,0 8px 20px rgba(0,0,0,.28);
     }
     #modalConfirmacao .confirmacao-cabecalho h2 {
-      color:#251047;
+      color:#ffe346;
       font-weight:900;
-      text-shadow:0 1px 0 rgba(255,255,255,.26);
+      text-shadow:0 2px 6px rgba(0,0,0,.44);
     }
     #modalConfirmacao .confirmacao-cabecalho p {
-      color:#2a1745;
+      color:#fff;
       font-weight:700;
       opacity:1;
       line-height:1.45;
     }
     #modalConfirmacao .confirmacao-opcoes button {
-      color:#fff;
-      background:linear-gradient(115deg,#ef19c6,#a124db);
-      border:2px solid #94169c;
-      box-shadow:0 4px 0 #6d1574,0 8px 18px rgba(173,15,146,.24);
+      color:#092b24;
+      background:linear-gradient(115deg,#9df046,#40dca7);
+      border:2px solid #0b996c;
+      box-shadow:0 4px 0 #0d795d,0 8px 18px rgba(5,209,136,.22);
       font-weight:900;
     }
     #modalConfirmacao .confirmacao-opcoes button:last-child {
-      color:#23113f;
-      background:linear-gradient(115deg,#ffe347,#ffcb27);
-      border:2px solid #cc9c18;
-      box-shadow:0 4px 0 #ae7f12,0 8px 18px rgba(173,119,10,.17);
+      color:#0c2c49;
+      background:linear-gradient(115deg,#fff4a3,#ffd744);
+      border:2px solid #c5961b;
+      box-shadow:0 4px 0 #a67a12,0 8px 18px rgba(207,160,19,.16);
     }
+    #modalAvisos .modal-card {
+      background:linear-gradient(150deg,#071b35 0%,#0a3457 65%,#08616b);
+      border-color:#ffe346;
+      box-shadow:0 0 22px rgba(26,214,255,.25),0 18px 60px rgba(0,0,0,.6);
+    }
+    #modalAvisos .modal-fechar { background:#062c4e; border-color:#ffe346; }
     #modalLocalizacao .modal-acoes button:focus-visible,
     #modalConfirmacao .confirmacao-opcoes button:focus-visible,
     #modalLocalizacao .modal-fechar:focus-visible,
-    #modalConfirmacao .modal-fechar:focus-visible { outline:3px solid #26114b;outline-offset:3px; }
+    #modalConfirmacao .modal-fechar:focus-visible {
+      outline:3px solid #fff;outline-offset:3px;
+    }
     @media(prefers-reduced-motion:reduce) {
       #modalLocalizacao .modal-acoes button,
       #modalConfirmacao .confirmacao-opcoes button { transition:none !important; }
@@ -863,12 +840,6 @@
       </div>
 
       <div class="modal-conteudo">
-        <div class="localizacao-icone" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11z"></path>
-            <circle cx="12" cy="10" r="2.2"></circle>
-          </svg>
-        </div>
         <h2 id="tituloLocalizacao" class="modal-titulo"></h2>
         <div class="localizacao-divisor" aria-hidden="true"></div>
         <p id="enderecoTexto" class="endereco"></p>

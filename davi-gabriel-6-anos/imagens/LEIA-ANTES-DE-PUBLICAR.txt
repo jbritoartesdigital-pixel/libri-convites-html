@@ -1,0 +1,20 @@
+LIBRI-1083 | Davi Gabriel
+Arquivos que precisam ser conferidos/enviados nesta pasta:
+- capa.png (imagem de abertura aprovada)
+- final.png (Card Final aprovado, 9:16)
+- presentes.png (arte transparente aprovada, 3:4)
+- preview.png (arte PROPRIA 16:9; ainda pendente)
+- local.png (FOTO REAL do B eventos; ainda pendente)
+
+No R2, sob davi-gabriel-6-anos/:
+- abertura.mp4
+- musica.mp3
+
+CONFIRMAR antes de deploy:
+1. Nome real dos objetos no R2 e URLs/codec/Range.
+2. Número do WhatsApp: o número do pedido foi usado como candidato de confirmação, precisa validar o destino com a cliente.
+3. Modo D: MP4 de produção com música, MP3 correspondente, offsets e crossfade por audição.
+4. Foto real, preview 16:9, hotspots e funcionamento iOS/Android.
+5. Avisos: modal automático após Card (também ao pular) com X e Entendi.
+
+Somente preparação de código. NÃO publicado.

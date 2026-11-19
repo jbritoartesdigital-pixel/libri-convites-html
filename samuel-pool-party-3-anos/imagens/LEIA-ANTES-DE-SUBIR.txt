@@ -1,0 +1,19 @@
+LIBRI-1082 | SAMUEL | PASTA DE IMAGENS
+Pasta: samuel-pool-party-3-anos/imagens/
+
+SUBIR IMAGENS REAIS:
+capa.png       = envelope fechado aprovado, CTA "Clique para abrir"
+final.jpg      = Card Final aprovado, cinco boias, três botões
+presentes.png  = Sugestões de Presentes aprovada, PNG com transparência alfa real
+preview.jpg    = preview horizontal 16:9 do WhatsApp já criado
+
+O index procura capa e final pelas extensões comuns, mas o OG exige preview.jpg.
+A localização não terá foto. Validar endereço do salão e destino de Google Maps,
+Waze e Uber antes de ativar a publicação.
+O Modo D requer MP4 com mesma trilha do musica.mp3 e crossfade a testar.
+
+MÍDIAS R2 informadas como enviadas pela usuária (URLs ainda não testadas):
+https://midia.libriconvites.com.br/samuel-pool-party-3-anos/abertura.mp4
+https://midia.libriconvites.com.br/samuel-pool-party-3-anos/musica.mp3
+
+Nenhum deploy autorizado por este commit.

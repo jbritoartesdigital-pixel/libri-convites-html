@@ -1,0 +1,76 @@
+{
+  "tituloPagina": "Pool Party do Samuel | 3 Aninhos de Diversão!",
+  "pastaCliente": "samuel-pool-party-3-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "versaoArquivos": "20261119-samuel-a1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5521994702705",
+  "mensagemWhatsapp": "Olá! 💙 Confirmo minha presença na Pool Party do Samuel! 🛟🎉",
+  "mensagemWhatsappNao": "Olá! 💙 Infelizmente não poderei comparecer à Pool Party do Samuel. Desejo uma festa maravilhosa!",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Celebrar Festas & Eventos",
+    "linha1": "Rua Laercio Xavier de Mendonça, 468",
+    "linha2": "Jardim República · ao lado do Mercado Rio Sul",
+    "linha3": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Celebrar%20Festas%20%26%20Eventos%2C%20Rua%20Laercio%20Xavier%20de%20Mendon%C3%A7a%2C%20468%2C%20Jardim%20Rep%C3%BAblica%2C%20ao%20lado%20do%20Mercado%20Rio%20Sul",
+  "linkWaze": "https://www.waze.com/ul?q=Celebrar%20Festas%20%26%20Eventos%2C%20Rua%20Laercio%20Xavier%20de%20Mendon%C3%A7a%2C%20468%2C%20Jardim%20Rep%C3%BAblica%2C%20ao%20lado%20do%20Mercado%20Rio%20Sul&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "Celebrar Festas & Eventos",
+  "uberDestinoEndereco": "Celebrar Festas & Eventos, Rua Laercio Xavier de Mendonça, 468, Jardim República, ao lado do Mercado Rio Sul",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "16.5%",
+      "top": "73.35%",
+      "width": "67%",
+      "height": "5.65%"
+    },
+    "localizacao": {
+      "left": "16.5%",
+      "top": "79.55%",
+      "width": "67%",
+      "height": "5.55%"
+    },
+    "presentes": {
+      "left": "16.5%",
+      "top": "85.75%",
+      "width": "67%",
+      "height": "5.55%"
+    }
+  },
+  "tema": {
+    "escuro": "#043F80",
+    "principal": "#0879CE",
+    "claro": "#E9F9FF",
+    "acento": "#FFD230",
+    "superficie": "#F3FAFF",
+    "texto": "#093C78"
+  },
+  "modoAudio": "D",
+  "modoConfirmacao": "whatsapp",
+  "volumeMusicaCard": 0.35,
+  "fadeEntradaMusicaMs": 500,
+  "antecedenciaFadeMusicaMs": 650,
+  "linkRSVP": "",
+  "popupsImagem": {}
+}

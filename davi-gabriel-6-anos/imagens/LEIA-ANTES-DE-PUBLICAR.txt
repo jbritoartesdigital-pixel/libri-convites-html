@@ -1,20 +1,33 @@
-LIBRI-1083 | Davi Gabriel
-Arquivos que precisam ser conferidos/enviados nesta pasta:
-- capa.png (imagem de abertura aprovada)
-- final.png (Card Final aprovado, 9:16)
-- presentes.png (arte transparente aprovada, 3:4)
-- preview.png (arte PROPRIA 16:9; ainda pendente)
-- local.png (FOTO REAL do B eventos; ainda pendente)
+LIBRI-1083 | DAVI GABRIEL | MÍDIAS E WEB
+Código em GitHub main; Localização é popup HTML, não arte. 
+Popup Localização: B.eventos, endereço, FOTO REAL do local e botões Google Maps / Waze / Uber.
+Imagens (pasta GitHub davi-gabriel-6-anos/imagens/):
+- capa.png (capa estática com CTA)
+- final.png (Card Final 9:16)
+- presentes.png (Sugestões de Presentes em PNG alfa)
+- preview.png (preview 16:9 já feito)
+- local.jpg/local.png/local.webp (só foto real do B.eventos)
+R2 em davi-gabriel-6-anos/:
+- abertura.mp4 (com música mixada, Modo D)
+- musica.mp3 (mesma música para continuidade no Card)
 
-No R2, sob davi-gabriel-6-anos/:
-- abertura.mp4
-- musica.mp3
+CORTE MUSICAL INFORMADO:
+A produtora relatou um corte de cerca de 19,2 segundos na música.
+Ainda falta confirmar se removeu os primeiros 19,2 segundos ou se esse é outro tipo de corte, e se o MP3 corresponde exatamente ao áudio do MP4. NÃO usar 19.2 automaticamente em inicioMusica. O config mantém o baseline técnico inicioMusica=0.2 para aferição no áudio real.
 
-CONFIRMAR antes de deploy:
-1. Nome real dos objetos no R2 e URLs/codec/Range.
-2. Número do WhatsApp: o número do pedido foi usado como candidato de confirmação, precisa validar o destino com a cliente.
-3. Modo D: MP4 de produção com música, MP3 correspondente, offsets e crossfade por audição.
-4. Foto real, preview 16:9, hotspots e funcionamento iOS/Android.
-5. Avisos: modal automático após Card (também ao pular) com X e Entendi.
+O HTML contém:
+- confirmação WhatsApp Sim/Não
+- Localização popup HTML (foto+endereço+Google Maps/Waze/Uber)
+- Presentes popup com PNG alfa e X, sem Pix
+- pop-up com avisos automaticamente após Card
+- Modo D, crossfade e botão Pular 7s
+- hotspots do Card Finale
 
-Somente preparação de código. NÃO publicado.
+ANTES DE DEPLOY:
+1. Aprovação do vídeo revisado pela mãe
+2. R2 nomes/URLs reais, MIME, codec, range
+3. Confirmar WhatsApp de destino, endereço e foto real
+4. Hotspots pelo Card aprovado, preview 16:9
+5. Validar sincronização MP3/MP4, offsets, crossfade e iOS/Android
+6. Autorização explícita de publicar
+Código na main NÃO equivale a deploy.

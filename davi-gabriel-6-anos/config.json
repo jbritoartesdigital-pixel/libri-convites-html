@@ -7,7 +7,7 @@
   "musicaArquivo": "musica.mp3",
   "finalArquivo": "imagens/final",
   "presentesArquivo": "imagens/presentes.png",
-  "versaoArquivos": "20261119-a1",
+  "versaoArquivos": "20261119-a2",
   "versaoMidia": "1",
   "inicioMusica": 0.2,
   "atrasoMusica": 0,
@@ -17,10 +17,9 @@
   "preloadInteligente": true,
   "numeroWhatsapp": "556294021673",
   "mensagemWhatsapp": "Olá! 🎉 Confirmo minha presença na festa de 6 anos do Davi Gabriel! 🚛💙",
-  "chavePix": "",
   "local": {
     "fotoArquivo": "imagens/local",
-    "nome": "B eventos",
+    "nome": "B.eventos",
     "linha1": "Rua Dona Gercina Borges Teixeira, 720, Qd. 55, Lt. 16",
     "linha2": "Bairro Ilda",
     "linha3": "Aparecida de Goiânia - GO, 74935-610"
@@ -30,11 +29,11 @@
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://www.google.com/maps/search/?api=1&query=B%20eventos%2C%20Rua%20Dona%20Gercina%20Borges%20Teixeira%2C%20720%2C%20quadra%2055%20lote%2016%2C%20Bairro%20Ilda%2C%20Aparecida%20de%20Goi%C3%A2nia%2C%20GO%2C%20Brasil",
-  "linkWaze": "https://www.waze.com/ul?q=B%20eventos%2C%20Rua%20Dona%20Gercina%20Borges%20Teixeira%2C%20720%2C%20quadra%2055%20lote%2016%2C%20Bairro%20Ilda%2C%20Aparecida%20de%20Goi%C3%A2nia%2C%20GO%2C%20Brasil&navigate=yes",
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=B.eventos%2C%20Rua%20Dona%20Gercina%20Borges%20Teixeira%2C%20720%2C%20quadra%2055%20lote%2016%2C%20Bairro%20Ilda%2C%20Aparecida%20de%20Goi%C3%A2nia%2C%20GO%2C%20Brasil",
+  "linkWaze": "https://www.waze.com/ul?q=B.eventos%2C%20Rua%20Dona%20Gercina%20Borges%20Teixeira%2C%20720%2C%20quadra%2055%20lote%2016%2C%20Bairro%20Ilda%2C%20Aparecida%20de%20Goi%C3%A2nia%2C%20GO%2C%20Brasil&navigate=yes",
   "linkUber": "",
-  "uberDestinoNome": "B eventos",
-  "uberDestinoEndereco": "B eventos, Rua Dona Gercina Borges Teixeira, 720, quadra 55 lote 16, Bairro Ilda, Aparecida de Goiânia, GO, Brasil",
+  "uberDestinoNome": "B.eventos",
+  "uberDestinoEndereco": "B.eventos, Rua Dona Gercina Borges Teixeira, 720, quadra 55 lote 16, Bairro Ilda, Aparecida de Goiânia, GO, Brasil",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {
@@ -57,14 +56,6 @@
       "height": "7.5%"
     }
   },
-  "hotspotPresentes": {
-    "pix": {
-      "left": "0%",
-      "top": "0%",
-      "width": "0%",
-      "height": "0%"
-    }
-  },
   "tema": {
     "escuro": "#0a1036",
     "principal": "#FC3AF3",
@@ -79,7 +70,6 @@
   "modoAudio": "D",
   "modoConfirmacao": "whatsapp",
   "mensagemWhatsappNao": "Olá! Infelizmente não poderei ir à festa do Davi Gabriel, mas desejo uma comemoração linda e cheia de alegria! 💙",
-  "tipoChavePix": "",
   "popupsImagem": {},
   "linkRSVP": ""
 }

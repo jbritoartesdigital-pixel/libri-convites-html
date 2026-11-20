@@ -1,0 +1,84 @@
+{
+  "tituloPagina": "O Fundo do Mar do Luís Arthur | 1 Aninho",
+  "pastaCliente": "luis-arthur-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.png",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.png",
+  "presentesArquivo": "imagens/presentes.png",
+  "versaoArquivos": "20261120-luis-arthur-a1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "558694753144",
+  "mensagemWhatsapp": "Olá! Confirmo minha presença no primeiro aninho do Luís Arthur! 💙🐬",
+  "mensagemWhatsappNao": "Olá! Infelizmente não poderei comparecer ao primeiro aninho do Luís Arthur. Desejo uma festa linda e cheia de amor! 💙",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "R-Eventos",
+    "linha1": "Rua Zeferino Araújo",
+    "linha2": "Bairro Cidade Nova",
+    "linha3": "José de Freitas - PI"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/3xgGVJRKct8KEiQMA",
+  "linkWaze": "https://waze.com/ul?q=R-Eventos%2C%20Rua%20Zeferino%20Ara%C3%BAjo%2C%20Bairro%20Cidade%20Nova%2C%20Jos%C3%A9%20de%20Freitas%2C%20PI%2C%20Brasil&navigate=yes",
+  "linkUber": "",
+  "uberDestinoNome": "R-Eventos",
+  "uberDestinoEndereco": "R-Eventos, Rua Zeferino Araújo, Bairro Cidade Nova, José de Freitas, PI, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "17.6%",
+      "top": "67.8%",
+      "width": "64.8%",
+      "height": "7.4%"
+    },
+    "localizacao": {
+      "left": "17.2%",
+      "top": "75.3%",
+      "width": "65.6%",
+      "height": "7.1%"
+    },
+    "presentes": {
+      "left": "16.7%",
+      "top": "82.6%",
+      "width": "66.6%",
+      "height": "7.5%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#063D70",
+    "principal": "#1B80BC",
+    "claro": "#E8F8FF",
+    "acento": "#F4C77E",
+    "superficie": "#FFF8EC",
+    "texto": "#164A73"
+  },
+  "modoAudio": "D",
+  "modoConfirmacao": "whatsapp",
+  "volumeMusicaCard": 0.35,
+  "fadeEntradaMusicaMs": 500,
+  "antecedenciaFadeMusicaMs": 650,
+  "linkRSVP": "",
+  "popupsImagem": {}
+}

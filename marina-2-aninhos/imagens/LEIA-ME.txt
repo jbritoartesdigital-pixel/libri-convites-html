@@ -1,0 +1,32 @@
+LIBRI-1084 | MARINA | MIDIAS PARA ENVIAR | SEM DEPLOY
+
+PASTA EXATA NO GITHUB (main): marina-2-aninhos/imagens/
+LINK PREVISTO: https://libriconvites.com.br/marina-2-aninhos/
+
+SUBIR NA PASTA imagens/:
+- capa.png, capa.jpg ou capa.webp: Imagem A aprovada, 9:16
+- final.png, final.jpg ou final.webp: Card Final C aprovado, 9:16
+- presentes.png: Sugestões de Presentes aprovadas, PNG RGBA com alfa real, formato 4:5
+- preview.jpg: preview social PROPRIO em 16:9, aprovado antes da publicação. Não recortar o Card Final.
+- lembrete.png: lembrete bônus "Mali" aprovado, se quiser arquivar a entrega; NÃO é botão nem popup do convite.
+
+SUBIR AO R2 (NAO AO GITHUB):
+- https://midia.libriconvites.com.br/marina-2-aninhos/abertura.mp4 (video unico final com musica embutida)
+- https://midia.libriconvites.com.br/marina-2-aninhos/musica.mp3 (a MESMA faixa usada no video)
+
+O motor tenta capa e final nas extensões .jpg/.jpeg/.png/.webp/.avif. Para presentes, o nome precisa ser presentes.png.
+Preview OG usa imagens/preview.jpg. O workflow manual prepara/otimiza preview no deploy, mas não cria uma arte nova.
+
+CARD FINAL: hotspots medidos DIRETAMENTE no asset original aprovado de 941 x 1672 px.
+- confirmar presenca: x 7.9%, y 73.3%, larg 40.6%, alt 10.1%
+- sugestoes de presentes: x 49.9%, y 73.3%, larg 41.9%, alt 10.1%
+Revalidar se houver redimensionamento, corte ou troca do arquivo.
+
+WHATSAPP: numero confirmado no briefing 5514991825560 (Deyse); popup SIM / NAO.
+SEM localizacao, SEM Pix, SEM RSVP proprio, SEM botao de lembrete.
+MODO D: crossfade entre MP4 mixado e MP3 da mesma musica. Antecedencia 650ms / fade 500ms sao parametros INICIAIS, nao teste auditivo aprovado para esta musica. Checar sincronismo, fala final e Safari iOS antes do deploy.
+Pular abertura visivel nos primeiros 7000ms de REPRODUCAO REAL, nao depois do clique.
+Botões so ficam ativos no Card Final apos fim real ou Pular.
+
+ESTADO: CODIGO PREPARADO. MÍDIAS AINDA NAO SUBIDAS/VERIFICADAS.
+NAO PUBLICAR ate a usuaria autorizar deploy e os checks em rede/Android/iOS passarem.

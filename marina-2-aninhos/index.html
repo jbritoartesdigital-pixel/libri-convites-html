@@ -191,30 +191,6 @@
       cursor: pointer;
     }
 
-    #pular {
-      position: fixed;
-      right: max(16px, calc(env(safe-area-inset-right) + 16px));
-      bottom: max(20px, calc(env(safe-area-inset-bottom) + 20px));
-      z-index: 500;
-      border: 1px solid rgba(255,255,255,.55);
-      border-radius: 999px;
-      padding: 9px 14px;
-      background: rgba(0,0,0,.48);
-      color: #fff;
-      font-size: 13px;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 160ms ease;
-    }
-
-    #pular.visivel {
-      opacity: 1;
-      visibility: visible;
-    }
-
     .hotspot {
       position: absolute;
       z-index: 300;
@@ -265,7 +241,6 @@
     #controleSom.mudo #iconeMudo { display: block; }
 
     #abrirConvite:focus-visible,
-    #pular:focus-visible,
     #controleSom:focus-visible,
     .modal button:focus-visible,
     #fecharPresentes:focus-visible,
@@ -546,7 +521,6 @@
 @media (prefers-reduced-motion: reduce) {
       #capaTela,
       #videoTela,
-      #pular,
       .modal,
       .modal-card,
       .presentes-modal,
@@ -643,9 +617,6 @@
         controlslist="nodownload noplaybackrate noremoteplayback"
       ></video>
 
-      <button id="pular" type="button" aria-label="Pular abertura">
-        Pular abertura
-      </button>
     </div>
   </section>
 
@@ -716,7 +687,6 @@
       const musica = document.getElementById("musica");
 
       const abrirConvite = document.getElementById("abrirConvite");
-      const pular = document.getElementById("pular");
       const controleSom = document.getElementById("controleSom");
       const hotspotConfirmacao = document.getElementById("hotspotConfirmacao");
       const hotspotPresentes = document.getElementById("hotspotPresentes");
@@ -738,7 +708,6 @@
       let audioDisponivel = true;
       let midiaAquecida = false;
 
-      let timerPular = null;
       let rafFim = null;
       let rafAudio = null;
       let rafFadeCardLibri = null;
@@ -963,7 +932,7 @@
         video.pause();
         if (audioDisponivel) {
           if (!fadeCardAntecipado) {
-            // Ao pular, continuar sem novo seek no MP3.
+            // Ao terminar o vídeo, continuar sem novo seek no MP3.
             fadeCardAntecipado = true;
             musica.volume = 0;
             musica.muted = !somLigado;
@@ -978,9 +947,7 @@
         if (finalAtivo || finalizando) return;
         console.error("[Libri] Reprodução não iniciada:", erro, video.currentSrc);
         abrirConvite.classList.remove("carregando");
-        clearTimeout(timerPular);
         cancelAnimationFrame(rafFim);
-        pular.classList.remove("visivel");
         video.pause();
         video.muted = false;
         musica.pause();
@@ -1052,14 +1019,8 @@
         abrirConvite.classList.remove("carregando");
         esconderCapa();
 
-        /* Pular fica visível no início do vídeo por CONFIG.tempoPular e depois desaparece com fade-out. */
-                pular.classList.add("visivel");
-                clearTimeout(timerPular);
-                timerPular = setTimeout(() => {
-                  pular.classList.remove("visivel");
-                }, CONFIG.tempoPular);
-        
-                acompanharFinal();
+        // Video deve seguir até o evento ended real.
+        acompanharFinal();
       }
 
       function acompanharFinal() {
@@ -1086,9 +1047,7 @@
 
 
         finalizando = true;
-        clearTimeout(timerPular);
         cancelAnimationFrame(rafFim);
-        pular.classList.remove("visivel");
 
         const audioPronto = new Promise((resolve) => transicaoSuaveAudio(resolve));
         await carregarFinal().catch(() => false);
@@ -1190,7 +1149,6 @@
       }
 
       abrirConvite.addEventListener("click", iniciarConvite);
-      pular.addEventListener("click", finalizarVideo);
       controleSom.addEventListener("click", alternarSom);
 
 

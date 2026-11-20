@@ -1,0 +1,53 @@
+{
+  "tituloPagina": "Missão Especial: Os 2 Aninhos da Marina",
+  "pastaCliente": "marina-2-aninhos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "previewArquivo": "imagens/preview.jpg",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "numeroWhatsapp": "5514991825560",
+  "mensagemWhatsapp": "Olá! Confirmo minha presença no aniversário da Marina! 💖🐾",
+  "mensagemWhatsappNao": "Olá! Agradeço muito o convite, mas infelizmente não poderei comparecer. Desejo uma festa linda para a Marina! 💕",
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "7.9%",
+      "top": "73.3%",
+      "width": "40.6%",
+      "height": "10.1%"
+    },
+    "presentes": {
+      "left": "49.9%",
+      "top": "73.3%",
+      "width": "41.9%",
+      "height": "10.1%"
+    }
+  },
+  "tema": {
+    "escuro": "#5A1958",
+    "principal": "#F04A98",
+    "claro": "#FFE2F0",
+    "acento": "#64B6EA",
+    "superficie": "#FFF7FB",
+    "texto": "#4E2151"
+  },
+  "popupsImagem": {
+    "presentes": "imagens/presentes.png"
+  }
+}

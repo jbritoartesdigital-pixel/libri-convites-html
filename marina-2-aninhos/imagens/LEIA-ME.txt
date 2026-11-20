@@ -25,8 +25,8 @@ Revalidar se houver redimensionamento, corte ou troca do arquivo.
 WHATSAPP: numero confirmado no briefing 5514991825560 (Deyse); popup SIM / NAO.
 SEM localizacao, SEM Pix, SEM RSVP proprio, SEM botao de lembrete.
 MODO D: crossfade entre MP4 mixado e MP3 da mesma musica. Antecedencia 650ms / fade 500ms sao parametros INICIAIS, nao teste auditivo aprovado para esta musica. Checar sincronismo, fala final e Safari iOS antes do deploy.
-Pular abertura visivel nos primeiros 7000ms de REPRODUCAO REAL, nao depois do clique.
-Botões so ficam ativos no Card Final apos fim real ou Pular.
+PEDIDO DA CLIENTE: SEM BOTAO PULAR ABERTURA. O video deve ser assistido ate o fim real (evento ended).
+Botões so ficam ativos no Card Final apos fim real do video.
 
 ESTADO: CODIGO PREPARADO. MÍDIAS AINDA NAO SUBIDAS/VERIFICADAS.
 NAO PUBLICAR ate a usuaria autorizar deploy e os checks em rede/Android/iOS passarem.

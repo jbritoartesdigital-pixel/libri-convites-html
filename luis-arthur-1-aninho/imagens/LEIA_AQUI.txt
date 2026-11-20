@@ -1,0 +1,16 @@
+LIBRI-1085 | Luís Arthur | 1 aninho | Fundo do Mar
+PASTA DE IMAGENS PARA UPLOAD. Nenhuma mídia foi enviada ainda.
+
+Subir aqui, com os nomes abaixo:
+- capa.png          : envelope azul em pé, imagem inicial clicável.
+- final.png         : Card Final aprovado, com os três botões visuais.
+- presentes.png     : arte aprovada de Sugestões de Presentes (PNG com transparência alfa).
+- preview.png       : composição própria 16:9 para prévia no WhatsApp/OG (quando produzida).
+- local.jpg         : FOTO REAL do local R-Eventos, não imagem gerada (quando disponível).
+
+Os nomes e as extensões serão confirmados com os arquivos efetivamente enviados antes da configuração.
+Não subir aqui MP4 nem MP3. Enviar esses dois ao R2 no prefixo:
+luis-arthur-1-aninho/abertura.mp4
+luis-arthur-1-aninho/musica.mp3
+
+Status: pasta preparada para upload; index.html e config.json ainda não criados; sem deploy.

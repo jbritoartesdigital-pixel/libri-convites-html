@@ -18,16 +18,16 @@
 <meta property="og:title" content="O Fundo do Mar do Luís Arthur | 1 Aninho">
 <meta property="og:description" content="Uma aventura encantada no fundo do mar espera por você! Venha celebrar o primeiro aninho de Luís Arthur em um oceano de amor e descobertas. 🐚💙">
 <meta property="og:url" content="https://libriconvites.com.br/luis-arthur-1-aninho/">
-<meta property="og:image" content="https://libriconvites.com.br/luis-arthur-1-aninho/imagens/preview.png?v=20261120-luis-arthur-a1">
-<meta property="og:image:secure_url" content="https://libriconvites.com.br/luis-arthur-1-aninho/imagens/preview.png?v=20261120-luis-arthur-a1">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://libriconvites.com.br/luis-arthur-1-aninho/imagens/preview.webp?v=20261120-luis-arthur-a2">
+<meta property="og:image:secure_url" content="https://libriconvites.com.br/luis-arthur-1-aninho/imagens/preview.webp?v=20261120-luis-arthur-a2">
+<meta property="og:image:type" content="image/webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="O Fundo do Mar do Luís Arthur | 1 Aninho">
 <meta name="twitter:description" content="Uma aventura encantada no fundo do mar espera por você! Venha celebrar o primeiro aninho de Luís Arthur em um oceano de amor e descobertas. 🐚💙">
-<meta name="twitter:image" content="https://libriconvites.com.br/luis-arthur-1-aninho/imagens/preview.png?v=20261120-luis-arthur-a1">
+<meta name="twitter:image" content="https://libriconvites.com.br/luis-arthur-1-aninho/imagens/preview.webp?v=20261120-luis-arthur-a2">
   <script>
     /* LIBRI WEB | HTML + JSON SEPARADOS */
-    window.CONFIG_PROMISE = fetch("config.json?v=20261120-luis-arthur-a1", { cache: "no-store" })
+    window.CONFIG_PROMISE = fetch("config.json?v=20261120-luis-arthur-a2", { cache: "no-store" })
       .then((resposta) => {
         if (!resposta.ok) throw new Error(`Falha ao carregar config.json: ${resposta.status}`);
         return resposta.json();
@@ -541,22 +541,6 @@
       background: #fff;
     }
 
-    
-
-    
-
-    
-
-    @media (prefers-reduced-motion: reduce) {
-      #capaTela,
-      #videoTela,
-      #pular,
-      .modal,
-      .modal-card,
-      .presentes-modal,
-      #presentesImagem,
-      
-    }
 
 
     .confirmacao-opcoes {display:grid;gap:12px;margin:20px 20px 24px;}
@@ -586,7 +570,89 @@
     #modalPresentes .presentes-shell{border:0!important;box-shadow:none!important}
     #modalConfirmacao .modal-card{border:1px solid rgba(64,164,205,.25);background:linear-gradient(155deg,#F3FCFF,#FFFFFF 65%,#FFF6E7)}
     #modalConfirmacao .confirmacao-opcoes button:first-child{background:linear-gradient(155deg,#BFEFFF,#6BB9E2);border-color:#74ABD0;color:#164A73}
-  </style>
+  
+    /* LIBRI-1085 | Pop-ups temáticos de verdade, sem mídia nova. */
+    .modal,.presentes-modal{
+      background:rgba(2,27,53,.77);backdrop-filter:blur(12px) saturate(1.25);
+      -webkit-backdrop-filter:blur(12px) saturate(1.25);
+    }
+    #modalConfirmacao,#modalLocalizacao{z-index:1300}
+    .oceano-card{
+      width:min(92vw,410px);max-height:min(94dvh,800px);
+      overflow-y:auto;overscroll-behavior:contain;
+      border:1px solid rgba(204,245,252,.96);border-radius:33px;
+      background:
+        radial-gradient(circle at 8% 11%,rgba(255,255,255,.96) 0 3px,transparent 4px),
+        radial-gradient(circle at 91% 19%,rgba(138,213,227,.42) 0 7px,transparent 8px),
+        radial-gradient(circle at 85% 91%,rgba(245,206,170,.35),transparent 33%),
+        linear-gradient(155deg,#fffefd 0%,#e4f8fc 38%,#f2fcff 60%,#fff6ed 100%);
+      box-shadow:0 26px 76px rgba(0,18,39,.56),inset 0 0 0 5px rgba(255,255,255,.52);
+      transform:translateY(22px) scale(.96);
+      transition:transform .3s cubic-bezier(.18,.78,.2,1);
+    }
+    .oceano-card:before,.oceano-card:after{
+      content:"";position:absolute;z-index:0;pointer-events:none;
+      bottom:-22px;top:auto;width:122px;height:156px;filter:none;border-radius:0;
+      opacity:.65;
+    }
+    .oceano-card:before{left:-32px;right:auto;background:repeating-conic-gradient(from -18deg at 30% 95%,rgba(83,182,179,.15) 0 11deg,transparent 11deg 25deg);clip-path:ellipse(60% 62% at 30% 65%)}
+    .oceano-card:after{right:-35px;left:auto;background:repeating-conic-gradient(from 18deg at 65% 95%,rgba(231,147,169,.17) 0 11deg,transparent 11deg 24deg);clip-path:ellipse(60% 62% at 70% 65%)}
+    .modal.aberto .oceano-card{transform:translateY(0) scale(1)}
+    .oceano-selo{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 14px;border-radius:50%;font-size:37px;
+      border:2px solid #ecd7aa;background:radial-gradient(circle at 28% 20%,#fff,#ddf4fa 60%,#acdce8);
+      box-shadow:inset 0 0 0 5px rgba(255,255,255,.65),0 8px 22px rgba(18,119,150,.15)}
+    .oceano-etiqueta{font-size:10px;letter-spacing:.16em;font-weight:850;margin:0 25px 10px;color:#397d99}
+    .oceano-kicker{font-family:Georgia,serif;color:#b18a61;font-style:italic;font-size:16px;margin:0 0 5px}
+    .oceano-titulo,.confirmacao-cabecalho h2{font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(28px,8vw,36px);letter-spacing:-.025em;line-height:1.12;color:#18577c;text-shadow:0 1px 0 white}
+    .oceano-conteudo{position:relative;z-index:1;padding:27px 23px 24px;text-align:center}
+    .oceano-conteudo h2{margin:0 0 16px}
+    #modalLocalizacao .localizacao-foto-wrap{
+      width:100%;aspect-ratio:16/9;margin:0 0 15px;overflow:hidden;
+      border:3px solid white;border-radius:19px;box-shadow:0 8px 24px rgba(29,104,145,.18)}
+    #modalLocalizacao .localizacao-foto-wrap[hidden]{display:none!important}
+    #modalLocalizacao .endereco{padding:14px 16px;margin:0 0 15px;
+      color:#315a72;font-size:14px;line-height:1.55;border-radius:18px;
+      background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(224,247,252,.87));
+      border:1px solid rgba(102,183,211,.34)}
+    .oceano-acoes-titulo{text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:10px;color:#427d99;margin:0 0 12px}
+    #modalLocalizacao .modal-acoes{gap:10px}
+    #modalLocalizacao .modal-acoes button{
+      min-height:50px;width:100%;font-size:14px;font-weight:800;border-radius:17px;
+      border:1px solid rgba(255,255,255,.86);
+      box-shadow:0 5px 0 rgba(21,74,110,.14),0 9px 20px rgba(21,74,110,.10);
+      transition:transform .15s,filter .15s}
+    #modalLocalizacao .acao-principal{background:linear-gradient(140deg,#1c79af,#0f527e);color:#fff}
+    #modalLocalizacao .acao-rota{background:linear-gradient(145deg,#fffaf0,#f2dfb7);color:#68502f}
+    #modalLocalizacao .acao-uber{background:linear-gradient(145deg,#254051,#071b2b);color:#fff}
+    .confirmacao-cabecalho{position:relative;z-index:1;padding:31px 23px 0;text-align:center}
+    .confirmacao-cabecalho h2{margin:0 0 9px}
+    .confirmacao-cabecalho>p:last-child{font-size:15px;line-height:1.5;color:#537385;margin:0 12px}
+    .confirmacao-opcoes{position:relative;z-index:1;display:grid;gap:13px;margin:22px 24px 15px}
+    .confirmacao-opcoes button{min-height:55px;padding:13px 14px;border-radius:17px;font-size:16px;font-weight:850;
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:0 5px 0 rgba(38,108,137,.17),0 10px 22px rgba(27,97,126,.11);
+      transition:transform .15s,filter .15s}
+    #confirmarSim{background:linear-gradient(140deg,#90d6e8,#318dba);color:#fff;text-shadow:0 1px 1px rgba(4,52,86,.25)}
+    #confirmarNao{background:linear-gradient(140deg,#fffdf8,#f6e5ce);color:#84654c}
+    .confirmacao-opcoes button:active,.modal-acoes button:active{transform:translateY(3px);filter:brightness(.98)}
+    .oceano-nota{position:relative;z-index:1;text-align:center;margin:0 30px 26px;font-size:12px;line-height:1.4;color:#648699}
+    .oceano-card .modal-fechar{position:absolute;z-index:8;top:12px;right:12px;
+      border:1px solid rgba(94,172,194,.36);
+      background:linear-gradient(145deg,#fff,#e2f4fa);color:#285c7c;
+      box-shadow:0 5px 16px rgba(21,83,110,.15)}
+    .modal-fechar:focus-visible,.modal-acoes button:focus-visible,.confirmacao-opcoes button:focus-visible{outline:3px solid #078bbe;outline-offset:2px}
+    /* Presentes: usar apenas PNG aprovado, transparência original e X HTML. */
+    #modalPresentes .presentes-shell,#modalPresentes #presentesImagem{
+      background:transparent!important;box-shadow:none!important;border:none!important}
+    #modalPresentes .presentes-shell{width:min(94vw,540px);overflow:visible}
+    #modalPresentes #presentesImagem{width:100%;height:auto;object-fit:contain;max-height:90dvh}
+    #modalPresentes .modal-fechar{top:4px;right:4px}
+    @media(prefers-reduced-motion:reduce){
+      .modal,.presentes-modal,.oceano-card,.confirmacao-opcoes button{transition:none!important}
+    }
+
+</style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
 </head>
 
@@ -675,25 +741,19 @@
     </div>
   </section>
 
-  <div id="modalLocalizacao" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloLocalizacao">
-    <div class="modal-card">
-      <button id="fecharLocalizacao" class="modal-fechar" type="button" aria-label="Fechar localiza&#231;&#227;o">&times;</button>
-
-      <div id="localFotoWrap" class="localizacao-foto-wrap" hidden>
-        <img id="localFoto" alt="Foto real do local do evento" draggable="false">
-      </div>
-
-      <div class="modal-conteudo">
-        <div class="localizacao-icone" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11z"></path>
-            <circle cx="12" cy="10" r="2.2"></circle>
-          </svg>
+  <div id="modalLocalizacao" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tituloLocalizacao">
+    <div class="modal-card oceano-card">
+      <button id="fecharLocalizacao" class="modal-fechar" type="button" aria-label="Fechar localização">&times;</button>
+      <div class="oceano-conteudo">
+        <div class="oceano-selo" aria-hidden="true">🐚</div>
+        <p class="oceano-etiqueta">O FUNDO DO MAR DO LUÍS ARTHUR</p>
+        <p class="oceano-kicker">A festa é aqui!</p>
+        <h2 class="oceano-titulo" id="tituloLocalizacao">R-Eventos</h2>
+        <div id="localFotoWrap" class="localizacao-foto-wrap" hidden>
+          <img id="localFoto" alt="Foto real do local do evento" draggable="false">
         </div>
-        <h2 id="tituloLocalizacao" class="modal-titulo"></h2>
-        <div class="localizacao-divisor" aria-hidden="true"></div>
         <p id="enderecoTexto" class="endereco"></p>
-
+        <p class="oceano-acoes-titulo">Escolha como chegar</p>
         <div class="modal-acoes">
           <button id="abrirGoogleMaps" class="acao-principal" type="button"></button>
           <button id="abrirWaze" class="acao-rota" type="button"></button>
@@ -712,14 +772,20 @@
 
 
 
-  <div id="modalConfirmacao" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Confirmação de presença">
-    <div class="modal-card">
+  <div id="modalConfirmacao" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tituloConfirmacao">
+    <div class="modal-card oceano-card">
       <button id="fecharConfirmacao" class="modal-fechar" type="button" aria-label="Fechar confirmação">&times;</button>
-      <div class="confirmacao-cabecalho"><h2>Você vai? 💕</h2><p>Confirme se poderá estar presente nesse dia especial!</p></div>
+      <div class="confirmacao-cabecalho">
+        <div class="oceano-selo" aria-hidden="true">🐚</div>
+        <p class="oceano-etiqueta">O FUNDO DO MAR DO LUÍS ARTHUR</p>
+        <h2 id="tituloConfirmacao">Você vai? 💕</h2>
+        <p>Confirme se poderá estar presente nesse dia especial!</p>
+      </div>
       <div class="confirmacao-opcoes">
         <button id="confirmarSim" type="button">Sim, eu vou!</button>
         <button id="confirmarNao" type="button">Não poderei ir</button>
       </div>
+      <p class="oceano-nota">Sua resposta abrirá no WhatsApp. Você escolhe quando enviar.</p>
     </div>
   </div>
   <audio id="musica" preload="metadata" loop></audio>

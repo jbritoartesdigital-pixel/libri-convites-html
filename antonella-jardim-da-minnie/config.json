@@ -20,21 +20,21 @@
   "chavePix": "",
   "local": {
     "fotoArquivo": "imagens/local",
-    "nome": "Meu Mundinho Festas Infantis",
-    "linha1": "Rua Travasso de Fora, nº 53",
+    "nome": "Analu Meu Mundinho Festas",
+    "linha1": "Rua Guilherme Marback, nº 13",
     "linha2": "Bonfim",
-    "linha3": "Salvador - BA"
+    "linha3": "Salvador - BA, CEP 40415-160"
   },
   "botoes": {
     "mapa": "Abrir no Google Maps",
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Travasso%20de%20Fora%2C%2053%2C%20Bonfim%2C%20Salvador%20-%20BA",
-  "linkWaze": "https://waze.com/ul?q=Rua%20Travasso%20de%20Fora%2C%2053%2C%20Bonfim%2C%20Salvador%20-%20BA&navigate=yes",
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Analu%20Meu%20Mundinho%20Festas%2C%20Rua%20Guilherme%20Marback%2C%2013%2C%20Bonfim%2C%20Salvador%20-%20BA%2C%2040415-160%2C%20Brasil",
+  "linkWaze": "https://waze.com/ul?q=Analu%20Meu%20Mundinho%20Festas%2C%20Rua%20Guilherme%20Marback%2C%2013%2C%20Bonfim%2C%20Salvador%20-%20BA%2C%2040415-160%2C%20Brasil&navigate=yes",
   "linkUber": "",
-  "uberDestinoNome": "Meu Mundinho Festas Infantis",
-  "uberDestinoEndereco": "Rua Travasso de Fora, 53, Bonfim, Salvador - BA",
+  "uberDestinoNome": "Analu Meu Mundinho Festas",
+  "uberDestinoEndereco": "Rua Guilherme Marback, 13, Bonfim, Salvador - BA, 40415-160, Brasil",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {

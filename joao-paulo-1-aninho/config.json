@@ -1,0 +1,74 @@
+{
+  "tituloPagina": "João Paulo • 1 aninho 🏁",
+  "pastaCliente": "joao-paulo-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "previewArquivo": "imagens/preview-otimizada.jpg",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "numeroWhatsapp": "554197476762",
+  "mensagemWhatsapp": "Oi! Confirmo minha presença na primeira volta do João Paulo! 🏁❤️",
+  "mensagemWhatsappNao": "Oi! Infelizmente não poderei participar da festinha do João Paulo. Desejo uma comemoração maravilhosa! ❤️",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Analuz Festas",
+    "linha1": "Rua José Gusso, nº 28",
+    "linha2": "Fazendinha",
+    "linha3": "Curitiba – PR"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze"
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Analuz+Festas+Curitiba&destination_place_id=ChIJV9KU2ADj3JQRUOTZ9Oa7Yuc",
+  "linkWaze": "https://waze.com/ul?q=Rua%20Jos%C3%A9%20Gusso%2C%2028%2C%20Curitiba%2C%20PR&navigate=yes",
+  "linkUber": "",
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "2.8%",
+      "top": "75.8%",
+      "width": "30.8%",
+      "height": "14.2%"
+    },
+    "confirmacao": {
+      "left": "34.8%",
+      "top": "75.8%",
+      "width": "30.5%",
+      "height": "14.2%"
+    },
+    "presentes": {
+      "left": "66.3%",
+      "top": "75.8%",
+      "width": "31.0%",
+      "height": "14.2%"
+    }
+  },
+  "popupsImagem": {
+    "presentes": "imagens/presentes.png"
+  },
+  "tema": {
+    "escuro": "#291310",
+    "principal": "#C92017",
+    "claro": "#FFF7ED",
+    "acento": "#FFCE38",
+    "superficie": "#FFF6E9",
+    "texto": "#291310"
+  }
+}

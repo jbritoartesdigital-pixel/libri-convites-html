@@ -593,10 +593,6 @@
     /* Keyboard only: no white outline on touch hotspots. */
   @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
     /* Complementos V24: hotspots, carregamento e PNG alfa. */
-    .quadro { width: min(100vw, calc(100vh * 9 / 16)); height: min(100vh, calc(100vw * 16 / 9)); }
-    @supports (height: 100dvh) {
-      .quadro { width: min(100vw, calc(100dvh * 9 / 16)); height: min(100dvh, calc(100vw * 16 / 9)); }
-    }
     .hotspot { border-radius: 16px; transition: background 120ms ease; }
     .hotspot:active { background: rgba(255,220,140,.22); }
     .hotspot:focus-visible { outline: 2px solid #f6be32; outline-offset: -2px; }

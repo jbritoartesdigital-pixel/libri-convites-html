@@ -35,11 +35,12 @@
   },
   "botoes": {
     "mapa": "Abrir no Google Maps",
-    "waze": "Abrir no Waze"
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
   },
   "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Analuz+Festas+Curitiba&destination_place_id=ChIJV9KU2ADj3JQRUOTZ9Oa7Yuc",
   "linkWaze": "https://waze.com/ul?q=Rua%20Jos%C3%A9%20Gusso%2C%2028%2C%20Curitiba%2C%20PR&navigate=yes",
-  "linkUber": "",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Analuz%20Festas%22%2C%22addressLine2%22%3A%22Rua%20Jos%C3%A9%20Gusso%2C%2028%2C%20Fazendinha%2C%20Curitiba%20-%20PR%22%7D",
   "hotspotsFinal": {
     "localizacao": {
       "left": "2.8%",
@@ -70,5 +71,9 @@
     "acento": "#FFCE38",
     "superficie": "#FFF6E9",
     "texto": "#291310"
-  }
+  },
+  "uberDestinoNome": "Analuz Festas",
+  "uberDestinoEndereco": "Rua José Gusso, 28, Fazendinha, Curitiba - PR",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null
 }

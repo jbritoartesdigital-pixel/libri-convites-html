@@ -5,3 +5,5 @@ Manifesto e ícones PNG exclusivos do painel; instalação sem cache novo, sem a
 26/11/2026 | V2: service worker network-only registrado; Web Push original mantido no Pedidos. Cache-bust. Deploy e teste real pendentes.
 
 26/11/2026 | V3: execução 45882808071 falhou porque servidor de teste devolveu HTML para JavaScript novo. Fixture agora serve os cinco arquivos PWA reais e verifica manifesto, ícones e registro. Gates preservados. Publicação manual pendente.
+
+26/11/2026 | V4: acionamento pontual autorizado da publicação com mensagem exata, sem habilitar deploy automático para pushes normais; testes e publicação Pages existentes mantidos. Validar execução e instalação.

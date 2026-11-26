@@ -2,11 +2,16 @@ name: Publicar Libri Convites
 # Release solicitado pelo chat: envelope e lista compartilhada da Bárbara.
 
 on:
-  # Somente acionamento manual (GitHub Actions > Run workflow).
+  # Manual por padrão. Push permitido apenas para a publicação PWA solicitada.
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy.yml'
 
 jobs:
   publicar:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'release: libri-desempenho-pwa-20261126') }}
     runs-on: ubuntu-latest
 
     steps:

@@ -1,0 +1,63 @@
+{
+  "tituloPagina": "Os 5 aninhos da Ana Liz | Universo dos Rosa",
+  "pastaCliente": "ana-liz-5-aninhos",
+  "produto": "Interativo Essencial",
+  "modoEssencial": true,
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "finalArquivo": "imagens/final",
+  "previewArquivo": "imagens/preview",
+  "musicaArquivo": "musica.mp3",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "preloadInteligente": true,
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "evento": {
+    "nome": "Ana Liz",
+    "idade": "5 anos",
+    "data": "25/01/2027",
+    "horario": "13h"
+  },
+  "modoConfirmacao": "whatsapp",
+  "numeroWhatsapp": "5511982187802",
+  "mensagemWhatsapp": "Oi! Confirmo minha presença no aniversário da Ana Liz! 💖",
+  "mensagemWhatsappNao": "Oi! Infelizmente não poderei comparecer ao aniversário da Ana Liz, mas desejo uma festa maravilhosa! 💕",
+  "confirmacaoWhatsappFormato": "popup",
+  "recursosFinal": [
+    "localizacao",
+    "confirmacao"
+  ],
+  "recursosLocalizacao": [
+    "mapa"
+  ],
+  "local": {
+    "nome": "Buffet Amor de Mãe",
+    "endereco": "Rua Vera, 26",
+    "fotoArquivo": "imagens/local"
+  },
+  "linkMapa": "https://maps.app.goo.gl/cMgeNHhtvTS3MUng9",
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "5.0%",
+      "top": "83.6%",
+      "width": "43.7%",
+      "height": "7.2%"
+    },
+    "confirmacao": {
+      "left": "51.6%",
+      "top": "83.6%",
+      "width": "43.1%",
+      "height": "7.2%"
+    }
+  },
+  "tema": {
+    "escuro": "#64104D",
+    "principal": "#DB0877",
+    "claro": "#FFD5EA",
+    "acento": "#FFCC39",
+    "superficie": "#FFF5FA",
+    "texto": "#64104D"
+  }
+}

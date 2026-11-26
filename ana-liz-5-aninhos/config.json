@@ -30,7 +30,9 @@
     "confirmacao"
   ],
   "recursosLocalizacao": [
-    "mapa"
+    "mapa",
+    "waze",
+    "uber"
   ],
   "local": {
     "nome": "Buffet Amor de Mãe",
@@ -59,5 +61,12 @@
     "superficie": "#FFF5FA",
     "texto": "#64104D"
   },
-  "linkMapaOriginal": "https://maps.app.goo.gl/cMgeNHhtvTS3MUng9"
+  "linkMapaOriginal": "https://maps.app.goo.gl/cMgeNHhtvTS3MUng9",
+  "linkWaze": "https://waze.com/ul?q=Rua%20Vera%2C%2026%20-%20Penha%20de%20Fran%C3%A7a%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%20Brasil&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Buffet%20Amor%20de%20M%C3%A3e%22%2C%22addressLine2%22%3A%22Rua%20Vera%2C%2026%20-%20Penha%20de%20Fran%C3%A7a%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%20Brasil%22%7D",
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  }
 }

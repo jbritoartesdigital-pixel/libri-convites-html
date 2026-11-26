@@ -1,0 +1,9 @@
+LIBRI-1092 | Ana Liz | Interativo Essencial
+Pasta: ana-liz-5-aninhos
+Link previsto: https://libriconvites.com.br/ana-liz-5-aninhos/
+Enviar nesta pasta: capa.png, final.png (arte principal aprovada), preview.png/jpg (16:9), local.jpg (foto real do buffet). Extensões alternativas aceitas: jpg/jpeg/png/webp/avif; uma por nome-base.
+R2: https://midia.libriconvites.com.br/ana-liz-5-aninhos/musica.mp3 (Pipoca).
+Hotspots medidos na arte aprovada 941x1672; verificar depois do upload e em dispositivos reais.
+Link Maps recebido, redirecionamento ainda não validado. Confirmar antes do deploy. Não há Uber contratado.
+Preview-otimizada.jpg deve ser gerada pelo workflow; verificar OG real.
+Publicação manual somente após autorização e testes.

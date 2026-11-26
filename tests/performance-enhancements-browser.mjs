@@ -51,6 +51,19 @@ const server=createServer(async(req,res)=>{
  if(path.pathname==='/api/desempenho/rsvp')return reply(200,{totals:{events:1,yes:3,no:0,pending:2},events:[{title:'Festa de teste',yes:3,no:0,pending:2,adults:3,children:0,recent:1}]});
  if(path.pathname==='/api/desempenho/presentes')return reply(200,{totals:{lists:1,items:2,reserved:1,confirmedCents:0},lists:[]});
  if(path.pathname==='/api/desempenho/pedidos')return reply(200,{totals:{orders:2,storeOrders:2,paidOrders:1,awaitingPayment:1},statuses:[{source:'store',status:'awaiting_payment',total:1,paid:0}],funnel:{instrumented:false}});
+ // Serve real PWA assets instead of the HTML fallback used for invite routes.
+ const pwaFiles={
+  '/painel-desempenho/libri-pwa-admin.js':['text/javascript','libri-pwa-admin.js'],
+  '/painel-desempenho/libri-pwa-sw.js':['text/javascript','libri-pwa-sw.js'],
+  '/painel-desempenho/libri-admin.webmanifest':['application/manifest+json','libri-admin.webmanifest'],
+  '/painel-desempenho/libri-pwa-192.png':['image/png','libri-pwa-192.png'],
+  '/painel-desempenho/libri-pwa-512.png':['image/png','libri-pwa-512.png']
+ };
+ if(Object.hasOwn(pwaFiles,path.pathname)){
+  const [type,file]=pwaFiles[path.pathname];
+  res.writeHead(200,{'content-type':type,'cache-control':'no-store'});
+  return res.end(readFileSync('painel-desempenho/'+file));
+ }
  if(path.pathname==='/painel-desempenho/multisistemas.css'){
   res.writeHead(200,{'content-type':'text/css'});return res.end(multiCss);
  }
@@ -73,6 +86,19 @@ try {
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8852/painel-desempenho/',{waitUntil:'domcontentloaded'});
  await page.locator('#loginView:not(.hidden)').waitFor();
+ const manifestResponse=await context.request.get('http://127.0.0.1:8852/painel-desempenho/libri-admin.webmanifest');
+ assert.equal(manifestResponse.status(),200);
+ assert.match(manifestResponse.headers()['content-type'],/manifest\+json/);
+ const manifest=await manifestResponse.json();
+ assert.equal(manifest.start_url,'/painel-desempenho/');
+ assert.equal(manifest.display,'standalone');
+ for(const icon of manifest.icons){
+  const response=await context.request.get('http://127.0.0.1:8852'+icon.src);
+  assert.equal(response.status(),200);
+  assert.match(response.headers()['content-type'],/image\/png/);
+ }
+ await page.waitForFunction(async()=>Boolean(await navigator.serviceWorker.getRegistration('/painel-desempenho/')));
+
  assert.equal(await page.locator('#alertsList').isVisible(),false);
  await page.locator('#password').fill('senha-ficticia');
  await page.locator('#loginButton').click();

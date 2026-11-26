@@ -3,3 +3,5 @@ Entrada: /painel-desempenho/
 Manifesto e ícones PNG exclusivos do painel; instalação sem cache novo, sem alteração de API, D1, R2, sessão ou links públicos. Service worker e Web Push existentes preservados. Validação pendente: deploy, HTTP, instalação Android/iOS, sessão e links públicos. Instalação pelo menu do navegador quando o botão nativo não estiver disponível.
 
 26/11/2026 | V2: service worker network-only registrado; Web Push original mantido no Pedidos. Cache-bust. Deploy e teste real pendentes.
+
+26/11/2026 | V3: execução 45882808071 falhou porque servidor de teste devolveu HTML para JavaScript novo. Fixture agora serve os cinco arquivos PWA reais e verifica manifesto, ícones e registro. Gates preservados. Publicação manual pendente.

@@ -30,7 +30,7 @@
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Rua+Genival+Londres%2C+22%2C+Campo+Grande%2C+Rio+de+Janeiro&waypoints=Fermatelhas,+Estrada+do+Cabu%C3%A7u,+1300,+Campo+Grande,+Rio+de+Janeiro&travelmode=driving",
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Rua+Genival+Londres%2C+22%2C+Campo+Grande%2C+Rio+de+Janeiro&waypoints=Fermatelhas,+Estrada+do+Cabuçu,+1300,+Campo+Grande,+Rio+de+Janeiro&travelmode=driving",
   "linkWaze": "https://waze.com/ul?q=Rua%20Genival%20Londres%2C%2022%2C%20Campo%20Grande%2C%20Rio%20de%20Janeiro%20-%20RJ%2C%20Brasil&navigate=yes",
   "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Espa%C3%A7o%20da%20Mari%22%2C%22addressLine2%22%3A%22Rua%20Genival%20Londres%2C%2022%2C%20Campo%20Grande%2C%20Rio%20de%20Janeiro%20-%20RJ%2C%20Brasil%22%7D",
   "uberDestinoNome": "Espaço da Mari",

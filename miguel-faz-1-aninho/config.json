@@ -1,0 +1,104 @@
+{
+  "tituloPagina": "Miguel | O primeiro aninho do pequeno rei 🦁",
+  "pastaCliente": "miguel-faz-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Espaço da Mari",
+    "linha1": "Rua Genival Londres, 22",
+    "linha2": "Campo Grande",
+    "linha3": "Rio de Janeiro - RJ"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Rua+Genival+Londres%2C+22%2C+Campo+Grande%2C+Rio+de+Janeiro&waypoints=Fermatelhas,+Estrada+do+Cabu%C3%A7u,+1300,+Campo+Grande,+Rio+de+Janeiro&travelmode=driving",
+  "linkWaze": "https://waze.com/ul?q=Rua%20Genival%20Londres%2C%2022%2C%20Campo%20Grande%2C%20Rio%20de%20Janeiro%20-%20RJ%2C%20Brasil&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Espa%C3%A7o%20da%20Mari%22%2C%22addressLine2%22%3A%22Rua%20Genival%20Londres%2C%2022%2C%20Campo%20Grande%2C%20Rio%20de%20Janeiro%20-%20RJ%2C%20Brasil%22%7D",
+  "uberDestinoNome": "Espaço da Mari",
+  "uberDestinoEndereco": "Rua Genival Londres, 22, Campo Grande, Rio de Janeiro - RJ, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "29.12%",
+      "top": "46.35%",
+      "width": "52.82%",
+      "height": "7.30%"
+    },
+    "localizacao": {
+      "left": "29.33%",
+      "top": "54.07%",
+      "width": "53.56%",
+      "height": "7.12%"
+    },
+    "presentes": {
+      "left": "30.61%",
+      "top": "61.66%",
+      "width": "53.77%",
+      "height": "7.72%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#38291D",
+    "principal": "#496238",
+    "claro": "#EAD6AE",
+    "acento": "#C39446",
+    "superficie": "#FFF8EB",
+    "texto": "#503621"
+  },
+  "modoConfirmacao": "libri-rsvp",
+  "linkRSVP": "https://confirmacao.libriconvites.com.br/e/miguel-faz-1-aninho",
+  "popupsImagem": {},
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "confirmacaoWhatsappFormato": "popup",
+  "mensagemWhatsappNao": "",
+  "recursosFinal": [
+    "confirmacao",
+    "localizacao",
+    "presentes"
+  ],
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "mostrarControleSom": false,
+  "rotulosFinal": {},
+  "excecaoLocalizacaoAprovada": null,
+  "evento": {
+    "nome": "Miguel",
+    "idade": "1 aninho",
+    "data": "2027-01-10",
+    "horario": "13:00"
+  }
+}

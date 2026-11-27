@@ -1,0 +1,9 @@
+LIBRI-1051 | MIGUEL
+Upload das artes definitivas nesta pasta:
+capa.png/jpg/webp — composite aprovado com Simba
+final.png/jpg/webp — composite aprovado com todo o elenco, mesma geometria da BASE 941x1672; preservar hotspots.
+preview.png/jpg/webp — arte horizontal 16:9 própria. Workflow gera preview-otimizada.jpg.
+presentes.png — PNG com alfa real.
+Sem foto local por enquanto.
+R2: https://midia.libriconvites.com.br/miguel-faz-1-aninho/abertura.mp4 e /musica.mp3 (mesma trilha já mixada no MP4).
+Modo D provisório: calibrar offset/crossfade com mídia real, testar iOS e Android. RC 1.10 / config RC 1.12 não homologados. Não publicar antes de validar arte final, mídias, RSVP embed e rotas. Não houve autorização de deploy.

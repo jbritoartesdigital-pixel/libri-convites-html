@@ -1,0 +1,111 @@
+{
+  "tituloPagina": "O Grande Show da Maitê | 4 aninhos ⭐",
+  "pastaCliente": "maite-4-aninhos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.png",
+  "previewArquivo": "imagens/preview-otimizada.jpg",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "numeroWhatsapp": "5522999810861",
+  "mensagemWhatsapp": "Olá! Confirmo minha presença no grande show da Maitê! 💖🎤",
+  "mensagemWhatsappNao": "Olá! Infelizmente não poderei participar, mas desejo uma festa maravilhosa para a Maitê! 💕",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "imagens/local",
+    "nome": "Engenho do Castelo",
+    "linha1": "Rodovia RJ-124, Via Lagos, km 17",
+    "linha2": "",
+    "linha3": "Rio Bonito – RJ"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Engenho%20do%20Castelo%2C%20Rodovia%20RJ-124%2C%20Via%20Lagos%2C%20km%2017%2C%20Rio%20Bonito%20-%20RJ%2C%20Brasil",
+  "linkWaze": "https://waze.com/ul?q=Engenho%20do%20Castelo%2C%20Rodovia%20RJ-124%2C%20Via%20Lagos%2C%20km%2017%2C%20Rio%20Bonito%20-%20RJ%2C%20Brasil&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Engenho%20do%20Castelo%22%2C%22addressLine2%22%3A%22Rodovia%20RJ-124%2C%20Via%20Lagos%2C%20km%2017%2C%20Rio%20Bonito%20-%20RJ%2C%20Brasil%22%7D",
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "6.4825%",
+      "top": "66.3876%",
+      "width": "42.9330%",
+      "height": "8.5526%"
+    },
+    "localizacao": {
+      "left": "50.7970%",
+      "top": "66.3876%",
+      "width": "42.8268%",
+      "height": "8.5526%"
+    },
+    "presentes": {
+      "left": "6.3762%",
+      "top": "75.5383%",
+      "width": "43.0393%",
+      "height": "8.7919%"
+    },
+    "informacoes": {
+      "left": "50.7970%",
+      "top": "75.5383%",
+      "width": "42.9330%",
+      "height": "8.7919%"
+    }
+  },
+  "popupsImagem": {
+    "presentes": "imagens/presentes.png"
+  },
+  "tema": {
+    "escuro": "#310D36",
+    "principal": "#C91889",
+    "claro": "#FADAF2",
+    "acento": "#FF65C2",
+    "superficie": "#FFF0FB",
+    "texto": "#310D36"
+  },
+  "uberDestinoNome": "Engenho do Castelo",
+  "uberDestinoEndereco": "Rodovia RJ-124, Via Lagos, km 17, Rio Bonito - RJ, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "recursosFinal": [
+    "confirmacao",
+    "localizacao",
+    "presentes",
+    "informacoes"
+  ],
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "confirmacaoWhatsappFormato": "popup",
+  "mostrarControleSom": false,
+  "excecaoLocalizacaoAprovada": null,
+  "informacoes": {
+    "abrirAutomaticamente": true,
+    "titulo": "Informações importantes",
+    "chamada": "Prepare-se para um dia de muita diversão!",
+    "consumo": "Cada convidado será responsável pelo consumo de sua própria comanda no restaurante.",
+    "atividadesIntroducao": "Mamãe e papai irão custear as seguintes atividades para todas as crianças:",
+    "atividades": [
+      "Área Splash (piscina infantil)",
+      "Alimentação dos animais",
+      "Passeio a cavalo"
+    ]
+  }
+}

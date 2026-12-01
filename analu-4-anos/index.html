@@ -1343,7 +1343,7 @@ async function abrirLocalizacao() {
       async function abrirPresentes() {
         modalPresentes.classList.add("aberto");
         fecharPresentes.focus();
-        await if (CONFIG.presentesArquivo) carregarPresentes().catch(() => false);
+        if (CONFIG.presentesArquivo) await carregarPresentes().catch(() => false);
       }
 
       function fecharPresentesModal() {

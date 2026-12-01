@@ -1,0 +1,85 @@
+{
+  "tituloPagina": "Henrique | Um aninho de campeão",
+  "pastaCliente": "henrique-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.webp",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.webp",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "evento": {
+    "nome": "Henrique",
+    "idade": "1 aninho"
+  },
+  "local": {
+    "nome": "Condomínio Riviera dei Fiori",
+    "linha1": "Q.02 L.06",
+    "linha2": "Busca Vida, Catu de Abrantes",
+    "linha3": "Camaçari - BA"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Riviera+dei+Fiori+Cama%C3%A7ari&query_place_id=ChIJhXa_bz0_FgcRwU6Oq6e0TK4",
+  "linkWaze": "https://www.waze.com/ul?q=Condom%C3%ADnio%20Riviera%20dei%20Fiori%20Cama%C3%A7ari&navigate=yes",
+  "linkUber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D=Riviera%20dei%20Fiori&dropoff%5Bformatted_address%5D=Condom%C3%ADnio%20Riviera%20dei%20Fiori%2C%20Busca%20Vida%2C%20Cama%C3%A7ari%2C%20BA",
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "26.1424%",
+      "top": "73.0263%",
+      "width": "19.0223%",
+      "height": "11.0048%"
+    },
+    "presentes": {
+      "left": "45.3773%",
+      "top": "73.0263%",
+      "width": "20.5101%",
+      "height": "11.0048%"
+    },
+    "confirmacao": {
+      "left": "66.2062%",
+      "top": "73.0263%",
+      "width": "19.0223%",
+      "height": "11.0048%"
+    }
+  },
+  "tema": {
+    "escuro": "#063A67",
+    "principal": "#07518C",
+    "claro": "#DDEFFF",
+    "acento": "#F5C537",
+    "superficie": "#FFF8EA",
+    "texto": "#063A67"
+  },
+  "modoConfirmacao": "libri-rsvp",
+  "linkRSVP": "https://confirmacao.libriconvites.com.br/e/henrique-1-aninho",
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "recursosFinal": [
+    "localizacao",
+    "presentes",
+    "confirmacao"
+  ],
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "presentesFormato": "html",
+  "mostrarControleSom": false,
+  "rotulosFinal": {
+    "presentes": "Sugestões de Presentes"
+  },
+  "excecaoLocalizacaoAprovada": null
+}

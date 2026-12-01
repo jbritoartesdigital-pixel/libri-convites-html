@@ -1,0 +1,82 @@
+{
+  "tituloPagina": "Analú 4 anos | Aniversário Carreta da Alegria",
+  "pastaCliente": "analu-4-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "",
+  "previewArquivo": "imagens/preview-otimizada.jpg",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "numeroWhatsapp": "5527997054585",
+  "mensagemWhatsapp": "Olá! Confirmo minha presença no aniversário de 4 aninhos da Analú! 🎉",
+  "mensagemWhatsappNao": "Olá! Infelizmente, não poderei comparecer ao aniversário da Analú. Desejo uma festa maravilhosa! ❤️",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Embarque na Praça da Paz",
+    "linha1": "Rua Índio Carneiro Magalhães, 817",
+    "linha2": "Centro • CEP 29190-015",
+    "linha3": "Aracruz - ES"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Pra%C3%A7a%20da%20Paz%2C%20Rua%20%C3%8Dndio%20Carneiro%20Magalh%C3%A3es%2C%20817%20-%20Centro%2C%20Aracruz%20-%20ES%2C%20CEP%2029190-015",
+  "linkWaze": "https://waze.com/ul?q=Rua%20%C3%8Dndio%20Carneiro%20Magalh%C3%A3es%2C%20817%20-%20Centro%2C%20Aracruz%20-%20ES%2C%20CEP%2029190-015&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Embarque%20na%20Pra%C3%A7a%20da%20Paz%22%2C%22addressLine2%22%3A%22Rua%20%C3%8Dndio%20Carneiro%20Magalh%C3%A3es%2C%20817%20-%20Centro%2C%20Aracruz%20-%20ES%2C%20CEP%2029190-015%22%7D",
+  "uberDestinoNome": "Embarque na Praça da Paz",
+  "uberDestinoEndereco": "Rua Índio Carneiro Magalhães, 817 - Centro, Aracruz - ES, CEP 29190-015",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "2.98%",
+      "top": "83.85%",
+      "width": "46.33%",
+      "height": "8.85%"
+    },
+    "confirmacao": {
+      "left": "50.69%",
+      "top": "83.85%",
+      "width": "46.33%",
+      "height": "8.85%"
+    }
+  },
+  "popupsImagem": {},
+  "tema": {
+    "escuro": "#10172D",
+    "principal": "#B81524",
+    "claro": "#F2E4C8",
+    "acento": "#EFC66A",
+    "superficie": "#FFF6E9",
+    "texto": "#10172D"
+  },
+  "recursosFinal": [
+    "localizacao",
+    "confirmacao"
+  ],
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "confirmacaoWhatsappFormato": "popup",
+  "mostrarControleSom": false
+}

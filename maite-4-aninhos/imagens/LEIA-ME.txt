@@ -1,0 +1,6 @@
+MAITÊ | 4 ANINHOS
+Upload nesta pasta: capa.png (ou .jpg/.webp), final.png (ou .jpg/.webp, original 941 x 1672 sem crop/padding), presentes.png (PNG alfa), preview.png ou preview.jpg (arte própria 16:9; workflow gera preview-otimizada.jpg), local.jpg ou local.png (foto real opcional).
+R2: maite-4-aninhos/abertura.mp4 e musica.mp3 (mesma trilha do MP4, Modo D).
+Informações importantes: HTML, sem PNG. Abre uma vez em ended/Pular e reabre pelo quarto botão.
+Hotspots medidos no original aprovado da biblioteca: a_vibrant_glossy_neon_pink_and_purple_3d_cartoon.png, 941 x 1672. Retângulos (x,y,w,h): confirmação 61,1110,404,143; localização 478,1110,403,143; presentes 60,1263,405,147; informações 478,1263,404,147.
+Não publicar antes de conferir mídias, OG, áudio, rotas reais, tela cheia e testes iOS/Android. Deploy manual somente autorizado.

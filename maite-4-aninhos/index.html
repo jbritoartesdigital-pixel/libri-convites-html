@@ -656,8 +656,8 @@
 /* Maitê: quadro proporcional e identidade visual própria */
 .quadro{--ratio:.5625;width:max(100vw,calc(100vh * var(--ratio)));width:max(100vw,calc(100dvh * var(--ratio)));height:auto;aspect-ratio:var(--ratio)}
 @media(orientation:landscape){.quadro{width:min(100vw,calc(100vh * var(--ratio)));width:min(100vw,calc(100dvh * var(--ratio)));height:auto;aspect-ratio:var(--ratio)}}
-#pular{position:fixed;top:12px;top:max(12px,calc(env(safe-area-inset-top) + 12px));right:12px;right:max(12px,calc(env(safe-area-inset-right) + 12px));bottom:auto;left:auto;width:auto;height:auto;min-height:0;max-height:none;white-space:nowrap;line-height:1.2}
-@media(orientation:landscape){#pular{position:absolute;top:12px;right:12px}}
+#pular{position:fixed;top:auto;bottom:20px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 20px));right:16px;right:max(16px,calc(env(safe-area-inset-right) + 16px));left:auto;width:auto;height:auto;min-height:0;max-height:none;white-space:nowrap;line-height:1.2}
+@media(orientation:landscape){#pular{position:absolute;top:auto;bottom:20px;right:16px}}
 .modal,.presentes-modal{background:rgba(31,8,42,.78)}
 .corrida-card{color:#310D36;background:radial-gradient(circle at 10% 10%,#fff 0 3px,transparent 4px),linear-gradient(155deg,#fff6fe,#f9d9f0 45%,#eedcff);border-color:#ef9dd5;box-shadow:0 26px 76px #18071a99,inset 0 0 0 5px #ffffff80}
 .corrida-card:before,.corrida-card:after{background:none}

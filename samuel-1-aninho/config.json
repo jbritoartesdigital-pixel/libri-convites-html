@@ -9,7 +9,7 @@
   "presentesArquivo": "imagens/presentes.png",
   "versaoArquivos": "2",
   "versaoMidia": "1",
-  "inicioMusica": 0,
+  "inicioMusica": 25,
   "atrasoMusica": 0,
   "volumeMusica": 1,
   "transicaoAudio": 260,

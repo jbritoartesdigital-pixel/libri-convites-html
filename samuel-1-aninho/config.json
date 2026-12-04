@@ -2,12 +2,12 @@
   "tituloPagina": "O Pequeno Príncipe Samuel | 1 aninho",
   "pastaCliente": "samuel-1-aninho",
   "hostMidia": "https://midia.libriconvites.com.br",
-  "capaArquivo": "imagens/capa.png",
+  "capaArquivo": "imagens/capa.webp",
   "videoArquivo": "abertura.mp4",
   "musicaArquivo": "musica.mp3",
-  "finalArquivo": "imagens/final.png",
+  "finalArquivo": "imagens/final.webp",
   "presentesArquivo": "imagens/presentes.png",
-  "versaoArquivos": "1",
+  "versaoArquivos": "2",
   "versaoMidia": "1",
   "inicioMusica": 0,
   "atrasoMusica": 0,
@@ -100,5 +100,6 @@
     "nome": "Samuel",
     "idade": "1 aninho"
   },
-  "avisoEspecial": true
+  "avisoEspecial": true,
+  "previewArquivo": "imagens/preview.webp"
 }

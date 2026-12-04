@@ -1,0 +1,104 @@
+{
+  "tituloPagina": "O Pequeno Príncipe Samuel | 1 aninho",
+  "pastaCliente": "samuel-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.png",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.png",
+  "presentesArquivo": "imagens/presentes.png",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0,
+  "atrasoMusica": 0,
+  "volumeMusica": 1,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "",
+  "mensagemWhatsapp": "",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Salão de Festas Condomínio City Park Brotas",
+    "linha1": "Rua Otacílio Santos, 241",
+    "linha2": "Torre Green Park • Brotas",
+    "linha3": "Salvador - BA • CEP 40285-840",
+    "endereco": "Rua Otacílio Santos, 241, Torre Green Park, Brotas, Salvador - BA, CEP 40285-840"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "",
+  "linkWaze": "",
+  "linkUber": "",
+  "uberDestinoNome": "Salão de Festas Condomínio City Park Brotas",
+  "uberDestinoEndereco": "Rua Otacílio Santos, 241, Torre Green Park, Brotas, Salvador - BA, CEP 40285-840",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "5.73858%",
+      "top": "41.86603%",
+      "width": "29.22423%",
+      "height": "18.06220%"
+    },
+    "presentes": {
+      "left": "35.28162%",
+      "top": "41.86603%",
+      "width": "29.22423%",
+      "height": "18.06220%"
+    },
+    "confirmacao": {
+      "left": "64.82465%",
+      "top": "41.86603%",
+      "width": "29.43677%",
+      "height": "18.06220%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#0C2948",
+    "principal": "#174B78",
+    "claro": "#F6E4BA",
+    "acento": "#C99837",
+    "superficie": "#FFF1D6",
+    "texto": "#153958"
+  },
+  "modoConfirmacao": "libri-rsvp",
+  "linkRSVP": "",
+  "popupsImagem": {},
+  "modoAudio": "D",
+  "volumeMusicaCard": 1,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "confirmacaoWhatsappFormato": "popup",
+  "mensagemWhatsappNao": "",
+  "recursosFinal": [
+    "localizacao",
+    "presentes",
+    "confirmacao"
+  ],
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "mostrarControleSom": false,
+  "rotulosFinal": {},
+  "excecaoLocalizacaoAprovada": null,
+  "evento": {
+    "nome": "Samuel",
+    "idade": "1 aninho"
+  },
+  "avisoEspecial": true
+}

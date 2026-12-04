@@ -1,0 +1,52 @@
+{
+  "tituloPagina": "Patrulha do Arthur | Missão: 4 anos!",
+  "pastaCliente": "arthur-4-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "previewArquivo": "imagens/preview-otimizada.jpg",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5565993497115",
+  "mensagemWhatsapp": "Missão aceita! 🐾 Confirmo minha presença na festa do Arthur!",
+  "mensagemWhatsappNao": "Infelizmente, não poderei participar dessa missão. Desejo uma festa incrível ao Arthur! 💙",
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "10.5207%",
+      "top": "81.6388%",
+      "width": "78.9586%",
+      "height": "10.1077%"
+    }
+  },
+  "tema": {
+    "escuro": "#102B56",
+    "principal": "#1548A5",
+    "claro": "#DCEFFF",
+    "acento": "#FFCC19",
+    "superficie": "#F4F7FC",
+    "texto": "#19345C"
+  },
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "popupsImagem": {},
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "confirmacaoWhatsappFormato": "popup",
+  "recursosFinal": [
+    "confirmacao"
+  ],
+  "mostrarControleSom": false,
+  "rotulosFinal": {
+    "confirmacao": "Confirmar presença"
+  }
+}

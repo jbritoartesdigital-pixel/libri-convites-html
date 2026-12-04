@@ -1,0 +1,5 @@
+LIBRI-1099 | Arthur | PREPARAÇÃO, NÃO PUBLICADO
+Enviar nesta pasta: capa.png, final.png e preview.png (ou preview.jpg). O workflow gera preview-otimizada.jpg. Preservar dimensões e geometria das artes aprovadas.
+R2: arthur-4-anos/abertura.mp4 e arthur-4-anos/musica.mp3. MP4 mixado com a mesma música do MP3 (Modo D).
+Hotspot: original aprovado a_vibrant_polished_3d_cgi_paw_patrol_style_birt.png, 941 × 1672 px; área clicável interior x=99, y=1365, largura=743, altura=169 px. Não recalcular a partir de derivadas.
+Antes de deploy: conferir preview real, assets e URLs, sincronismo/crossfade e áudio em Safari/Chrome, primeiro quadro, spinner, Pular 7s, Card apenas fim/Pular, botão WhatsApp sim/não, recorte mobile. Valores de áudio preliminares, calibrar pela mídia final. Sem deploy automático; não publicar antes da aprovação técnica.

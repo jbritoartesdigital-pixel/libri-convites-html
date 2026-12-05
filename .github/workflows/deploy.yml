@@ -12,7 +12,7 @@ on:
 jobs:
   publicar:
     if: >-
-      ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'release: libri-desempenho-pwa-20261126') }}
+      ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.event.head_commit.message == 'release: libri-desempenho-pwa-20261126' || github.event.head_commit.message == 'release: central-comercial-v3-20261205')) }}
     runs-on: ubuntu-latest
 
     steps:
@@ -26,6 +26,31 @@ jobs:
           # Nao baixa blobs de commits antigos desnecessariamente.
           fetch-depth: 0
           filter: blob:none
+
+      # Fail closed: no unrelated invitation or asset changes may be included.
+      - name: Proteger publicação exclusiva da Central Comercial
+        if: >-
+          ${{ github.event_name == 'push' && github.event.head_commit.message == 'release: central-comercial-v3-20261205' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          const url='https://api.cloudflare.com/client/v4/accounts/'+process.env.CLOUDFLARE_ACCOUNT_ID+'/pages/projects/libri-convites/deployments?env=production&per_page=20';
+          const response=await fetch(url,{headers:{authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN},signal:AbortSignal.timeout(20000)});
+          if(!response.ok)throw Error('Não foi possível conferir o deploy atual; publicação bloqueada.');
+          const body=await response.json();
+          if(!body.success||!Array.isArray(body.result))throw Error('Histórico de deploy indisponível.');
+          const current=body.result.find(d=>d.environment==='production'&&d.latest_stage?.status==='success');
+          const sha=current?.deployment_trigger?.metadata?.commit_hash;
+          if(!/^[a-f0-9]{40}$/.test(sha||''))throw Error('Não foi possível vincular a produção a um commit verificável.');
+          const changed=execFileSync('git',['diff','--name-only',sha,process.env.GITHUB_SHA],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+          const allowed=new Set(['index.html','central-comercial/index.html','central-comercial/app.js','central-comercial/styles.css','tests/central-comercial.mjs','.github/workflows/central-comercial-verify.yml','.github/workflows/deploy.yml']);
+          if(!changed.length||changed.some(file=>!allowed.has(file)))throw Error('Há '+changed.filter(file=>!allowed.has(file)).length+' arquivos fora da Central Comercial desde o último deploy; publicação bloqueada para preservar os demais projetos.');
+          console.log('Produção comparada com o commit atual: somente alterações da Central Comercial.');
+          NODE
 
       # ==================================================
       # 2. PREPARAR PYTHON
@@ -341,3 +366,20 @@ jobs:
             --project-name=libri-convites \
             --branch=main \
             --commit-dirty=true
+      - name: Conferir Central Comercial publicada
+        if: >-
+          ${{ github.event_name == 'push' && github.event.head_commit.message == 'release: central-comercial-v3-20261205' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          const base='https://libriconvites.com.br';
+          const get=async path=>{const r=await fetch(base+path+(path.includes('?')?'&':'?')+'release=20261205',{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(20000)});assert.equal(r.status,200,path);return r.text();};
+          const central=await get('/central-comercial/');
+          assert.match(central,/id="directPrices"/);
+          assert.match(central,/app\.js\?v=20261205commercial1/);
+          const js=await get('/central-comercial/app.js?v=20261205commercial1');
+          assert.match(js,/\/api\/v2\/commercial-catalog/);
+          assert.match(js,/url\.searchParams\.set\("modelo",code\)/);
+          assert.match(await get('/'),/https:\/\/pedidos\.libriconvites\.com\.br\/loja/);
+          console.log('Central e página inicial atualizadas; integração com catálogo e links da V3 confirmadas.');
+          NODE

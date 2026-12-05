@@ -482,3 +482,19 @@ button:focus-visible,select:focus-visible { outline: 3px solid #ffcc83; outline-
   }
   .world-card .watch-copy { font-size: 8.4px; line-height: 1.08; }
 }
+
+/* Acesso direto: mantém os três vídeos, sem obrigar a assisti-los. */
+.commercial-nav{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;padding:8px 11px;background:#f4e5f0;flex:0 0 auto}
+.commercial-nav button,.commercial-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid #d8becd;border-radius:12px;padding:8px;color:#4d304e;background:#fff9f2;font-size:12px;font-weight:800;text-decoration:none}
+.commercial-nav a{color:white;background:#634879}
+.commercial-nav :focus-visible,.commercial-links a:focus-visible{outline:3px solid #a46a36;outline-offset:2px}
+.commercial-format{min-width:0;padding:12px 0;border-bottom:1px solid #e9dce9}
+.commercial-format h4{margin:0 0 5px;font-size:14px}
+.commercial-format p{font-size:12px;line-height:1.4;margin:0 0 8px;color:#665564}
+.commercial-format strong{font-size:15px}
+.commercial-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.commercial-links a{display:inline-flex;align-items:center;justify-content:center;padding:8px;border-radius:9px;font-size:12px;font-weight:750;text-decoration:none;border:1px solid #cfb6d9;color:#583263}
+.commercial-links .commercial-buy{background:#634879;color:white}
+.cinematic-choices{grid-template-columns:1fr}
+@media(max-height:670px){.commercial-nav{padding-block:5px}.commercial-nav button,.commercial-nav a{min-height:38px}.social-footer{padding-block:5px}.social-link{min-height:44px}}
+@media(max-height:530px){.page{height:auto;min-height:100dvh;overflow:visible}.art{min-height:470px}html,body{height:auto;overflow:auto}}

@@ -609,6 +609,11 @@
   @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
 </style>
   <script defer src="/assets/libri-video-buffering-v1.js?v=20261030"></script>
+<style>
+/* Libri: hotspot transparente ao toque; foco de teclado preservado em desktop. */
+html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
+@media (hover:none),(pointer:coarse){html body :is(.hotspot,#hotspotPix),html body :is(.hotspot,#hotspotPix):is(:focus,:focus-visible,:hover,:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}}
+</style>
 </head>
 
 <body>

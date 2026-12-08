@@ -94,6 +94,11 @@ button{cursor:pointer}
 #status.show{display:block}
 @media(prefers-reduced-motion:reduce){#coverScreen,#coverImage{transition:none!important}#coverScreen.revealing #coverImage{transform:none;filter:none}.nav-links a{transition:none}}
 </style>
+<style>
+/* Libri: hotspot transparente ao toque; foco de teclado preservado em desktop. */
+html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
+@media (hover:none),(pointer:coarse){html body :is(.hotspot,#hotspotPix),html body :is(.hotspot,#hotspotPix):is(:focus,:focus-visible,:hover,:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}}
+</style>
 </head>
 <body>
 <section class="screen" id="mainScreen" aria-label="Convite de Théo Lucca">

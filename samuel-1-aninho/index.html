@@ -49,6 +49,11 @@
 #modalAviso .modal-card{padding:32px 24px 24px}#modalAviso h2{font-size:1.55rem;line-height:1.15}#modalAviso .selo{font-size:2.5rem;color:#ba8626;margin:0}#modalAviso .estrelas{color:#bc8d31;letter-spacing:.5em}#modalAviso .modal-fechar{background:#174b78;color:#fff}#modalAviso .acoes button{background:#174b78;border:1px solid #c99837;color:#fff}#modalAviso p{margin:12px 0}#modalLocalizacao .local-seal{border:2px solid #c99837;background:#f9e8c0}#modalLocalizacao .acoes button{border:1px solid #c99837}#modalLocalizacao .acoes button[data-rota="uber"]{background:#141414;color:white}
 #mensagemErro{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(85vw,350px);background:#0c2948ee;color:white;text-align:center;padding:12px;border-radius:12px;z-index:9;font-size:14px}
 </style>
+<style>
+/* Libri: hotspot transparente ao toque; foco de teclado preservado em desktop. */
+html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
+@media (hover:none),(pointer:coarse){html body :is(.hotspot,#hotspotPix),html body :is(.hotspot,#hotspotPix):is(:focus,:focus-visible,:hover,:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}}
+</style>
 </head>
 <body>
 <section id="finalTela" class="tela" aria-label="Convite interativo" inert><div id="finalQuadro" class="quadro"><img id="finalImagem" class="arte" alt="Convite com informações do evento" draggable="false"><div id="hotspots"></div><button id="controleSom" type="button" aria-label="Desligar música" hidden>♫</button></div></section>

@@ -47,6 +47,11 @@
 #modalPresentes .medalha{width:65px;height:65px;display:grid;place-items:center;margin:0 auto 12px;border-radius:50%;background:linear-gradient(145deg,#FFE9A0,#F5C537);border:3px double #B77C08;font-size:32px;box-shadow:0 6px 14px #07518c22}
 #modalPresentes h2{font:800 26px/1.15 Georgia,serif;margin:9px 0 18px}#modalPresentes .solidario-itens{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:left}#modalPresentes li{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid #B8D9EF;border-radius:15px;background:#fff;color:#07518C;font-weight:700}#modalPresentes li span{font-size:24px;line-height:1}#modalPresentes .modal-fechar{background:#07518C;color:white}#modalPresentes .solidario-faixa{font-size:12px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:#07518C}#modalLocalizacao .local-seal{background:linear-gradient(145deg,#fff4c9,#F5C537);border-color:#07518C}
 </style>
+<style>
+/* Libri: hotspot transparente ao toque; foco de teclado preservado em desktop. */
+html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
+@media (hover:none),(pointer:coarse){html body :is(.hotspot,#hotspotPix),html body :is(.hotspot,#hotspotPix):is(:focus,:focus-visible,:hover,:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}}
+</style>
 </head>
 <body>
 <section id="finalTela" class="tela" aria-label="Convite interativo" inert><div id="finalQuadro" class="quadro"><img id="finalImagem" class="arte" alt="Convite com informações do evento" draggable="false"><div id="hotspots"></div><button id="controleSom" type="button" aria-label="Desligar música" hidden>♫</button></div></section>

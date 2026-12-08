@@ -158,6 +158,11 @@
     /* Keep keyboard focus, but prevent touch outlines on invisible hotspots. */
   @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
 </style>
+<style>
+/* Libri: hotspot transparente ao toque; foco de teclado preservado em desktop. */
+html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
+@media (hover:none),(pointer:coarse){html body :is(.hotspot,#hotspotPix),html body :is(.hotspot,#hotspotPix):is(:focus,:focus-visible,:hover,:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}}
+</style>
 </head>
 <body>
   <main class="screen">

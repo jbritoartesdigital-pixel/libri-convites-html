@@ -112,6 +112,11 @@ button{cursor:pointer}
 @media(max-height:620px){.dialog{padding:18px 16px}.iconBubble{width:45px;height:45px;font-size:23px}.dialog h2{font-size:21px}.dialog p{font-size:14px}.navGrid{margin:8px 0}.locationPhoto{max-height:100px}}
 @media(prefers-reduced-motion:reduce){#openingFX.running #flap,#openingFX.running #envelopeLight{animation-duration:.01ms}.hotspot,.action,#loop,#cover{transition:none!important}}
 </style>
+<style>
+/* Libri: hotspot transparente ao toque; foco de teclado preservado em desktop. */
+html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
+@media (hover:none),(pointer:coarse){html body :is(.hotspot,#hotspotPix),html body :is(.hotspot,#hotspotPix):is(:focus,:focus-visible,:hover,:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}}
+</style>
 </head>
 <body>
 <main class="stage" aria-label="Lembrete interativo da Fazendinha da Mel">

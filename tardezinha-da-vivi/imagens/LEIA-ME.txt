@@ -1,9 +1,0 @@
-PASTA DE IMAGENS | TARDEZINHA DA VIVI
-
-Subir aqui:
-- capa.png (ou jpg/webp)
-- final.png (ou jpg/webp)
-- preview-otimizada.jpg
-- local.jpg (ou png/webp) — foto REAL do Cantinho da Ila
-
-O pop-up de presentes é HTML e não precisa de imagem.

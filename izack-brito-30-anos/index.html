@@ -597,6 +597,12 @@
 html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
 @media (hover:none),(pointer:coarse){html body :is(.hotspot,#hotspotPix),html body :is(.hotspot,#hotspotPix):is(:focus,:focus-visible,:hover,:active,.pressionado,.pressed,.toque,.is-tapped,.is-pressed){background:transparent!important;box-shadow:none!important;border-color:transparent!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}}
 </style>
+
+<!-- Libri: protecao de midia contra salvamento casual; nao e DRM. -->
+<style id="libri-protecao-midia">img,picture,video,audio,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}</style>
+<script id="libri-protecao-midia-js">
+(function(){'use strict';const media='img,picture,video,audio,canvas';const editable='input,textarea,select,[contenteditable]:not([contenteditable="false"])';function target(e){return e.target instanceof Element?e.target:null}document.addEventListener('contextmenu',function(e){const t=target(e);if(t&&!t.closest(editable)&&(t.closest(media)||!t.closest('a[href]')))e.preventDefault()},true);document.addEventListener('dragstart',function(e){const t=target(e);if(t&&t.closest(media))e.preventDefault()},true);function protect(el){if(el.matches('img,video,audio'))el.setAttribute('draggable','false');if(el.matches('video,audio')){const tokens=new Set((el.getAttribute('controlslist')||'').split(/\s+/).filter(Boolean));tokens.add('nodownload');el.setAttribute('controlslist',Array.from(tokens).join(' '))}}function scan(root){if(root instanceof Element&&root.matches('img,video,audio'))protect(root);if(root.querySelectorAll)root.querySelectorAll('img,video,audio').forEach(protect)}function init(){scan(document);if(window.MutationObserver&&document.body)new MutationObserver(function(records){for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1)scan(node)}).observe(document.body,{childList:true,subtree:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+</script>
 </head>
 
 <body>

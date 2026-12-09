@@ -12,7 +12,7 @@ on:
 jobs:
   publicar:
     if: >-
-      ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.event.head_commit.message == 'release: libri-desempenho-pwa-20261126' || github.event.head_commit.message == 'release: libri-desempenho-painel-20261209')) }}
+      ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.event.head_commit.message == 'release: libri-desempenho-pwa-20261126' || github.event.head_commit.message == 'release: libri-desempenho-painel-20261209' || github.event.head_commit.message == 'release: libri-home-remover-botao-modelos-20261209')) }}
     runs-on: ubuntu-latest
 
     steps:

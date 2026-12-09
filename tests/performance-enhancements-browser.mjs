@@ -200,17 +200,17 @@ try {
  }
  // Testar descrições muito longas e sem espaços no celular estreito.
  await page.setViewportSize({width:320,height:844});
- await page.locator('.panel-description').first().evaluate(el=>{
+ await page.locator('#des-panel-convites .panel-description').first().evaluate(el=>{
    el.textContent='Descrição'+ 'palavramuitolonga'.repeat(24);
  });
- const descriptionBounds=await page.locator('.panel-description').first().boundingBox();
+ const descriptionBounds=await page.locator('#des-panel-convites .panel-description').first().boundingBox();
  assert.ok(descriptionBounds.x>=0&&descriptionBounds.x+descriptionBounds.width<=321,'Descrição escapou do cartão');
  await page.setViewportSize({width:390,height:844});
  const layout=await page.evaluate(()=>({
    viewport:innerWidth,doc:document.documentElement.scrollWidth,
    chart:document.querySelector('.chart-card').getBoundingClientRect().right,
    summary:document.querySelector('.summary-card').getBoundingClientRect().right,
-   list:document.querySelector('.table-card').getBoundingClientRect().right,
+   list:document.querySelector('#des-panel-convites .table-card').getBoundingClientRect().right,
  }));
  assert.equal(layout.doc<=layout.viewport,true,JSON.stringify(layout));
  assert.equal(layout.chart<=layout.viewport+1,true,JSON.stringify(layout));

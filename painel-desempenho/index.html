@@ -1882,6 +1882,7 @@
           const response=await api("/config",{method:"PUT",body:JSON.stringify(settings)});
           performanceSettings=tools.normalizedSettings(response.settings);
           configLoaded=true;
+          window.dispatchEvent(new CustomEvent("libri:desempenho-config",{detail:performanceSettings}));
           statusNode.textContent="Salvo.";
           renderTable();renderAlerts();renderAdvanced();
           return true;

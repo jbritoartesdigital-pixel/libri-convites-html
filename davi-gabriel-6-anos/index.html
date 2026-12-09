@@ -608,8 +608,21 @@
     .confirmacao-cabecalho {padding:40px 24px 0;text-align:center;}
     .confirmacao-cabecalho h2 {font-size:clamp(24px,7vw,30px);color:#245d89;margin:0 0 9px;}
     .confirmacao-cabecalho p {color:#604e40;margin:0;line-height:1.5;font-size:15px;}
-    .presentes-shell {background:transparent!important;border:none!important;box-shadow:none!important;overflow:visible!important;}
-    #presentesImagem {background:transparent!important;object-fit:contain;}
+    .presentes-shell {background:transparent!important;border:none!important;box-shadow:none!important;overflow:visible!important;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(94vw,540px);max-height:calc(100dvh - 26px);}
+    #presentesImagem {background:transparent!important;object-fit:contain;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 155px);min-height:0;flex:0 1 auto;}
+    .presentes-pix {width:min(100%,430px);flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 16px 9px;border:1px solid #26dce4;border-radius:19px;background:linear-gradient(145deg,#061b37,#0a4460);box-shadow:0 7px 26px rgba(0,0,0,.4);color:#fff;text-align:center;font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;}
+    .presentes-pix-titulo {color:#fff3a2;font-weight:800;}
+    .presentes-pix-botao {display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:44px;padding:10px 16px;border:2px solid #ffe351;border-radius:12px;background:linear-gradient(105deg,#1cdeed,#65e8b3);color:#073350;font:900 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;}
+    .presentes-pix-botao:active {filter:brightness(.94);}
+    .presentes-pix-botao:focus-visible {outline:3px solid #fff;outline-offset:3px;}
+    .presentes-pix-numero {color:#eaf8ff;font-size:13px;font-weight:700;letter-spacing:.055em;user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default!important;}
+    .presentes-pix-status {min-height:0;margin:0;color:#f9ec9b;font-size:12px;font-weight:700;}
+    .presentes-pix-status:empty {display:none;}
+    @media(orientation:landscape) and (max-height:500px){
+      #presentesImagem {max-height:calc(100dvh - 158px);}
+      .presentes-pix {padding:7px 12px;gap:3px;}
+      .presentes-pix-botao {min-height:40px;}
+    }
     .hotspot:focus-visible {outline:2px dashed #275e88;outline-offset:-2px;}
     /* Keyboard only: no white outline on touch hotspots. */
   @media (hover: hover) and (pointer: fine) { .hotspot:focus-visible { outline: 2px dashed var(--tema-escuro, #71426a); outline-offset: -2px; } }
@@ -874,6 +887,15 @@ html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-
     <div class="presentes-shell">
       <button id="fecharPresentes" class="modal-fechar" type="button" aria-label="Fechar sugest&#245;es de presentes">&times;</button>
       <img id="presentesImagem" alt="Sugest&#245;es de presentes" draggable="false">
+      <div class="presentes-pix" role="group" aria-label="Presentear por Pix">
+        <span class="presentes-pix-titulo">Prefere presentear com Pix?</span>
+        <button id="copiarPixPresentes" class="presentes-pix-botao" type="button" aria-label="Copiar chave Pix">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          <span>Copiar chave Pix</span>
+        </button>
+        <span id="pixNumeroPresentes" class="presentes-pix-numero" aria-label="Chave Pix"></span>
+        <p id="pixStatusPresentes" class="presentes-pix-status" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 
@@ -972,6 +994,9 @@ html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-
       const modalPresentes = document.getElementById("modalPresentes");
       const presentesImagem = document.getElementById("presentesImagem");
       const fecharPresentes = document.getElementById("fecharPresentes");
+      const copiarPixPresentesBotao = document.getElementById("copiarPixPresentes");
+      const pixNumeroPresentes = document.getElementById("pixNumeroPresentes");
+      const pixStatusPresentes = document.getElementById("pixStatusPresentes");
 
       let conviteAberto = false;
       let finalAtivo = false;
@@ -1461,7 +1486,45 @@ html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-
         fecharConfirmacaoModal();
         abrirDestino("https://wa.me/"+numero+"?text="+encodeURIComponent(msg||""));
       }
+      function chavePixValida() {
+        const chave = String(CONFIG.chavePix ?? "").trim();
+        return /^\\d{11}$/.test(chave) ? chave : "";
+      }
+
+      async function copiarChavePixPresentes() {
+        const chave = chavePixValida();
+        if (!chave) {
+          pixStatusPresentes.textContent = "Chave Pix indisponível.";
+          return;
+        }
+        let copiou = false;
+        try {
+          if (window.isSecureContext && navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(chave);
+            copiou = true;
+          }
+        } catch (_) { /* Fallback abaixo. */ }
+        if (!copiou) {
+          const caixa = document.createElement("textarea");
+          caixa.value = chave;
+          caixa.setAttribute("readonly", "");
+          caixa.setAttribute("aria-hidden", "true");
+          Object.assign(caixa.style,{position:"fixed",top:"0",left:"0",width:"1px",height:"1px",opacity:"0",zIndex:"-1"});
+          document.body.appendChild(caixa);
+          caixa.focus();
+          caixa.select();
+          try { copiou = document.execCommand("copy") === true; } catch (_) {}
+          caixa.remove();
+          copiarPixPresentesBotao.focus({preventScroll:true});
+        }
+        pixStatusPresentes.textContent = copiou
+          ? "Chave Pix copiada!"
+          : "Não foi possível copiar automaticamente. Selecione o número acima.";
+      }
+
       async function abrirPresentes() {
+        pixNumeroPresentes.textContent = chavePixValida();
+        pixStatusPresentes.textContent = "";
         modalPresentes.classList.add("aberto");
         fecharPresentes.focus();
         await carregarPresentes().catch(() => false);
@@ -1469,6 +1532,7 @@ html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-
 
       function fecharPresentesModal() {
         modalPresentes.classList.remove("aberto");
+        pixStatusPresentes.textContent = "";
       }
 
       function alternarSom() {
@@ -1542,6 +1606,7 @@ html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-
       });
 
       fecharPresentes.addEventListener("click", fecharPresentesModal);
+      copiarPixPresentesBotao.addEventListener("click", copiarChavePixPresentes);
 
       modalPresentes.addEventListener("click", (event) => {
         if (event.target === modalPresentes) {

@@ -12,7 +12,7 @@ on:
 jobs:
   publicar:
     if: >-
-      ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.event.head_commit.message == 'release: libri-desempenho-pwa-20261126')) }}
+      ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.event.head_commit.message == 'release: libri-desempenho-pwa-20261126' || github.event.head_commit.message == 'release: libri-desempenho-painel-20261209')) }}
     runs-on: ubuntu-latest
 
     steps:
@@ -312,6 +312,7 @@ jobs:
           node --test tests/web-video-buffering.test.mjs
           node --check painel-desempenho/analytics-enhancements.js
           node --test tests/performance-enhancements.test.mjs
+          node --test tests/desempenho-multisistemas.test.mjs
 
       - name: Preparar Playwright isolado
         run: |

@@ -1488,7 +1488,7 @@ html body :is(.hotspot,#hotspotPix):is(:active,.pressionado,.pressed,.toque,.is-
       }
       function chavePixValida() {
         const chave = String(CONFIG.chavePix ?? "").trim();
-        return /^\\d{11}$/.test(chave) ? chave : "";
+        return /^\d{11}$/.test(chave) ? chave : "";
       }
 
       async function copiarChavePixPresentes() {

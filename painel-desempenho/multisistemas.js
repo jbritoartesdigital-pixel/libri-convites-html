@@ -173,7 +173,7 @@
     '<div class="des-overview-filters"><input type="search" id="des-event-search" placeholder="Buscar evento" aria-label="Buscar evento"><select id="des-event-status" aria-label="Data do evento"><option value="">Todas as datas</option><option value="future">Próximos</option><option value="today">Hoje</option><option value="past">Encerrados</option><option value="unknown">Sem data</option></select><select id="des-event-source" aria-label="Aplicativo"><option value="">Todos os apps</option><option value="convites">Convites</option><option value="moments">Moments</option><option value="rsvp">RSVP</option><option value="presentes">Presentes</option></select></div>'+
     '<div id="des-event-list" class="des-event-list"></div><button type="button" id="des-event-more" class="des-multi-tab">Mostrar mais</button>'+
     '<details class="des-overview-details"><summary>Comparar convites</summary><p>Visitas registradas, não visitantes únicos. Mesmo período para ambos.</p><div class="des-overview-filters"><select aria-label="Primeiro convite" id="des-compare-a"></select><select aria-label="Segundo convite" id="des-compare-b"></select></div><div id="des-compare-result"></div></details>'+
-    '<details class="des-overview-details"><summary>Diagnóstico e qualidade dos dados</summary><div id="des-source-health" role="status"></div><p>Uma fonte indisponível não equivale a zero. As datas e os totais atuais podem ter bases distintas. Não é uma verificação de todos os links dos convites.</p></details></div>';
+    '<details class="des-overview-details"><summary>Diagnóstico e qualidade dos dados</summary><div id="des-source-health" role="status"></div><div class="des-overview-filters"><select id="des-link-check" aria-label="Convite para verificar"></select><button type="button" class="des-multi-tab" id="des-link-check-button">Verificar acesso</button></div><p id="des-link-check-state" role="status"></p><p>Uma fonte indisponível não equivale a zero. As datas e os totais atuais podem ter bases distintas. Não é uma verificação de todos os links dos convites.</p></details></div>';
   const get=id=>document.getElementById(id);
   const snapshot={}; const health={};let overviewLimit=12, eventDates={},periodVersion=0;
   const sourceNames={convites:"Convites",moments:"Moments",rsvp:"RSVP",presentes:"Presentes",pedidos:"Pedidos"};
@@ -205,14 +205,29 @@
     }).join("");
     const opts=(c?.invites||[]).map(x=>'<option value="'+esc(x.path)+'">'+esc(x.title||x.path)+'</option>').join("");
     for(const [index,id] of ["des-compare-a","des-compare-b"].entries()){const el=get(id),old=el.value;if(el.dataset.options!==opts){el.innerHTML=opts;el.dataset.options=opts;if([...el.options].some(o=>o.value===old))el.value=old;else el.selectedIndex=Math.min(index,el.options.length-1);}}
+    const check=get("des-link-check"),previous=check.value;
+    if(check.dataset.options!==opts){check.innerHTML=opts;check.dataset.options=opts;if([...check.options].some(o=>o.value===previous))check.value=previous;}
+    get("des-link-check-button").disabled=!check.value;
     renderInviteCompare();
   }
   function renderInviteCompare(){
     const data=snapshot.convites, all=data?.invites||[];
     const selected=["des-compare-a","des-compare-b"].map(id=>all.find(x=>x.path===get(id).value));
     if(selected.some(x=>!x)){get("des-compare-result").textContent="Dados de convites indisponíveis.";return;}
+    if(selected[0].path===selected[1].path){get("des-compare-result").textContent="Escolha dois convites diferentes.";return;}
     const max=Math.max(1,...selected.map(x=>Number(x.visits)||0));
     get("des-compare-result").innerHTML=selected.map(x=>'<div class="des-compare-item"><strong>'+esc(x.title||x.path)+'</strong><span>'+metric(x,"visits")+' visitas · '+metric(x,"requests")+' requisições</span><div class="des-funnel-track"><div style="width:'+Math.min(100,Math.max(0,100*(Number(x.visits)||0)/max))+'%"></div></div><small>MB por visita: '+metric(x,"mbPerVisit")+'</small></div>').join("");
+
+    const daysByPath=new Map((data.dailyInviteVisits||[]).map(row=>[row.path,row.days||[]]));
+    const left=daysByPath.get(selected[0].path),right=daysByPath.get(selected[1].path);
+    if(left&&right){
+      const a=new Map(left.map(x=>[x.date,x.visits])),b=new Map(right.map(x=>[x.date,x.visits]));
+      const days=[...new Set([...a.keys(),...b.keys()])].sort();
+      if(days.length){
+        const chartMax=Math.max(1,...days.flatMap(d=>[Number(a.get(d))||0,Number(b.get(d))||0]));
+        get("des-compare-result").insertAdjacentHTML("beforeend",'<h3 class="panel-title">Visitas por dia</h3><p>A: '+esc(selected[0].title||selected[0].path)+' · B: '+esc(selected[1].title||selected[1].path)+'</p><div class="des-day-chart">'+days.map(d=>'<div class="des-day-row"><small>'+esc(d.slice(5).split("-").reverse().join("/"))+'</small>'+[a,b].map((map,i)=>{const n=Number(map.get(d))||0;return '<div class="des-day-pair"><div class="des-funnel-track"><div class="des-day-'+i+'" style="width:'+Math.max(0,Math.min(100,100*n/chartMax))+'%"></div></div><span>'+fmt(n)+'</span></div>';}).join("")+'</div>').join("")+'</div>');
+      }
+    }
   }
   for(const id of ["des-event-search","des-event-status","des-event-source"])get(id).addEventListener("input",()=>{overviewLimit=12;renderOverview();});
   for(const id of ["des-compare-a","des-compare-b"])get(id).addEventListener("change",renderInviteCompare);
@@ -220,6 +235,23 @@
   get("des-event-list").addEventListener("click",e=>{const button=e.target.closest("[data-area-link]");if(button)activate(button.dataset.areaLink);});
   window.addEventListener("libri:desempenho-source",event=>{const {area,data,error,version}=event.detail||{};if(version!==periodVersion||!Object.hasOwn(sourceNames,area))return;snapshot[area]=data||null;health[area]=error?"Indisponível":data?"Disponível":"Aguardando";renderOverview();});
   window.addEventListener("libri:desempenho-config",event=>{eventDates=event.detail?.eventDates||{};renderOverview();});
+
+  let checkVersion=0;
+  get("des-link-check").addEventListener("change",()=>{checkVersion++;get("des-link-check-state").textContent="";get("des-link-check-button").disabled=!get("des-link-check").value;});
+  get("des-link-check-button").addEventListener("click",async()=>{
+    const chosen=get("des-link-check").value;
+    const safe=window.LibriDesempenhoTools?.safeInvitePath(chosen);
+    if(!safe||!snapshot.convites?.invites?.some(x=>x.path===safe))return;
+    const version=++checkVersion;const state=get("des-link-check-state");state.textContent="Verificando resposta HTTP…";
+    get("des-link-check-button").disabled=true;
+    try{
+      const response=await fetch(safe,{method:"HEAD",cache:"no-store",credentials:"omit",redirect:"follow",signal:AbortSignal.timeout(8000)});
+      if(version!==checkVersion)return;
+      const samePath=new URL(response.url).pathname.replace(/\/$/,"")===safe.replace(/\/$/,"");
+      state.textContent=response.ok&&samePath?"Endereço respondeu HTTP "+response.status+". Botões internos não foram testados.":response.redirected&&!samePath?"Endereço redirecionou para outra página.":"Resposta HTTP "+response.status+"; confira o endereço.";
+    }catch{if(version===checkVersion)state.textContent="Não foi possível confirmar o endereço. Pode ser uma falha temporária.";}
+    finally{if(version===checkVersion)get("des-link-check-button").disabled=!get("des-link-check").value;}
+  });
   renderOverview();
 
   const renderers={rsvp:renderRsvp,presentes:renderPresentes,pedidos:renderPedidos};
@@ -249,7 +281,7 @@
   window.addEventListener("libri:desempenho-period",event=>{
     const period=event.detail?.period||"7d";
     const version=++refreshVersion;
-    periodVersion=event.detail?.version;for(const key of Object.keys(sourceNames)){delete snapshot[key];health[key]="Atualizando";}renderOverview();
+    periodVersion=event.detail?.version;checkVersion++;get("des-link-check-state").textContent="";for(const key of Object.keys(sourceNames)){delete snapshot[key];health[key]="Atualizando";}renderOverview();
     for(const area of ["rsvp","presentes","pedidos"])void fetchArea(area,period,version);
   });
 })();

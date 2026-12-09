@@ -81,3 +81,9 @@
 .des-health-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:9px 0;border-bottom:1px solid var(--border)}
 .des-compare-item{display:grid;gap:6px;margin:12px 0;font-size:13px}.des-compare-item span{color:var(--muted)}
 .des-overview [hidden]{display:none!important}
+
+.des-day-chart{max-height:280px;overflow:auto;margin:10px 0}
+.des-day-row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+.des-day-pair{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;font-size:11px}
+.des-day-pair .des-funnel-track{height:8px}.des-day-pair .des-day-1{background:#aa7f99}
+.des-overview button:disabled{opacity:.5;cursor:default}

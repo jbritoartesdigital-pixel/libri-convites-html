@@ -4,6 +4,7 @@
   const hero=main?.querySelector(":scope > .hero");
   if(!main||!hero||document.getElementById("desMultiTabs"))return;
   const types=[
+    {id:"overview",name:"Visão geral",icon:"",title:"Desempenho em um só lugar",subtitle:"Indicadores, eventos e disponibilidade das fontes."},
     {id:"convites",name:"Convites",icon:"✉",title:"Como os convites estão performando?",
       subtitle:"Visitas, requisições e transferência de dados por convite. Não são pessoas únicas."},
     {id:"moments",name:"Moments",icon:"📸",title:"Desempenho do Libri Moments",
@@ -87,7 +88,7 @@
     nav.querySelector('[aria-selected="true"]')?.focus();
     event.preventDefault();
   });
-  let savedTab="convites";try{savedTab=sessionStorage.getItem("libriDesempenhoActiveArea")||savedTab}catch{}
+  let savedTab="overview";try{savedTab=sessionStorage.getItem("libriDesempenhoActiveArea")||savedTab}catch{}
   activate(savedTab);
 
   const esc=value=>String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;")
@@ -136,6 +137,11 @@
     setKpis("pedidos",[["Pedidos no período",fmt(t.orders)],
       ["Pela loja",fmt(t.storeOrders)],["Pagamento aprovado",fmt(t.paidOrders)],
       ["Aguardando pagamento",fmt(t.awaitingPayment)]]);
+    const commercial=data.commercial;
+    if(commercial){
+      const node=document.getElementById("des-kpis-pedidos");
+      node.insertAdjacentHTML("beforeend",kpi("Valor contratado",money(commercial.contractCents))+kpi("Ticket contratado",commercial.averageContractCents===null?"—":money(commercial.averageContractCents))+kpi("Recebido líquido no período",money(commercial.netReceivedCents)));
+    }
     setRows("pedidos",data.statuses||[],row=>'<tr>'+
       textCol(row.source==="store"?"Loja":"Pedido manual")+
       textCol(row.status.replaceAll("_"," "))+numCol(row.total)+numCol(row.paid)+'</tr>');
@@ -154,9 +160,100 @@
           '<strong>'+fmt(stage.abandoned||0)+'</strong></div>').join("")+
         '<p class="des-funnel-caption">O status de pagamento vem do banco financeiro; etapas visitadas usam identificadores aleatórios por aba, sem nomes ou telefones.</p>';
     }
+    if(commercial){funnel.insertAdjacentHTML("beforeend",'<h3>Produtos contratados</h3>'+commercial.products.map(x=>'<p>'+esc(x.name)+' · '+fmt(x.orders)+' pedidos</p>').join("")+'<p>'+esc(commercial.note)+'</p>');}
+    else{funnel.insertAdjacentHTML("beforeend","<p>Indicadores financeiros adicionais indisponíveis.</p>");}
     document.getElementById("des-message-pedidos").textContent=
       "Pagos: pedidos criados no período com ao menos um pagamento aprovado, não um funil de conversão individual. Pedidos manuais não entram no abandono do checkout online.";
   }
+
+  const overview=views.querySelector('[data-area="overview"]');
+  overview.innerHTML='<div class="panel des-overview"><div class="panel-header"><div><h2 class="panel-title">Visão geral</h2><p class="panel-description">Cada indicador mantém sua própria unidade e origem.</p></div></div>'+
+    '<div id="des-overview-kpis" class="des-area-kpis"></div>'+
+    '<div class="des-overview-head"><h2>Eventos</h2><span id="des-event-count"></span></div>'+
+    '<div class="des-overview-filters"><input type="search" id="des-event-search" placeholder="Buscar evento" aria-label="Buscar evento"><select id="des-event-status" aria-label="Data do evento"><option value="">Todas as datas</option><option value="future">Próximos</option><option value="today">Hoje</option><option value="past">Encerrados</option><option value="unknown">Sem data</option></select><select id="des-event-source" aria-label="Aplicativo"><option value="">Todos os apps</option><option value="convites">Convites</option><option value="moments">Moments</option><option value="rsvp">RSVP</option><option value="presentes">Presentes</option></select></div>'+
+    '<div id="des-event-list" class="des-event-list"></div><button type="button" id="des-event-more" class="des-multi-tab">Mostrar mais</button>'+
+    '<details class="des-overview-details"><summary>Comparar convites</summary><p>Visitas registradas, não visitantes únicos. Mesmo período para ambos.</p><div class="des-overview-filters"><select aria-label="Primeiro convite" id="des-compare-a"></select><select aria-label="Segundo convite" id="des-compare-b"></select></div><div id="des-compare-result"></div></details>'+
+    '<details class="des-overview-details"><summary>Diagnóstico e qualidade dos dados</summary><div id="des-source-health" role="status"></div><div class="des-overview-filters"><select id="des-link-check" aria-label="Convite para verificar"></select><button type="button" class="des-multi-tab" id="des-link-check-button">Verificar acesso</button></div><p id="des-link-check-state" role="status"></p><p>Uma fonte indisponível não equivale a zero. As datas e os totais atuais podem ter bases distintas. Não é uma verificação de todos os links dos convites.</p></details></div>';
+  const get=id=>document.getElementById(id);
+  const snapshot={}; const health={};let overviewLimit=12, eventDates={},periodVersion=0;
+  const sourceNames={convites:"Convites",moments:"Moments",rsvp:"RSVP",presentes:"Presentes",pedidos:"Pedidos"};
+  function metric(data,key){return data&&typeof data[key]==="number"&&Number.isFinite(data[key])?fmt(data[key]):"—";}
+  function phase(date,today){return !/^\d{4}-\d{2}-\d{2}$/.test(date||"")?"unknown":date===today?"today":date>today?"future":"past";}
+  function localDay(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(k=>parts.find(p=>p.type===k).value).join("-");}
+  function renderOverview(){
+    const c=snapshot.convites,m=snapshot.moments,r=snapshot.rsvp,g=snapshot.presentes,p=snapshot.pedidos;
+    get("des-overview-kpis").innerHTML=[["Visitas aos convites",metric(c?.totals,"visits")],["Acessos Moments",metric(m?.totals,"accesses")],["RSVP · confirmaram (atual)",metric(r?.totals,"yes")],["Reservas de presentes (atual)",metric(g?.totals,"reserved")],["Pedidos no período",metric(p?.totals,"orders")],["Pedidos com pagamento aprovado",metric(p?.totals,"paidOrders")]].map(([a,b])=>kpi(a,b)).join("");
+    const entries=[];
+    const add=(source,slug,title,date,summary)=>entries.push({source,slug:String(slug||""),title:String(title||slug||"Evento"),date:String(date||"").slice(0,10),summary});
+    const invites=new Map((c?.invites||[]).map(x=>[String(x.path||"").replace(/^\/|\/$/g,""),x]));
+    for(const [slug,x] of invites)add("convites",slug,x.title,eventDates[slug],metric(x,"visits")+" visitas");
+    for(const [slug,date] of Object.entries(eventDates))if(!invites.has(slug))add("convites",slug,slug,date,c?"Sem linha de tráfego no período":"Tráfego indisponível");
+    for(const x of m?.events||[])add("moments",x.slug,x.title,x.eventDate,metric(x,"eventViews")+" acessos · "+metric(x,"shares")+" compartilhamentos");
+    for(const x of r?.events||[])add("rsvp",x.slug,x.title,x.eventDate,metric(x,"yes")+" confirmações · "+metric(x,"pending")+" pendentes");
+    for(const x of g?.lists||[])add("presentes",x.slug,x.title,"",metric(x,"reserved")+" reservas");
+    const today=localDay(), q=get("des-event-search").value.trim().toLocaleLowerCase("pt-BR"), status=get("des-event-status").value,src=get("des-event-source").value;
+    const priority={today:0,future:1,past:2,unknown:3};
+    const filtered=entries.filter(e=>(!q||(e.title+" "+e.slug).toLocaleLowerCase("pt-BR").includes(q))&&(!status||phase(e.date,today)===status)&&(!src||src===e.source)).sort((a,b)=>priority[phase(a.date,today)]-priority[phase(b.date,today)]||(phase(a.date,today)==="past"?b.date.localeCompare(a.date):a.date.localeCompare(b.date))||a.title.localeCompare(b.title,"pt-BR"));
+    get("des-event-count").textContent=filtered.length+" registros por aplicativo";
+    const labels={today:"Hoje",future:"Próximo",past:"Encerrado",unknown:"Sem data"};
+    get("des-event-list").innerHTML=filtered.slice(0,overviewLimit).map(e=>'<article class="des-event-row"><div><strong>'+esc(e.title)+'</strong><small>'+esc(sourceNames[e.source])+' · '+esc(e.summary)+'</small></div><div><span>'+labels[phase(e.date,today)]+'</span><small>'+esc(e.date?e.date.split("-").reverse().join("/"):"")+'</small><button class="des-event-open" type="button" data-area-link="'+e.source+'">Ver área</button></div></article>').join("")||'<p class="des-area-message">Nenhum registro para os filtros atuais.</p>';
+    get("des-event-more").hidden=filtered.length<=overviewLimit;
+    get("des-source-health").innerHTML=Object.keys(sourceNames).map(key=>{
+      const state=health[key]||"Aguardando";const data=snapshot[key];const arr=data?.events||data?.lists||data?.invites||[];
+      const ids=arr.map(x=>String(x.slug||x.path||"")+"|"+String(x.kind||""));const duplicates=ids.length-new Set(ids).size;
+      return '<div class="des-health-row"><strong>'+sourceNames[key]+'</strong><span>'+esc(state)+(duplicates?' · '+duplicates+' identificadores repetidos':'')+'</span></div>';
+    }).join("");
+    const opts=(c?.invites||[]).map(x=>'<option value="'+esc(x.path)+'">'+esc(x.title||x.path)+'</option>').join("");
+    for(const [index,id] of ["des-compare-a","des-compare-b"].entries()){const el=get(id),old=el.value;if(el.dataset.options!==opts){el.innerHTML=opts;el.dataset.options=opts;if([...el.options].some(o=>o.value===old))el.value=old;else el.selectedIndex=Math.min(index,el.options.length-1);}}
+    const check=get("des-link-check"),previous=check.value;
+    if(check.dataset.options!==opts){check.innerHTML=opts;check.dataset.options=opts;if([...check.options].some(o=>o.value===previous))check.value=previous;}
+    get("des-link-check-button").disabled=!check.value;
+    renderInviteCompare();
+  }
+  function renderInviteCompare(){
+    const data=snapshot.convites, all=data?.invites||[];
+    const selected=["des-compare-a","des-compare-b"].map(id=>all.find(x=>x.path===get(id).value));
+    if(selected.some(x=>!x)){get("des-compare-result").textContent="Dados de convites indisponíveis.";return;}
+    if(selected[0].path===selected[1].path){get("des-compare-result").textContent="Escolha dois convites diferentes.";return;}
+    const max=Math.max(1,...selected.map(x=>Number(x.visits)||0));
+    get("des-compare-result").innerHTML=selected.map(x=>'<div class="des-compare-item"><strong>'+esc(x.title||x.path)+'</strong><span>'+metric(x,"visits")+' visitas · '+metric(x,"requests")+' requisições</span><div class="des-funnel-track"><div style="width:'+Math.min(100,Math.max(0,100*(Number(x.visits)||0)/max))+'%"></div></div><small>MB por visita: '+metric(x,"mbPerVisit")+'</small></div>').join("");
+
+    const daysByPath=new Map((data.dailyInviteVisits||[]).map(row=>[row.path,row.days||[]]));
+    const left=daysByPath.get(selected[0].path),right=daysByPath.get(selected[1].path);
+    if(left&&right){
+      const a=new Map(left.map(x=>[x.date,x.visits])),b=new Map(right.map(x=>[x.date,x.visits]));
+      const days=[...new Set([...a.keys(),...b.keys()])].sort();
+      if(days.length){
+        const chartMax=Math.max(1,...days.flatMap(d=>[Number(a.get(d))||0,Number(b.get(d))||0]));
+        get("des-compare-result").insertAdjacentHTML("beforeend",'<h3 class="panel-title">Visitas por dia</h3><p>A: '+esc(selected[0].title||selected[0].path)+' · B: '+esc(selected[1].title||selected[1].path)+'</p><div class="des-day-chart">'+days.map(d=>'<div class="des-day-row"><small>'+esc(d.slice(5).split("-").reverse().join("/"))+'</small>'+[a,b].map((map,i)=>{const n=Number(map.get(d))||0;return '<div class="des-day-pair"><div class="des-funnel-track"><div class="des-day-'+i+'" style="width:'+Math.max(0,Math.min(100,100*n/chartMax))+'%"></div></div><span>'+fmt(n)+'</span></div>';}).join("")+'</div>').join("")+'</div>');
+      }
+    }
+  }
+  for(const id of ["des-event-search","des-event-status","des-event-source"])get(id).addEventListener("input",()=>{overviewLimit=12;renderOverview();});
+  for(const id of ["des-compare-a","des-compare-b"])get(id).addEventListener("change",renderInviteCompare);
+  get("des-event-more").addEventListener("click",()=>{overviewLimit+=12;renderOverview();});
+  get("des-event-list").addEventListener("click",e=>{const button=e.target.closest("[data-area-link]");if(button)activate(button.dataset.areaLink);});
+  window.addEventListener("libri:desempenho-source",event=>{const {area,data,error,version}=event.detail||{};if(version!==periodVersion||!Object.hasOwn(sourceNames,area))return;snapshot[area]=data||null;health[area]=error?"Indisponível":data?"Disponível":"Aguardando";renderOverview();});
+  window.addEventListener("libri:desempenho-config",event=>{eventDates=event.detail?.eventDates||{};renderOverview();});
+
+  let checkVersion=0;
+  get("des-link-check").addEventListener("change",()=>{checkVersion++;get("des-link-check-state").textContent="";get("des-link-check-button").disabled=!get("des-link-check").value;});
+  get("des-link-check-button").addEventListener("click",async()=>{
+    const chosen=get("des-link-check").value;
+    const safe=window.LibriDesempenhoTools?.safeInvitePath(chosen);
+    if(!safe||!snapshot.convites?.invites?.some(x=>x.path===safe))return;
+    const version=++checkVersion;const state=get("des-link-check-state");state.textContent="Verificando resposta HTTP…";
+    get("des-link-check-button").disabled=true;
+    try{
+      const response=await fetch(safe,{method:"HEAD",cache:"no-store",credentials:"omit",redirect:"follow",signal:AbortSignal.timeout(8000)});
+      if(version!==checkVersion)return;
+      const samePath=new URL(response.url).pathname.replace(/\/$/,"")===safe.replace(/\/$/,"");
+      state.textContent=response.ok&&samePath?"Endereço respondeu HTTP "+response.status+". Botões internos não foram testados.":response.redirected&&!samePath?"Endereço redirecionou para outra página.":"Resposta HTTP "+response.status+"; confira o endereço.";
+    }catch{if(version===checkVersion)state.textContent="Não foi possível confirmar o endereço. Pode ser uma falha temporária.";}
+    finally{if(version===checkVersion)get("des-link-check-button").disabled=!get("des-link-check").value;}
+  });
+  renderOverview();
+
   const renderers={rsvp:renderRsvp,presentes:renderPresentes,pedidos:renderPedidos};
   let refreshVersion=0;
   async function fetchArea(area,period,version){
@@ -169,12 +266,14 @@
       if(version!==refreshVersion)return;
       if(!response.ok)throw Error(String(payload.error||"Consulta indisponível")+" (HTTP "+response.status+")");
       renderers[area](payload);
+      snapshot[area]=payload;health[area]="Disponível";renderOverview();
     }catch(error){
       if(version!==refreshVersion)return;
       document.getElementById("des-rows-"+area).innerHTML=
         '<tr><td colspan="'+(area==="pedidos"?4:7)+
         '">Não foi possível carregar os dados desta área.</td></tr>';
       document.getElementById("des-kpis-"+area).innerHTML="";
+      snapshot[area]=null;health[area]="Indisponível";renderOverview();
       message.textContent=error.message||"Não foi possível consultar esta área.";
       if(area==="pedidos")document.getElementById("des-funnel").innerHTML="";
     }
@@ -182,6 +281,7 @@
   window.addEventListener("libri:desempenho-period",event=>{
     const period=event.detail?.period||"7d";
     const version=++refreshVersion;
+    periodVersion=event.detail?.version;checkVersion++;get("des-link-check-state").textContent="";for(const key of Object.keys(sourceNames)){delete snapshot[key];health[key]="Atualizando";}renderOverview();
     for(const area of ["rsvp","presentes","pedidos"])void fetchArea(area,period,version);
   });
 })();

@@ -105,7 +105,16 @@ try {
  await page.locator('#dashboardView:not(.hidden)').waitFor();
  await page.waitForFunction(()=>document.querySelector('#comparisonList')?.textContent.includes('Visitas hoje'));
  await page.waitForFunction(()=>document.querySelector('#alertLimit')?.value==='20');
- assert.equal(await page.locator('#desMultiTabs [role="tab"]').count(),5);
+ assert.equal(await page.locator('#desMultiTabs [role="tab"]').count(),6);
+ await page.locator('#desMultiTabs [data-tab="overview"]').click();
+ await page.locator('#des-overview-kpis').getByText('Visitas aos convites').waitFor();
+ await page.locator('#des-event-source').selectOption('rsvp');
+ await page.locator('#des-event-list').getByText('Festa de teste').waitFor();
+ await page.locator('#des-event-search').fill('INEXISTENTE');
+ await page.locator('#des-event-list').getByText(/Nenhum registro/).waitFor();
+ await page.locator('#des-event-search').fill('');
+ await page.locator('#des-event-source').selectOption('');
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.locator('#desMultiTabs [data-tab="rsvp"]').click();
  await page.locator('#des-rows-rsvp').getByText('Festa de teste').waitFor();
  await page.locator('#desMultiTabs [data-tab="presentes"]').click();

@@ -1,5 +1,5 @@
 name: Publicar Libri Convites
-# Release solicitado pelo chat: envelope e lista compartilhada da Bárbara.
+# Release solicitado: painel Desempenho, corrigido seletor do teste mobile.
 
 on:
   # Manual por padrão. Push permitido apenas para a publicação PWA solicitada.

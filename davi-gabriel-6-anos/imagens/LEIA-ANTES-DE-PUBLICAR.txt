@@ -12,13 +12,12 @@ R2 em davi-gabriel-6-anos/:
 - musica.mp3 (mesma música para continuidade no Card)
 
 CORTE MUSICAL INFORMADO:
-A produtora relatou um corte de cerca de 19,2 segundos na música.
-Ainda falta confirmar se removeu os primeiros 19,2 segundos ou se esse é outro tipo de corte, e se o MP3 corresponde exatamente ao áudio do MP4. NÃO usar 19.2 automaticamente em inicioMusica. O config mantém o baseline técnico inicioMusica=0.2 para aferição no áudio real.
+A produtora confirmou corte dos primeiros 19,2 segundos da música SOMENTE no CapCut. MP3 do R2 permanece integral. Config já usa inicioMusica=19.23, com ajuste fino de 0,03 s informado posteriormente. Validar sincronização MP4/MP3 na reprodução real antes de publicar.
 
 O HTML contém:
 - confirmação WhatsApp Sim/Não
 - Localização popup HTML (foto+endereço+Google Maps/Waze/Uber)
-- Presentes popup com PNG alfa e X, sem Pix
+- Presentes popup com PNG alfa e X, mais botão Pix HTML ABAIXO da arte. Chave autorizada pela cliente: 62994021673. Cópia com feedback confirmado, sem alterar hotspots do Card.
 - pop-up com avisos automaticamente após Card
 - Modo D, crossfade e botão Pular 7s
 - hotspots do Card Finale

@@ -58,6 +58,7 @@
     const data = (Array.isArray(invites) ? invites : [])
       .filter(item => safeNumber(item?.visits) > 0);
     const heavy = data.filter(item => {
+      if(item?.quality?.reliable===false)return false;
       const key=String(item?.consumption?.key||"");
       return key === "very-heavy" || key === "heavy" ||
         (!key && safeNumber(item?.mbPerVisit) > 20);
@@ -93,6 +94,7 @@
   function inviteWeight(invite,settings) {
     const limits=normalizedSettings(settings);
     if(safeNumber(invite?.visits)<5)return {key:"sample",label:"Amostra pequena"};
+    if(invite?.quality?.reliable===false)return {key:"sample",label:"Estimativa incerta"};
     const mb=safeNumber(invite?.mbPerVisit);
     if(mb>limits.criticalMb)return {key:"critical",label:"Muito pesado"};
     if(mb>limits.alertMb)return {key:"alert",label:"Pesado"};

@@ -64,7 +64,7 @@
   skeleton("presentes","Listas de presentes","Reservas e contribuições confirmadas, sem identificar convidados.",
     ["Lista","Tipo","Itens","Reservados","Contribuições","Valor confirmado","Reservas no período"]);
   skeleton("loja","Alcance e origens da loja","Acessos estimados pelo Cloudflare; jornadas registradas com consentimento.",
-    ["Origem do acesso","Visualizações","Participação"]);
+    ["Origem do acesso","Jornadas","Com pagamento","Conversão"]);
   skeleton("pedidos","Resumo comercial e jornada de compra","Acompanhamento agrupado e sem dados pessoais de compradores.",
     ["Origem","Situação","Pedidos","Com pagamento aprovado"]);
 
@@ -110,7 +110,7 @@
   function setRows(area,items,cols){
     const body=document.getElementById("des-rows-"+area);
     body.innerHTML=items.length?items.map(cols).join(""):
-      '<tr><td colspan="'+(area==="rsvp"?7:area==="presentes"?7:area==="loja"?3:4)+
+      '<tr><td colspan="'+(area==="rsvp"?7:area==="presentes"?7:4)+
       '">Nenhum registro encontrado nesta área.</td></tr>';
   }
   function renderRsvp(data){
@@ -137,19 +137,29 @@
       "Números de itens e reservas são totais atuais. As listas simples não possuem contribuições financeiras neste relatório.";
   }
   function renderLoja(data){
-    const t=data.traffic,j=data.journeys;
+    const t=data.traffic,j=data.journeys,a=j?.attribution;
     const val=(o,key)=>o&&Number.isFinite(o[key])?fmt(Math.round(o[key])):"—";
     const pct=v=>v===null||!Number.isFinite(v)?"—":v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
     setKpis("loja",[["Visualizações estimadas",val(t,"views")],["Visitas estimadas",val(t,"visits")],
-      ["Jornadas com consentimento",val(j,"total")],["Pedidos vinculados",val(j,"linked")],
+      ["Jornadas com consentimento",val(j,"total")],["Jornadas com origem registrada",val(a,"recorded")],["Pedidos vinculados",val(j,"linked")],
       ["Jornadas com pagamento",val(j,"paid")],["Conversão das jornadas",j?pct(j.conversionPct):"—"]]);
     const body=document.getElementById("des-rows-loja");
-    if(!t)body.innerHTML='<tr><td colspan="3">Analytics de tráfego indisponível.</td></tr>';
-    else setRows("loja",t.sources||[],x=>'<tr>'+textCol(x.label)+numCol(Math.round(x.views))+textCol(pct(t.views?100*x.views/t.views:0))+'</tr>');
+    if(!a?.recorded)body.innerHTML='<tr><td colspan="4">'+esc(a?"Sem jornadas com a nova autorização neste período.":"Coleta ampliada ainda indisponível.")+'</td></tr>';
+    else setRows("loja",a.sources||[],x=>'<tr>'+textCol(x.label)+numCol(x.journeys)+numCol(x.paid)+textCol(pct(x.journeys?100*x.paid/x.journeys:null))+'</tr>');
     const details=document.getElementById("des-store-details");
     const bars=(rows,key,total)=>rows.map(x=>'<div class="des-funnel-row"><span>'+esc(x.label)+'</span><div class="des-funnel-track"><div style="width:'+Math.max(0,Math.min(100,total?100*x[key]/total:0))+'%"></div></div><strong>'+fmt(Math.round(x[key]||0))+'</strong></div>').join("");
-    let html='<h3>Dispositivos</h3>'+(t?bars(t.devices||[],"views",t.views)||'<p>Sem registros.</p>':'<p>Indisponível.</p>');
-    html+='<h3>Países dos acessos</h3>'+(t?bars((t.countries||[]).slice(0,15).map(x=>({...x,label:countryName(x.label)})),"views",t.views)||'<p>Sem registros.</p>':'<p>Indisponível.</p>');
+    let html='<h3>Mídia de origem · paga, orgânica e outras</h3>';
+    if(a?.recorded){
+      html+='<p>'+fmt(a.recorded)+' jornadas com atribuição; o restante não tem origem registrada. Conversão não é calculada sobre visualizações.</p>';
+      html+=a.media.map(x=>'<p>'+esc(x.label)+' · '+fmt(x.journeys)+' jornadas · '+fmt(x.paid)+' com pagamento</p>').join("");
+      for(const [title,key] of [["Dispositivos","devices"],["Países","countries"],["Estados / regiões","regions"],["Cidades","cities"]]){
+        const list=(a[key]||[]).slice(0,20).map(x=>({...x,label:key==="countries"?countryName(x.label):x.label}));
+        html+='<h3>'+esc(title)+'</h3>'+ (bars(list,"journeys",a.recorded)||'<p>Sem registros.</p>');
+      }
+      html+='<h3>Interesse nos modelos</h3>'+(a.interests||[]).map(x=>'<p><strong>'+esc(x.name)+'</strong> · '+fmt(x.viewed)+' jornadas visualizaram · '+fmt(x.selected)+' adicionaram à sacola</p>').join("");
+      if(!a.interests?.length)html+='<p>Sem registros de modelos.</p>';
+      html+='<p class="des-funnel-caption">'+esc(a.note||"")+'</p>';
+    }else html+='<p>Origens, dispositivos, localização e modelos serão medidos somente nas jornadas que autorizarem a análise ampliada. Não há reconstrução retroativa.</p>';
     html+='<h3>Etapas visitadas</h3>';
     if(j){
       html+='<p>Jornadas que chegaram a cada etapa; etapas opcionais podem ser puladas.</p>'+bars(j.stages||[],"reached",j.total);
@@ -159,7 +169,7 @@
       html+='<p class="des-funnel-caption">'+esc(j.note||"")+'</p>';
     }else html+='<p>Jornadas indisponíveis; os acessos continuam sendo exibidos.</p>';
     if(t)html+='<p class="des-funnel-caption">'+esc(t.note||"")+'</p>';
-    html+='<p class="des-funnel-caption">Estados e cidades, visitantes únicos, campanhas pagas versus orgânicas e visualizações por modelo não estão disponíveis nesta versão. O histórico não será inventado.</p>';
+    html+='<p class="des-funnel-caption">Visitantes únicos não são medidos; visualizações estimadas do Cloudflare e jornadas autorizadas são bases diferentes.</p>';
     details.innerHTML=html;
     document.getElementById("des-message-loja").textContent=t&&j?"Fontes consultadas.":t||j?"Uma das fontes está temporariamente indisponível.":"Fontes indisponíveis.";
   }
@@ -304,7 +314,7 @@
     }catch(error){
       if(version!==refreshVersion)return;
       document.getElementById("des-rows-"+area).innerHTML=
-        '<tr><td colspan="'+(area==="pedidos"?4:area==="loja"?3:7)+
+        '<tr><td colspan="'+(area==="pedidos"||area==="loja"?4:7)+
         '">Não foi possível carregar os dados desta área.</td></tr>';
       document.getElementById("des-kpis-"+area).innerHTML="";
       snapshot[area]=null;health[area]="Indisponível";renderOverview();

@@ -104,7 +104,11 @@
   "modalTema": {
     "ativo": true,
     "moldura": "imagens/moldura.png",
-    "efeitos": true
+    "efeitos": true,
+    "interacoes": {
+      "reacoes": false,
+      "despedida": false
+    }
   },
   "comunicadoAutomatico": {
     "ativo": true,

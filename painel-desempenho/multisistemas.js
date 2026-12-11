@@ -144,7 +144,7 @@
       ["Jornadas com consentimento",val(j,"total")],["Jornadas com origem registrada",val(a,"recorded")],["Pedidos vinculados",val(j,"linked")],
       ["Jornadas com pagamento",val(j,"paid")],["Conversão das jornadas",j?pct(j.conversionPct):"—"]]);
     const body=document.getElementById("des-rows-loja");
-    if(!a?.recorded)body.innerHTML='<tr><td colspan="4">'+esc(a?"Sem jornadas com a nova autorização neste período.":"Coleta ampliada ainda indisponível.")+'</td></tr>';
+    if(!a?.recorded)body.innerHTML='<tr><td colspan="4">'+esc(a?"Sem registros de origem neste período.":"Coleta ampliada ainda indisponível.")+'</td></tr>';
     else setRows("loja",a.sources||[],x=>'<tr>'+textCol(x.label)+numCol(x.journeys)+numCol(x.paid)+textCol(pct(x.journeys?100*x.paid/x.journeys:null))+'</tr>');
     const details=document.getElementById("des-store-details");
     const bars=(rows,key,total)=>rows.map(x=>'<div class="des-funnel-row"><span>'+esc(x.label)+'</span><div class="des-funnel-track"><div style="width:'+Math.max(0,Math.min(100,total?100*x[key]/total:0))+'%"></div></div><strong>'+fmt(Math.round(x[key]||0))+'</strong></div>').join("");
@@ -159,7 +159,7 @@
       html+='<h3>Interesse nos modelos</h3>'+(a.interests||[]).map(x=>'<p><strong>'+esc(x.name)+'</strong> · '+fmt(x.viewed)+' jornadas visualizaram · '+fmt(x.selected)+' adicionaram à sacola</p>').join("");
       if(!a.interests?.length)html+='<p>Sem registros de modelos.</p>';
       html+='<p class="des-funnel-caption">'+esc(a.note||"")+'</p>';
-    }else html+='<p>Origens, dispositivos, localização e modelos serão medidos somente nas jornadas que autorizarem a análise ampliada. Não há reconstrução retroativa.</p>';
+    }else html+='<p>Origens, dispositivos, localização aproximada e modelos são registrados nas jornadas que permitem a análise opcional da Loja. Não há reconstrução retroativa.</p>';
     html+='<h3>Etapas visitadas</h3>';
     if(j){
       html+='<p>Jornadas que chegaram a cada etapa; etapas opcionais podem ser puladas.</p>'+bars(j.stages||[],"reached",j.total);

@@ -32,7 +32,7 @@
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Rua%20Jos%C3%A9%20Ferreira%20Passos%2C%2047%2C%20Centro%2C%20Carm%C3%B3polis%2C%20SE%2C%20Brasil",
+  "linkMapa": "https://goo.gl/maps/pwuRvjPZnT7Xrv977",
   "linkWaze": "https://waze.com/ul?q=Rua%20Jos%C3%A9%20Ferreira%20Passos%2C%2047%2C%20Centro%2C%20Carm%C3%B3polis%2C%20SE%2C%20Brasil&navigate=yes",
   "linkUber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=Rua%20Jos%C3%A9%20Ferreira%20Passos%2C%2047%2C%20Centro%2C%20Carm%C3%B3polis%2C%20SE%2C%20Brasil",
   "uberDestinoNome": "Aquarius Eventos",

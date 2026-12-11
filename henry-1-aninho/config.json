@@ -21,21 +21,22 @@
   "local": {
     "nome": "Aquarius Eventos",
     "linha1": "Rua José Ferreira Passos, nº 47",
-    "linha2": "",
+    "linha2": "Centro",
     "linha3": "Carmópolis – SE",
     "destinoConfirmado": false,
-    "fotoArquivo": ""
+    "fotoArquivo": "",
+    "enderecoVerificado": true
   },
   "botoes": {
     "mapa": "Abrir no Google Maps",
     "waze": "Abrir no Waze",
     "uber": "Chamar Uber"
   },
-  "linkMapa": "",
-  "linkWaze": "",
-  "linkUber": "",
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Rua%20Jos%C3%A9%20Ferreira%20Passos%2C%2047%2C%20Centro%2C%20Carm%C3%B3polis%2C%20SE%2C%20Brasil",
+  "linkWaze": "https://waze.com/ul?q=Rua%20Jos%C3%A9%20Ferreira%20Passos%2C%2047%2C%20Centro%2C%20Carm%C3%B3polis%2C%20SE%2C%20Brasil&navigate=yes",
+  "linkUber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=Rua%20Jos%C3%A9%20Ferreira%20Passos%2C%2047%2C%20Centro%2C%20Carm%C3%B3polis%2C%20SE%2C%20Brasil",
   "uberDestinoNome": "Aquarius Eventos",
-  "uberDestinoEndereco": "",
+  "uberDestinoEndereco": "Rua José Ferreira Passos, 47, Centro, Carmópolis, SE, Brasil",
   "uberDestinoLatitude": null,
   "uberDestinoLongitude": null,
   "hotspotsFinal": {

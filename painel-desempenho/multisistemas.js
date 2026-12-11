@@ -13,6 +13,8 @@
       subtitle:"Respostas e convidados por evento. Totais atuais e alterações no período."},
     {id:"presentes",name:"Presentes",icon:"🎁",title:"Listas e presentes",
       subtitle:"Listas simples e experiências, reservas e contribuições confirmadas."},
+    {id:"loja",name:"Loja",icon:"🏬",title:"Desempenho da Libri Store",
+      subtitle:"Visualizações, canais de acesso e jornadas de contratação, sem misturar públicos."},
     {id:"pedidos",name:"Pedidos",icon:"🛍",title:"Pedidos e pontos de abandono",
       subtitle:"Pedidos criados, pagamentos registrados e etapas em que sessões ficaram inativas."}
   ];
@@ -53,7 +55,7 @@
       '</tr></thead><tbody id="des-rows-'+area+'">'+
       '<tr><td colspan="'+tableHeaders.length+'">Aguardando os dados…</td></tr>'+
       '</tbody></table></div>'+
-      (area==="pedidos"?'<div id="des-funnel" class="des-funnel"></div>':"")+
+      (area==="pedidos"?'<div id="des-funnel" class="des-funnel"></div>':area==="loja"?'<div id="des-store-details" class="des-funnel"></div>':"")+
       '<p class="des-area-message" id="des-message-'+area+'" role="status"></p>'+
       '</div>';
   }
@@ -61,6 +63,8 @@
     ["Evento","Confirmaram","Não vão","Pendentes","Adultos","Crianças","Atualizados"]);
   skeleton("presentes","Listas de presentes","Reservas e contribuições confirmadas, sem identificar convidados.",
     ["Lista","Tipo","Itens","Reservados","Contribuições","Valor confirmado","Reservas no período"]);
+  skeleton("loja","Alcance e origens da loja","Acessos estimados pelo Cloudflare; jornadas registradas com consentimento.",
+    ["Origem do acesso","Jornadas","Com pagamento","Conversão"]);
   skeleton("pedidos","Resumo comercial e jornada de compra","Acompanhamento agrupado e sem dados pessoais de compradores.",
     ["Origem","Situação","Pedidos","Com pagamento aprovado"]);
 
@@ -132,6 +136,46 @@
     document.getElementById("des-message-presentes").textContent=
       "Números de itens e reservas são totais atuais. As listas simples não possuem contribuições financeiras neste relatório.";
   }
+  function renderLoja(data){
+    const t=data.traffic,j=data.journeys,a=j?.attribution;
+    const val=(o,key)=>o&&Number.isFinite(o[key])?fmt(Math.round(o[key])):"—";
+    const pct=v=>v===null||!Number.isFinite(v)?"—":v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+    setKpis("loja",[["Visualizações estimadas",val(t,"views")],["Visitas estimadas",val(t,"visits")],
+      ["Jornadas com consentimento",val(j,"total")],["Jornadas com origem registrada",val(a,"recorded")],["Pedidos vinculados",val(j,"linked")],
+      ["Jornadas com pagamento",val(j,"paid")],["Conversão das jornadas",j?pct(j.conversionPct):"—"]]);
+    const body=document.getElementById("des-rows-loja");
+    if(!a?.recorded)body.innerHTML='<tr><td colspan="4">'+esc(a?"Sem registros de origem neste período.":"Coleta ampliada ainda indisponível.")+'</td></tr>';
+    else setRows("loja",a.sources||[],x=>'<tr>'+textCol(x.label)+numCol(x.journeys)+numCol(x.paid)+textCol(pct(x.journeys?100*x.paid/x.journeys:null))+'</tr>');
+    const details=document.getElementById("des-store-details");
+    const bars=(rows,key,total)=>rows.map(x=>'<div class="des-funnel-row"><span>'+esc(x.label)+'</span><div class="des-funnel-track"><div style="width:'+Math.max(0,Math.min(100,total?100*x[key]/total:0))+'%"></div></div><strong>'+fmt(Math.round(x[key]||0))+'</strong></div>').join("");
+    let html='<h3>Mídia de origem · paga, orgânica e outras</h3>';
+    if(a?.recorded){
+      html+='<p>'+fmt(a.recorded)+' jornadas com atribuição; o restante não tem origem registrada. Conversão não é calculada sobre visualizações.</p>';
+      html+=a.media.map(x=>'<p>'+esc(x.label)+' · '+fmt(x.journeys)+' jornadas · '+fmt(x.paid)+' com pagamento</p>').join("");
+      for(const [title,key] of [["Dispositivos","devices"],["Países","countries"],["Estados / regiões","regions"],["Cidades","cities"]]){
+        const list=(a[key]||[]).slice(0,20).map(x=>({...x,label:key==="countries"?countryName(x.label):x.label}));
+        html+='<h3>'+esc(title)+'</h3>'+ (bars(list,"journeys",a.recorded)||'<p>Sem registros.</p>');
+      }
+      html+='<h3>Interesse nos modelos</h3>'+(a.interests||[]).map(x=>'<p><strong>'+esc(x.name)+'</strong> · '+fmt(x.viewed)+' jornadas visualizaram · '+fmt(x.selected)+' adicionaram à sacola</p>').join("");
+      if(!a.interests?.length)html+='<p>Sem registros de modelos.</p>';
+      html+='<p class="des-funnel-caption">'+esc(a.note||"")+'</p>';
+    }else html+='<p>Origens, dispositivos, localização aproximada e modelos são registrados nas jornadas que permitem a análise opcional da Loja. Não há reconstrução retroativa.</p>';
+    html+='<h3>Etapas visitadas</h3>';
+    if(j){
+      html+='<p>Jornadas que chegaram a cada etapa; etapas opcionais podem ser puladas.</p>'+bars(j.stages||[],"reached",j.total);
+      html+='<h3>Onde as clientes pararam</h3><p>Sem pedido registrado e sem atividade há 24 horas; não é desistência confirmada.</p>'+bars((j.stages||[]).filter(x=>x.inactive>0).sort((a,b)=>b.inactive-a.inactive),"inactive",j.outcomes?.inactive)||"";
+      if(!j.outcomes?.inactive)html+='<p>Nenhuma jornada inativa registrada.</p>';
+      html+='<h3>Produtos contratados pelas jornadas</h3>'+(j.products===null?'<p>Dados de produtos indisponíveis.</p>':(j.products||[]).map(x=>'<p>'+esc(x.name)+' · '+fmt(x.orders)+' pedidos</p>').join("")||'<p>Nenhum produto registrado.</p>');
+      html+='<p class="des-funnel-caption">'+esc(j.note||"")+'</p>';
+    }else html+='<p>Jornadas indisponíveis; os acessos continuam sendo exibidos.</p>';
+    if(t)html+='<p class="des-funnel-caption">'+esc(t.note||"")+'</p>';
+    html+='<p class="des-funnel-caption">Visitantes únicos não são medidos; visualizações estimadas do Cloudflare e jornadas autorizadas são bases diferentes.</p>';
+    details.innerHTML=html;
+    document.getElementById("des-message-loja").textContent=t&&j?"Fontes consultadas.":t||j?"Uma das fontes está temporariamente indisponível.":"Fontes indisponíveis.";
+  }
+  function countryName(code){
+    try{return /^[A-Z]{2}$/.test(code)?new Intl.DisplayNames(["pt-BR"],{type:"region"}).of(code)||code:code;}catch{return code;}
+  }
   function renderPedidos(data){
     const t=data.totals||{},f=data.funnel||{};
     setKpis("pedidos",[["Pedidos no período",fmt(t.orders)],
@@ -176,13 +220,13 @@
     '<details class="des-overview-details"><summary>Diagnóstico e qualidade dos dados</summary><div id="des-source-health" role="status"></div><div class="des-overview-filters"><select id="des-link-check" aria-label="Convite para verificar"></select><button type="button" class="des-multi-tab" id="des-link-check-button">Verificar acesso</button></div><p id="des-link-check-state" role="status"></p><p>Uma fonte indisponível não equivale a zero. As datas e os totais atuais podem ter bases distintas. Não é uma verificação de todos os links dos convites.</p></details></div>';
   const get=id=>document.getElementById(id);
   const snapshot={}; const health={};let overviewLimit=12, eventDates={},periodVersion=0;
-  const sourceNames={convites:"Convites",moments:"Moments",rsvp:"RSVP",presentes:"Presentes",pedidos:"Pedidos"};
+  const sourceNames={convites:"Convites",moments:"Moments",rsvp:"RSVP",presentes:"Presentes",loja:"Loja",pedidos:"Pedidos"};
   function metric(data,key){return data&&typeof data[key]==="number"&&Number.isFinite(data[key])?fmt(data[key]):"—";}
   function phase(date,today){return !/^\d{4}-\d{2}-\d{2}$/.test(date||"")?"unknown":date===today?"today":date>today?"future":"past";}
   function localDay(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(k=>parts.find(p=>p.type===k).value).join("-");}
   function renderOverview(){
-    const c=snapshot.convites,m=snapshot.moments,r=snapshot.rsvp,g=snapshot.presentes,p=snapshot.pedidos;
-    get("des-overview-kpis").innerHTML=[["Visitas aos convites",metric(c?.totals,"visits")],["Acessos Moments",metric(m?.totals,"accesses")],["RSVP · confirmaram (atual)",metric(r?.totals,"yes")],["Reservas de presentes (atual)",metric(g?.totals,"reserved")],["Pedidos no período",metric(p?.totals,"orders")],["Pedidos com pagamento aprovado",metric(p?.totals,"paidOrders")]].map(([a,b])=>kpi(a,b)).join("");
+    const c=snapshot.convites,m=snapshot.moments,r=snapshot.rsvp,g=snapshot.presentes,p=snapshot.pedidos,l=snapshot.loja;
+    get("des-overview-kpis").innerHTML=[["Visitas aos convites",metric(c?.totals,"visits")],["Acessos Moments",metric(m?.totals,"accesses")],["RSVP · confirmaram (atual)",metric(r?.totals,"yes")],["Reservas de presentes (atual)",metric(g?.totals,"reserved")],["Visualizações da loja",metric(l?.traffic,"views")],["Pedidos no período",metric(p?.totals,"orders")],["Pedidos com pagamento aprovado",metric(p?.totals,"paidOrders")]].map(([a,b])=>kpi(a,b)).join("");
     const entries=[];
     const add=(source,slug,title,date,summary)=>entries.push({source,slug:String(slug||""),title:String(title||slug||"Evento"),date:String(date||"").slice(0,10),summary});
     const invites=new Map((c?.invites||[]).map(x=>[String(x.path||"").replace(/^\/|\/$/g,""),x]));
@@ -254,7 +298,7 @@
   });
   renderOverview();
 
-  const renderers={rsvp:renderRsvp,presentes:renderPresentes,pedidos:renderPedidos};
+  const renderers={rsvp:renderRsvp,presentes:renderPresentes,loja:renderLoja,pedidos:renderPedidos};
   let refreshVersion=0;
   async function fetchArea(area,period,version){
     const message=document.getElementById("des-message-"+area);
@@ -270,18 +314,19 @@
     }catch(error){
       if(version!==refreshVersion)return;
       document.getElementById("des-rows-"+area).innerHTML=
-        '<tr><td colspan="'+(area==="pedidos"?4:7)+
+        '<tr><td colspan="'+(area==="pedidos"||area==="loja"?4:7)+
         '">Não foi possível carregar os dados desta área.</td></tr>';
       document.getElementById("des-kpis-"+area).innerHTML="";
       snapshot[area]=null;health[area]="Indisponível";renderOverview();
       message.textContent=error.message||"Não foi possível consultar esta área.";
       if(area==="pedidos")document.getElementById("des-funnel").innerHTML="";
+      if(area==="loja")document.getElementById("des-store-details").innerHTML="";
     }
   }
   window.addEventListener("libri:desempenho-period",event=>{
     const period=event.detail?.period||"7d";
     const version=++refreshVersion;
     periodVersion=event.detail?.version;checkVersion++;get("des-link-check-state").textContent="";for(const key of Object.keys(sourceNames)){delete snapshot[key];health[key]="Atualizando";}renderOverview();
-    for(const area of ["rsvp","presentes","pedidos"])void fetchArea(area,period,version);
+    for(const area of ["rsvp","presentes","pedidos","loja"])void fetchArea(area,period,version);
   });
 })();

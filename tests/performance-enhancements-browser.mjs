@@ -50,6 +50,7 @@ const server=createServer(async(req,res)=>{
  }
  if(path.pathname==='/api/desempenho/rsvp')return reply(200,{totals:{events:1,yes:3,no:0,pending:2},events:[{title:'Festa de teste',yes:3,no:0,pending:2,adults:3,children:0,recent:1}]});
  if(path.pathname==='/api/desempenho/presentes')return reply(200,{totals:{lists:1,items:2,reserved:1,confirmedCents:0},lists:[]});
+ if(path.pathname==='/api/desempenho/loja')return reply(200,{traffic:{views:25,visits:19},journeys:{total:10,linked:2,paid:1,conversionPct:10,stages:[],outcomes:{inactive:0},products:[],attribution:{recorded:5,sources:[{label:'Instagram',journeys:5,paid:1}],media:[],devices:[],countries:[],regions:[],cities:[],interests:[]}}});
  if(path.pathname==='/api/desempenho/pedidos')return reply(200,{totals:{orders:2,storeOrders:2,paidOrders:1,awaitingPayment:1},statuses:[{source:'store',status:'awaiting_payment',total:1,paid:0}],funnel:{instrumented:false}});
  // Serve real PWA assets instead of the HTML fallback used for invite routes.
  const pwaFiles={
@@ -105,7 +106,7 @@ try {
  await page.locator('#dashboardView:not(.hidden)').waitFor();
  await page.waitForFunction(()=>document.querySelector('#comparisonList')?.textContent.includes('Visitas hoje'));
  await page.waitForFunction(()=>document.querySelector('#alertLimit')?.value==='20');
- assert.equal(await page.locator('#desMultiTabs [role="tab"]').count(),6);
+ assert.equal(await page.locator('#desMultiTabs [role="tab"]').count(),7);
  await page.locator('#desMultiTabs [data-tab="overview"]').click();
  await page.locator('#des-overview-kpis').getByText('Visitas aos convites').waitFor();
  await page.locator('#des-event-source').selectOption('rsvp');
@@ -119,6 +120,10 @@ try {
  await page.locator('#des-rows-rsvp').getByText('Festa de teste').waitFor();
  await page.locator('#desMultiTabs [data-tab="presentes"]').click();
  await page.locator('#des-kpis-presentes').getByText('Listas').waitFor();
+ await page.locator('#desMultiTabs [data-tab="loja"]').click();
+ await page.locator('#des-rows-loja').getByText('Instagram').waitFor();
+ await page.locator('#des-kpis-loja').getByText('Visualizações estimadas').waitFor();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.locator('#desMultiTabs [data-tab="pedidos"]').click();
  await page.locator('#des-funnel').getByText(/Coleta de etapas ainda não disponível/).waitFor();
  await page.locator('#desMultiTabs [data-tab="convites"]').click();

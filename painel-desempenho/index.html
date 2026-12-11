@@ -1346,7 +1346,7 @@
       <button id="diagClose" type="button">Fechar</button></div>
   </dialog>
 
-  <script src="/painel-desempenho/analytics-enhancements.js?v=3"></script>
+  <script src="/painel-desempenho/analytics-enhancements.js?v=4"></script>
   <script src="/painel-desempenho/multisistemas.js?v=2"></script>
   <script>
     (() => {
@@ -1938,7 +1938,7 @@
             '<td class="number">' + esc(formatNumber(invite.visits)) + '</td>' +
             '<td class="number">' + esc(formatNumber(invite.requests)) + '</td>' +
             '<td class="number">' + esc(formatBytes(invite.bytes)) + '</td>' +
-            '<td class="number">' + esc(mb) + ' MB</td>' +
+            '<td class="number"' + (invite?.quality?.reliable===false?' title="Estimativa com amostragem insuficiente; não usada para alertas de peso"':'') + '>' + (invite?.quality?.reliable===false?'≈ ':'') + esc(mb) + ' MB</td>' +
             '<td><span class="badge ' + esc(status.className) + '">' +
             esc(status.label) + '</span></td></tr>';
         }).join("");

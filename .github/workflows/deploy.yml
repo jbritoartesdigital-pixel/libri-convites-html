@@ -1,4 +1,5 @@
 name: Publicar Libri Convites
+# Release Loja: acionamento autorizado.
 # Release solicitado: painel Desempenho, corrigido seletor do teste mobile.
 
 on:

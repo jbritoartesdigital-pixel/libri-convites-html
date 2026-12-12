@@ -1,0 +1,4 @@
+LIBRI-1107 | Arthur | Safari | 1 aninho
+Enviar nesta pasta: capa.webp, final.webp, preview.webp (16:9), moldura.webp (alfa). PNG/JPG também aceitos para capa, final e preview. Foto real do local: local.webp, se disponível e aprovada.
+R2: arthur-1-aninho/abertura.mp4 (vídeo com trilha) e arthur-1-aninho/musica.mp3 (mesma música integral, sem recortar os 8 segundos novamente).
+Aguardar index/config, conferência das mídias e autorização expressa antes do deploy.

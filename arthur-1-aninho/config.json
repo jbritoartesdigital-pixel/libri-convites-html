@@ -10,7 +10,7 @@
   "versaoMidia": "1",
   "inicioMusica": 8,
   "atrasoMusica": 0,
-  "volumeMusica": 0.5,
+  "volumeMusica": 1,
   "transicaoAudio": 260,
   "tempoPular": 7000,
   "preloadInteligente": true,
@@ -62,7 +62,7 @@
   "linkRSVP": "",
   "popupsImagem": {},
   "modoAudio": "D",
-  "volumeMusicaCard": 0.35,
+  "volumeMusicaCard": 1,
   "antecedenciaFadeMusicaMs": 650,
   "fadeEntradaMusicaMs": 500,
   "confirmacaoWhatsappFormato": "popup",
@@ -110,5 +110,9 @@
     "audioCalibrado": false,
     "previewVerificado": false,
     "recorteMobilePendente": true
+  },
+  "confirmacaoCampos": {
+    "nome": true,
+    "quantidade": true
   }
 }

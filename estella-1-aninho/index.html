@@ -64,6 +64,14 @@
 @media(max-width:390px){#modalConfirmacao .escolhas{grid-template-columns:1fr;gap:7px;}}
 @media(max-height:460px){#modalConfirmacao{place-items:start center;}}
 
+
+/* Capa viva Estella: motivos dentro da área visível, não da margem recortada do quadro. */
+#capaViva{inset:50% auto auto 50%;width:min(100%,100vw);height:min(100%,100vh);height:min(100%,100dvh);transform:translate(-50%,-50%);}
+#capaViva .motivo{opacity:.98;filter:drop-shadow(0 2px 1px #fff3d9) drop-shadow(0 4px 5px #65251b99);animation:estellaFloat 2.8s ease-in-out infinite alternate;animation-delay:var(--delay,0s);}
+#capaViva .motivo svg{display:block;width:100%;height:100%;}
+@keyframes estellaFloat{0%{transform:translate(-50%,-50%) rotate(-12deg) scale(.92);opacity:.88}100%{transform:translate(calc(-50% + var(--drift)),calc(-50% - 23px)) rotate(12deg) scale(1.08);opacity:1}}
+@media(prefers-reduced-motion:reduce){#capaViva{display:none!important;}}
+
 </style>
 </head>
 <body>
@@ -88,7 +96,7 @@ let popupToken=0;let C, fase='config', modo='D', audioOK=false, somLigado=true, 
 const berrySvg='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#d93646" stroke="#9d2030" stroke-width="1.5" d="M24 12C3 0 1 25 24 45 47 25 45 0 24 12Z"/><path fill="#56823b" d="M24 13 7 8 17 4 24 8 31 3 41 8Z"/><g fill="#ffe5a3"><ellipse cx="14" cy="20" rx="1.5" ry="2"/><ellipse cx="26" cy="18" rx="1.5" ry="2"/><ellipse cx="34" cy="24" rx="1.5" ry="2"/><ellipse cx="21" cy="30" rx="1.5" ry="2"/><ellipse cx="25" cy="37" rx="1.5" ry="2"/></g></svg>';
 const flowerSvg='<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff7e7" stroke="#e9ce9c" stroke-width="1.2"><ellipse cx="24" cy="12" rx="7" ry="12"/><ellipse cx="24" cy="36" rx="7" ry="12"/><ellipse cx="12" cy="24" rx="12" ry="7"/><ellipse cx="36" cy="24" rx="12" ry="7"/></g><circle cx="24" cy="24" r="7" fill="#edb63d"/></svg>';
 $('berrySeal').innerHTML=berrySvg;
-for(const [i,pos] of [[0,[6,43]],[1,[91,49]],[2,[9,92]],[3,[88,90]]]){const el=document.createElement('span');el.className='motivo';el.innerHTML=i%2?flowerSvg:berrySvg;el.style.cssText=`left:${pos[0]}%;top:${pos[1]}%;--sz:${i%2?16:22}px;--delay:${-i*.8}s`; $('capaViva').append(el);}
+for(const [i,pos] of [[0,[10,37]],[1,[89,43]],[2,[12,53]],[3,[88,59]],[4,[15,88]],[5,[85,91]]]){const el=document.createElement('span');el.className='motivo';el.innerHTML=i%2?flowerSvg:berrySvg;el.style.cssText=`left:${pos[0]}%;top:${pos[1]}%;--sz:${i%2?'clamp(27px,8vw,42px)':'clamp(34px,10vw,49px)'};--delay:${-i*.67}s;--drift:${pos[0]<50?'10px':'-10px'}`; $('capaViva').append(el);}
 let ctx,duckTimer,duckOriginal=null;function restoreDuck(){clearTimeout(duckTimer);if(duckOriginal!==null){try{musica.volume=duckOriginal;}catch{}duckOriginal=null;}}function duckClick(){if(C.modalTema?.interacoes?.ducking!==true||ios||!audioOK||musica.muted||musica.paused)return;try{if(duckOriginal===null)duckOriginal=musica.volume;musica.volume=duckOriginal*.85;clearTimeout(duckTimer);duckTimer=setTimeout(restoreDuck,175);}catch{restoreDuck();}}const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function micro(e){if(fase!=='final'||document.hidden||e?.currentTarget?.disabled)return;try{navigator.vibrate?.(9);}catch{}if(somLigado){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ctx ||=new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});duckClick();const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(740,t);o.frequency.exponentialRampToValueAtTime(1080,t+.045);o.frequency.exponentialRampToValueAtTime(500,t+.10);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.045,t+.018);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.14);}}catch{}}if(!reduced.matches&&e){const r=e.currentTarget.getBoundingClientRect();for(let i=0;i<3;i++){const el=document.createElement('span');el.className='click-motivo';el.setAttribute('aria-hidden','true');el.innerHTML=i%2?flowerSvg:berrySvg;el.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--dx:${(i-1)*32}px;--dy:${-22-(i%2)*20}px`;document.body.append(el);setTimeout(()=>el.remove(),480);}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){document.querySelectorAll('.click-motivo').forEach(el=>el.remove());}});

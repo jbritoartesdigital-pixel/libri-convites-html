@@ -1,0 +1,114 @@
+{
+  "tituloPagina": "O Safari do 1º aninho do Arthur 🐘",
+  "pastaCliente": "arthur-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.webp",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.webp",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 8,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5511964230861",
+  "mensagemWhatsapp": "Oi, Mara! 🐘💚 Confirmo minha presença no primeiro aninho do Arthur. Vamos viver essa aventura juntos!",
+  "mensagemWhatsappNao": "Oi, Mara! Infelizmente não poderei participar do primeiro aninho do Arthur. Desejo uma comemoração linda e cheia de alegria! 💚",
+  "local": {
+    "nome": "Zim Family Buffet",
+    "linha1": "Av. José Martins Lisboa, 767",
+    "linha2": "Jardim Helena",
+    "linha3": "São Paulo – SP",
+    "fotoArquivo": ""
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://maps.app.goo.gl/zeHfyTxxn2s7kPW18",
+  "linkWaze": "https://waze.com/ul?q=Avenida%20Jos%C3%A9%20Martins%20Lisboa%2C%20767%2C%20Jardim%20Helena%2C%20S%C3%A3o%20Paulo%2C%20SP%2C%20Brasil&navigate=yes",
+  "linkUber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=Avenida%20Jos%C3%A9%20Martins%20Lisboa%2C%20767%2C%20Jardim%20Helena%2C%20S%C3%A3o%20Paulo%2C%20SP%2C%20Brasil",
+  "uberDestinoNome": "Zim Family Buffet",
+  "uberDestinoEndereco": "Avenida José Martins Lisboa, 767, Jardim Helena, São Paulo, SP, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "5.5260%",
+      "top": "77.9904%",
+      "width": "43.8895%",
+      "height": "10.8254%"
+    },
+    "confirmacao": {
+      "left": "50.4782%",
+      "top": "77.9904%",
+      "width": "44.9522%",
+      "height": "10.8254%"
+    }
+  },
+  "tema": {
+    "escuro": "#253a1d",
+    "principal": "#426e2e",
+    "claro": "#f5e0a1",
+    "acento": "#d9a444",
+    "superficie": "#fff7da",
+    "texto": "#4b351e"
+  },
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "popupsImagem": {},
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "confirmacaoWhatsappFormato": "popup",
+  "recursosFinal": [
+    "localizacao",
+    "confirmacao"
+  ],
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "mostrarControleSom": false,
+  "rotulosFinal": {},
+  "excecaoLocalizacaoAprovada": null,
+  "evento": {
+    "nome": "Arthur",
+    "idade": "1 aninho"
+  },
+  "modalTema": {
+    "ativo": true,
+    "moldura": "imagens/moldura.webp",
+    "efeitos": true
+  },
+  "preflight": {
+    "publicacaoAutorizada": false,
+    "hotspotsOriginaisVerificados": true,
+    "originalCard": {
+      "arquivo": "a_vibrant_highly_detailed_3d_cartoon_cgi_birthday.png",
+      "width": 941,
+      "height": 1672,
+      "localizacao": [
+        52,
+        1304,
+        413,
+        181
+      ],
+      "confirmacao": [
+        475,
+        1304,
+        423,
+        181
+      ]
+    },
+    "audioCalibrado": false,
+    "previewVerificado": false,
+    "recorteMobilePendente": true
+  }
+}

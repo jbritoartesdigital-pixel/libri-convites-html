@@ -1,0 +1,78 @@
+{
+  "tituloPagina": "Estella | 1 aninho de doçura 🍓",
+  "pastaCliente": "estella-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.webp",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5591991494228",
+  "mensagemWhatsapp": "Oi, Rosimeire! 🍓 Aqui é [nome]. Confirmo minha presença na festinha de 1 aninho da Estella!\n\nQuantidade de pessoas: [quantidade].",
+  "mensagemWhatsappNao": "Oi, Rosimeire! Aqui é [nome]. Infelizmente, não poderei comparecer à festinha da Estella. Desejo uma comemoração linda e cheia de amor! ❤️",
+  "modoConfirmacao": "whatsapp",
+  "confirmacaoWhatsappFormato": "popup",
+  "recursosFinal": [
+    "confirmacao",
+    "presentes"
+  ],
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "15.7279%",
+      "top": "75.9569%",
+      "width": "68.5441%",
+      "height": "6.3995%"
+    },
+    "presentes": {
+      "left": "14.7715%",
+      "top": "82.8349%",
+      "width": "70.1382%",
+      "height": "6.8780%"
+    }
+  },
+  "tema": {
+    "escuro": "#68191D",
+    "principal": "#BA2636",
+    "claro": "#F6D2D3",
+    "acento": "#C89B43",
+    "superficie": "#FFF2DE",
+    "texto": "#78232B"
+  },
+  "modoAudio": "D",
+  "volumeMusicaCard": 0.35,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "mostrarControleSom": false,
+  "evento": {
+    "nome": "Estella",
+    "idade": "1 aninho"
+  },
+  "modalTema": {
+    "ativo": true,
+    "interacoes": {
+      "transicao": true,
+      "haptico": true,
+      "formularioVivo": true,
+      "ducking": true,
+      "surpresas": true,
+      "profundidade": true,
+      "lettering": true,
+      "som": true,
+      "efeitosCapa": true,
+      "reacoes": false,
+      "despedida": false
+    }
+  },
+  "confirmacaoCampos": {
+    "nome": true,
+    "quantidade": true
+  }
+}

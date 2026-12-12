@@ -61,7 +61,7 @@
       "transicao": true,
       "haptico": true,
       "formularioVivo": true,
-      "ducking": true,
+      "ducking": false,
       "surpresas": true,
       "profundidade": true,
       "lettering": true,

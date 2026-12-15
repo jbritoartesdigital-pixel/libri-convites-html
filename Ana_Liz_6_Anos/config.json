@@ -1,0 +1,103 @@
+{
+  "tituloPagina": "Ana Liz | Uma superestrela de 6 anos 💜",
+  "pastaCliente": "Ana_Liz_6_Anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "lv_0_20261215172127.mp4",
+  "musicaArquivo": "clarinha-5-anos_musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.webp",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0,
+  "atrasoMusica": 0,
+  "volumeMusica": 1,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5521965732145",
+  "mensagemWhatsapp": "Oi! 💜 Aqui é [nome]. Confirmo nossa presença na festa da Ana Liz! Seremos [quantidade] pessoa(s). ✨",
+  "mensagemWhatsappNao": "Oi! 💜 Aqui é [nome]. Infelizmente, não poderei comparecer à festa da Ana Liz. Desejo uma comemoração maravilhosa!",
+  "modoConfirmacao": "whatsapp",
+  "confirmacaoWhatsappFormato": "popup",
+  "recursosFinal": [
+    "localizacao",
+    "confirmacao",
+    "presentes"
+  ],
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "14.56%",
+      "top": "66.09%",
+      "width": "70.03%",
+      "height": "7.00%"
+    },
+    "confirmacao": {
+      "left": "13.71%",
+      "top": "73.50%",
+      "width": "71.63%",
+      "height": "7.48%"
+    },
+    "presentes": {
+      "left": "12.54%",
+      "top": "81.34%",
+      "width": "73.86%",
+      "height": "7.78%"
+    }
+  },
+  "tema": {
+    "escuro": "#211039",
+    "principal": "#7032AA",
+    "claro": "#E8D6FA",
+    "acento": "#F04DBE",
+    "superficie": "#F9EDFF",
+    "texto": "#32154D"
+  },
+  "modoAudio": "D",
+  "volumeMusicaCard": 1,
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "mostrarControleSom": false,
+  "evento": {
+    "nome": "Ana Liz",
+    "idade": "6 anos",
+    "data": "17/01/2027",
+    "horario": "13h"
+  },
+  "modalTema": {
+    "ativo": true,
+    "interacoes": {
+      "transicao": true,
+      "haptico": true,
+      "formularioVivo": true,
+      "ducking": true,
+      "surpresas": true,
+      "profundidade": true,
+      "lettering": true,
+      "som": true,
+      "efeitosCapa": true,
+      "reacoes": false,
+      "despedida": false
+    }
+  },
+  "confirmacaoCampos": {
+    "nome": true,
+    "quantidade": true
+  },
+  "local": {
+    "nome": "Condomínio Portal Jardim das Bromélias",
+    "endereco": "Estrada da Boa Vista, 1837, Novo Horizonte, Itaboraí - RJ, Brasil",
+    "linha1": "Estrada da Boa Vista, 1837",
+    "linha2": "Novo Horizonte, Itaboraí - RJ"
+  },
+  "linkMapa": "https://maps.app.goo.gl/aKeicjihLU5vcfry9?g_st=ac",
+  "linkWaze": "https://waze.com/ul?q=Condom%C3%ADnio%20Portal%20Jardim%20das%20Brom%C3%A9lias%2C%20Estrada%20da%20Boa%20Vista%2C%201837%2C%20Novo%20Horizonte%2C%20Itabora%C3%AD%20-%20RJ%2C%20Brasil&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Condom%C3%ADnio%20Portal%20Jardim%20das%20Brom%C3%A9lias%22%2C%22addressLine2%22%3A%22Estrada%20da%20Boa%20Vista%2C%201837%2C%20Novo%20Horizonte%2C%20Itabora%C3%AD%20-%20RJ%2C%20Brasil%22%7D",
+  "uberDestinoNome": "Condomínio Portal Jardim das Bromélias",
+  "uberDestinoEndereco": "Estrada da Boa Vista, 1837, Novo Horizonte, Itaboraí - RJ, Brasil",
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ]
+}

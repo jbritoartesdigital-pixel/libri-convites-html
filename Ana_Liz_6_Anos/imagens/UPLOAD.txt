@@ -1,0 +1,8 @@
+LIBRI-1109 | Ana Liz
+Subir nesta pasta: capa.webp, final.webp, presentes.webp, preview.webp, moldura.webp.
+Moldura: usar o arquivo aprovado moldura-confirmacao.webp com nome moldura.webp.
+Presentes: usar presentes_ana_liz.webp com nome presentes.webp.
+Preview 16:9: preview.webp (workflow gera preview-otimizada.jpg).
+Foto real do local opcional; não inventar.
+R2 (Ana_Liz_6_Anos): lv_0_20261215172127.mp4 e clarinha-5-anos_musica.mp3.
+Sem deploy antes da conferência de mídias, destino e áudio.

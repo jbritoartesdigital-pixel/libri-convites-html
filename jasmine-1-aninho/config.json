@@ -1,0 +1,78 @@
+{
+  "tituloPagina": "A Casinha da Jasmine | Meu primeiro aninho",
+  "pastaCliente": "jasmine-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.webp",
+  "capaAbertaArquivo": "imagens/capa-aberta.webp",
+  "portaArquivo": "imagens/porta.webp",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.webp",
+  "presentesArquivo": "imagens/presentes.webp",
+  "previewArquivo": "imagens/preview.webp",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0,
+  "atrasoMusica": 0,
+  "volumeMusica": 1,
+  "volumeMusicaCard": 1,
+  "modoAudio": "D",
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoConfirmacao": "libri-rsvp",
+  "linkRSVP": "https://confirmacao.libriconvites.com.br/e/jasmine-1-aninho-2",
+  "recursosFinal": [
+    "localizacao",
+    "presentes",
+    "confirmacao"
+  ],
+  "local": {
+    "nome": "Game Station | Salvador Shopping",
+    "linha1": "Piso L3, próximo à Praça de Alimentação",
+    "linha2": "Av. Tancredo Neves, 3133",
+    "linha3": "Caminho das Árvores, Salvador - BA"
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Game%20Station%20Salvador%20Shopping%2C%20Av.%20Tancredo%20Neves%2C%203133%2C%20Caminho%20das%20%C3%81rvores%2C%20Salvador%20-%20BA%2C%20Brasil",
+  "linkWaze": "https://waze.com/ul?q=Game%20Station%20Salvador%20Shopping%2C%20Av.%20Tancredo%20Neves%2C%203133%2C%20Caminho%20das%20%C3%81rvores%2C%20Salvador%20-%20BA%2C%20Brasil&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Game%20Station%20-%20Salvador%20Shopping%22%2C%22addressLine2%22%3A%22Av.%20Tancredo%20Neves%2C%203133%2C%20Caminho%20das%20%C3%81rvores%2C%20Salvador%20-%20BA%2C%20Brasil%22%7D",
+  "uberDestinoNome": "Game Station - Salvador Shopping",
+  "uberDestinoEndereco": "Av. Tancredo Neves, 3133, Caminho das Árvores, Salvador - BA, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "3.5560%",
+      "top": "72.3133%",
+      "width": "30.6034%",
+      "height": "15.4827%"
+    },
+    "presentes": {
+      "left": "34.5905%",
+      "top": "72.1311%",
+      "width": "30.7112%",
+      "height": "15.6648%"
+    },
+    "confirmacao": {
+      "left": "65.8405%",
+      "top": "72.3133%",
+      "width": "30.6034%",
+      "height": "15.4827%"
+    }
+  },
+  "tema": {
+    "escuro": "#70445A",
+    "principal": "#A54F78",
+    "claro": "#E6DCF3",
+    "acento": "#D8BB80",
+    "superficie": "#FFF8EE",
+    "texto": "#70445A"
+  },
+  "evento": {
+    "nome": "Jasmine",
+    "idade": "1 aninho"
+  },
+  "mostrarControleSom": false
+}

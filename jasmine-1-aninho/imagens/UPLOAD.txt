@@ -1,0 +1,3 @@
+LIBRI-1108 | Jasmine | 1 aninho
+Enviar nesta pasta: capa.webp, capa-aberta.webp, porta.webp, final.webp, presentes.webp, preview.webp.
+Não acionar deploy antes da conferência dos arquivos.

@@ -96,6 +96,21 @@
 @media(prefers-reduced-motion:reduce){#capaViva,.ana-modal-fx,.click-motivo{display:none!important}}
 
 </style>
+
+<style id="libri-wa-keyboard-fix">
+/* Ajuste pontual: a área do formulário acompanha o teclado, sem alterar o tema. */
+#modalConfirmacao.libri-wa-keyboard-open:not([hidden]){
+ position:fixed;inset:auto 0 auto;top:var(--libri-wa-vv-top,0px);
+ height:var(--libri-wa-vv-height,100vh);max-height:var(--libri-wa-vv-height,100vh);
+ width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+ justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;padding-top:12px;padding-bottom:12px;
+}
+#modalConfirmacao.libri-wa-keyboard-open .modal-card{flex:0 0 auto;max-height:none;margin:0 auto}
+#modalConfirmacao.libri-wa-keyboard-open .ana-content,
+#modalConfirmacao.libri-wa-keyboard-open .estella-content{max-height:none}
+#modalConfirmacao.libri-wa-keyboard-open #nomeConvidado{scroll-margin:12px;font-size:16px}
+</style>
 </head>
 <body>
 <section id="finalTela" class="tela" aria-label="Convite interativo" inert><div id="finalQuadro" class="quadro"><img id="finalImagem" class="arte" alt="Convite com informações do evento" draggable="false"><div id="hotspots"></div><button id="controleSom" type="button" aria-label="Desligar música" hidden>♫</button></div></section>
@@ -187,6 +202,43 @@ async function copiarPix(){try{await navigator.clipboard.writeText(C.chavePix);s
 function criarHotspots(){const lista=C.recursosFinal||[];const labels={localizacao:'Localização',confirmacao:'Confirmar presença',presentes:'Sugestões de presentes',manual:'Manual'};for(const k of new Set(lista)){const d=C.hotspotsFinal?.[k];if(!rect(d))continue;let fn;if(k==='localizacao'&&C.local&&valido(C.local.nome))fn=abrirLocal;else if(k==='confirmacao'&&((C.modoConfirmacao==='whatsapp'&&numeroWA()&&valido(C.mensagemWhatsapp))||(C.modoConfirmacao==='libri-rsvp'&&rsvpSeguro())))fn=abrirConfirmacao;else if(k==='presentes'&&valido(C.presentesArquivo))fn=()=>abrirImagem(k);else if(valido(C.popupsImagem?.[k]))fn=()=>abrirImagem(k);else continue;const b=document.createElement('button');b.type='button';b.className='hotspot';b.dataset.recurso=k;b.setAttribute('aria-label',C.rotulosFinal?.[k]||labels[k]||k);posicionar(b,d);b.onclick=e=>{micro(e);b.classList.add('pressionado');setTimeout(()=>b.classList.remove('pressionado'),160);fn();};$('hotspots').append(b);}}
 abrir.addEventListener('click',iniciarConvite);pular.addEventListener('click',()=>{if(!pular.hidden&&!pular.classList.contains('sumindo'))finalizarVideo('pular');});video.addEventListener('ended',()=>finalizarVideo('ended'));video.addEventListener('playing',aoPlaying);video.addEventListener('loadeddata',primeiroFrame);video.addEventListener('timeupdate',()=>{if(fase==='loading')primeiroFrame();if(video.readyState>=3)limparSpinner();acompanhar();});video.addEventListener('loadedmetadata',()=>{if(video.videoWidth&&video.videoHeight)$('videoQuadro').style.setProperty('--ratio',String(video.videoWidth/video.videoHeight));});video.addEventListener('waiting',aguardarBuffer);video.addEventListener('stalled',aguardarBuffer);for(const e of ['canplay','seeked','pause','ended','error'])video.addEventListener(e,limparSpinner);video.addEventListener('error',()=>resetFalha(video.error));musica.addEventListener('loadedmetadata',()=>{if(fase==='loading'||(fase==='video'&&video.currentTime<1))syncInicial();});musica.addEventListener('error',()=>{audioOK=false;cancelarFade();if(fase==='video'){video.muted=false;video.volume=1;}});document.addEventListener('visibilitychange',tratarVisibilidade);som.addEventListener('click',alternarSom);$('confirmarSim').onclick=e=>escolherResposta(true,e);$('confirmarNao').onclick=e=>escolherResposta(false,e);$('hotspotPix').onclick=copiarPix;document.querySelectorAll('.modal').forEach(m=>{m.querySelector('.modal-fechar').onclick=e=>{micro(e);fecharModal();};m.addEventListener('click',e=>{if(e.target===m)fecharModal();});});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalAtivo)fecharModal();if(e.key==='Tab'&&modalAtivo){const els=[...modalAtivo.querySelectorAll('button:not([hidden]):not(:disabled),input:not([disabled]),a[href],iframe')].filter(x=>x.getClientRects().length);if(!els.length)return;const first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 (async()=>{try{const r=await fetch('config.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);C=await r.json();validarLocalizacao();if(C.modoAudio&&!['D','E'].includes(C.modoAudio))throw Error('Modo de áudio inválido');modo=C.modoAudio||'D';if(num(C.atrasoMusica,0)!==0)throw Error('Atraso não zero exige implementação e teste específico');for(const k of ['escuro','principal','claro','acento','superficie','texto'])if(/^#[0-9a-f]{3,8}$/i.test(C.tema?.[k]||''))document.documentElement.style.setProperty('--'+k,C.tema[k]);if(valido(C.tituloPagina))document.title=C.tituloPagina;document.documentElement.style.setProperty('--transicao',clamp(num(C.transicaoAudio,260),0,1000)+'ms');video.preload=C.preloadInteligente===false?'none':'metadata';musica.preload=C.preloadInteligente===false?'none':'metadata';const v=urlMidia(C.videoArquivo);if(!v)throw Error('URL MP4 inválida');video.src=v;const a=urlMidia(C.musicaArquivo);if(a)musica.src=a;const [okC,okF]=await Promise.all([imagem($('capaImagem'),C.capaArquivo,$('capaQuadro')),imagem($('finalImagem'),C.finalArquivo,$('finalQuadro'))]);if(!okC||!okF)throw Error('Capa/Card não disponíveis');await $('finalImagem').decode();criarHotspots();fase='capa';abrir.disabled=false;}catch(e){log('Config/mídia incompleta, não publicar',e);}})();
+})();
+</script>
+
+<script id="libri-wa-keyboard-fix-script">
+(() => {
+ 'use strict';
+ const modal=document.getElementById('modalConfirmacao');
+ const field=document.getElementById('nomeConvidado');
+ if(!modal||!field)return;
+ const vv=window.visualViewport;
+ const height=()=>vv?vv.height:window.innerHeight;
+ const cls='libri-wa-keyboard-open';
+ let baseline=height(), scheduled=false;
+ const reset=()=>{modal.classList.remove(cls);modal.style.removeProperty('--libri-wa-vv-height');modal.style.removeProperty('--libri-wa-vv-top');baseline=height();};
+ function sync(){
+  scheduled=false;
+  if(modal.hidden){reset();return;}
+  const h=height();
+  const keyboard=baseline-h>100||window.innerHeight-h>100;
+  if(!keyboard){modal.classList.remove(cls);baseline=Math.max(baseline,h);return;}
+  modal.style.setProperty('--libri-wa-vv-height',Math.max(1,h)+'px');
+  modal.style.setProperty('--libri-wa-vv-top',Math.max(0,vv?vv.offsetTop:0)+'px');
+  modal.classList.add(cls);
+  if(document.activeElement===field){
+   const a=modal.getBoundingClientRect(), b=field.getBoundingClientRect();
+   if(b.bottom>a.bottom-12)modal.scrollTop+=b.bottom-a.bottom+16;
+   else if(b.top<a.top+12)modal.scrollTop-=a.top-b.top+16;
+  }
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(sync);}}
+ new MutationObserver(()=>{if(modal.hidden)reset();else{baseline=height();schedule();}}).observe(modal,{attributes:true,attributeFilter:['hidden']});
+ field.addEventListener('focus',()=>{if(!modal.classList.contains(cls))baseline=Math.max(baseline,height());schedule();});
+ field.addEventListener('blur',schedule);
+ vv?.addEventListener('resize',schedule);
+ vv?.addEventListener('scroll',schedule);
+ window.addEventListener('resize',schedule);
+ window.addEventListener('orientationchange',()=>{baseline=height();schedule();});
 })();
 </script>
 </body>

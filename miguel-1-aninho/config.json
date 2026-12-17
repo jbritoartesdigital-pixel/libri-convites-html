@@ -1,0 +1,54 @@
+{
+  "tituloPagina": "O doce primeiro aninho de Miguel",
+  "pastaCliente": "miguel-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.jpg",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.jpg",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.667,
+  "atrasoMusica": 0,
+  "volumeMusica": 1,
+  "volumeMusicaCard": 1,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5571981526947",
+  "mensagemWhatsapp": "Olá! Aqui é [nome]. Confirmo minha presença no primeiro aninho do Miguel! Seremos [quantidade] [pessoa]. 🍯💛",
+  "mensagemWhatsappNao": "Olá! Aqui é [nome]. Infelizmente não poderei estar presente no primeiro aninho do Miguel. Desejo uma linda comemoração! 💛",
+  "modoConfirmacao": "whatsapp",
+  "confirmacaoWhatsappFormato": "popup",
+  "confirmacaoCampos": {
+    "nome": true,
+    "quantidade": true
+  },
+  "recursosFinal": [
+    "confirmacao"
+  ],
+  "hotspotsFinal": {
+    "confirmacao": {
+      "left": "7.5452%",
+      "top": "80.1435%",
+      "width": "84.5909%",
+      "height": "9.3900%"
+    }
+  },
+  "tema": {
+    "escuro": "#573218",
+    "principal": "#D79527",
+    "claro": "#F3D69A",
+    "acento": "#C83D32",
+    "superficie": "#FFF4DC",
+    "texto": "#663B19"
+  },
+  "modoAudio": "D",
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "mostrarControleSom": false,
+  "evento": {
+    "nome": "Miguel",
+    "idade": "1 aninho"
+  }
+}

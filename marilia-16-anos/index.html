@@ -90,6 +90,22 @@
   @keyframes mariliaPortraitBloom {0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
   @keyframes mariliaPortraitLight {0%{opacity:0}20%{opacity:.85}65%{opacity:.2}100%{opacity:0}}
 }
+/* Marilia: WebKit mirror reveal; keep date crisp after the magic. */
+@supports (-webkit-touch-callout: none) {
+  .magic .mirror {filter:none;-webkit-filter:none;}
+  .magic .mirror>img {filter:drop-shadow(0 12px 14px #6f482c29);}
+  .magic .glass {-webkit-mask-image:var(--mirror-mask);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;}
+  .magic .glass .date,.magic .glass .date>* {filter:none;-webkit-filter:none;}
+  .magic .mirror::after {content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 48%,rgba(255,253,232,.85) 0%,rgba(255,225,115,.45) 38%,transparent 70%);}
+  @media (prefers-reduced-motion:no-preference) {
+    .magic.in .mirror {animation:mariliaPortraitBloom 1.4s .3s ease backwards;}
+    .magic.in .mirror::after {animation:mariliaPortraitLight 1.4s .3s ease-out backwards;}
+    .magic .glass.done .date>* {animation:mariliaMirrorDate 1.1s cubic-bezier(.2,1.4,.4,1) backwards;}
+    .magic .glass.done .date span {animation-delay:.3s;}
+    .magic .glass.done .date small {animation-delay:.6s;}
+  }
+  @keyframes mariliaMirrorDate {from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:scale(1)}}
+}
 </style></head><body class="closed"><main id="main" inert tabindex="-1"><section class="hero"><img class="orn bird left" data-img="birdL" alt=""><img class="orn bird right" data-img="birdR" alt=""><img class="orn branch" data-img="branch" alt=""><img class="orn branch2" data-img="branch" alt=""><img class="orn gold" data-img="gold" alt=""><h1 class="sr">Os 16 anos da Princesa Marília</h1><img class="crest" data-img="crest" alt="Os 16 anos da Princesa Marília"><div class="portrait"><div class="photomask portraitmask"><img class="photo" data-img="hero" alt="Retrato de Marília"></div><img class="frame" data-img="portrait" alt=""></div><p class="hint">Deslize para descobrir<span aria-hidden="true">⌄</span></p><button class="sound" id="sound" type="button" aria-label="Ligar música">♫ Música</button></section>
 <div class="divider" aria-hidden="true"><span>✦</span></div><section class="message"><img class="orn butterfly" data-img="butterflyBlue" alt=""><img class="orn petal" data-img="petal" alt=""><h2>Era uma vez...</h2><div class="letter"><p>Uma princesa chamada Marília, que trouxe ao mundo um encanto todo especial.</p><p>E agora, seu reino está em festa para celebrar seus 16 anos!</p><p class="last">Venha fazer parte deste dia encantado.</p><img class="rose" data-img="rose" alt=""></div></section><div class="divider" aria-hidden="true"><span>✦</span></div>
 <section class="magic"><h2>Desperte a magia</h2><p class="instruction" id="instruction">Deslize o dedo para despertar a magia.</p><div class="mirror"><div class="glass" id="glass"><div class="spell" aria-hidden="true"><span>Espelho,</span><span>espelho meu…</span></div><div class="date" id="date" aria-hidden="true"><strong>05</strong><span>de janeiro</span><small>2027</small></div><canvas id="magic" tabindex="0" role="button" aria-label="Espelho mágico. Deslize o dedo ou pressione Enter para despertar a magia."></canvas></div><img data-img="mirror" alt=""></div><img class="orn gold" data-img="gold" alt=""><img class="orn gold2" data-img="gold" alt=""><p id="status" class="sr" aria-live="polite"></p></section>

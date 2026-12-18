@@ -109,6 +109,26 @@ body.page-hidden .star-flight{animation-play-state:paused}
 #modalLocalizacao .acoes button{width:100%;min-height:50px;padding:8px 10px}
 #modalLocalizacao .acoes button[data-rota="uber"]{background:#000;color:#fff}
 
+
+/* Kimberlly: localização temática, referência visual Ana Liz 6 anos. */
+#modalLocalizacao{--fw:min(calc(100vw - 24px),440px);--side:calc(var(--fw)*.14);--head:calc(var(--fw)*.16);--foot:calc(var(--fw)*.14);padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#modalLocalizacao .local-card.star-card{max-width:100%;color:#36145f;text-align:center}
+#modalLocalizacao .local-content{font-family:system-ui,sans-serif;padding:4px 3px 9px;scrollbar-width:thin}
+#modalLocalizacao .local-card .modal-fechar{top:2px;right:2px;display:grid;place-items:center;width:36px;height:36px;padding:0;background:radial-gradient(circle at 30% 15%,#f3a0ed,#7b239e 70%);color:#fff;border:2px solid #ffe2fb;box-shadow:0 3px 0 #50126e}
+#modalLocalizacao .local-card .local-seal{width:50px;height:50px;margin:0 auto 8px;font-size:25px;background:linear-gradient(145deg,#fff,#e2b8ff,#f5a9e4);border:1px solid #c285d9;box-shadow:inset 0 0 0 3px #fff8,0 3px 0 #ae65bd}
+#modalLocalizacao .local-card .local-label{font:800 11px/1.3 system-ui,sans-serif;letter-spacing:.05em;color:#8c197d;margin:0 0 5px}
+#modalLocalizacao .local-card .local-kicker{font:700 13px/1.3 system-ui,sans-serif;color:#9c237f;margin:0 0 5px}
+#modalLocalizacao .local-card #localNome{font:900 clamp(23px,6vw,32px)/1.12 system-ui,sans-serif;color:#651b85;letter-spacing:-.04em;margin:6px 0 14px;text-shadow:0 1px #fff,0 2px #e0b6f6;overflow-wrap:anywhere}
+#modalLocalizacao .local-card #localEndereco{font:600 14px/1.4 system-ui,sans-serif;background:#fff7ff;border:1px solid #d6a9e5;border-radius:13px;padding:10px;margin:0 0 12px;color:#36145f;box-shadow:inset 0 1px 3px #9c3da312}
+#modalLocalizacao .local-card .local-directions{font:800 10px/1.3 system-ui,sans-serif;letter-spacing:.09em;color:#8c197d;margin:0 0 10px}
+#modalLocalizacao .local-card .acoes{gap:12px;margin:0 0 7px}
+#modalLocalizacao .local-card .acoes button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:13px;border:1px solid #e9b4f5;padding:9px 8px;font:750 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 0 #8053ac,inset 0 2px 1px #fffc,0 6px 10px #35145728;transition:transform .12s,box-shadow .12s}
+#modalLocalizacao .local-card .acoes button[data-rota="mapa"]{background:radial-gradient(ellipse at 30% 0,#fff6,transparent 65%),linear-gradient(145deg,#e44dbb,#a20b83 60%,#7927ad);color:#fff;border-color:#f6b9ed;box-shadow:0 4px 0 #75115f,inset 0 2px 1px #fff8,0 6px 10px #35145728}
+#modalLocalizacao .local-card .acoes button[data-rota="waze"]{background:radial-gradient(ellipse at 30% 0,#fffc,transparent 65%),linear-gradient(#edfaff,#bce8fb);color:#173e58;border-color:#a9d6ec;box-shadow:0 4px 0 #76a7c5,inset 0 2px 1px #fff,0 6px 10px #35145728}
+#modalLocalizacao .local-card .acoes button[data-rota="uber"]{background:#141414;color:#fff;border-color:#555;box-shadow:0 4px 0 #000,inset 0 1px 1px #fff3}
+#modalLocalizacao .local-card .acoes button:active{transform:translateY(3px);box-shadow:0 1px 0 #59317f,inset 0 2px 5px #49236844}
+@media(max-height:480px){#modalLocalizacao{--head:48px;--foot:42px}}
+
 </style>
 
 <style id="libri-wa-keyboard-fix">

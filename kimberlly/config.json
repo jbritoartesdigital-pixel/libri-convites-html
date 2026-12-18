@@ -1,0 +1,111 @@
+{
+  "tituloPagina": "Kimberlly | 7 anos",
+  "pastaCliente": "kimberlly",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.jpg",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.webp",
+  "presentesArquivo": "imagens/presentes.webp",
+  "previewArquivo": "imagens/preview.jpg",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0,
+  "atrasoMusica": 0,
+  "volumeMusica": 1,
+  "volumeMusicaCard": 1,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "mostrarControleSom": false,
+  "modoConfirmacao": "whatsapp",
+  "confirmacaoWhatsappFormato": "popup",
+  "numeroWhatsapp": "5573981224763",
+  "mensagemWhatsapp": "Oi, Mayara! Aqui é [nome]. Confirmo minha presença na festa de 7 anos da Kimberlly. 💖\nQuantidade de pessoas: [quantidade].",
+  "mensagemWhatsappNao": "Oi, Mayara! Aqui é [nome]. Infelizmente, não poderei comparecer à festa da Kimberlly. Desejo uma comemoração maravilhosa! 💜",
+  "confirmacaoCampos": {
+    "nome": true,
+    "quantidade": true
+  },
+  "recursosFinal": [
+    "localizacao",
+    "confirmacao",
+    "presentes"
+  ],
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "32.87037%",
+      "top": "56.31510%",
+      "width": "53.93519%",
+      "height": "8.46354%"
+    },
+    "confirmacao": {
+      "left": "32.40741%",
+      "top": "65.36458%",
+      "width": "54.39815%",
+      "height": "9.30990%"
+    },
+    "presentes": {
+      "left": "32.17593%",
+      "top": "75.32552%",
+      "width": "54.97685%",
+      "height": "9.76562%"
+    }
+  },
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "local": {
+    "nome": "Escola Júlio Gerônimo",
+    "linha1": "Rua Caicam 01, s/n",
+    "linha2": "Juerana",
+    "linha3": "Caravelas – BA • CEP 45900-000"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Centro%20Educacional%20Professor%20J%C3%BAlio%20Ger%C3%B4nimo%2C%20Rua%20Caicam%2001%2C%20s/n%2C%20Juerana%2C%20Caravelas%20%E2%80%93%20BA%2C%2045900-000",
+  "linkWaze": "https://waze.com/ul?q=Centro%20Educacional%20Professor%20J%C3%BAlio%20Ger%C3%B4nimo%2C%20Rua%20Caicam%2001%2C%20s/n%2C%20Juerana%2C%20Caravelas%20%E2%80%93%20BA%2C%2045900-000&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%20%22Escola%20J%C3%BAlio%20Ger%C3%B4nimo%22%2C%20%22addressLine2%22%3A%20%22Rua%20Caicam%2001%2C%20s/n%2C%20Juerana%2C%20Caravelas%20%E2%80%93%20BA%2C%2045900-000%22%7D",
+  "uberDestinoNome": "Escola Júlio Gerônimo",
+  "uberDestinoEndereco": "Rua Caicam 01, s/n, Juerana, Caravelas – BA, 45900-000",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "tema": {
+    "escuro": "#36145F",
+    "principal": "#B70982",
+    "claro": "#F5BCE9",
+    "acento": "#8225C7",
+    "superficie": "#FFF1FC",
+    "texto": "#36145F"
+  },
+  "evento": {
+    "nome": "Kimberlly",
+    "idade": "7 anos"
+  },
+  "modalTema": {
+    "ativo": true,
+    "moldura": "imagens/moldura.webp",
+    "efeitos": "universo-estelar",
+    "interacoes": {
+      "transicao": true,
+      "haptico": true,
+      "formularioVivo": true,
+      "ducking": true,
+      "surpresas": true,
+      "profundidade": true,
+      "lettering": true,
+      "som": true,
+      "efeitosCapa": true,
+      "reacoes": false,
+      "despedida": false
+    }
+  }
+}

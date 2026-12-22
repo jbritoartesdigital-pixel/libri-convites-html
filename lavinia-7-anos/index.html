@@ -206,52 +206,65 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes asas{to{transform:scaleX(.55)}}
 @media(prefers-reduced-motion:reduce){.vaga{display:none}}
 </style>
-<style id="modal-limpo">
-#modal #moldura:not(.presente){box-sizing:border-box;width:min(calc(100vw - 32px),400px);height:auto;aspect-ratio:auto;max-height:calc(var(--pop-height,100dvh) - 32px);padding:46px 0 14px;display:flex;flex-direction:column;background:linear-gradient(165deg,#fffdf4,#eaf5d9);border:2px solid #d9b65c;border-radius:28px;box-shadow:0 0 0 5px #fff8,0 18px 50px #0007}
-#modal #moldura:not(.presente)::before,#modal #moldura:not(.presente)::after,#modal #moldura:not(.presente) #imagemMoldura{display:none}
-#modal #moldura:not(.presente) #conteudo{position:static;box-sizing:border-box;width:100%;min-height:0;max-height:none;flex:1 1 auto;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:12px;padding:4px 22px 10px;text-align:center;color:#23452d}
-#modal #moldura:not(.presente) #conteudo>*{flex-shrink:0;max-width:100%;margin:0}
-#modal #moldura:not(.presente) h2{font:700 26px/1.2 Georgia,serif;overflow-wrap:anywhere}
-#modal #moldura:not(.presente) p{font-size:14px;line-height:1.45}
-#modal #moldura:not(.presente) .formulario{display:flex;flex-direction:column;gap:12px;width:100%}
-#modal #moldura:not(.presente) [hidden]{display:none}
-#modal #moldura:not(.presente) input{box-sizing:border-box;width:100%;padding:13px;border:1.5px solid #9dbf8a;border-radius:14px;background:#fff;font-size:16px;text-align:center}
-#modal #moldura:not(.presente) .botao{box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:11px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:#26734d;color:#fff;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #123d2a}
-#modal #moldura:not(.presente) .escolhas{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-#modal #moldura:not(.presente) .escolhas .botao{background:#fff;color:#23452d;border:1.5px solid #26734d;box-shadow:none;font-size:14px}
-#modal #moldura:not(.presente) .escolhas .botao[aria-pressed=true]{background:#26734d;color:#fff}
-#modal #moldura:not(.presente) .wa-icon{width:20px;height:20px}
-#modal #moldura:not(.presente) .waze{background:#dff3fb;color:#173e58;box-shadow:0 3px 0 #8ab8ce}
-#modal #moldura:not(.presente) .uber{background:#111;box-shadow:0 3px 0 #000}
-#modal #moldura:not(.presente) #fechar{top:8px;right:8px}
-</style>
-<style id="modal-novo">
-#modal #moldura:not(.presente){box-sizing:border-box;display:flex;flex-direction:column;width:min(100%,400px);height:auto;aspect-ratio:auto;max-height:calc(var(--pop-height,100dvh) - 24px);padding:48px 0 8px;background:linear-gradient(170deg,#fffef7,#eef6dc);border:2px solid #d9b65c;border-radius:26px;box-shadow:0 0 0 5px #123d2a,0 20px 50px #0008}
-#modal #moldura:not(.presente)::before,#modal #moldura:not(.presente)::after,#modal #moldura:not(.presente) #imagemMoldura{display:none}
-#modal #moldura:not(.presente) #conteudo{box-sizing:border-box;position:static;display:block;width:100%;min-height:0;max-height:none;flex:1 1 auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 16px;text-align:center;color:#23452d;font:15px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
-#modal #conteudo :is(h2,p,label,input,button,a,.formulario,.escolhas,.contador){box-sizing:border-box;max-width:100%}
-#modal #moldura:not(.presente) h2{font:700 26px/1.2 Georgia,serif;color:#155333;margin:0 0 10px;text-shadow:none}
-#modal #moldura:not(.presente) p{margin:8px 0}
+<style id="modal-final">
+/* Uma estrutura responsiva para Localização e Confirmação; mantém a arte aprovada. */
+#modal #moldura:not(.presente){
+ --fw:min(calc(100vw - 24px),430px);
+ --side:calc(var(--fw)*.125);
+ --head:calc(var(--fw)*.17);
+ --foot:calc(var(--fw)*.15);
+ box-sizing:border-box;position:relative;isolation:isolate;
+ display:flex;flex-direction:column;width:var(--fw);height:auto;aspect-ratio:auto;
+ max-height:calc(var(--pop-height,100dvh) - 24px);
+ padding:var(--head) var(--side) var(--foot);
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+#modal #moldura:not(.presente)::before{
+ content:"";display:block;position:absolute;z-index:-1;
+ inset:calc(var(--head)*.47) calc(var(--side)*.52) calc(var(--foot)*.48);
+ border:1px solid #d9bd6a;border-radius:25px;
+ background:linear-gradient(145deg,#fffdf0,#eef4d8 52%,#dceacb);
+ box-shadow:inset 0 0 24px #fff9,0 10px 28px #092d1d55;
+}
+#modal #moldura:not(.presente)::after{
+ content:"";display:block;position:absolute;inset:0;z-index:2;
+ border-style:solid;border-color:transparent;
+ border-width:var(--head) var(--side) var(--foot);
+ border-image-source:url('./imagens/moldura.webp');
+ border-image-slice:16% 13% 15% 13%;
+ border-image-repeat:stretch;
+ pointer-events:none;
+}
+#modal #moldura:not(.presente) #imagemMoldura{display:none}
+#modal #moldura:not(.presente) #conteudo{
+ box-sizing:border-box;position:relative;inset:auto;z-index:3;
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ width:100%;min-height:0;max-height:calc(var(--pop-height,100dvh) - 24px - var(--head) - var(--foot));
+ flex:1 1 auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ padding:4px 3px 12px;gap:9px;text-align:center;color:#204c35;
+ font:15px/1.4 Georgia,serif;overflow-wrap:anywhere;
+}
+#modal #moldura:not(.presente) #conteudo>*{flex-shrink:0;max-width:100%}
+#modal #moldura:not(.presente) [hidden]{display:none!important}
+#modal #moldura:not(.presente) #fechar{top:2px;right:2px;z-index:5}
 #modal #moldura:not(.presente) .formulario{display:flex;flex-direction:column;gap:10px;width:100%}
-#modal #moldura:not(.presente) [hidden]{display:none}
-#modal #moldura:not(.presente) input{width:100%;padding:13px;font-size:16px;text-align:center;border:1.5px solid #8fb58f;border-radius:14px;background:#fff;color:#23452d}
-#modal #moldura:not(.presente) .escolhas{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-#modal #moldura:not(.presente) .botao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 8px;padding:10px;flex:none;border:1.5px solid #26734d;border-radius:14px;background:#26734d;color:#fff;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;text-shadow:none;box-shadow:none}
-#modal #moldura:not(.presente) .escolhas .botao{margin:0}
-#modal #moldura:not(.presente) .escolhas .botao[aria-pressed=false]{background:#fff;color:#1d5c3d}
-#modal #moldura:not(.presente) .escolhas .botao[aria-pressed=true]{background:#155333;box-shadow:0 0 0 3px #d9b65c}
-#modal #moldura:not(.presente) .wa-icon{width:20px;height:20px;flex:none}
-#modal #moldura:not(.presente) .contador{display:flex;align-items:center;justify-content:center;gap:20px}
-#modal #moldura:not(.presente) .contador button{width:44px;height:44px;border-radius:50%;border:1.5px solid #26734d;background:#fff;color:#155333;font-size:22px}
-#modal #moldura:not(.presente) #fechar{position:absolute;top:8px;right:8px;width:36px;height:36px}
-#modal #moldura:not(.presente) #conteudo,#modal #moldura:not(.presente) .formulario{background:none!important;border:0!important;box-shadow:none!important}
-#modal #moldura:not(.presente) #conteudo::before,#modal #moldura:not(.presente) #conteudo::after,#modal #moldura:not(.presente) .formulario::before,#modal #moldura:not(.presente) .formulario::after{display:none!important}
-#modal #moldura:not(.presente) #conteudo>a.botao{margin:0 0 12px!important}
-#modal #moldura:not(.presente) .local-directions{margin:14px 0 10px!important}
-#modal #moldura:not(.presente)::before,#modal #moldura:not(.presente)::after{display:none!important;content:none!important}
-#modal #moldura:not(.presente){background:linear-gradient(170deg,#fffef7,#eef6dc)!important}
-#modal #moldura:not(.presente) *::before,#modal #moldura:not(.presente) *:not(h2)::after,#modal #moldura:not(.presente) .fairy-live{background:none!important;box-shadow:none!important;border:0!important}
-#modal #moldura:not(.presente) #conteudo{background-image:none!important}
+#modal #moldura:not(.presente) input{box-sizing:border-box;width:100%;min-height:46px;padding:12px;font-size:16px;text-align:center}
+#modal #moldura:not(.presente) .escolhas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+#modal #moldura:not(.presente) .botao{box-sizing:border-box;width:100%;min-height:46px;margin:0;padding:9px 7px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px}
+#modal #moldura:not(.presente) .contador{display:flex;align-items:center;justify-content:center;gap:15px}
+#modal #moldura:not(.presente) .contador button{width:44px;height:44px}
+#modal #moldura.localizacao #conteudo::before{content:"✧  pó de fada  ✧";display:block;color:#a77e2f;font:700 9px/1.2 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;margin:0 auto 3px}
+#modal #moldura.localizacao .local-nome{font:900 clamp(22px,6vw,30px)/1.1 Georgia,serif;color:#20563a;text-shadow:0 1px #ffffe9;margin:0}
+#modal #moldura.localizacao .local-nome::after{content:"";display:block;width:65px;height:2px;margin:9px auto 0;background:linear-gradient(90deg,transparent,#c9a451,#f9e8ad,#c9a451,transparent)}
+#modal #moldura.localizacao .endereco{padding:10px 8px;margin:0;background:#f8f5dd;border:1px solid #d7c47e;border-radius:12px;font:600 12px/1.4 Georgia,serif;color:#416249}
+#modal #moldura.localizacao .endereco::before{display:none}
+#modal #moldura.localizacao .local-directions{margin:3px 0 1px;font:700 10px/1.3 Georgia,serif;letter-spacing:.08em;color:#527052;text-transform:uppercase}
+#modal #moldura.localizacao .botao.maps{background:linear-gradient(#559f69,#205b3c);border-color:#ddc476;color:#fffbe9;box-shadow:0 3px 0 #18432d}
+#modal #moldura.localizacao .botao.waze{background:linear-gradient(#fbf4d9,#dfd0a4);border-color:#c4a75f;color:#5b5136;box-shadow:0 3px 0 #a99461}
+#modal #moldura.localizacao .botao.uber{background:#151515;border-color:#c7aa59;color:#fff;box-shadow:0 3px 0 #000}
+#modal #moldura.localizacao .rota-icone{width:22px;height:22px;flex:none}
+@media(max-width:330px){#modal #moldura.rsvp .escolhas{grid-template-columns:1fr}}
+@media(max-height:480px){#modal #moldura:not(.presente){--head:43px;--foot:37px}}
 </style>
 </head>
 <body>
@@ -268,7 +281,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </div>
  </div>
 </main>
-<button id="som" type="button" aria-label="Desligar música">♫</button>
 <section id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Recurso do convite">
  <div id="moldura">
   <img id="imagemMoldura" src="./imagens/moldura.webp" alt="" aria-hidden="true">
@@ -322,9 +334,7 @@ function lighting(){const img=$('arteCapa');try{const w=img.naturalWidth,h=img.n
 function fadas(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const l=document.createElement('div');l.className='vaga';l.setAttribute('aria-hidden','true');
 [[12,80],[24,58],[9,36],[30,16],[70,12],[88,30],[78,56],[91,76],[55,91],[38,88]].forEach(([x,y],i)=>{const p=document.createElement('i');p.style.cssText=`left:${x}%;top:${y}%;animation-duration:${7+i%4*1.5}s;animation-delay:${-i*1.3}s`;l.append(p)});
 for(const c of ['um','dois']){const b=document.createElement('b');b.className=c;b.innerHTML='<span>🦋</span>';l.append(b)}$('final').append(l)}
-function openInvite(e){if(opened)return;opened=true;feedback(e);$('luzGravuras')?.remove();$('poFada')?.remove();m.muted=!musicOn;m.volume=clamp(Number(C.volumeMusica??.5),0,1);volumeOriginal=m.volume;const attempt=m.play();if(attempt?.catch)attempt.catch(err=>console.info('Música bloqueada',err));$('final').classList.add('visivel');$('capa').classList.add('abrindo');$('som').classList.toggle('visivel',C.exibirBotaoSom===true);}
-function audioToggle(e){feedback(e);musicOn=!musicOn;if(musicOn){m.muted=false;m.play().catch(()=>{})}else m.pause();$('som').textContent=musicOn?'♫':'♪';$('som').setAttribute('aria-label',musicOn?'Desligar música':'Ligar música')}
-$('som').addEventListener('click',audioToggle);
+function openInvite(e){if(opened)return;opened=true;feedback(e);$('luzGravuras')?.remove();$('poFada')?.remove();m.muted=!musicOn;m.volume=clamp(Number(C.volumeMusica??.5),0,1);volumeOriginal=m.volume;const attempt=m.play();if(attempt?.catch)attempt.catch(err=>console.info('Música bloqueada',err));$('final').classList.add('visivel');$('capa').classList.add('abrindo');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){m.pause()}else if(opened&&musicOn){m.play().catch(()=>{})}external=false});
 $('fechar').addEventListener('click',clearKeyboard);
 function configureAudio(){const host=String(C.hostMidia||'https://midia.libriconvites.com.br').replace(/\/$/,'');const folder=encodeURIComponent(C.pastaCliente||'lavinia-7-anos');m.src=host+'/'+folder+'/'+encodeURIComponent(C.musicaArquivo||'musica.mp3')+'?v='+encodeURIComponent(String(C.versaoMidia||'1'));m.volume=clamp(Number(C.volumeMusica??.5),0,1);volumeOriginal=m.volume;const offset=clamp(Number(C.inicioMusica??0),0,1000);m.addEventListener('loadedmetadata',()=>{if(!opened||m.currentTime<.1)try{m.currentTime=offset}catch(e){}});try{m.currentTime=offset}catch(e){}}

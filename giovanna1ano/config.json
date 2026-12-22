@@ -1,0 +1,91 @@
+{
+  "tituloPagina": "O Baile Real da Giovanna",
+  "pastaCliente": "giovanna1ano",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.webp",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.webp",
+  "previewArquivo": "imagens/preview.webp",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0,
+  "atrasoMusica": 0,
+  "volumeMusica": 1,
+  "volumeMusicaCard": 1,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "mostrarControleSom": false,
+  "modoConfirmacao": "libri-rsvp",
+  "linkRSVP": "https://confirmacao.libriconvites.com.br/e/giovanna-1-ano",
+  "recursosFinal": [
+    "localizacao",
+    "confirmacao"
+  ],
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "19.13%",
+      "top": "61.68%",
+      "width": "61.85%",
+      "height": "8.38%"
+    },
+    "confirmacao": {
+      "left": "19.13%",
+      "top": "70.78%",
+      "width": "61.85%",
+      "height": "8.86%"
+    }
+  },
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "local": {
+    "nome": "Residencial Forest Ville",
+    "linha1": "Avenida Alphaville, 451",
+    "linha2": "Alphaville I",
+    "linha3": "Salvador – BA"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "uberDestinoNome": "Residencial Forest Ville",
+  "uberDestinoEndereco": "Avenida Alphaville, 451, Alphaville I, Salvador – BA",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "tema": {
+    "escuro": "#442839",
+    "principal": "#9463AA",
+    "claro": "#F3DCEE",
+    "acento": "#B99464",
+    "superficie": "#FFF7F2",
+    "texto": "#49263F"
+  },
+  "evento": {
+    "nome": "Giovanna",
+    "idade": "1 ano"
+  },
+  "modalTema": {
+    "ativo": true,
+    "efeitos": "cintilacoes-reais",
+    "interacoes": {
+      "transicao": true,
+      "haptico": true,
+      "ducking": true,
+      "som": true,
+      "efeitosCapa": true,
+      "reacoes": false,
+      "despedida": false
+    }
+  },
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Residencial%20Forest%20Ville%2C%20Avenida%20Alphaville%2C%20451%2C%20Alphaville%20I%2C%20Salvador%20%E2%80%93%20BA",
+  "linkWaze": "https://waze.com/ul?q=Avenida%20Alphaville%2C%20451%2C%20Alphaville%20I%2C%20Salvador%20%E2%80%93%20BA&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Residencial%20Forest%20Ville%22%2C%22addressLine2%22%3A%22Avenida%20Alphaville%2C%20451%2C%20Alphaville%20I%2C%20Salvador%20%E2%80%93%20BA%22%7D"
+}

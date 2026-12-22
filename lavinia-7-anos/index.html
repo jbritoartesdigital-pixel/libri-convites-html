@@ -62,6 +62,12 @@ p{margin:4px 0 10px;line-height:1.4;font-size:14px}
 #status{position:fixed;z-index:30;left:15px;right:15px;bottom:16px;margin:auto;max-width:460px;display:none;padding:12px;background:#f5f8e8;color:#23452d;text-align:center;border-radius:10px;font:14px Arial}
 #status.visivel{display:block}
 @media(prefers-reduced-motion:reduce){#capa,#capa img{transition:none}}
+/* Luz pré-toque, limitada aos canais escuros e contornos dourados da capa */
+#luzGravuras{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;animation:luzGravuras 3.4s ease-in-out infinite;z-index:1}
+#abrir{z-index:2}
+#capa.abrindo #luzGravuras{display:none;animation:none}
+@keyframes luzGravuras{0%,100%{opacity:.18}50%{opacity:.85}}
+@media(prefers-reduced-motion:reduce){#luzGravuras{animation:none;opacity:.35}}
 </style>
 </head>
 <body>
@@ -96,15 +102,31 @@ for(const k of ['escuro','principal','claro','acento','superficie','texto'])if(C
 const raiz=String(C.hostMidia||'https://midia.libriconvites.com.br').replace(/\/$/,'')+'/'+encodeURIComponent(C.pastaCliente||'lavinia-7-anos')+'/';
 const versao=encodeURIComponent(String(C.versaoMidia||'1'));
 const fontes=(caminho)=>{if(!caminho)return[];const b=raiz+caminho.replace(/^\//,'');return /\.(webp|png|jpe?g|avif)$/i.test(caminho)?[b+'?v='+versao]:['.webp','.png','.jpg','.jpeg','.avif'].map(x=>b+x+'?v='+versao)};
-function carregar(img,caminho){return new Promise((resolve,reject)=>{const op=fontes(caminho);let i=0;function proxima(){if(i>=op.length){reject(new Error('Mídia não encontrada: '+caminho));return}img.onload=()=>resolve(img.currentSrc||img.src);img.onerror=proxima;img.src=op[i++]}proxima()})}
+function carregar(img,caminho){return new Promise((resolve,reject)=>{const op=fontes(caminho);let i=0;if(img.id==='arteCapa')img.crossOrigin='anonymous';function proxima(){if(i>=op.length){reject(new Error('Mídia não encontrada: '+caminho));return}img.onload=()=>resolve(img.currentSrc||img.src);img.onerror=proxima;img.src=op[i++]}proxima()})}
 const musica=$('musica');musica.src=raiz+(C.musicaArquivo||'musica.mp3')+'?v='+versao;musica.volume=Number(C.volumeMusica??.5);
 try{await Promise.all([carregar($('arteCapa'),C.capaArquivo),carregar($('arteFinal'),C.finalArquivo)])}catch(e){console.error(e);status('As imagens do convite ainda não estão disponíveis.');return}
+function prepararLuzGravuras(){
+ const img=$('arteCapa'),canvas=document.createElement('canvas');canvas.id='luzGravuras';
+ const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;
+ canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return;
+ try{ctx.drawImage(img,0,0);const d=ctx.getImageData(0,0,w,h),p=d.data;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,r=p[i],g=p[i+1],b=p[i+2],u=x/w,v=y/h;
+ const gold=r>g*1.13&&g>b*1.45&&r>105&&g>65;
+ const monogram=u>.36&&u<.66&&v>.21&&v<.40&&g<85&&r<45&&b<55;
+ const excluded=v>.685&&v<.765&&u>.12&&u<.89;
+ const strength=excluded?0:monogram?135:gold?Math.min(155,Math.max(0,(r-g)*3)):0;
+ p[i]=255;p[i+1]=193;p[i+2]=64;p[i+3]=strength;
+ }ctx.putImageData(d,0,0);$('capa').insertBefore(canvas,$('abrir'));
+ }catch(e){console.warn('Luz decorativa indisponível',e)}
+}
+prepararLuzGravuras();
 function hotspot(chave,acao){const h=C.hotspotsFinal?.[chave];if(!h)return;const b=document.createElement('button');b.type='button';b.className='hotspot';b.setAttribute('aria-label',chave);for(const k of ['left','top','width','height']){const n=Number(h[k]);if(!Number.isFinite(n))return;b.style[k]=n+'%'}b.addEventListener('click',acao);$('hotspots').append(b)}
 hotspot('localizacao',mostrarLocal);
 hotspot('confirmacao',mostrarRsvp);
 hotspot('presentes',mostrarPresentes);
 $('abrir').addEventListener('click',()=>{
 try{musica.currentTime=Number(C.inicioMusica||0)}catch(e){}
+$('luzGravuras')?.remove();
 const tocando=musica.play();if(tocando?.catch)tocando.catch(()=>{});
 $('som').classList.add('visivel');$('final').classList.add('visivel');$('capa').classList.add('abrindo');
 },{once:true});

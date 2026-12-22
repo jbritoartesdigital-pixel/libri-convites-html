@@ -222,6 +222,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 /* Moldura original inteira, sem border-image e sem qualquer painel de fundo artificial. */
 #modal #moldura:not(.presente)::before,
 #modal #moldura:not(.presente)::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important;border:0!important}
+#modal #moldura #fundoOrganico{display:none}
+#modal #moldura:not(.presente) #fundoOrganico{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #modal #moldura:not(.presente) #imagemMoldura{
  display:block!important;position:absolute;inset:0;width:100%;height:100%;
  object-fit:fill;pointer-events:none;z-index:2;
@@ -273,6 +275,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </main>
 <section id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Recurso do convite">
  <div id="moldura">
+  <svg id="fundoOrganico" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+   <defs><linearGradient id="perolaLav" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fffef5"/><stop offset=".57" stop-color="#f3f6df"/><stop offset="1" stop-color="#e6f0d2"/></linearGradient></defs>
+   <path d="M95 37 C139 22 261 22 305 37 C344 49 367 78 368 125 C373 217 371 322 368 386 C366 436 347 460 310 470 C246 485 154 485 90 470 C53 460 34 436 32 386 C29 322 27 217 32 125 C33 78 56 49 95 37 Z" fill="url(#perolaLav)"/>
+  </svg>
   <img id="imagemMoldura" src="./imagens/moldura.webp" alt="" aria-hidden="true">
   <div id="conteudo"></div>
   <button id="fechar" type="button" aria-label="Fechar">×</button>

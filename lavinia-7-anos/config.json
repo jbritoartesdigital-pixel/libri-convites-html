@@ -38,7 +38,9 @@
       "nome": "Tô por ká",
       "endereco": "R. Serra do Norte, 220",
       "bairro": "Jardim Paineira",
-      "googleMaps": "https://maps.app.goo.gl/oCj2wYUQqVVRcnM86?g_st=ic"
+      "googleMaps": "https://maps.app.goo.gl/oCj2wYUQqVVRcnM86?g_st=ic",
+      "cidade": "Itaquaquecetuba",
+      "estado": "SP"
     }
   ],
   "presentes": {

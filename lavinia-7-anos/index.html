@@ -209,33 +209,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <style id="modal-final">
 /* Uma estrutura responsiva para Localização e Confirmação; mantém a arte aprovada. */
 #modal #moldura:not(.presente){
- --fw:min(calc(100vw - 24px),430px);
- --side:calc(var(--fw)*.125);
- --head:calc(var(--fw)*.17);
- --foot:calc(var(--fw)*.15);
+ --fw:min(calc(100vw - 24px),430px,calc((var(--pop-height,100dvh) - 24px)*.8));
+ --side:calc(var(--fw)*.16);
+ --head:calc(var(--fw)*.18);
+ --foot:calc(var(--fw)*.16);
  box-sizing:border-box;position:relative;isolation:isolate;
- display:flex;flex-direction:column;width:var(--fw);height:auto;aspect-ratio:auto;
+ display:flex;flex-direction:column;width:var(--fw);height:auto;aspect-ratio:4/5;
  max-height:calc(var(--pop-height,100dvh) - 24px);
  padding:var(--head) var(--side) var(--foot);
  border:0;border-radius:0;background:transparent;box-shadow:none;
 }
-#modal #moldura:not(.presente)::before{
- content:"";display:block;position:absolute;z-index:-1;
- inset:calc(var(--head)*.47) calc(var(--side)*.52) calc(var(--foot)*.48);
- border:0;border-radius:45% 45% 22% 22% / 14% 14% 12% 12%;
- background:linear-gradient(145deg,#fffdf0,#eef4d8 52%,#dceacb);
- box-shadow:none;
+/* Moldura original inteira, sem border-image e sem qualquer painel de fundo artificial. */
+#modal #moldura:not(.presente)::before,
+#modal #moldura:not(.presente)::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important;border:0!important}
+#modal #moldura:not(.presente) #imagemMoldura{
+ display:block!important;position:absolute;inset:0;width:100%;height:100%;
+ object-fit:fill;pointer-events:none;z-index:2;
 }
-#modal #moldura:not(.presente)::after{
- content:"";display:block;position:absolute;inset:0;z-index:2;
- border-style:solid;border-color:transparent;
- border-width:var(--head) var(--side) var(--foot);
- border-image-source:url('./imagens/moldura.webp');
- border-image-slice:16% 13% 15% 13%;
- border-image-repeat:stretch;
- pointer-events:none;
-}
-#modal #moldura:not(.presente) #imagemMoldura{display:none}
 #modal #moldura:not(.presente) #conteudo{
  box-sizing:border-box;position:relative;inset:auto;z-index:3;
  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
@@ -264,7 +254,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #modal #moldura.localizacao .botao.uber{background:#151515;border-color:#c7aa59;color:#fff;box-shadow:0 3px 0 #000}
 #modal #moldura.localizacao .rota-icone{width:22px;height:22px;flex:none}
 @media(max-width:330px){#modal #moldura.rsvp .escolhas{grid-template-columns:1fr}}
-@media(max-height:480px){#modal #moldura:not(.presente){--head:43px;--foot:37px}}
+@media(max-height:480px){#modal #moldura:not(.presente){--head:calc(var(--fw)*.18);--foot:calc(var(--fw)*.16)}}
 </style>
 </head>
 <body>

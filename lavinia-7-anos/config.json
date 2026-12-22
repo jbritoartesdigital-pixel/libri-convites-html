@@ -1,0 +1,62 @@
+{
+  "tituloPagina": "O Encanto dos 7 Anos da Lavínia 🧚🏻‍♀️",
+  "descricao": "Uma pitada de pó de fada e muita magia! Venha celebrar comigo na Lagoa Encantada. ✨",
+  "pastaCliente": "lavinia-7-anos",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "modoEssencial": true,
+  "capaArquivo": "imagens/capa",
+  "finalArquivo": "imagens/final",
+  "previewArquivo": "imagens/preview",
+  "presentesArquivo": "imagens/presentes",
+  "molduraArquivo": "imagens/moldura",
+  "videoArquivo": "",
+  "musicaArquivo": "musica.mp3",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "preloadInteligente": true,
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "evento": {
+    "nome": "Lavínia",
+    "idade": 7,
+    "data": "2027-01-16",
+    "horario": "13h",
+    "aviso": "Não se esqueça de trazer roupa de banho para as crianças!"
+  },
+  "confirmacao": {
+    "modo": "whatsapp",
+    "telefone": "5511958034401",
+    "nomeObrigatorio": true,
+    "pergunta": "Você vai? 💕",
+    "quantidadeMinima": 1,
+    "mensagemSim": "Olá, Katia! Aqui é {nome}. Confirmo minha presença na festa da Lavínia!\n\nTotal de convidados: {quantidade}.",
+    "mensagemNao": "Olá, Katia! Aqui é {nome}. Infelizmente, não poderei comparecer à festa da Lavínia."
+  },
+  "localizacoes": [
+    {
+      "nome": "Tô por ká",
+      "endereco": "R. Serra do Norte, 220",
+      "bairro": "Jardim Paineira",
+      "googleMaps": "https://maps.app.goo.gl/oCj2wYUQqVVRcnM86?g_st=ic"
+    }
+  ],
+  "presentes": {
+    "roupas": "8",
+    "calcados": "29",
+    "sugestoes": [
+      "Brinquedos",
+      "Perfume",
+      "Creme"
+    ]
+  },
+  "hotspotsFinal": {},
+  "tema": {
+    "escuro": "#123D2A",
+    "principal": "#26734D",
+    "claro": "#EAF5D9",
+    "acento": "#D9B65C",
+    "superficie": "#F5F8E8",
+    "texto": "#23452D"
+  }
+}

@@ -50,7 +50,26 @@
       "Creme"
     ]
   },
-  "hotspotsFinal": {},
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": 16.791,
+      "top": 68.541,
+      "width": 65.675,
+      "height": 6.459
+    },
+    "confirmacao": {
+      "left": 16.047,
+      "top": 75.538,
+      "width": 67.375,
+      "height": 6.579
+    },
+    "presentes": {
+      "left": 16.684,
+      "top": 82.596,
+      "width": 66.525,
+      "height": 6.699
+    }
+  },
   "tema": {
     "escuro": "#123D2A",
     "principal": "#26734D",

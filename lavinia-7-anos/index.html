@@ -68,6 +68,15 @@ p{margin:4px 0 10px;line-height:1.4;font-size:14px}
 #capa.abrindo #luzGravuras{display:none;animation:none}
 @keyframes luzGravuras{0%,100%{opacity:.18}50%{opacity:.85}}
 @media(prefers-reduced-motion:reduce){#luzGravuras{animation:none;opacity:.35}}
+.moldura.framed{box-shadow:none;border-radius:0}
+.moldura.framed:not(.presentes)::before{content:"";position:absolute;inset:12% 12% 12%;background:#fff8e6;border-radius:22px}
+#conteudo{inset:19% 17% 17%;justify-content:safe center;min-height:0}
+#conteudo h2{font-size:clamp(18px,4.5vw,25px)}
+#conteudo .botao{flex-shrink:0;margin:4px 0;padding:9px 6px;min-height:40px}
+#fechar{right:10%;top:8%}
+.moldura.presentes{background:transparent;box-shadow:none}
+.moldura.presentes #imagemMoldura{display:none}
+.moldura.presentes #conteudo{inset:0}
 </style>
 </head>
 <body>
@@ -132,7 +141,7 @@ $('som').classList.add('visivel');$('final').classList.add('visivel');$('capa').
 },{once:true});
 $('som').onclick=()=>{if(musica.paused){musica.play().catch(()=>{})}else musica.pause();$('som').textContent=musica.paused?'♪':'♫'};
 const esc=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function abrirModal(){ $('modal').classList.add('aberto');$('modal').setAttribute('aria-hidden','false');$('conteudo').scrollTop=0 }
+function abrirModal(){ $('shell').classList.remove('presentes'); $('modal').classList.add('aberto');$('modal').setAttribute('aria-hidden','false');$('conteudo').scrollTop=0 }
 function fecharModal(){ $('modal').classList.remove('aberto');$('modal').setAttribute('aria-hidden','true');$('conteudo').replaceChildren() }
 $('fechar').onclick=fecharModal;
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))fecharModal()});
@@ -173,7 +182,7 @@ const url='https://wa.me/'+numero+'?text='+encodeURIComponent(msg);
 window.open(url,'_blank','noopener,noreferrer')
 }
 async function mostrarPresentes(){
-$('conteudo').innerHTML='<h2>Sugestões de Presentes</h2><p>Carregando...</p>';abrirModal();
+$('conteudo').innerHTML='<h2>Sugestões de Presentes</h2><p>Carregando...</p>';abrirModal();$('shell').classList.add('presentes');
 const img=new Image();img.alt='Sugestões de presentes para Lavínia';img.style.cssText='display:block;width:100%;max-height:100%;object-fit:contain';
 try{await carregar(img,C.presentesArquivo);$('conteudo').replaceChildren(img)}
 catch(e){$('conteudo').innerHTML='<h2>Sugestões de Presentes</h2><p>Roupas tamanho '+esc(C.presentes?.roupas||'8')+', calçados tamanho '+esc(C.presentes?.calcados||'29')+'.</p><p>Brinquedos, perfume ou creme.</p>'}

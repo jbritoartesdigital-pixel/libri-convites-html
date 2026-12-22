@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123D2A">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#123D2A">
 <title>O Encanto dos 7 Anos da Lavínia 🧚🏻‍♀️</title>
 <meta name="description" content="Uma pitada de pó de fada e muita magia! Venha celebrar comigo na Lagoa Encantada. ✨">
 <meta property="og:type" content="website">
@@ -16,177 +16,142 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="O Encanto dos 7 Anos da Lavínia 🧚🏻‍♀️">
 <meta name="twitter:description" content="Uma pitada de pó de fada e muita magia! Venha celebrar comigo na Lagoa Encantada. ✨">
-<link rel="preconnect" href="https://midia.libriconvites.com.br" crossorigin>
 <style>
-:root{--escuro:#123D2A;--principal:#26734D;--claro:#EAF5D9;--acento:#D9B65C;--superficie:#F5F8E8;--texto:#23452D}
+:root{--escuro:#123d2a;--principal:#26734d;--claro:#eaf5d9;--acento:#d9b65c;--superficie:#f5f8e8;--texto:#23452d;--ratio:.5625;--pop-height:100dvh;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--escuro)}
-body{position:fixed;inset:0;font-family:Georgia,'Times New Roman',serif;color:var(--texto)}
-button,input{font:inherit}button{cursor:pointer}
-#viewport{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;overflow:hidden;background:var(--escuro)}
-.quadro{position:relative;flex:none;aspect-ratio:9/16;width:max(100vw,calc(100vh * 9 / 16));overflow:hidden}
-@supports(height:100dvh){.quadro{width:max(100vw,calc(100dvh * 9 / 16))}}
-@media(orientation:landscape){.quadro{width:min(100vw,calc(100dvh * 9 / 16))}}
-.arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-#final{visibility:hidden}
-#final.visivel{visibility:visible}
-#capa{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;transition:opacity 920ms cubic-bezier(.34,.05,.20,1),visibility 920ms}
-#capa img{transition:transform 920ms cubic-bezier(.22,.6,.28,1);transform-origin:center}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--escuro)}
+body{font:16px system-ui,-apple-system,sans-serif;color:var(--texto)}
+button,input,a{font:inherit;touch-action:manipulation}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:var(--escuro)}
+#quadro{position:relative;flex:none;width:min(100vw,calc(100vh * var(--ratio)));aspect-ratio:var(--ratio);overflow:hidden;isolation:isolate}
+@supports(height:100dvh){#quadro{width:min(100vw,calc(100dvh * var(--ratio)))}}
+@media(orientation:portrait){#quadro{width:max(100vw,calc(100vh * var(--ratio)))}}
+@media(orientation:portrait) and (height:100dvh){#quadro{width:max(100vw,calc(100dvh * var(--ratio)))}}
+@media(orientation:portrait){@supports(height:100dvh){#quadro{width:max(100vw,calc(100dvh * var(--ratio)))}}}
+.arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+#final{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+#final.visivel{visibility:visible;pointer-events:auto}
+#capa{position:absolute;inset:0;z-index:5;transition:opacity 920ms cubic-bezier(.34,.05,.2,1),visibility 920ms}
+#capa .arte{transition:transform 920ms cubic-bezier(.22,.6,.28,1)}
 #capa.abrindo{opacity:0;visibility:hidden;pointer-events:none}
-#capa.abrindo img{transform:scale(1.018)}
-#abrir{position:absolute;inset:0;width:100%;border:0;background:transparent;touch-action:manipulation}
-.hotspot{position:absolute;border:0;padding:0;background:transparent;box-shadow:none;outline:0;touch-action:manipulation;z-index:3}
-.hotspot:active,.hotspot:focus,.hotspot:focus-visible{background:transparent;box-shadow:none;outline:0}
-#som{position:fixed;z-index:15;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:none;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #d9b65c8c;background:#153e30da;color:#f6e6bb;font:21px Arial}
+#capa.abrindo .arte{transform:scale(1.018)}
+#abrir{position:absolute;inset:0;width:100%;height:100%;z-index:3;border:0;background:transparent;box-shadow:none;outline:0}
+#luzGravuras{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;animation:acender 3.4s ease-in-out infinite;opacity:.5;z-index:2}
+@keyframes acender{0%,100%{opacity:.13}50%{opacity:.78}}
+#capa.abrindo #luzGravuras{display:none}
+#hotspots{position:absolute;inset:0;pointer-events:none}
+.hotspot{position:absolute;pointer-events:auto;border:0;padding:0;background:transparent;box-shadow:none;touch-action:manipulation;z-index:2;border-radius:15px}
+.hotspot.pressionado{background:#fff5c529;box-shadow:inset 0 0 0 2px #ffe7a57d}
+#som{position:fixed;z-index:8;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:1px solid #d9b65c8c;background:#153e30db;color:#f6e6bb;display:none;place-items:center;font:21px Arial}
 #som.visivel{display:grid}
-#modal{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:12px;background:#0d251bbb;backdrop-filter:blur(5px)}
-#modal.aberto{display:flex}
-.moldura{position:relative;width:min(96vw,470px,calc(92dvh * 4 / 5));aspect-ratio:4/5;background:var(--superficie);border-radius:24px;box-shadow:0 15px 60px #0006;overflow:hidden}
-.moldura.framed{background:transparent}
-#imagemMoldura{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:none}
-.moldura.framed #imagemMoldura{display:block}
-#conteudo{position:absolute;inset:12% 12% 11%;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;text-align:center;scrollbar-width:thin}
-#fechar{position:absolute;right:8%;top:7%;z-index:3;width:39px;height:39px;border-radius:50%;border:1px solid #c4a75b;background:#f8f5e9;color:#28472e;font:26px/1 Arial}
-h2{margin:0 0 8px;color:var(--escuro);font-size:clamp(20px,5vw,27px);line-height:1.2}h3{margin:8px 0 4px;font-size:20px}
-p{margin:4px 0 10px;line-height:1.4;font-size:14px}
-.botao{display:block;width:100%;margin:6px 0;padding:12px 9px;border:1px solid #bda15b;border-radius:15px;background:linear-gradient(#f9f3d7,#e9dba5);color:#193c2b;text-decoration:none;font:bold 14px/1.2 Arial;text-align:center;min-height:44px}
-.botao:active{transform:scale(.98)}
-.botao.uber{background:#111;color:#fff;border-color:#111}
-.botao.waze{background:#d8f5fd;color:#164b5b;border-color:#9ad2df}
-.botao.maps{background:#e5f0ff;color:#22508c;border-color:#b2c9ef}
-.formulario input{display:block;width:100%;padding:12px;margin:13px 0;border:1px solid #baa66b;background:#fffdf5;border-radius:12px;font:16px Arial;color:#173e2e}
-.escolhas{display:flex;gap:8px}.escolhas .botao{flex:1}
-.contador{display:flex;align-items:center;justify-content:center;gap:22px;margin:16px auto}
-.contador button{width:42px;height:42px;border:1px solid #bda15b;border-radius:50%;background:#f4e8b7;font:24px Arial}
-#quantidade{font:bold 24px Arial;min-width:34px}
-#status{position:fixed;z-index:30;left:15px;right:15px;bottom:16px;margin:auto;max-width:460px;display:none;padding:12px;background:#f5f8e8;color:#23452d;text-align:center;border-radius:10px;font:14px Arial}
+#modal{position:fixed;z-index:20;inset:0;display:none;place-items:center;padding:12px;overflow:hidden;background:#081c12c8;backdrop-filter:blur(5px)}
+#modal.aberto{display:grid}
+#moldura{position:relative;width:min(calc(100vw - 24px),min(460px,calc((var(--pop-height) - 24px)*.8)));max-height:calc(var(--pop-height) - 24px);aspect-ratio:4/5;background:transparent;isolation:isolate;animation:entrar .22s ease-out}
+#moldura::before{content:"";position:absolute;inset:12% 12% 11%;background:radial-gradient(ellipse at 35% 10%,#fffdf1,#fff6dc 68%,#f4e5bd);border-radius:20px;z-index:-1;box-shadow:0 10px 35px #0007}
+#imagemMoldura{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block;z-index:2}
+#conteudo{position:absolute;inset:18% 17% 16%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;text-align:center;display:flex;flex-direction:column;justify-content:safe center;align-items:stretch;gap:6px;padding:5px 1px 8px;color:#173d2e;z-index:3}
+#fechar{position:absolute;right:7%;top:6%;z-index:5;width:40px;height:40px;display:grid;place-items:center;border:2px solid #f5e8b5;border-radius:50%;background:linear-gradient(#387a52,#174730);color:white;font:25px/1 Arial;box-shadow:0 4px 0 #0a2818}
+#conteudo h2{font:800 clamp(18px,5vw,25px)/1.16 Georgia,serif;color:#194a32;margin:0 0 4px}
+#conteudo h3{font:800 clamp(20px,5.5vw,28px)/1.18 Georgia,serif;color:#194a32;margin:0}
+#conteudo p{font:500 13px/1.4 system-ui,sans-serif;margin:0 0 3px}
+#conteudo .kicker{font:750 10px/1.4 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#517446}
+#conteudo .endereco{background:#fffdf4;border:1px solid #d5c998;border-radius:12px;padding:9px 8px}
+.botao{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;width:100%;min-height:43px;border-radius:13px;padding:8px 9px;border:1px solid #bd9f56;background:linear-gradient(160deg,#fff5d1,#e9dba5);color:#16402b;font:800 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 0 #ab985f,0 6px 9px #0002;flex-shrink:0;transition:transform .1s,box-shadow .1s}
+.botao:active,.controle:active{transform:translateY(3px);box-shadow:0 1px 0 #ab985f}
+.botao.maps{background:linear-gradient(#f3f8ff,#dceaff);border-color:#9db6cf;color:#1d538c;box-shadow:0 4px 0 #96b2ca}
+.botao.waze{background:linear-gradient(#e8fdff,#c5eff9);border-color:#82c6d5;color:#165269;box-shadow:0 4px 0 #7cb7c5}
+.botao.uber{background:#111;border-color:#000;color:#fff;box-shadow:0 4px 0 #444}
+.rota-icone{font:900 16px/1 Arial;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#fff9;color:#20452f}
+.formulario label{font:700 13px system-ui,sans-serif;display:block;text-align:left}
+.formulario input{width:100%;border:1.5px solid #a98c57;background:#fffef8;border-radius:12px;padding:12px;color:#143927;font:16px system-ui,sans-serif;min-height:45px}
+.formulario{display:grid;gap:10px}
+.escolhas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contador{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px auto 10px}
+.contador button{min-width:43px;min-height:43px;border:1px solid #bda15b;border-radius:50%;background:#e8d8a1;color:#19452c;font:26px Arial;box-shadow:0 3px 0 #ac986c}
+.contador output{font:800 25px system-ui,sans-serif;min-width:34px}
+#moldura.presente{width:min(92vw,500px);height:auto;aspect-ratio:auto;max-height:85dvh;background:transparent;animation:entrar .22s ease-out}
+#moldura.presente::before,#moldura.presente #imagemMoldura{display:none}
+#moldura.presente #conteudo{position:relative;inset:auto;overflow:visible;display:block;padding:0;background:transparent;line-height:0}
+#moldura.presente #conteudo img{display:block;width:auto;height:auto;max-width:100%;max-height:80dvh;object-fit:contain;margin:auto}
+#moldura.presente #fechar{top:-12px;right:-5px}
+#status{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:15px;right:15px;z-index:30;max-width:470px;margin:auto;padding:14px;border-radius:12px;text-align:center;background:#f6efdb;color:#19432f;font:14px system-ui,sans-serif;display:none}
 #status.visivel{display:block}
-@media(prefers-reduced-motion:reduce){#capa,#capa img{transition:none}}
-/* Luz pré-toque, limitada aos canais escuros e contornos dourados da capa */
-#luzGravuras{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;animation:luzGravuras 3.4s ease-in-out infinite;z-index:1}
-#abrir{z-index:2}
-#capa.abrindo #luzGravuras{display:none;animation:none}
-@keyframes luzGravuras{0%,100%{opacity:.18}50%{opacity:.85}}
-@media(prefers-reduced-motion:reduce){#luzGravuras{animation:none;opacity:.35}}
-.moldura.framed{box-shadow:none;border-radius:0}
-.moldura.framed:not(.presentes)::before{content:"";position:absolute;inset:12% 12% 12%;background:#fff8e6;border-radius:22px}
-#conteudo{inset:19% 17% 17%;justify-content:safe center;min-height:0}
-#conteudo h2{font-size:clamp(18px,4.5vw,25px)}
-#conteudo .botao{flex-shrink:0;margin:4px 0;padding:9px 6px;min-height:40px}
-#fechar{right:10%;top:8%}
-.moldura.presentes{background:transparent;box-shadow:none}
-.moldura.presentes #imagemMoldura{display:none}
-.moldura.presentes #conteudo{inset:0}
+@keyframes entrar{from{opacity:0;transform:translateX(12px) scale(.98)}to{opacity:1;transform:translateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#luzGravuras{animation:none;opacity:.34}#capa,#capa .arte,.botao,#moldura{animation:none;transition:none}}
 </style>
 </head>
 <body>
 <main id="viewport">
-  <div class="quadro" id="final" aria-label="Convite da Lavínia">
-    <img class="arte" id="arteFinal" alt="Convite de aniversário da Lavínia">
-    <div id="hotspots"></div>
+ <div id="quadro">
+  <div id="final" aria-label="Convite de Lavínia">
+   <img class="arte" id="arteFinal" alt="Convite O Encanto dos 7 Anos da Lavínia">
+   <div id="hotspots"></div>
   </div>
-  <div class="quadro" id="capa" aria-label="Envelope fechado do convite">
-    <img class="arte" id="arteCapa" alt="Envelope encantado com monograma L">
-    <button id="abrir" aria-label="Clique para abrir o convite"></button>
+  <div id="capa" aria-label="Envelope encantado fechado">
+   <img class="arte" id="arteCapa" alt="Envelope verde com monograma L">
+   <button id="abrir" type="button" aria-label="Clique para abrir"></button>
   </div>
+ </div>
 </main>
-<button id="som" aria-label="Silenciar ou ativar música">♫</button>
-<section id="modal" role="dialog" aria-modal="true" aria-label="Recurso do convite" aria-hidden="true">
-  <div class="moldura" id="shell">
-    <img id="imagemMoldura" alt="" aria-hidden="true">
-    <button id="fechar" aria-label="Fechar">×</button>
-    <div id="conteudo"></div>
-  </div>
+<button id="som" type="button" aria-label="Desligar música">♫</button>
+<section id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Recurso do convite">
+ <div id="moldura">
+  <img id="imagemMoldura" src="./imagens/moldura.webp" alt="" aria-hidden="true">
+  <div id="conteudo"></div>
+  <button id="fechar" type="button" aria-label="Fechar">×</button>
+ </div>
 </section>
 <div id="status" role="status" aria-live="polite"></div>
-<audio id="musica" preload="none" loop></audio>
+<audio id="musica" preload="metadata" loop></audio>
 <script>
-(async()=>{
+(()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const status=msg=>{const s=$('status');s.textContent=msg;s.classList.add('visivel')};
-let C;
-try{const r=await fetch('./config.json',{cache:'no-store'});if(!r.ok)throw new Error('Configuração indisponível');C=await r.json()}catch(e){status('Não foi possível carregar o convite.');console.error(e);return}
-for(const k of ['escuro','principal','claro','acento','superficie','texto'])if(C.tema?.[k])document.documentElement.style.setProperty('--'+k,C.tema[k]);
-const raiz=String(C.hostMidia||'https://midia.libriconvites.com.br').replace(/\/$/,'')+'/'+encodeURIComponent(C.pastaCliente||'lavinia-7-anos')+'/';
-const versao=encodeURIComponent(String(C.versaoMidia||'1'));
-const fontes=(caminho)=>{if(!caminho)return[];const b='./'+caminho.replace(/^\//,'');return /\.(webp|png|jpe?g|avif)$/i.test(caminho)?[b+'?v='+versao]:['.webp','.png','.jpg','.jpeg','.avif'].map(x=>b+x+'?v='+versao)};
-function carregar(img,caminho){return new Promise((resolve,reject)=>{const op=fontes(caminho);let i=0;function proxima(){if(i>=op.length){reject(new Error('Mídia não encontrada: '+caminho));return}img.onload=()=>resolve(img.currentSrc||img.src);img.onerror=proxima;img.src=op[i++]}proxima()})}
-const musica=$('musica');musica.src=raiz+(C.musicaArquivo||'musica.mp3')+'?v='+versao;musica.volume=Number(C.volumeMusica??.5);
-try{await Promise.all([carregar($('arteCapa'),C.capaArquivo),carregar($('arteFinal'),C.finalArquivo)])}catch(e){console.error(e);status('As imagens do convite ainda não estão disponíveis.');return}
-function prepararLuzGravuras(){
- const img=$('arteCapa'),canvas=document.createElement('canvas');canvas.id='luzGravuras';
- const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;
- canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return;
- try{ctx.drawImage(img,0,0);const d=ctx.getImageData(0,0,w,h),p=d.data;
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,r=p[i],g=p[i+1],b=p[i+2],u=x/w,v=y/h;
- const gold=r>g*1.13&&g>b*1.45&&r>105&&g>65;
- const monogram=u>.36&&u<.66&&v>.21&&v<.40&&g<85&&r<45&&b<55;
- const excluded=v>.685&&v<.765&&u>.12&&u<.89;
- const strength=excluded?0:monogram?135:gold?Math.min(155,Math.max(0,(r-g)*3)):0;
- p[i]=255;p[i+1]=193;p[i+2]=64;p[i+3]=strength;
- }ctx.putImageData(d,0,0);$('capa').insertBefore(canvas,$('abrir'));
- }catch(e){console.warn('Luz decorativa indisponível',e)}
-}
-prepararLuzGravuras();
-function hotspot(chave,acao){const h=C.hotspotsFinal?.[chave];if(!h)return;const b=document.createElement('button');b.type='button';b.className='hotspot';b.setAttribute('aria-label',chave);for(const k of ['left','top','width','height']){const n=Number(h[k]);if(!Number.isFinite(n))return;b.style[k]=n+'%'}b.addEventListener('click',acao);$('hotspots').append(b)}
-hotspot('localizacao',mostrarLocal);
-hotspot('confirmacao',mostrarRsvp);
-hotspot('presentes',mostrarPresentes);
-$('abrir').addEventListener('click',()=>{
-try{musica.currentTime=Number(C.inicioMusica||0)}catch(e){}
-$('luzGravuras')?.remove();
-const tocando=musica.play();if(tocando?.catch)tocando.catch(()=>{});
-$('som').classList.add('visivel');$('final').classList.add('visivel');$('capa').classList.add('abrindo');
-},{once:true});
-$('som').onclick=()=>{if(musica.paused){musica.play().catch(()=>{})}else musica.pause();$('som').textContent=musica.paused?'♪':'♫'};
-const esc=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function abrirModal(){ $('shell').classList.remove('presentes'); $('modal').classList.add('aberto');$('modal').setAttribute('aria-hidden','false');$('conteudo').scrollTop=0 }
-function fecharModal(){ $('modal').classList.remove('aberto');$('modal').setAttribute('aria-hidden','true');$('conteudo').replaceChildren() }
-$('fechar').onclick=fecharModal;
-$('modal').addEventListener('click',e=>{if(e.target===$('modal'))fecharModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharModal()});
-carregar($('imagemMoldura'),C.molduraArquivo).then(()=>$('shell').classList.add('framed')).catch(()=>{});
-function mostrarLocal(){
-const local=(C.localizacoes||[])[0];if(!local)return;
-const endereco=[local.endereco,local.bairro,local.cidade,local.estado,'Brasil'].filter(Boolean).join(', ');
-const q=encodeURIComponent([local.nome,endereco].filter(Boolean).join(', '));
-const maps=local.googleMaps||'https://www.google.com/maps/search/?api=1&query='+q;
-const waze='https://waze.com/ul?q='+encodeURIComponent(endereco)+'&navigate=yes';
-const uber='https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D='+encodeURIComponent(endereco);
-$('conteudo').innerHTML='<h2>A festa é aqui! ✨</h2><p>16 de janeiro de 2027, às 13h</p><h3>'+esc(local.nome)+'</h3><p>'+esc(endereco)+'</p><p>Escolha como chegar</p><a class="botao maps" target="_blank" rel="noopener noreferrer" href="'+esc(maps)+'">Google Maps</a><a class="botao waze" target="_blank" rel="noopener noreferrer" href="'+esc(waze)+'">Waze</a><a class="botao uber" target="_blank" rel="noopener noreferrer" href="'+esc(uber)+'">Uber</a>';
-abrirModal()
-}
-let nome='',quantidade=1;
-function mostrarRsvp(){nome='';quantidade=1;etapaNome();abrirModal()}
-function etapaNome(){
-$('conteudo').innerHTML='<div class="formulario"><h2>Confirmação de Presença</h2><p>Como podemos chamar você?</p><form id="formNome"><label for="nomeConvidado">Seu nome</label><input id="nomeConvidado" name="nome" maxlength="90" autocomplete="name" required placeholder="Digite seu nome"><button class="botao" type="submit">Continuar</button></form></div>';
-$('formNome').onsubmit=e=>{e.preventDefault();const n=$('nomeConvidado').value.trim();if(!n){$('nomeConvidado').focus();return}nome=n;etapaResposta()}
-}
-function etapaResposta(){
-$('conteudo').innerHTML='<h2>Você vai? 💕</h2><p>'+esc(nome)+', esperamos você nessa comemoração encantada!</p><div class="escolhas"><button id="sim" class="botao">Sim</button><button id="nao" class="botao">Não</button></div>';
-$('sim').onclick=etapaQuantidade;$('nao').onclick=()=>enviar(false)
-}
-function etapaQuantidade(){
-$('conteudo').innerHTML='<h2>Quantas pessoas vão?</h2><p>Inclua você na quantidade de convidados.</p><div class="contador"><button id="menos" aria-label="Diminuir">−</button><span id="quantidade">1</span><button id="mais" aria-label="Aumentar">+</button></div><button id="enviar" class="botao">Confirmar pelo WhatsApp</button>';
-const atualizar=()=>{$('quantidade').textContent=quantidade};
-$('menos').onclick=()=>{quantidade=Math.max(1,quantidade-1);atualizar()};
-$('mais').onclick=()=>{quantidade=Math.min(99,quantidade+1);atualizar()};
-$('enviar').onclick=()=>enviar(true)
-}
-function enviar(sim){
-const cfg=C.confirmacao||{},numero=String(cfg.telefone||'').replace(/\D/g,'');
-const modelo=sim?cfg.mensagemSim:cfg.mensagemNao;if(!numero||!modelo){status('Configuração do WhatsApp incompleta.');return}
-const msg=modelo.replaceAll('{nome}',nome).replaceAll('{quantidade}',String(quantidade));
-const url='https://wa.me/'+numero+'?text='+encodeURIComponent(msg);
-window.open(url,'_blank','noopener,noreferrer')
-}
-async function mostrarPresentes(){
-$('conteudo').innerHTML='<h2>Sugestões de Presentes</h2><p>Carregando...</p>';abrirModal();$('shell').classList.add('presentes');
-const img=new Image();img.alt='Sugestões de presentes para Lavínia';img.style.cssText='display:block;width:100%;max-height:100%;object-fit:contain';
-try{await carregar(img,C.presentesArquivo);$('conteudo').replaceChildren(img)}
-catch(e){$('conteudo').innerHTML='<h2>Sugestões de Presentes</h2><p>Roupas tamanho '+esc(C.presentes?.roupas||'8')+', calçados tamanho '+esc(C.presentes?.calcados||'29')+'.</p><p>Brinquedos, perfume ou creme.</p>'}
-}
+const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>ESC[m]);
+let C=null,opened=false,modalOpen=false,focusReturn=null,quantity=1,guestName='',musicOn=true,audioCtx=null,duckTimer=0,volumeOriginal=.5,lastEffect=0;
+const m=$('musica'),frame=$('quadro');
+const imageVersion=()=>encodeURIComponent(String(C?.versaoArquivos||'1'));
+function candidates(path){if(!path||typeof path!=='string'||path.includes('..')||path.includes('://'))return[];const bare=path.replace(/^\/+/,'');const paths=/\.(webp|png|jpe?g|avif)$/i.test(bare)?[bare]:['.webp','.png','.jpg','.jpeg','.avif'].map(ext=>bare+ext);return paths.map(p=>'./'+p+'?v='+imageVersion())}
+function loadImage(el,path){return new Promise((resolve,reject)=>{const ar=candidates(path),step=i=>{if(i>=ar.length)return reject(new Error('Imagem indisponível '+path));el.onload=()=>{el.onload=null;el.onerror=null;resolve(el)};el.onerror=()=>step(i+1);el.src=ar[i]};step(0)})}
+function notify(s){$('status').textContent=s;$('status').classList.add('visivel')}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function sound(){if(document.hidden||!musicOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(810,now);osc.frequency.exponentialRampToValueAtTime(1170,now+.07);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.06,now+.014);gain.gain.exponentialRampToValueAtTime(.0001,now+.12);osc.connect(gain).connect(audioCtx.destination);osc.start(now);osc.stop(now+.13)}catch(e){}}
+function feedback(ev){sound();if(navigator.vibrate)try{navigator.vibrate(9)}catch(e){}const b=ev?.currentTarget;if(b?.classList?.contains('hotspot')){b.classList.add('pressionado');setTimeout(()=>b.classList.remove('pressionado'),145)}}
+function safeURL(str){try{const u=new URL(str);return u.protocol==='https:'?u.href:''}catch{return ''}}
+function route(what,loc){const address=[loc.endereco,loc.bairro,loc.cidade,loc.estado,'Brasil'].filter(Boolean).join(', ');const dest=[loc.nome,address].filter(Boolean).join(', ');if(what==='map')return safeURL(loc.googleMaps)||'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest);if(what==='waze')return 'https://waze.com/ul?q='+encodeURIComponent(dest)+'&navigate=yes';const d={addressLine1:loc.nome,addressLine2:address};return 'https://m.uber.com/looking?'+new URLSearchParams({pickup:'my_location','drop[0]':JSON.stringify(d)}).toString()}
+function openExternal(url){const safe=safeURL(url);if(!safe)return;const a=document.createElement('a');a.href=safe;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove()}
+function icons(key){if(key==='map')return '📍';if(key==='waze')return '🚙';return '◼'}
+function setContent(html){$('conteudo').innerHTML=html;$('conteudo').scrollTop=0}
+function modal(show){modalOpen=show;const el=$('modal');el.classList.toggle('aberto',show);el.setAttribute('aria-hidden',String(!show));if(show){focusReturn=document.activeElement;$('moldura').classList.remove('presente');$('fechar').focus({preventScroll:true});$('final').inert=true}else{$('conteudo').replaceChildren();$('final').inert=false;focusReturn?.focus?.({preventScroll:true})}}
+function close(){if(!modalOpen)return;feedback();modal(false)}
+$('fechar').addEventListener('click',close);
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalOpen)close();if(e.key!=='Tab'||!modalOpen)return;const all=[...$('modal').querySelectorAll('button:not(:disabled),input:not(:disabled),a[href]')].filter(el=>el.getClientRects().length>0);if(!all.length)return;const first=all[0],last=all.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+const vv=window.visualViewport;
+function keyboardSync(){if(!modalOpen)return;const h=vv?.height||innerHeight;$('modal').style.height=h+'px';$('modal').style.top=(vv?.offsetTop||0)+'px';$('modal').style.bottom='auto';const inp=document.activeElement;if(inp instanceof HTMLInputElement&&$('modal').contains(inp)){const box=inp.getBoundingClientRect();if(box.bottom>h-18)$('conteudo').scrollTop+=box.bottom-h+34;}}
+vv?.addEventListener('resize',keyboardSync);vv?.addEventListener('scroll',keyboardSync);window.addEventListener('resize',keyboardSync);
+function clearKeyboard(){$('modal').style.removeProperty('height');$('modal').style.removeProperty('top');$('modal').style.removeProperty('bottom')}
+function activateModal(){modal(true);clearKeyboard()}
+function showLocal(){const loc=C.localizacoes?.[0];if(!loc?.nome||!loc?.endereco){notify('Localização incompleta.');return}activateModal();const address=[loc.endereco,loc.bairro,loc.cidade,loc.estado].filter(Boolean).join(', ');setContent('<div class="kicker">Lagoa Encantada · 7 anos</div><h2>Onde a magia acontece ✨</h2><h3>'+esc(loc.nome)+'</h3><p>16 de janeiro de 2027 · 13h</p><p class="endereco">'+esc(address)+'</p><p class="kicker">Escolha seu caminho</p><a class="botao maps" data-route="map" href="'+esc(route('map',loc))+'" target="_blank" rel="noopener noreferrer"><span class="rota-icone">'+icons('map')+'</span>Abrir no Google Maps</a><a class="botao waze" data-route="waze" href="'+esc(route('waze',loc))+'" target="_blank" rel="noopener noreferrer"><span class="rota-icone">'+icons('waze')+'</span>Abrir no Waze</a><a class="botao uber" data-route="uber" href="'+esc(route('uber',loc))+'" target="_blank" rel="noopener noreferrer"><span class="rota-icone">'+icons('uber')+'</span>Chamar Uber</a>');$('conteudo').querySelectorAll('a[data-route]').forEach(a=>a.addEventListener('click',e=>{feedback(e);external=true;}));}
+let external=false;
+function showRsvp(){quantity=1;guestName='';activateModal();stepName()}
+function stepName(){setContent('<div class="kicker">Confirmação encantada</div><h2>Confirmação de Presença</h2><form class="formulario" id="formName"><label for="guestName">Seu nome</label><input id="guestName" type="text" required maxlength="90" autocomplete="name" placeholder="Digite seu nome"><button class="botao" type="submit">Continuar</button></form>');$('formName').onsubmit=e=>{e.preventDefault();const s=$('guestName').value.trim();if(!s){$('guestName').focus();return}feedback(e);guestName=s;stepAnswer()}}
+function stepAnswer(){setContent('<div class="kicker">Convite especial da Lavínia</div><h2>Você vai? 💕</h2><p>'+esc(guestName)+', sua presença deixa essa festa ainda mais encantada!</p><div class="escolhas"><button class="botao" id="yes">Sim</button><button class="botao" id="no">Não</button></div>');$('yes').onclick=e=>{feedback(e);stepAmount()};$('no').onclick=e=>{feedback(e);sendWhats(false)}}
+function stepAmount(){setContent('<div class="kicker">Quase pronto ✨</div><h2>Quantas pessoas vão?</h2><p>Inclua você na quantidade.</p><div class="contador"><button type="button" id="minus" aria-label="Diminuir">−</button><output id="amount">1</output><button type="button" id="plus" aria-label="Aumentar">+</button></div><button type="button" class="botao" id="send">Confirmar pelo WhatsApp</button>');const update=()=>$('amount').textContent=quantity;$('minus').onclick=e=>{feedback(e);quantity=Math.max(1,quantity-1);update()};$('plus').onclick=e=>{feedback(e);quantity=Math.min(99,quantity+1);update()};$('send').onclick=e=>{feedback(e);sendWhats(true)}}
+function sendWhats(yes){const cfg=C.confirmacao||{},number=String(cfg.telefone||'').replace(/\D/g,'');if(!/^[1-9]\d{6,14}$/.test(number)||!guestName)return notify('Confirmação incompleta.');const template=yes?cfg.mensagemSim:cfg.mensagemNao;if(!template)return notify('Mensagem indisponível.');const msg=template.replaceAll('{nome}',guestName).replaceAll('{quantidade}',String(quantity));openExternal('https://wa.me/'+number+'?text='+encodeURIComponent(msg))}
+let giftRequest=0;
+function showGifts(){activateModal();$('moldura').classList.add('presente');setContent('<p>Carregando a arte de presentes...</p>');const id=++giftRequest;const img=new Image();img.alt='Sugestões de Presentes para Lavínia';loadImage(img,C.presentesArquivo).then(()=>{if(!modalOpen||id!==giftRequest||!$('moldura').classList.contains('presente'))return;$('conteudo').replaceChildren(img)}).catch(()=>{if(id!==giftRequest||!modalOpen)return;setContent('<h2>Sugestões de Presentes</h2><p>Roupas tamanho '+esc(C.presentes?.roupas)+', calçados tamanho '+esc(C.presentes?.calcados)+'.</p><p>Brinquedos, perfume ou creme.</p>')})}
+function makeHotspot(name,act){const data=C.hotspotsFinal?.[name];if(!data)return;const keys=['left','top','width','height'],n=keys.map(k=>Number(data[k]));if(n.some(x=>!Number.isFinite(x))||n[0]<0||n[1]<0||n[2]<=0||n[3]<=0||n[0]+n[2]>100||n[1]+n[3]>100)return;const b=document.createElement('button');b.type='button';b.className='hotspot';b.setAttribute('aria-label',name==='localizacao'?'Localização':name==='confirmacao'?'Confirmação de Presença':'Sugestões de Presentes');keys.forEach((key,i)=>b.style[key]=n[i]+'%');b.addEventListener('click',e=>{feedback(e);act()});$('hotspots').append(b)}
+function lighting(){const img=$('arteCapa');try{const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;const canvas=document.createElement('canvas');canvas.id='luzGravuras';canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);const d=ctx.getImageData(0,0,w,h),p=d.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,r=p[i],g=p[i+1],b=p[i+2],u=x/w,v=y/h;const gold=r>g*1.13&&g>b*1.45&&r>105&&g>65;const monogram=u>.36&&u<.66&&v>.21&&v<.40&&g<85&&r<45&&b<55;const footer=v>.685&&v<.765&&u>.12&&u<.89;const alpha=footer?0:monogram?135:gold?Math.min(155,Math.max(0,(r-g)*3)):0;p[i]=255;p[i+1]=193;p[i+2]=64;p[i+3]=alpha}ctx.putImageData(d,0,0);$('capa').insertBefore(canvas,$('abrir'))}catch(e){console.warn('Iluminação sem canvas',e)}}
+function openInvite(e){if(opened)return;opened=true;feedback(e);$('luzGravuras')?.remove();m.muted=!musicOn;m.volume=clamp(Number(C.volumeMusica??.5),0,1);volumeOriginal=m.volume;const attempt=m.play();if(attempt?.catch)attempt.catch(err=>console.info('Música bloqueada',err));$('final').classList.add('visivel');$('capa').classList.add('abrindo');$('som').classList.add('visivel');}
+function audioToggle(e){feedback(e);musicOn=!musicOn;if(musicOn){m.muted=false;m.play().catch(()=>{})}else m.pause();$('som').textContent=musicOn?'♫':'♪';$('som').setAttribute('aria-label',musicOn?'Desligar música':'Ligar música')}
+$('som').addEventListener('click',audioToggle);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){m.pause()}else if(opened&&musicOn&&!external){m.play().catch(()=>{})}external=false});
+$('fechar').addEventListener('click',clearKeyboard);
+function configureAudio(){const host=String(C.hostMidia||'https://midia.libriconvites.com.br').replace(/\/$/,'');const folder=encodeURIComponent(C.pastaCliente||'lavinia-7-anos');m.src=host+'/'+folder+'/'+encodeURIComponent(C.musicaArquivo||'musica.mp3')+'?v='+encodeURIComponent(String(C.versaoMidia||'1'));m.volume=clamp(Number(C.volumeMusica??.5),0,1);volumeOriginal=m.volume;const offset=clamp(Number(C.inicioMusica??0),0,1000);m.addEventListener('loadedmetadata',()=>{if(!opened||m.currentTime<.1)try{m.currentTime=offset}catch(e){}});try{m.currentTime=offset}catch(e){}}
+(async()=>{try{const r=await fetch('./config.json',{cache:'no-store'});if(!r.ok)throw Error('Config HTTP '+r.status);C=await r.json();for(const k of ['escuro','principal','claro','acento','superficie','texto'])if(/^#[0-9a-f]{3,8}$/i.test(C.tema?.[k]||''))document.documentElement.style.setProperty('--'+k,C.tema[k]);configureAudio();const [cover,final]=await Promise.all([loadImage($('arteCapa'),C.capaArquivo),loadImage($('arteFinal'),C.finalArquivo)]);const rc=cover.naturalWidth/cover.naturalHeight,rf=final.naturalWidth/final.naturalHeight;if(Math.abs(rc-rf)>.003)throw Error('Capa e arte final têm proporções incompatíveis');frame.style.setProperty('--ratio',String(rf));makeHotspot('localizacao',showLocal);makeHotspot('confirmacao',showRsvp);makeHotspot('presentes',showGifts);lighting();$('abrir').addEventListener('click',openInvite,{once:true});}catch(err){console.error(err);notify('Convite indisponível. Verifique os arquivos e atualize a página.')}})();
 })();
 </script>
 </body>

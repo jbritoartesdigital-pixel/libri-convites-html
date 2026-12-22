@@ -222,9 +222,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #modal #moldura:not(.presente)::before{
  content:"";display:block;position:absolute;z-index:-1;
  inset:calc(var(--head)*.47) calc(var(--side)*.52) calc(var(--foot)*.48);
- border:1px solid #d9bd6a;border-radius:25px;
+ border:0;border-radius:45% 45% 22% 22% / 14% 14% 12% 12%;
  background:linear-gradient(145deg,#fffdf0,#eef4d8 52%,#dceacb);
- box-shadow:inset 0 0 24px #fff9,0 10px 28px #092d1d55;
+ box-shadow:none;
 }
 #modal #moldura:not(.presente)::after{
  content:"";display:block;position:absolute;inset:0;z-index:2;
@@ -253,7 +253,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #modal #moldura:not(.presente) .botao{box-sizing:border-box;width:100%;min-height:46px;margin:0;padding:9px 7px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px}
 #modal #moldura:not(.presente) .contador{display:flex;align-items:center;justify-content:center;gap:15px}
 #modal #moldura:not(.presente) .contador button{width:44px;height:44px}
-#modal #moldura.localizacao #conteudo::before{content:"✧  pó de fada  ✧";display:block;color:#a77e2f;font:700 9px/1.2 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;margin:0 auto 3px}
+#modal #moldura.localizacao #conteudo::before{content:none;display:none}
 #modal #moldura.localizacao .local-nome{font:900 clamp(22px,6vw,30px)/1.1 Georgia,serif;color:#20563a;text-shadow:0 1px #ffffe9;margin:0}
 #modal #moldura.localizacao .local-nome::after{content:"";display:block;width:65px;height:2px;margin:9px auto 0;background:linear-gradient(90deg,transparent,#c9a451,#f9e8ad,#c9a451,transparent)}
 #modal #moldura.localizacao .endereco{padding:10px 8px;margin:0;background:#f8f5dd;border:1px solid #d7c47e;border-radius:12px;font:600 12px/1.4 Georgia,serif;color:#416249}

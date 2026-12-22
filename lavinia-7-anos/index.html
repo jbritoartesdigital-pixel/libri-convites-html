@@ -141,7 +141,42 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #fairyGreeting[hidden]{display:none!important}
 @keyframes fairyGreeting{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fairy-live,.fairy-burst{display:none!important}.fairy-press,#fairyGreeting{animation:none!important}}
-#moldura .rsvp-prazo{font:14px/1.4 Georgia,serif;color:#254f36;text-align:center;margin:0 0 8px}#moldura .rsvp-prazo strong{color:#80601e;font-weight:800}</style>
+#moldura .rsvp-prazo{font:14px/1.4 Georgia,serif;color:#254f36;text-align:center;margin:0 0 8px}#moldura .rsvp-prazo strong{color:#80601e;font-weight:800}
+/* LAVINIA | MODAIS TEMATICOS */
+#moldura:not(.presente)::before{background:
+ radial-gradient(circle at 18% 12%,#fffef2 0 2%,transparent 18%),
+ radial-gradient(circle at 82% 86%,#d9f1dd 0 3%,transparent 22%),
+ linear-gradient(145deg,#fffdf0 0%,#f2f5d9 46%,#e5f0d2 100%);
+ border:1px solid #d9bd6a;border-radius:28px;box-shadow:inset 0 0 28px #fff9,0 12px 34px #092d1d66}
+#moldura:not(.presente) #conteudo{font-family:Georgia,serif;color:#204c35}
+#moldura:not(.presente) #conteudo::before{content:"✦  ✧  ✦";display:block;color:#c49a3e;font:700 12px/1 Georgia,serif;letter-spacing:.34em;margin:0 auto 2px;text-shadow:0 0 8px #f6d981}
+#moldura:not(.presente) h2{font:900 clamp(23px,6vw,31px)/1.08 Georgia,serif;color:#1d5b3b;letter-spacing:-.025em;text-shadow:0 1px #fff,0 0 10px #e8d27c55}
+#moldura:not(.presente) h2::after{content:"";display:block;width:74px;height:2px;margin:8px auto 1px;background:linear-gradient(90deg,transparent,#c79d43,#f3dd91,#c79d43,transparent);box-shadow:0 0 7px #e5c76b}
+#moldura:not(.presente) h3{font:800 clamp(18px,5vw,24px)/1.15 Georgia,serif;color:#2b6445}
+#moldura:not(.presente) .endereco{position:relative;background:linear-gradient(145deg,#fffef5,#eef4d9);border:1px solid #d2b766;border-radius:16px;padding:12px 10px;color:#315a40;box-shadow:inset 0 1px #fff,0 4px 12px #173d2e16;font:600 13px/1.4 Georgia,serif}
+#moldura:not(.presente) .endereco::before{content:"❧";display:block;color:#b88c34;font-size:18px;line-height:1;margin-bottom:4px}
+#moldura:not(.presente) .botao{position:relative;overflow:hidden;border:1px solid #d1b765;border-radius:15px;background:linear-gradient(145deg,#f8f4d7,#dce9c5);color:#24563a;box-shadow:0 4px 0 #758b55,0 7px 14px #173d2e22,inset 0 1px #fff;min-height:46px;font:800 13px/1.2 Georgia,serif}
+#moldura:not(.presente) .botao::after{content:"";position:absolute;inset:-70% -30%;background:linear-gradient(110deg,transparent 42%,#fff8 50%,transparent 58%);transform:translateX(-65%);transition:transform .45s ease;pointer-events:none}
+#moldura:not(.presente) .botao:active::after{transform:translateX(65%)}
+#moldura:not(.presente) .botao.maps{background:linear-gradient(145deg,#f5fbef,#d7ead1);border-color:#8db58b;color:#285e3b;box-shadow:0 4px 0 #638a63,0 7px 13px #173d2e22}
+#moldura:not(.presente) .botao.waze{background:linear-gradient(145deg,#effcfa,#d5eee7);border-color:#7db5a8;color:#245c52;box-shadow:0 4px 0 #5e8e83,0 7px 13px #173d2e22}
+#moldura:not(.presente) .botao.uber{background:linear-gradient(145deg,#252525,#080808);border-color:#c7aa59;color:#fff9df;box-shadow:0 4px 0 #000,0 7px 13px #173d2e30}
+#moldura:not(.presente) .rota-icone{background:#fffdf0;border:1px solid #d6c47f;color:#2a5d40;box-shadow:0 0 8px #e6cf7955}
+#moldura:not(.presente) #fechar{background:radial-gradient(circle at 35% 25%,#78b47d,#20583a 72%);border:2px solid #e4ca79;color:#fffbe8;box-shadow:0 3px 0 #153d29,0 0 12px #e6cc7555}
+#moldura.rsvp::before{background:
+ radial-gradient(circle at 20% 10%,#fffef0 0 2%,transparent 18%),
+ radial-gradient(circle at 80% 88%,#d7efdc 0 3%,transparent 22%),
+ linear-gradient(145deg,#fffdf0,#eef4d8 52%,#dceacb);border-color:#d5b85f}
+#moldura.rsvp #conteudo::before{content:"✧  pó de fada  ✧";letter-spacing:.12em;text-transform:uppercase;font:700 9px/1.2 Georgia,serif;color:#a77e2f}
+#moldura.rsvp .rsvp-prazo{background:#f8f5dd;border:1px solid #d7c47e;border-radius:12px;padding:7px 8px;margin:0 0 5px;color:#416249}
+#moldura.rsvp #formName label{color:#315c40}
+#moldura.rsvp #formName input{background:linear-gradient(#fffef8,#f7f7e7);border-color:#c7ae67;box-shadow:inset 0 2px 5px #365b3320,0 0 0 3px transparent;transition:border-color .18s,box-shadow .18s}
+#moldura.rsvp #formName input:focus{border-color:#8ba75e;box-shadow:inset 0 2px 5px #365b3320,0 0 0 3px #b9cf8d44;outline:none}
+#moldura.rsvp #formName #yes,#moldura.rsvp #formName button[type=submit]{background:radial-gradient(ellipse at 35% 0%,#fff5,transparent 65%),linear-gradient(#559f69,#205b3c);border-color:#ddc476;color:#fffbe9}
+#moldura.rsvp #formName #no{background:linear-gradient(#fbf4d9,#dfd0a4);border-color:#c4a75f;color:#5b5136}
+#moldura.rsvp #formName .contador output{background:linear-gradient(#fffef5,#eef4dc);border-color:#d0b96f;color:#27583b}
+@media(prefers-reduced-motion:reduce){#moldura:not(.presente) .botao::after{display:none}}
+</style>
 </head>
 <body>
 <main id="viewport">

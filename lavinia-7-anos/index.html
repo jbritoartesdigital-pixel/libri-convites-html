@@ -12,7 +12,7 @@
 <meta property="og:title" content="O Encanto dos 7 Anos da Lavínia 🧚🏻‍♀️">
 <meta property="og:description" content="Uma pitada de pó de fada e muita magia! Venha celebrar comigo na Lagoa Encantada. ✨">
 <meta property="og:url" content="https://libriconvites.com.br/lavinia-7-anos/">
-<meta property="og:image" content="https://midia.libriconvites.com.br/lavinia-7-anos/imagens/preview.webp">
+<meta property="og:image" content="https://libriconvites.com.br/lavinia-7-anos/imagens/preview.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="O Encanto dos 7 Anos da Lavínia 🧚🏻‍♀️">
 <meta name="twitter:description" content="Uma pitada de pó de fada e muita magia! Venha celebrar comigo na Lagoa Encantada. ✨">
@@ -30,7 +30,7 @@ button,input{font:inherit}button{cursor:pointer}
 .arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 #final{visibility:hidden}
 #final.visivel{visibility:visible}
-#capa{position:absolute;inset:0;z-index:5;transition:opacity 920ms cubic-bezier(.34,.05,.20,1),visibility 920ms}
+#capa{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;transition:opacity 920ms cubic-bezier(.34,.05,.20,1),visibility 920ms}
 #capa img{transition:transform 920ms cubic-bezier(.22,.6,.28,1);transform-origin:center}
 #capa.abrindo{opacity:0;visibility:hidden;pointer-events:none}
 #capa.abrindo img{transform:scale(1.018)}
@@ -101,8 +101,8 @@ try{const r=await fetch('./config.json',{cache:'no-store'});if(!r.ok)throw new E
 for(const k of ['escuro','principal','claro','acento','superficie','texto'])if(C.tema?.[k])document.documentElement.style.setProperty('--'+k,C.tema[k]);
 const raiz=String(C.hostMidia||'https://midia.libriconvites.com.br').replace(/\/$/,'')+'/'+encodeURIComponent(C.pastaCliente||'lavinia-7-anos')+'/';
 const versao=encodeURIComponent(String(C.versaoMidia||'1'));
-const fontes=(caminho)=>{if(!caminho)return[];const b=raiz+caminho.replace(/^\//,'');return /\.(webp|png|jpe?g|avif)$/i.test(caminho)?[b+'?v='+versao]:['.webp','.png','.jpg','.jpeg','.avif'].map(x=>b+x+'?v='+versao)};
-function carregar(img,caminho){return new Promise((resolve,reject)=>{const op=fontes(caminho);let i=0;if(img.id==='arteCapa')img.crossOrigin='anonymous';function proxima(){if(i>=op.length){reject(new Error('Mídia não encontrada: '+caminho));return}img.onload=()=>resolve(img.currentSrc||img.src);img.onerror=proxima;img.src=op[i++]}proxima()})}
+const fontes=(caminho)=>{if(!caminho)return[];const b='./'+caminho.replace(/^\//,'');return /\.(webp|png|jpe?g|avif)$/i.test(caminho)?[b+'?v='+versao]:['.webp','.png','.jpg','.jpeg','.avif'].map(x=>b+x+'?v='+versao)};
+function carregar(img,caminho){return new Promise((resolve,reject)=>{const op=fontes(caminho);let i=0;function proxima(){if(i>=op.length){reject(new Error('Mídia não encontrada: '+caminho));return}img.onload=()=>resolve(img.currentSrc||img.src);img.onerror=proxima;img.src=op[i++]}proxima()})}
 const musica=$('musica');musica.src=raiz+(C.musicaArquivo||'musica.mp3')+'?v='+versao;musica.volume=Number(C.volumeMusica??.5);
 try{await Promise.all([carregar($('arteCapa'),C.capaArquivo),carregar($('arteFinal'),C.finalArquivo)])}catch(e){console.error(e);status('As imagens do convite ainda não estão disponíveis.');return}
 function prepararLuzGravuras(){

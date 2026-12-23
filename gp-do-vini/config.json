@@ -1,1 +1,61 @@
-{}
+{
+  "slug": "gp-do-vini",
+  "title": "Lembrete Especial | GP do Vini • 2 aninhos",
+  "description": "A contagem regressiva começou! Prepare-se para o GP do Vini.",
+  "event": {
+    "name": "Vinícius",
+    "age": 2,
+    "date": "2027-01-09T13:00:00-03:00"
+  },
+  "assets": {
+    "cover": "imagens/capa.webp",
+    "main": "imagens/principal.webp",
+    "loop": "imagens/loop.mp4",
+    "engine": "imagens/motor.mp3",
+    "music": "imagens/musica.mp3",
+    "gifts": "imagens/presentes.webp",
+    "frame": "imagens/moldura.webp",
+    "preview": "imagens/preview.webp"
+  },
+  "hotspots": {
+    "location": {
+      "x": 4.3,
+      "y": 79.2,
+      "w": 30.1,
+      "h": 11.2
+    },
+    "rsvp": {
+      "x": 35.3,
+      "y": 79.2,
+      "w": 29.8,
+      "h": 11.2
+    },
+    "gifts": {
+      "x": 66,
+      "y": 79.2,
+      "w": 30,
+      "h": 11.2
+    },
+    "countdown": {
+      "x": 15,
+      "y": 29,
+      "w": 70,
+      "h": 7
+    }
+  },
+  "location": {
+    "name": "Pirulito Kids Casa de Festas",
+    "address": "Rua General Venâncio Flores, 19, Jardim Vinte e Cinco de Agosto, Duque de Caxias, RJ, Brasil, CEP 25071-230",
+    "googleMaps": "https://maps.app.goo.gl/o5xUaGcad3So8oxy6",
+    "waze": "https://waze.com/ul?q=Rua%20General%20Ven%C3%A2ncio%20Flores%2C%2019%2C%20Jardim%20Vinte%20e%20Cinco%20de%20Agosto%2C%20Duque%20de%20Caxias%2C%20RJ%2C%20Brasil%2C%20CEP%2025071-230&navigate=yes",
+    "uber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=Rua%20General%20Ven%C3%A2ncio%20Flores%2C%2019%2C%20Jardim%20Vinte%20e%20Cinco%20de%20Agosto%2C%20Duque%20de%20Caxias%2C%20RJ%2C%20Brasil%2C%20CEP%2025071-230&dropoff%5Bnickname%5D=Pirulito%20Kids"
+  },
+  "rsvp": {
+    "mode": "whatsapp",
+    "phone": "5521971577084",
+    "title": "Você vai participar do GP do Vini? 🏁",
+    "notice": "📝 Atenção: este campo é somente para confirmação do convite enviado. O convite não é extensível a outras pessoas.",
+    "yesMessage": "Olá, Sheila! 🏁 Confirmo minha presença no GP do Vini!\n\nNome completo dos adultos:\n{adults}\nNome e idade das crianças:\n{children}\n\nEstou ciente de que o convite é individual e não extensível a acompanhantes não convidados.",
+    "noMessage": "Olá, Sheila! Infelizmente, não poderei participar do GP do Vini. Desejo uma festa incrível e muitas felicidades ao nosso pequeno piloto! ❤️\n\nNome completo: {name}"
+  }
+}

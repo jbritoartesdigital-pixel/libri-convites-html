@@ -59,6 +59,31 @@ p{font-size:14px;line-height:1.5}
 #raceLights{position:absolute;inset:0;pointer-events:none}
 .raceLens{position:absolute;inset:0;background-image:url('imagens/capa.webp');background-size:100% 100%;background-repeat:no-repeat;clip-path:ellipse(6.05% 3.38% at var(--cx) 44.92%);opacity:0;filter:brightness(2.65) saturate(1.4);transition:opacity 90ms linear}
 .raceLens.on{opacity:1}
+
+/* GP do Vini: interface de boxes, restrita a localização e RSVP. */
+.modal:has(.themed){padding:8px;align-items:center;overflow:auto}
+.themed{width:min(96vw,460px,calc(94dvh * .8));aspect-ratio:4/5;flex-shrink:0}
+.themed .content{inset:19% 12% 11%;padding:2px 5px 8px;display:flex;flex-direction:column;justify-content:safe center;scrollbar-width:thin}
+.themed h2{font-size:clamp(17px,4.8vw,25px);font-weight:900;font-style:italic;letter-spacing:.025em;text-transform:uppercase;text-shadow:0 2px 0 #5e3109;margin:0 0 9px}
+.themed p{margin:5px 0 9px;line-height:1.35}
+.themed .close{right:0;top:8%;width:40px;height:40px;background:linear-gradient(#a51a20,#4b080a);box-shadow:0 3px 0 #360000}
+.themed .action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px 7px;margin:7px 0 10px;border-radius:10px;background:linear-gradient(165deg,#df3538,#8b1017 65%,#5c080b);border:1px solid #f2c777;box-shadow:0 3px 0 #4e080a,inset 0 1px 0 #fff5;font-size:13px;font-weight:800}
+.themed .action:active,.themed .add:active,.themed .close:active{transform:translateY(2px);box-shadow:none}
+.themed .maps{background:linear-gradient(#f8f9f4,#d9e5d9);color:#174a32;border-color:#fff;box-shadow:0 3px 0 #6a8d73}
+.themed .waze{background:linear-gradient(#e5faff,#a8dff5);color:#163e55;border-color:#e9faff;box-shadow:0 3px 0 #497c98}
+.themed .uber{background:#080808;color:white;border-color:#666;box-shadow:0 3px 0 #000}
+.themed .secondary{background:linear-gradient(#454545,#181818);box-shadow:0 3px 0 #080808}
+.route-icon{width:23px;height:23px;flex:none}
+.pit-label{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#f0ca80;margin-bottom:5px}
+#venueName{font-size:clamp(15px,4vw,20px);color:#fff}
+#venueAddress{font-size:12px;color:#eee}
+.themed .field{background:#181818e8;border:1px solid #c6a46b;border-radius:8px;box-shadow:inset 0 2px 5px #0008}
+.themed .notice{font-size:11px;line-height:1.4}
+.themed .field-label{font-weight:800}
+.themed .add{background:#19191999;min-height:34px}
+.themed:has(form:not([hidden])) .content{justify-content:flex-start}
+@media(max-height:560px){.modal:has(.themed){align-items:flex-start}.themed{width:min(94vw,420px);margin:auto 0}.themed .content{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.themed *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -89,12 +114,12 @@ p{font-size:14px;line-height:1.5}
 <div class="popup themed">
 <button class="close" data-close aria-label="Fechar">×</button>
 <div class="content">
-<h2>Localização</h2>
+<div class="pit-label">🏁 Destino da corrida</div><h2>Localização</h2>
 <p><strong id="venueName">Pirulito Kids</strong></p>
 <p id="venueAddress">Rua General Venâncio Flores, 19<br>Jardim Vinte e Cinco de Agosto<br>Duque de Caxias, RJ</p>
-<a class="action maps" id="mapsLink" target="_blank" rel="noopener noreferrer">Google Maps</a>
-<a class="action waze" id="wazeLink" target="_blank" rel="noopener noreferrer">Waze</a>
-<a class="action uber" id="uberLink" target="_blank" rel="noopener noreferrer">Uber</a>
+<a class="action maps" id="mapsLink" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M12 1a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8"/><path fill="#34a853" d="M12 23s8-8 8-14l-8 5z"/><circle cx="12" cy="9" r="3.5" fill="white"/></svg>Abrir no Google Maps</a>
+<a class="action waze" id="wazeLink" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13H1l4 4h12a7 7 0 1 0-13-4Z" fill="white" stroke="#203846" stroke-width="1.5"/><circle cx="8" cy="18" r="2" fill="#203846"/><circle cx="17" cy="18" r="2" fill="#203846"/><circle cx="10" cy="10" r="1" fill="#203846"/><circle cx="16" cy="10" r="1" fill="#203846"/><path d="M10 13q3 3 6 0" fill="none" stroke="#203846"/></svg>Abrir no Waze</a>
+<a class="action uber" id="uberLink" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="font-size:18px;font-weight:900">Uber</span> Chamar Uber</a>
 </div></div></div>
 <div id="giftsModal" class="modal" role="dialog" aria-modal="true" aria-label="Sugestões de presentes" hidden>
 <div class="popup">
@@ -105,7 +130,7 @@ p{font-size:14px;line-height:1.5}
 <div class="popup themed">
 <button class="close" data-close aria-label="Fechar">×</button>
 <div class="content">
-<div id="rsvpChoice">
+<div id="rsvpChoice"><div class="pit-label">🏁 Grid de convidados</div>
 <h2 id="rsvpTitle">Você vai participar do GP do Vini? 🏁</h2>
 <button class="action" id="yes">Sim, estarei lá!</button>
 <button class="action secondary" id="no">Não poderei ir</button>
@@ -184,6 +209,9 @@ async function start(){
 }
 $('start').onclick=start;
 $('retry').onclick=()=>{if(!config){location.reload();return}video.load();start()};
+let modalAudio;
+function modalFeedback(){if(document.hidden)return;try{navigator.vibrate?.(9);const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;modalAudio||=new AC();if(modalAudio.state==='suspended')modalAudio.resume().catch(()=>{});const t=modalAudio.currentTime,o=modalAudio.createOscillator(),g=modalAudio.createGain();o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(95,t+.075);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g);g.connect(modalAudio.destination);o.start(t);o.stop(t+.1)}catch{}}
+document.addEventListener('click',e=>{if(e.target.closest('#locationButton,#rsvpButton,#locationModal button,#locationModal a,#rsvpModal button:not(:disabled)'))modalFeedback()},true);
 function openModal(id){previousFocus=document.activeElement;$(id).hidden=false;$(id).querySelector('.close').focus()}
 function closeModal(m){m.hidden=true;previousFocus?.focus()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.closest('.modal')));
@@ -192,7 +220,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 $('locationButton').onclick=()=>openModal('locationModal');
 $('giftsButton').onclick=()=>openModal('giftsModal');
 $('rsvpButton').onclick=()=>{choice();openModal('rsvpModal')};
-function choice(){$('rsvpChoice').hidden=false;$('yesForm').hidden=true;$('noForm').hidden=true}
+function choice(){$('rsvpChoice').closest('.content').scrollTop=0;$('rsvpChoice').hidden=false;$('yesForm').hidden=true;$('noForm').hidden=true}
 function form(id){$('rsvpChoice').hidden=true;$('yesForm').hidden=id!=='yesForm';$('noForm').hidden=id!=='noForm';$(id).closest('.content').scrollTop=0}
 $('yes').onclick=()=>form('yesForm');$('no').onclick=()=>form('noForm');
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=choice);

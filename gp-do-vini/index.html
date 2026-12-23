@@ -26,10 +26,10 @@ button,a{cursor:pointer}
 #start{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0}
 #loop{opacity:0}
 #loop.ready{opacity:1}
-#countdown{position:absolute;left:15%;top:29%;width:70%;height:7%;display:flex;align-items:center;justify-content:space-evenly;color:#ffe4a1;text-shadow:0 0 8px #e89435;container-type:inline-size;font-variant-numeric:tabular-nums;pointer-events:none}
+#countdown{position:absolute;left:15%;top:29%;width:70%;height:7%;display:flex;align-items:center;justify-content:space-evenly;color:#ff3838;text-shadow:0 0 8px #ff2020;container-type:inline-size;font-variant-numeric:tabular-nums;pointer-events:none}
 .time{display:flex;flex-direction:column;align-items:center}
-.time strong{font-size:10cqw;font-weight:900;line-height:1}
-.time small{font-size:3cqw;text-transform:uppercase;margin-top:3px}
+.time strong{font-size:10cqw;font-weight:900;line-height:1;display:flex;justify-content:center;gap:.6cqw;height:10cqw}.digit{position:relative;display:inline-block;width:5.5cqw;height:10cqw}.digit i{position:absolute;background:#ff3939;opacity:.08}.digit i.on{opacity:1;filter:drop-shadow(0 0 2px #ff2424)}.digit i:nth-child(1),.digit i:nth-child(4),.digit i:nth-child(7){left:12%;width:76%;height:12%;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}.digit i:nth-child(1){top:0}.digit i:nth-child(4){bottom:0}.digit i:nth-child(7){top:44%}.digit i:nth-child(2),.digit i:nth-child(3),.digit i:nth-child(5),.digit i:nth-child(6){width:20%;height:40%;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}.digit i:nth-child(2){right:0;top:8%}.digit i:nth-child(3){right:0;bottom:8%}.digit i:nth-child(5){left:0;bottom:8%}.digit i:nth-child(6){left:0;top:8%}
+.time small{font-size:3cqw;text-transform:uppercase;margin-top:3px;color:#fff;text-shadow:none}
 .hotspot{position:absolute;z-index:5;appearance:none;border:0;background:transparent;border-radius:12px;touch-action:manipulation}
 .hotspot:active{box-shadow:inset 0 0 0 2px #ffffff55}
 #loading,#retry{position:fixed;bottom:8%;left:50%;transform:translateX(-50%);z-index:30}
@@ -142,7 +142,7 @@ window.addEventListener('pageshow',resume);
 function countdown(){
  const t=Math.max(0,Math.floor((Date.parse(config.event.date)-Date.now())/1000));
  const values={days:Math.floor(t/86400),hours:Math.floor(t/3600)%24,minutes:Math.floor(t/60)%60,seconds:t%60};
- for(const [id,n] of Object.entries(values))$(id).textContent=String(n).padStart(2,'0');
+ const segments=['123456','23','12754','12347','6237','16347','165347','123','1234567','123467'];for(const [id,n] of Object.entries(values)){const el=$(id),v=String(n).padStart(2,'0');if(el.dataset.value===v)continue;el.dataset.value=v;el.setAttribute('aria-label',v);el.innerHTML=[...v].map(d=>'<span class="digit" aria-hidden="true">'+Array.from({length:7},(_,i)=>'<i class="'+(segments[Number(d)].includes(String(i+1))?'on':'')+'"></i>').join('')+'</span>').join('');}
 }
 function firstFrame(){
  return new Promise((resolve,reject)=>{

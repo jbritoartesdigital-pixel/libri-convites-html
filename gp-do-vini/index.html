@@ -63,7 +63,7 @@ p{font-size:14px;line-height:1.5}
 <div id="viewport"><div id="frame">
 <section id="main" class="layer" hidden>
 <img class="art" id="mainArt" src="imagens/principal.webp" alt="GP do Vini">
-<video id="loop" class="art" src="imagens/loop.mp4" preload="auto" playsinline muted loop disablepictureinpicture></video>
+<video id="loop" class="art" src="https://midia.libriconvites.com.br/gp-do-vini/loop.mp4" preload="auto" playsinline muted loop disablepictureinpicture></video>
 <div id="countdown" aria-label="Contagem regressiva">
 <div class="time"><strong id="days">00</strong><small>Dias</small></div>
 <div class="time"><strong id="hours">00</strong><small>Horas</small></div>
@@ -82,8 +82,8 @@ p{font-size:14px;line-height:1.5}
 </div></div>
 <div id="loading" hidden></div>
 <button id="retry" hidden>Tentar novamente</button>
-<audio id="engine" src="imagens/motor.mp3" preload="auto"></audio>
-<audio id="music" src="imagens/musica.mp3" preload="auto" loop></audio>
+<audio id="engine" src="https://midia.libriconvites.com.br/gp-do-vini/motor.mp3" preload="auto"></audio>
+<audio id="music" src="https://midia.libriconvites.com.br/gp-do-vini/musica.mp3" preload="auto" loop></audio>
 <div id="locationModal" class="modal" role="dialog" aria-modal="true" aria-label="Localização" hidden>
 <div class="popup themed">
 <button class="close" data-close aria-label="Fechar">×</button>
@@ -167,18 +167,18 @@ function lightsSequence(){
 async function start(){
  if(started||starting||!config)return;
  starting=true;$('retry').hidden=true;main.hidden=false;
- engine.volume=.85;music.volume=0;video.muted=true;
+ engine.volume=.85;music.volume=.65;video.muted=true;
  try{engine.currentTime=0;music.currentTime=0}catch{}
  const ready=firstFrame();
  play(video);play(music);
- const sequence=lightsSequence().then(()=>{if(!document.hidden)play(engine)});
+ const sequence=lightsSequence().then(()=>{music.volume=.22;if(!document.hidden)play(engine)});
  const timer=setTimeout(()=>{$('loading').hidden=false},5700);
  try{
  await Promise.all([ready,sequence.then(()=>new Promise(r=>setTimeout(r,3000)))]);
  video.classList.add('ready');engine.pause();music.volume=.65;started=true;
  if(document.hidden)pause();else play(music);
  cover.classList.add('leaving');setTimeout(()=>cover.hidden=true,920);
- }catch{await sequence;pause();main.hidden=true;$('retry').hidden=false}
+ }catch{await sequence;pause();music.volume=.65;main.hidden=true;$('retry').hidden=false}
  finally{clearTimeout(timer);$('loading').hidden=true;starting=false}
 }
 $('start').onclick=start;

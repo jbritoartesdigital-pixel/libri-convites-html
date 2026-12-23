@@ -40,7 +40,7 @@ button,a{cursor:pointer}
 #retry{padding:12px 18px;border:1px solid var(--gold);background:#171717;color:white;border-radius:20px}
 .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:12px;background:#000c;backdrop-filter:blur(6px)}
 .popup{position:relative;width:min(92vw,440px,calc(86dvh * .8));background:transparent}
-.themed{aspect-ratio:4/5;background:url('imagens/moldura.webp') center/contain no-repeat}
+.themed{aspect-ratio:4/5;background:url('imagens/moldura-vini.webp') center/contain no-repeat}
 .content{position:absolute;inset:15% 13% 13%;overflow-y:auto;overscroll-behavior:contain;text-align:center;scrollbar-width:thin;scrollbar-color:#b99553 transparent}
 .close{position:absolute;right:1%;top:1%;z-index:3;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;background:#151515;color:var(--gold);font-size:25px}
 h2{color:var(--gold);font-size:clamp(17px,5vw,24px);margin:0 0 14px}
@@ -64,7 +64,6 @@ p{font-size:14px;line-height:1.5}
 <body>
 <div id="viewport"><div id="frame">
 <section id="main" class="layer" hidden>
-<img class="art" id="mainArt" src="imagens/principal.webp" alt="GP do Vini">
 <video id="loop" class="art" src="https://midia.libriconvites.com.br/gp-do-vini/loop.mp4" preload="auto" playsinline muted loop disablepictureinpicture></video>
 <div id="countdown" aria-label="Contagem regressiva">
 <div class="time"><strong id="days">00</strong><small>Dias</small></div>
@@ -100,7 +99,7 @@ p{font-size:14px;line-height:1.5}
 <div id="giftsModal" class="modal" role="dialog" aria-modal="true" aria-label="Sugestões de presentes" hidden>
 <div class="popup">
 <button class="close" data-close aria-label="Fechar">×</button>
-<img id="giftArt" class="gift-art" src="imagens/presentes.webp" alt="Jogos, brinquedos e calçados número 24">
+<img id="giftArt" class="gift-art" src="imagens/presentes-vini.webp" alt="Jogos, brinquedos e calçados número 24">
 </div></div>
 <div id="rsvpModal" class="modal" role="dialog" aria-modal="true" aria-label="Confirmação de presença" hidden>
 <div class="popup themed">
@@ -219,7 +218,7 @@ async function init(){
  if(!response.ok)throw Error('Configuração indisponível');
  config=await response.json();
  if(!Number.isFinite(Date.parse(config.event.date)))throw Error('Data inválida');
- const ids={cover:'coverArt',main:'mainArt',loop:'loop',engine:'engine',music:'music',gifts:'giftArt'};
+ const ids={cover:'coverArt',loop:'loop',engine:'engine',music:'music',gifts:'giftArt'};
  for(const [key,id] of Object.entries(ids)){if($(id).getAttribute('src')!==config.assets[key])$(id).src=config.assets[key]}
  document.querySelectorAll('.raceLens').forEach(el=>el.style.backgroundImage='url("'+config.assets.cover+'")');
  document.querySelectorAll('.themed').forEach(el=>el.style.backgroundImage='url("'+config.assets.frame+'")');

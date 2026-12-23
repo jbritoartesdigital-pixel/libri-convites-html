@@ -54,4 +54,72 @@ p{font-size:14px;line-height:1.5}
 .add{width:100%;padding:8px;border:1px dashed #b99553;border-radius:8px;background:transparent;color:var(--gold);font-size:12px;margin:6px 0 12px}
 </style>
 </head>
-<!-- PARTE 1 DE 3: estrutura de cabecalho e CSS. Aguardar partes 2 e 3. -->
+<body>
+<div id="viewport"><div id="frame">
+<section id="main" class="layer" hidden>
+<img class="art" id="mainArt" src="imagens/principal.webp" alt="GP do Vini">
+<video id="loop" class="art" src="imagens/loop.mp4" preload="auto" playsinline muted loop disablepictureinpicture></video>
+<div id="countdown" aria-label="Contagem regressiva">
+<div class="time"><strong id="days">00</strong><small>Dias</small></div>
+<div class="time"><strong id="hours">00</strong><small>Horas</small></div>
+<div class="time"><strong id="minutes">00</strong><small>Min</small></div>
+<div class="time"><strong id="seconds">00</strong><small>Seg</small></div>
+</div>
+<button id="locationButton" class="hotspot" aria-label="Localização"></button>
+<button id="rsvpButton" class="hotspot" aria-label="Confirmação de presença"></button>
+<button id="giftsButton" class="hotspot" aria-label="Sugestões de presentes"></button>
+</section>
+<section id="cover" class="layer">
+<img class="art" id="coverArt" src="imagens/capa.webp" alt="Toque para dar a largada">
+<button id="start" aria-label="Dar a largada" disabled></button>
+</section>
+</div></div>
+<div id="loading" hidden></div>
+<button id="retry" hidden>Tentar novamente</button>
+<audio id="engine" src="imagens/motor.mp3" preload="auto"></audio>
+<audio id="music" src="imagens/musica.mp3" preload="auto" loop></audio>
+<div id="locationModal" class="modal" role="dialog" aria-modal="true" aria-label="Localização" hidden>
+<div class="popup themed">
+<button class="close" data-close aria-label="Fechar">×</button>
+<div class="content">
+<h2>Localização</h2>
+<p><strong id="venueName">Pirulito Kids</strong></p>
+<p id="venueAddress">Rua General Venâncio Flores, 19<br>Jardim Vinte e Cinco de Agosto<br>Duque de Caxias, RJ</p>
+<a class="action maps" id="mapsLink" target="_blank" rel="noopener noreferrer">Google Maps</a>
+<a class="action waze" id="wazeLink" target="_blank" rel="noopener noreferrer">Waze</a>
+<a class="action uber" id="uberLink" target="_blank" rel="noopener noreferrer">Uber</a>
+</div></div></div>
+<div id="giftsModal" class="modal" role="dialog" aria-modal="true" aria-label="Sugestões de presentes" hidden>
+<div class="popup">
+<button class="close" data-close aria-label="Fechar">×</button>
+<img id="giftArt" class="gift-art" src="imagens/presentes.webp" alt="Jogos, brinquedos e calçados número 24">
+</div></div>
+<div id="rsvpModal" class="modal" role="dialog" aria-modal="true" aria-label="Confirmação de presença" hidden>
+<div class="popup themed">
+<button class="close" data-close aria-label="Fechar">×</button>
+<div class="content">
+<div id="rsvpChoice">
+<h2 id="rsvpTitle">Você vai participar do GP do Vini? 🏁</h2>
+<button class="action" id="yes">Sim, estarei lá!</button>
+<button class="action secondary" id="no">Não poderei ir</button>
+</div>
+<form id="yesForm" hidden>
+<h2>Confirme sua presença</h2>
+<p class="notice" id="rsvpNotice">📝 Atenção: este campo é somente para confirmação do convite enviado. O convite não é extensível a outras pessoas.</p>
+<label class="field-label">Nome completo dos adultos</label>
+<div id="adults"></div>
+<button type="button" class="add" id="addAdult">+ Adicionar adulto convidado</button>
+<label class="field-label">Nome e idade das crianças</label>
+<div id="children"></div>
+<button type="button" class="add" id="addChild">+ Adicionar criança convidada</button>
+<button class="action" type="submit">Enviar pelo WhatsApp</button>
+<button class="action secondary" type="button" data-back>Voltar</button>
+</form>
+<form id="noForm" hidden>
+<h2>Não poderei ir</h2>
+<input class="field" id="absentName" placeholder="Nome completo" aria-label="Nome completo" autocomplete="name" required>
+<button class="action" type="submit">Enviar pelo WhatsApp</button>
+<button class="action secondary" type="button" data-back>Voltar</button>
+</form>
+</div></div></div>
+<!-- PARTE 2 DE 3: aguardar JavaScript e fechamento do documento. -->

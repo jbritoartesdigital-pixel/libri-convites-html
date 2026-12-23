@@ -10,9 +10,9 @@
   "assets": {
     "cover": "imagens/capa.webp",
     "main": "imagens/principal.webp",
-    "loop": "imagens/loop.mp4",
-    "engine": "imagens/motor.mp3",
-    "music": "imagens/musica.mp3",
+    "loop": "https://midia.libriconvites.com.br/gp-do-vini/loop.mp4",
+    "engine": "https://midia.libriconvites.com.br/gp-do-vini/motor.mp3",
+    "music": "https://midia.libriconvites.com.br/gp-do-vini/musica.mp3",
     "gifts": "imagens/presentes.webp",
     "frame": "imagens/moldura.webp",
     "preview": "imagens/preview.webp"

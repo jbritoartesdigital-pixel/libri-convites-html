@@ -52,6 +52,11 @@ p{font-size:14px;line-height:1.5}
 .field-label{display:block;text-align:left;color:var(--gold);font-size:12px;margin-top:10px}
 .remove{border:0;background:transparent;color:#ffb1b1;font-size:12px;padding:5px}
 .add{width:100%;padding:8px;border:1px dashed #b99553;border-radius:8px;background:transparent;color:var(--gold);font-size:12px;margin:6px 0 12px}
+
+/* Lentes originais: recorte circular da própria capa, sem desenhos adicionais. */
+#raceLights{position:absolute;inset:0;pointer-events:none}
+.raceLens{position:absolute;inset:0;background-image:url('imagens/capa.webp');background-size:100% 100%;background-repeat:no-repeat;clip-path:ellipse(6.05% 3.38% at var(--cx) 44.92%);opacity:0;filter:brightness(2.65) saturate(1.4);transition:opacity 90ms linear}
+.raceLens.on{opacity:1}
 </style>
 </head>
 <body>
@@ -71,6 +76,7 @@ p{font-size:14px;line-height:1.5}
 </section>
 <section id="cover" class="layer">
 <img class="art" id="coverArt" src="imagens/capa.webp" alt="Toque para dar a largada">
+<div id="raceLights" aria-hidden="true"><div class="raceLens" style="--cx:17.45%"></div><div class="raceLens" style="--cx:33.78%"></div><div class="raceLens" style="--cx:50%"></div><div class="raceLens" style="--cx:66.1%"></div><div class="raceLens" style="--cx:82.55%"></div></div>
 <button id="start" aria-label="Dar a largada" disabled></button>
 </section>
 </div></div>
@@ -129,7 +135,7 @@ const video=$('loop'),engine=$('engine'),music=$('music'),cover=$('cover'),main=
 let config,started=false,starting=false,previousFocus;
 function play(m){return m.play().catch(()=>false)}
 function pause(){[video,engine,music].forEach(m=>m.pause())}
-function resume(){if(document.hidden)return;if(started){play(video);play(music)}else if(starting){play(video);play(engine)}}
+function resume(){if(document.hidden)return;if(started){play(video);play(music)}else if(starting){play(video);play(music)}}
 document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
 window.addEventListener('pagehide',pause);
 window.addEventListener('pageshow',resume);
@@ -150,20 +156,29 @@ function firstFrame(){
  else if(!video.paused&&video.readyState>=2)playing();
  });
 }
+function lightsSequence(){
+ const lenses=[...document.querySelectorAll('.raceLens')];
+ lenses.forEach(l=>l.classList.remove('on'));
+ return new Promise(resolve=>{
+ lenses.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),i*450));
+ setTimeout(()=>{lenses.forEach(l=>l.classList.remove('on'));resolve()},2700);
+ });
+}
 async function start(){
  if(started||starting||!config)return;
  starting=true;$('retry').hidden=true;main.hidden=false;
  engine.volume=.85;music.volume=0;video.muted=true;
  try{engine.currentTime=0;music.currentTime=0}catch{}
  const ready=firstFrame();
- play(video);play(engine);play(music);
- const timer=setTimeout(()=>{$('loading').hidden=false},3000);
+ play(video);play(music);
+ const sequence=lightsSequence().then(()=>{if(!document.hidden)play(engine)});
+ const timer=setTimeout(()=>{$('loading').hidden=false},5700);
  try{
- await Promise.all([ready,new Promise(r=>setTimeout(r,3000))]);
+ await Promise.all([ready,sequence.then(()=>new Promise(r=>setTimeout(r,3000)))]);
  video.classList.add('ready');engine.pause();music.volume=.65;started=true;
  if(document.hidden)pause();else play(music);
  cover.classList.add('leaving');setTimeout(()=>cover.hidden=true,920);
- }catch{pause();main.hidden=true;$('retry').hidden=false}
+ }catch{await sequence;pause();main.hidden=true;$('retry').hidden=false}
  finally{clearTimeout(timer);$('loading').hidden=true;starting=false}
 }
 $('start').onclick=start;
@@ -204,6 +219,7 @@ async function init(){
  if(!Number.isFinite(Date.parse(config.event.date)))throw Error('Data inválida');
  const ids={cover:'coverArt',main:'mainArt',loop:'loop',engine:'engine',music:'music',gifts:'giftArt'};
  for(const [key,id] of Object.entries(ids)){if($(id).getAttribute('src')!==config.assets[key])$(id).src=config.assets[key]}
+ document.querySelectorAll('.raceLens').forEach(el=>el.style.backgroundImage='url("'+config.assets.cover+'")');
  document.querySelectorAll('.themed').forEach(el=>el.style.backgroundImage='url("'+config.assets.frame+'")');
  const spots={location:'locationButton',rsvp:'rsvpButton',gifts:'giftsButton',countdown:'countdown'};
  for(const [key,id] of Object.entries(spots)){const p=config.hotspots[key];Object.assign($(id).style,{left:p.x+'%',top:p.y+'%',width:p.w+'%',height:p.h+'%'})}

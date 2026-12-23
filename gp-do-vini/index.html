@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lembrete Especial | GP do Vini • 2 aninhos</title>
+<meta name="description" content="A contagem regressiva começou! Prepare-se para o GP do Vini.">
+<meta property="og:title" content="Lembrete Especial | GP do Vini • 2 aninhos">
+<meta property="og:description" content="A contagem regressiva começou! Prepare-se para o GP do Vini.">
+<meta property="og:image" content="imagens/preview.webp">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#edc77e;--ratio:.562799}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080808;color:white;font-family:Arial,sans-serif}
+[hidden]{display:none!important}
+button,input,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#frame{position:relative;flex-shrink:0;width:max(100vw,calc(100vh * var(--ratio)));width:max(100vw,calc(100dvh * var(--ratio)));aspect-ratio:941/1672;overflow:hidden}
+@media(orientation:landscape){#frame{width:calc(100vh * var(--ratio));width:calc(100dvh * var(--ratio))}}
+.layer,.art{position:absolute;inset:0;width:100%;height:100%}
+.art{object-fit:cover;pointer-events:none;user-select:none}
+#cover{z-index:20;transition:opacity 920ms ease}
+#cover.leaving{opacity:0;pointer-events:none}
+#start{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0}
+#loop{opacity:0}
+#loop.ready{opacity:1}
+#countdown{position:absolute;left:15%;top:29%;width:70%;height:7%;display:flex;align-items:center;justify-content:space-evenly;color:#ffe4a1;text-shadow:0 0 8px #e89435;container-type:inline-size;font-variant-numeric:tabular-nums;pointer-events:none}
+.time{display:flex;flex-direction:column;align-items:center}
+.time strong{font-size:10cqw;font-weight:900;line-height:1}
+.time small{font-size:3cqw;text-transform:uppercase;margin-top:3px}
+.hotspot{position:absolute;z-index:5;appearance:none;border:0;background:transparent;border-radius:12px;touch-action:manipulation}
+.hotspot:active{box-shadow:inset 0 0 0 2px #ffffff55}
+#loading,#retry{position:fixed;bottom:8%;left:50%;transform:translateX(-50%);z-index:30}
+#loading{width:26px;height:26px;border:2px solid #ffffff44;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+#retry{padding:12px 18px;border:1px solid var(--gold);background:#171717;color:white;border-radius:20px}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:12px;background:#000c;backdrop-filter:blur(6px)}
+.popup{position:relative;width:min(92vw,440px,calc(86dvh * .8));background:transparent}
+.themed{aspect-ratio:4/5;background:url('imagens/moldura.webp') center/contain no-repeat}
+.content{position:absolute;inset:15% 13% 13%;overflow-y:auto;overscroll-behavior:contain;text-align:center;scrollbar-width:thin;scrollbar-color:#b99553 transparent}
+.close{position:absolute;right:1%;top:1%;z-index:3;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;background:#151515;color:var(--gold);font-size:25px}
+h2{color:var(--gold);font-size:clamp(17px,5vw,24px);margin:0 0 14px}
+p{font-size:14px;line-height:1.5}
+.action{display:block;width:100%;padding:12px 8px;margin:9px 0;border:1px solid #e6b96a;border-radius:12px;background:linear-gradient(145deg,#a7101c,#65070e);color:white;text-decoration:none;font-size:13px;font-weight:700;text-align:center}
+.maps{background:#28774b}.waze{background:#176e94}.uber{background:#000}.secondary{background:#252525}
+.gift-art{display:block;width:100%;max-height:84dvh;object-fit:contain}
+.notice{color:#ffe0a5;font-size:11px;font-style:italic}
+.field{display:block;width:100%;margin:8px 0;padding:11px;border:1px solid #b99553;border-radius:9px;background:#141414dd;color:white;font-size:16px}
+.field::placeholder{color:#ccc}
+.field-label{display:block;text-align:left;color:var(--gold);font-size:12px;margin-top:10px}
+.remove{border:0;background:transparent;color:#ffb1b1;font-size:12px;padding:5px}
+.add{width:100%;padding:8px;border:1px dashed #b99553;border-radius:8px;background:transparent;color:var(--gold);font-size:12px;margin:6px 0 12px}
+</style>
+</head>
+<!-- PARTE 1 DE 3: estrutura de cabecalho e CSS. Aguardar partes 2 e 3. -->

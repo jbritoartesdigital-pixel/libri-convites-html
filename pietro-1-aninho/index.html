@@ -46,6 +46,23 @@
 #modalLocalizacao .local-directions{font-size:10px;letter-spacing:.13em;font-weight:800;text-transform:uppercase;margin:0 0 12px;color:var(--principal)}#modalLocalizacao .acoes{margin:0;gap:10px}#modalLocalizacao .acoes button{min-height:50px;border-radius:17px;font-size:14px;font-weight:800;box-shadow:0 5px 0 #0002,0 9px 20px #0001;border:1px solid #ffffffd0}#modalLocalizacao .acoes button:active{transform:scale(.98);filter:brightness(.96)}#modalLocalizacao .acoes button[data-rota="waze"]{background:var(--claro);color:var(--texto)}#modalLocalizacao .acoes button[data-rota="uber"]{background:#141414;color:white}
 
 #capaViva{pointer-events:none;position:absolute;inset:0}.hotspot:active,.hotspot.pressionado,#abrirConvite:active{background:transparent;box-shadow:none} #modalConfirmacao input{font-size:16px;width:100%;padding:12px;border:1px solid var(--principal);border-radius:12px} .escolhas,.contador{display:flex;gap:10px;justify-content:center;margin:12px 0}.escolhas button,.contador button,.enviar-rsvp{padding:12px;border:0;border-radius:12px;background:var(--principal);color:white}.contador output{align-self:center}.enviar-rsvp svg{vertical-align:middle} #erroRsvp{color:#a21d20}
+
+#modalConfirmacao .pietro-card,#modalLocalizacao .local-card{width:min(92vw,440px,72dvh);aspect-ratio:4/5;max-height:none;overflow:visible;background:transparent url('imagens/moldura.webp') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;padding:13% 13% 12%;padding:clamp(35px,11vw,58px) clamp(30px,10vw,50px);display:flex;flex-direction:column;justify-content:center;color:#52331f;text-shadow:0 1px 2px #fff}
+#modalConfirmacao .pietro-content,#modalLocalizacao .local-card{font-family:Georgia,serif}
+#modalConfirmacao .pietro-content{overflow:auto;max-height:100%;scrollbar-width:thin}
+#modalConfirmacao .modal-fechar,#modalLocalizacao .modal-fechar{top:0;right:0;background:#672c20;color:white;border:2px dashed #f8d96d}
+#modalConfirmacao h2,#modalLocalizacao #localNome{font-size:clamp(19px,5vw,27px);color:#672c20;margin:4px 0 10px}
+#modalLocalizacao .local-seal,#modalLocalizacao .local-kicker{display:none}
+#modalLocalizacao #localEndereco{background:transparent;border:0;padding:0;margin:4px 0 8px;font-size:13px}
+#modalLocalizacao .acoes{gap:7px}#modalLocalizacao .acoes button,.escolhas button,.enviar-rsvp,.contador button{border:2px dashed #ffe6a2;border-radius:12px;background:#b52e32;color:#fff8df;box-shadow:0 3px 0 #672c20;font-weight:bold;padding:9px 10px;min-height:40px;text-shadow:none}
+#modalLocalizacao .acoes button[data-rota="waze"],#confirmarSim{background:#397cb2;color:white}#modalLocalizacao .acoes button[data-rota="uber"]{background:#141414;color:white;border-color:#888}
+#modalConfirmacao input{background:#fff9e8;color:#52331f;border:2px dashed #b52e32;margin:8px 0 12px}
+#voltarRsvp{background:transparent;border:0;color:#672c20;text-decoration:underline;padding:8px}
+.rsvp-kicker{font-size:12px;font-weight:bold;margin:0}.escolhas{flex-wrap:wrap}.enviar-rsvp{width:100%}
+#capaViva{z-index:1;pointer-events:none}.fazenda-nota{position:absolute;font:bold 26px Georgia,serif;color:var(--nota);text-shadow:1px 2px #672c20,0 0 4px #fff4c8;animation:nota-flutua 3s ease-in-out infinite alternate;animation-delay:var(--delay)}@keyframes nota-flutua{to{transform:translateY(-14px) rotate(12deg);opacity:.65}}
+.nota-clique{position:fixed;z-index:30;pointer-events:none;color:#f8d96d;text-shadow:1px 1px #672c20;font-size:22px;animation:nota-sai .42s ease-out forwards}@keyframes nota-sai{to{transform:translate(15px,-28px);opacity:0}}
+#modalConfirmacao button:active,#modalLocalizacao button:active{transform:translateY(2px)}
+#modalConfirmacao.libri-wa-keyboard-open .pietro-card{width:min(92vw,400px);aspect-ratio:auto;min-height:300px;padding:40px;max-height:none}
 </style>
 <style id="libri-wa-keyboard-fix">
 /* Ajuste pontual: a área do formulário acompanha o teclado, sem alterar o tema. */
@@ -57,8 +74,7 @@
  -webkit-overflow-scrolling:touch;padding-top:12px;padding-bottom:12px;
 }
 #modalConfirmacao.libri-wa-keyboard-open .modal-card{flex:0 0 auto;max-height:none;margin:0 auto}
-#modalConfirmacao.libri-wa-keyboard-open  .pietro-content,
-#modalConfirmacao.libri-wa-keyboard-open .pietro-content{max-height:none}
+#modalConfirmacao.libri-wa-keyboard-open  .pietro-content{max-height:none}
 #modalConfirmacao.libri-wa-keyboard-open #nomeConvidado{scroll-margin:12px;font-size:16px}
 </style>
 </head>
@@ -82,7 +98,12 @@ let popupToken=0;let C, fase='config', modo='D', audioOK=false, somLigado=true, 
 
 const abrirTela=(el,on)=>{el.classList.toggle('ativo',on);el.inert=!on;};
 let resposta=null,quantidade=1,etapa=0;
-function restoreDuck(){} function micro(){} function entradaPietro(){} function limparNomePietro(){}
+let ctx,duckTimer,duckOriginal=null;
+function restoreDuck(){clearTimeout(duckTimer);if(duckOriginal!==null){try{musica.volume=duckOriginal}catch{}duckOriginal=null}}
+function micro(e){if(fase!=='final'||document.hidden)return;try{navigator.vibrate?.(9)}catch{}if(somLigado){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ctx ||= new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});if(!ios&&audioOK&&!musica.paused&&!musica.muted){if(duckOriginal===null)duckOriginal=musica.volume;musica.volume=duckOriginal*.85;clearTimeout(duckTimer);duckTimer=setTimeout(restoreDuck,180)}const t=ctx.currentTime;for(const [f,a] of [[330,.035],[660,.012],[990,.005]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.18)}}}catch{}}const b=e?.currentTarget;if(b?.closest('.modal')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=b.getBoundingClientRect(),n=document.createElement('span');n.className='nota-clique';n.textContent='♪';n.setAttribute('aria-hidden','true');n.style.left=r.right-12+'px';n.style.top=r.top+'px';document.body.append(n);setTimeout(()=>n.remove(),450)}}
+function entradaPietro(){} function limparNomePietro(){}
+for(const [x,y,color,delay] of [[8,20,'#f8d96d',0],[88,25,'#397cb2',-.8],[9,75,'#b52e32',-1.4],[87,80,'#f8d96d',-2]]){const n=document.createElement('span');n.className='fazenda-nota';n.textContent='♪';n.style.cssText='left:'+x+'%;top:'+y+'%;--nota:'+color+';--delay:'+delay+'s';$('capaViva').append(n)}
+
 function atualizarQtd(){$('quantidade').textContent=String(quantidade);$('menos').disabled=quantidade<=1;}
 function erroRsvp(s){$('erroRsvp').textContent=s;show($('erroRsvp'),!!s);}
 function irEtapa(n){etapa=n;show($('etapaNome'),n===0);show($('etapaResposta'),n===1);show($('quantidadeCampo'),n===2);show($('voltarRsvp'),n>0);$('rsvpTitulo').textContent=['Qual é o seu nome?','Você vai? 💕','Confirme sua presença'][n];erroRsvp('');if(n===1){$('saudacao').textContent='Que alegria, '+$('nomeConvidado').value.trim().split(/\s+/)[0]+'!';$('confirmarSim').focus({preventScroll:true});}if(n===2)$('enviarRsvp').focus({preventScroll:true});}
@@ -130,7 +151,7 @@ function destinoUber(){if(rotaSegura(C.linkUber))return rotaSegura(C.linkUber);c
 function abrirDestino(url){restoreDuck();const u=rotaSegura(url);if(!u)return;externo=true;retomada={video:false,musica:audioOK&&!musica.paused};musica.pause();const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove();setTimeout(()=>{if(externo&&!document.hidden){const r=retomada;externo=false;retomada=null;if(r?.musica&&somLigado)tocar(musica).catch(e=>log('Retomada link',e));}},1000);}
 function abrirModal(id){if(modalAtivo)fecharModal();const m=$(id);focoAnterior=document.activeElement;modalAtivo=m;show(m,true);entradaPietro(m);final.inert=true;m.querySelector('button')?.focus({preventScroll:true});}
 function fecharModal(){if(!modalAtivo)return;limparNomePietro();modalAtivo.querySelector('.pietro-modal-entry')?.remove();popupToken++;show(modalAtivo,false);modalAtivo=null;final.inert=false;focoAnterior?.focus({preventScroll:true});}
-function abrirLocal(){const l=C.local||{};$('localNome').textContent=valido(l.nome)?l.nome:'';$('localEndereco').textContent=[l.linha1,l.linha2,l.linha3].filter(valido).join('\n')||String(l.endereco||'');const etiqueta=[C.evento?.nome,C.evento?.idade].filter(valido).join(' • ');$('localEtiqueta').textContent=etiqueta;show($('localEtiqueta'),Boolean(etiqueta));const wrap=$('rotas');wrap.replaceChildren();for(const [k,url,label] of rotasLocal()){if(!url)throw Error('Destino de localização ausente');const b=document.createElement('button');b.type='button';b.textContent=C.botoes?.[k]||label;b.dataset.rota=k;b.onclick=()=>abrirDestino(url);wrap.append(b);}abrirModal('modalLocalizacao');show($('localFoto'),false);if(valido(l.fotoArquivo))imagem($('localFoto'),l.fotoArquivo).then(ok=>show($('localFoto'),ok));}
+function abrirLocal(){const l=C.local||{};$('localNome').textContent=valido(l.nome)?l.nome:'';$('localEndereco').textContent=[l.linha1,l.linha2,l.linha3].filter(valido).join('\n')||String(l.endereco||'');const etiqueta=[C.evento?.nome,C.evento?.idade].filter(valido).join(' • ');$('localEtiqueta').textContent=etiqueta;show($('localEtiqueta'),Boolean(etiqueta));const wrap=$('rotas');wrap.replaceChildren();for(const [k,url,label] of rotasLocal()){if(!url)throw Error('Destino de localização ausente');const b=document.createElement('button');b.type='button';b.textContent=C.botoes?.[k]||label;b.dataset.rota=k;b.onclick=e=>{micro(e);abrirDestino(url);};wrap.append(b);}abrirModal('modalLocalizacao');show($('localFoto'),false);if(valido(l.fotoArquivo))imagem($('localFoto'),l.fotoArquivo).then(ok=>show($('localFoto'),ok));}
 function rsvpSeguro(){const url=rotaSegura(C.linkRSVP);if(!url)return '';const u=new URL(url);return u.hostname==='confirmacao.libriconvites.com.br'&&u.pathname.startsWith('/e/')?url:'';}
 function numeroWA(){const n=String(C.numeroWhatsapp||'').replace(/\D/g,'');return /^[1-9]\d{6,14}$/.test(n)?n:'';}
 function enviarWhats(sim){const template=sim?C.mensagemWhatsapp:C.mensagemWhatsappNao;const nome=$('nomeConvidado').value.trim();if(!numeroWA()||!valido(template)||!nome)return;const msg=template.replaceAll('[nome]',()=>nome).replaceAll('[quantidade]',String(quantidade));fecharModal();abrirDestino('https://wa.me/'+numeroWA()+'?text='+encodeURIComponent(msg));}

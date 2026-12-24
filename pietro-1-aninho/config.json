@@ -1,0 +1,113 @@
+{
+  "tituloPagina": "🐮 Cocoricó apresenta: O 1º Aninho do Pietro",
+  "descricao": "A turma do Cocoricó convida você para celebrar o primeiro aninho do Pietro. Venha viver essa aventura musical!",
+  "pastaCliente": "pietro-1-aninho",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa.webp",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final.webp",
+  "previewArquivo": "imagens/preview.webp",
+  "presentesArquivo": "imagens/presentes.webp",
+  "molduraArquivo": "imagens/moldura.webp",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0,
+  "atrasoMusica": 0,
+  "volumeMusica": 1,
+  "volumeMusicaCard": 1,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "modoAudio": "D",
+  "antecedenciaFadeMusicaMs": 650,
+  "fadeEntradaMusicaMs": 500,
+  "mostrarControleSom": false,
+  "modoConfirmacao": "whatsapp",
+  "confirmacaoWhatsappFormato": "popup",
+  "numeroWhatsapp": "5511945866212",
+  "mensagemWhatsapp": "Olá, Luana! 💕 Confirmo minha presença no aniversário de 1 aninho do Pietro!\nNome: [nome]\nQuantidade de convidados: [quantidade]",
+  "mensagemWhatsappNao": "Olá, Luana! Infelizmente, não poderei comparecer ao aniversário de 1 aninho do Pietro.\nNome: [nome]",
+  "confirmacaoCampos": {
+    "nome": true,
+    "quantidade": true
+  },
+  "recursosFinal": [
+    "localizacao",
+    "confirmacao",
+    "presentes"
+  ],
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "21.7%",
+      "top": "41.6%",
+      "width": "56.7%",
+      "height": "6.8%"
+    },
+    "confirmacao": {
+      "left": "21.7%",
+      "top": "49.2%",
+      "width": "56.7%",
+      "height": "6.8%"
+    },
+    "presentes": {
+      "left": "21.7%",
+      "top": "56.8%",
+      "width": "56.7%",
+      "height": "7.3%"
+    }
+  },
+  "recursosLocalizacao": [
+    "mapa",
+    "waze",
+    "uber"
+  ],
+  "local": {
+    "nome": "Chácara Dodo",
+    "linha1": "Rua Doutor Luiz Camargo Wolfmann, 130",
+    "linha2": "Jardim Sinki, região de Mato Dentro",
+    "linha3": "Franco da Rocha – SP | CEP 07863-422"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "uberDestinoNome": "Chácara Dodo",
+  "uberDestinoEndereco": "Rua Doutor Luiz Camargo Wolfmann, 130, Jardim Sinki, Franco da Rocha - SP, 07863-422, Brasil",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "linkMapa": "https://www.google.com/maps/dir/?api=1&destination=Rua%20Doutor%20Luiz%20Camargo%20Wolfmann%2C%20130%2C%20Jardim%20Sinki%2C%20Franco%20da%20Rocha%20-%20SP%2C%2007863-422%2C%20Brasil",
+  "linkWaze": "https://waze.com/ul?q=Rua%20Doutor%20Luiz%20Camargo%20Wolfmann%2C%20130%2C%20Jardim%20Sinki%2C%20Franco%20da%20Rocha%20-%20SP%2C%2007863-422%2C%20Brasil&navigate=yes",
+  "linkUber": "https://m.uber.com/looking?pickup=my_location&drop%5B0%5D=%7B%22addressLine1%22%3A%22Ch%C3%A1cara%20Dodo%22%2C%22addressLine2%22%3A%22Rua%20Doutor%20Luiz%20Camargo%20Wolfmann%2C%20130%2C%20Jardim%20Sinki%2C%20Franco%20da%20Rocha%20-%20SP%2C%2007863-422%2C%20Brasil%22%7D",
+  "tema": {
+    "escuro": "#672C20",
+    "principal": "#B52E32",
+    "claro": "#F8D96D",
+    "acento": "#397CB2",
+    "superficie": "#FFF3D6",
+    "texto": "#52331F"
+  },
+  "evento": {
+    "nome": "Pietro",
+    "idade": "1 aninho",
+    "data": "2027-02-14",
+    "horario": "14h"
+  },
+  "modalTema": {
+    "ativo": true,
+    "interacoes": {
+      "transicao": true,
+      "haptico": true,
+      "formularioVivo": true,
+      "ducking": true,
+      "surpresas": true,
+      "profundidade": true,
+      "lettering": true,
+      "som": true,
+      "efeitosCapa": true,
+      "reacoes": false,
+      "despedida": false
+    }
+  }
+}

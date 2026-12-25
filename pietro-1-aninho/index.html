@@ -141,6 +141,96 @@
 #modalConfirmacao.libri-wa-keyboard-open .modal-card{flex:0 0 auto;margin:0 auto}
 #modalConfirmacao.libri-wa-keyboard-open #nomeConvidado{scroll-margin:12px;font-size:16px}
 </style>
+<style id="pietro-modais-v4">
+/* Ajustes só no CONTEÚDO dos modais. A moldura, o fundo e o tamanho do cartão não mudam.
+   Colar imediatamente antes de </head> (no lugar do bloco anterior, se já colou). */
+
+/* Localização */
+#modalLocalizacao .modal-flow{gap:6px}
+#modalLocalizacao .local-seal,#modalLocalizacao .local-directions{display:none}
+#modalLocalizacao #localNome{font-size:clamp(21px,6vw,27px)}
+#modalLocalizacao #localFoto{max-height:80px}
+#modalLocalizacao #localEndereco{
+  padding:0;border:0;background:none;box-shadow:none;
+  font-size:14px;line-height:1.25;
+}
+#modalLocalizacao #rotas{grid-template-columns:1fr 1fr;gap:8px 6px}
+#modalLocalizacao #rotas button{min-height:42px;font-size:13px;gap:4px;padding:5px 4px}
+#modalLocalizacao #rotas button[data-rota="mapa"]{grid-column:1/-1;font-size:15px}
+#modalLocalizacao #rotas button[data-rota="uber"]{width:100%}
+
+/* Confirmação */
+#modalConfirmacao .modal-flow{gap:10px}
+#modalConfirmacao #rsvpTitulo{font-size:clamp(22px,6.1vw,28px)}
+#modalConfirmacao #rsvpForm input{text-align:center;border-width:2px}
+#modalConfirmacao #rsvpForm .escolhas{grid-template-columns:1fr}
+#modalConfirmacao #rsvpForm .enviar-rsvp,
+#modalConfirmacao #rsvpForm .escolhas button{min-height:46px;font-size:15px}
+
+/* Cortes de texto redundante (autorizados) */
+#modalConfirmacao .rsvp-kicker,#modalLocalizacao .local-label,#modalLocalizacao .local-heading{display:none}
+#modalConfirmacao #etapaNome label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#modalConfirmacao #nomeConvidado::placeholder{color:transparent}
+/* na tela da quantidade, a pergunta vira o título */
+#modalConfirmacao .pietro-content:has(#quantidadeCampo:not([hidden])) #rsvpTitulo{display:none}
+#modalConfirmacao #quantidadeCampo label{font:900 clamp(20px,5.6vw,25px)/1.15 Georgia,serif;color:#69321e}
+</style>
+<style id="pietro-efeitos">
+/* Capa: notas maiores, com contorno, longe das bordas cortadas no celular */
+#capaViva .fazenda-nota{font-size:clamp(38px,11vw,54px);text-shadow:0 0 2px #4a1f12,2px 3px 0 #4a1f12,0 0 14px #fff}
+#capaViva .fazenda-nota:nth-child(1){left:15%!important}
+#capaViva .fazenda-nota:nth-child(2){left:77%!important}
+#capaViva .fazenda-nota:nth-child(3){left:16%!important}
+#capaViva .fazenda-nota:nth-child(4){left:76%!important}
+/* Modais: efeitos atrás da moldura */
+.libri-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#modalLocalizacao .local-card,#modalConfirmacao .pietro-card,#modalImagem .imagem-shell{z-index:1}
+.libri-fx .fazenda-nota{font-size:34px}
+.pena{position:absolute;top:-30px;width:11px;height:26px;border-radius:100% 0;background:#f8d96d;animation:pena-cai 3.2s ease-in var(--delay) both}
+@keyframes pena-cai{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}50%{transform:translate(24px,50vh) rotate(160deg)}100%{opacity:0;transform:translate(-12px,105vh) rotate(320deg)}}
+@media(prefers-reduced-motion:reduce){.pena{display:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const cria=(pai,classe,texto,css)=>{const n=document.createElement('span');n.className=classe;n.textContent=texto;n.style.cssText=css;pai.append(n);return n;};
+  const cores=['#f8d96d','#397cb2','#b52e32','#f8d96d'];
+  const capa=document.getElementById('capaViva');
+  [[28,9],[64,12],[27,88],[66,86]].forEach(([x,y],i)=>cria(capa,'fazenda-nota','♫',`left:${x}%;top:${y}%;--nota:${cores[i]};--delay:${-i*.6}s`));
+
+  ['modalLocalizacao','modalConfirmacao','modalImagem'].forEach(id=>{
+    const m=document.getElementById(id);
+    new MutationObserver(()=>{
+      m.querySelector('.libri-fx')?.remove();
+      if(m.hidden)return;
+      const fx=document.createElement('div');fx.className='libri-fx';fx.setAttribute('aria-hidden','true');
+      [[8,7],[30,13],[72,6],[88,14],[10,86],[34,92],[68,87],[86,93]].forEach(([x,y],i)=>cria(fx,'fazenda-nota','♪',`left:${x}%;top:${y}%;--nota:${cores[i%4]};--delay:${-i*.4}s`));
+      for(let i=0;i<10;i++)cria(fx,'pena','',`left:${5+i*9.5}%;--delay:${(i%5)*.25}s`);
+      m.prepend(fx);
+    }).observe(m,{attributes:true,attributeFilter:['hidden']});
+  });
+
+  let ac;
+  // nota curta que desliza de uma frequência a outra
+  const tom=(de,para,quando,dur,vol,tipo)=>{
+    const t=ac.currentTime+quando,o=ac.createOscillator(),g=ac.createGain();
+    o.type=tipo;o.frequency.setValueAtTime(de,t);o.frequency.exponentialRampToValueAtTime(para,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02);
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.modal button,#hotspots button');
+    if(!b||document.getElementById('controleSom').getAttribute('aria-label')==='Ligar música')return;
+    try{
+      ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+      if(b.classList.contains('modal-fechar'))tom(420,140,0,.09,.12,'sine');          // pop
+      else if(b.id==='confirmarSim'){                                                // có-có
+        [0,.13,.26].forEach((q,i)=>tom(i<2?520:760,i<2?330:420,q,i<2?.09:.22,.07,'square'));
+        for(let i=0;i<8;i++){const n=cria(document.body,'nota-clique','♫',`left:${10+i*11}%;top:${40+(i%3)*9}%`);setTimeout(()=>n.remove(),450);}
+      }else{tom(2200,3200,0,.07,.07,'sine');tom(2400,3500,.09,.07,.06,'sine');}       // piu piu
+    }catch{}
+  },true);
+});
+</script>
 </head>
 <body>
 <section id="finalTela" class="tela" aria-label="Convite interativo" inert><div id="finalQuadro" class="quadro"><img id="finalImagem" class="arte" alt="Convite com informações do evento" draggable="false"><div id="hotspots"></div><button id="controleSom" type="button" aria-label="Desligar música" hidden>♫</button></div></section>
@@ -164,7 +254,7 @@ const abrirTela=(el,on)=>{el.classList.toggle('ativo',on);el.inert=!on;};
 let resposta=null,quantidade=1,etapa=0;
 let ctx,duckTimer,duckOriginal=null;
 function restoreDuck(){clearTimeout(duckTimer);if(duckOriginal!==null){try{musica.volume=duckOriginal}catch{}duckOriginal=null}}
-function micro(e){if(fase!=='final'||document.hidden)return;try{navigator.vibrate?.(9)}catch{}if(somLigado){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ctx ||= new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});if(!ios&&audioOK&&!musica.paused&&!musica.muted){if(duckOriginal===null)duckOriginal=musica.volume;musica.volume=duckOriginal*.85;clearTimeout(duckTimer);duckTimer=setTimeout(restoreDuck,180)}const t=ctx.currentTime;for(const [f,a] of [[330,.035],[660,.012],[990,.005]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.18)}}}catch{}}const b=e?.currentTarget;if(b?.closest('.modal')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=b.getBoundingClientRect(),n=document.createElement('span');n.className='nota-clique';n.textContent='♪';n.setAttribute('aria-hidden','true');n.style.left=r.right-12+'px';n.style.top=r.top+'px';document.body.append(n);setTimeout(()=>n.remove(),450)}}
+function micro(e){if(fase!=='final'||document.hidden)return;try{navigator.vibrate?.(9)}catch{}if(false){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ctx ||= new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});if(!ios&&audioOK&&!musica.paused&&!musica.muted){if(duckOriginal===null)duckOriginal=musica.volume;musica.volume=duckOriginal*.85;clearTimeout(duckTimer);duckTimer=setTimeout(restoreDuck,180)}const t=ctx.currentTime;for(const [f,a] of [[330,.035],[660,.012],[990,.005]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.18)}}}catch{}}const b=e?.currentTarget;if(b?.closest('.modal')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=b.getBoundingClientRect(),n=document.createElement('span');n.className='nota-clique';n.textContent='♪';n.setAttribute('aria-hidden','true');n.style.left=r.right-12+'px';n.style.top=r.top+'px';document.body.append(n);setTimeout(()=>n.remove(),450)}}
 function entradaPietro(){} function limparNomePietro(){}
 for(const [x,y,color,delay] of [[8,20,'#f8d96d',0],[88,25,'#397cb2',-.8],[9,75,'#b52e32',-1.4],[87,80,'#f8d96d',-2]]){const n=document.createElement('span');n.className='fazenda-nota';n.textContent='♪';n.style.cssText='left:'+x+'%;top:'+y+'%;--nota:'+color+';--delay:'+delay+'s';$('capaViva').append(n)}
 

@@ -69,18 +69,18 @@
 #modalLocalizacao,#modalConfirmacao{background:rgba(22,13,10,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #modalLocalizacao .local-card,#modalConfirmacao .pietro-card{
 box-sizing:border-box;position:relative;isolation:isolate;flex:none;
-width:min(91vw,420px,calc(76dvh * .8));height:auto;aspect-ratio:4/5;
+width:min(96vw,460px,calc(88dvh * .8));height:auto;aspect-ratio:4/5;
 min-height:0;max-height:none;margin:0;padding:0;overflow:visible;display:block;
 border:0;border-radius:0;box-shadow:none;
-background:transparent url('imagens/moldura.webp') center / contain no-repeat;
+background:transparent;
 font-family:Georgia,serif;color:#52331f;text-shadow:none}
 #modalLocalizacao .local-card::before,#modalConfirmacao .pietro-card::before{
-content:"";position:absolute;inset:17% 12% 13%;z-index:-1;pointer-events:none;
-border-radius:29% 29% 24% 24% / 11% 11% 10% 10%;
+content:"";position:absolute;inset:17% 10% 10%;z-index:0;pointer-events:none;
+border-radius:40% 40% 40% 40% / 19% 19% 19% 19%;
 background:repeating-linear-gradient(0deg,rgba(116,80,47,.027) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 48% 13%,#fffdf1 0%,#fff5df 55%,#f6e5c4 100%);
 box-shadow:inset 0 0 28px #b58b4c24}
 #modalLocalizacao .local-inner,#modalConfirmacao .pietro-content{
-position:absolute;inset:22% 16% 18%;z-index:1;display:flex;flex-direction:column;
+position:absolute;inset:19% 17% 13%;z-index:2;display:flex;flex-direction:column;
 justify-content:safe center;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;
 scrollbar-width:thin;overscroll-behavior:contain;text-align:center;
 color:#52331f;text-shadow:none}
@@ -89,13 +89,13 @@ color:#52331f;text-shadow:none}
 color:#873c27;font:800 10px/1.25 system-ui,sans-serif;letter-spacing:.04em;margin:3px 0;text-shadow:none}
 #modalLocalizacao #localNome,#modalConfirmacao h2{
 color:#69321e;font:700 clamp(19px,5.1vw,27px)/1.14 Georgia,serif;
-letter-spacing:normal;margin:4px 0 8px;text-shadow:none;overflow-wrap:anywhere}
+letter-spacing:normal;margin:3px 0 5px;text-shadow:none;overflow-wrap:anywhere}
 #modalLocalizacao #localEndereco{
 font:500 clamp(11px,3vw,13px)/1.35 system-ui,sans-serif;
-color:#52331f;background:transparent;border:0;border-radius:0;padding:0;margin:4px 0 7px;text-shadow:none;white-space:pre-line}
-#modalLocalizacao .acoes{display:grid;gap:7px;margin:4px 0}
+color:#52331f;background:transparent;border:0;border-radius:0;padding:0;margin:3px 0 5px;text-shadow:none;white-space:pre-line}
+#modalLocalizacao .acoes{display:grid;gap:5px;margin:3px 0 5px}
 #modalLocalizacao .acoes button{
-min-height:42px;padding:7px 8px;border-radius:12px;border:2px dashed #ffe6a2;
+min-height:36px;padding:6px 7px;border-radius:12px;border:2px dashed #ffe6a2;
 font:800 12px/1.2 system-ui,sans-serif;background:#b52e32;color:#fff;
 box-shadow:0 3px 0 #672c20;text-shadow:none}
 #modalLocalizacao .acoes button[data-rota="waze"]{background:#397cb2;color:#fff}
@@ -104,7 +104,7 @@ box-shadow:0 3px 0 #672c20;text-shadow:none}
 #modalLocalizacao .modal-fechar,#modalConfirmacao .modal-fechar{
 position:absolute;top:1%;right:1%;z-index:8;background:#672c20;color:#fff;
 border:2px dashed #f8d96d;border-radius:50%}
-#modalConfirmacao .pietro-content{inset:22% 16% 18%}
+#modalConfirmacao .pietro-content{inset:19% 17% 13%}
 #modalConfirmacao form,#modalConfirmacao form label,#modalConfirmacao #saudacao{
 color:#52331f;text-shadow:none;font:500 13px/1.35 system-ui,sans-serif}
 #modalConfirmacao .rsvp-kicker{font-size:11px}
@@ -122,7 +122,7 @@ font:750 12px/1.2 system-ui,sans-serif;text-shadow:none}
 padding:8px;border:0;background:transparent;color:#672c20;text-decoration:underline;box-shadow:none}
 #modalConfirmacao #erroRsvp{color:#a21d20}
 #modalConfirmacao.libri-wa-keyboard-open .pietro-card{
-width:min(91vw,420px,calc(76dvh * .8));height:auto;aspect-ratio:4/5;min-height:0;
+width:min(96vw,460px,calc(88dvh * .8));height:auto;aspect-ratio:4/5;min-height:0;
 padding:0;max-height:none;flex:0 0 auto}
 #modalConfirmacao.libri-wa-keyboard-open .pietro-content{max-height:none;overflow-y:auto}
 @media(max-height:640px){
@@ -130,6 +130,11 @@ padding:0;max-height:none;flex:0 0 auto}
 #modalLocalizacao .local-inner,#modalConfirmacao .pietro-content{inset:21% 16% 17%}
 #modalLocalizacao .acoes button{min-height:36px;padding:5px}
 }
+
+#modalLocalizacao .local-card::after,#modalConfirmacao .pietro-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url('imagens/moldura.webp') center/contain no-repeat}
+#modalLocalizacao .local-inner>* ,#modalConfirmacao .pietro-content>*{flex-shrink:0}
+#modalLocalizacao .acoes{padding-bottom:5px}
+#modalLocalizacao .local-inner{inset:20% 17% 13%}
 </style>
 <style id="libri-wa-keyboard-fix">
 #modalConfirmacao.libri-wa-keyboard-open:not([hidden]){position:fixed;inset:auto 0 auto;top:var(--libri-wa-vv-top,0px);height:var(--libri-wa-vv-height,100vh);max-height:var(--libri-wa-vv-height,100vh);width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 0}

@@ -94,6 +94,20 @@
 #modalConfirmacao .escolhas{flex-wrap:wrap;gap:7px}#modalConfirmacao .escolhas button,#modalConfirmacao .enviar-rsvp,#modalConfirmacao .contador button,#modalConfirmacao #voltarRsvp{min-height:38px;padding:7px 10px;font:700 13px/1.2 system-ui,sans-serif;border:2px dashed #ffe6a2;border-radius:10px;background:#b52e32;color:white;box-shadow:0 3px 0 #672c20;text-shadow:none}
 #modalConfirmacao #confirmarSim{background:#397cb2}#modalConfirmacao #voltarRsvp{margin:8px 0 3px;background:transparent;border:0;box-shadow:none;text-decoration:underline}#modalConfirmacao #erroRsvp{color:#ffdf9d}
 #modalConfirmacao.libri-wa-keyboard-open .pietro-card{width:min(90vw,420px);height:auto;aspect-ratio:4/5;min-height:0;max-height:none;padding:0;flex:0 0 auto}#modalConfirmacao.libri-wa-keyboard-open .pietro-content{max-height:none;overflow:auto}
+
+/* LIBRI-1113 | Fundo interno temático dos modais HTML: localização e WhatsApp */
+#modalLocalizacao,#modalConfirmacao{background:rgba(30,16,13,.76);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#modalLocalizacao .local-card,#modalConfirmacao .pietro-card{isolation:isolate;color:#52331f;text-shadow:none}
+#modalLocalizacao .local-card::before,#modalConfirmacao .pietro-card::before{content:"";position:absolute;inset:19% 12% 12%;z-index:0;pointer-events:none;border-radius:46% 46% 43% 43% / 20% 20% 17% 17%;background:repeating-linear-gradient(0deg,rgba(121,77,38,.035) 0 1px,transparent 1px 5px),radial-gradient(ellipse at 32% 17%,#fffdf0 0%,#fff1d1 55%,#f5dfb2 100%);box-shadow:inset 0 0 28px rgba(158,102,48,.12),0 3px 14px rgba(59,28,17,.15)}
+#modalLocalizacao .local-inner,#modalConfirmacao .pietro-content{z-index:1;color:#52331f;text-shadow:none}
+#modalLocalizacao .local-inner{inset:23% 16% 16%}
+#modalLocalizacao .local-label,#modalLocalizacao .local-directions,#modalConfirmacao .rsvp-kicker{color:#873b24;text-shadow:none}
+#modalLocalizacao #localNome,#modalConfirmacao h2{color:#622f1c;text-shadow:none}
+#modalLocalizacao #localEndereco{color:#52331f;text-shadow:none}
+#modalLocalizacao .modal-fechar,#modalConfirmacao .modal-fechar{z-index:3}
+#modalConfirmacao .pietro-content{inset:22% 16% 17%;color:#52331f;text-shadow:none}
+#modalConfirmacao form,#modalConfirmacao form label,#modalConfirmacao #saudacao{color:#52331f;text-shadow:none}
+#modalConfirmacao #erroRsvp{color:#9d2424;text-shadow:none}
 </style>
 </head>
 <body>

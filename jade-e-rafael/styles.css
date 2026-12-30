@@ -90,3 +90,6 @@ footer .signature.write-on{animation:signatureLoop 10s ease-in-out infinite;mask
 img,#intro,.envelope,.scratch canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 footer .signature.write-on{animation-duration:3.9s}
 @keyframes signatureLoop{0%{mask-size:0% 100%;opacity:1}87%{mask-size:100% 100%;opacity:1}99%{mask-size:100% 100%;opacity:0}100%{mask-size:0% 100%;opacity:0}}
+
+/* Nominal dedication, within existing cover grid */
+.hero .formal-invite{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.hero .nominal-recipient{display:block;color:var(--navy);font-size:clamp(14px,4.2vw,21px);font-weight:600;font-style:italic;line-height:1.05;max-width:100%;overflow-wrap:anywhere}.hero .nominal-recipient[hidden]{display:none}.hero .formal-invite:has(.nominal-recipient:not([hidden])){font-size:clamp(11px,3.1vw,15px);line-height:1.12}

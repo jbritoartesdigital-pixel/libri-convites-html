@@ -49,3 +49,6 @@ body.opened .portrait img{animation:portraitAlive 24s ease-in-out infinite alter
 
 /* V8.23: identical hero geometry during and after opening */
 .hero.emerging{padding:0 22px;grid-template-rows:19% 12% 45% 13% 11%;gap:0}
+
+/* V8.24 prevent scroll anchoring during opening */
+html,body{overflow-anchor:none}body:not(.opened) main{min-height:100svh}body:not(.opened) .hero.emerging+section{margin-top:100svh}

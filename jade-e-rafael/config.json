@@ -1,0 +1,32 @@
+{
+  "slug": "jade-e-rafael",
+  "data": "2027-03-06T09:00:00-03:00",
+  "rsvpPrazo": "2027-02-20",
+  "rsvpUrl": "https://confirmacao.libriconvites.com.br/e/jade-rafael",
+  "musica": "https://midia.libriconvites.com.br/jade-e-rafael/musica.mp3",
+  "fotos": [
+    "assets/foto01_libri-web.webp",
+    "assets/foto02_libri-web.webp",
+    "assets/foto03_libri-web.webp",
+    "assets/foto04_libri-web.webp",
+    "assets/foto05_libri-web.webp",
+    "assets/foto06_libri-web.webp",
+    "assets/foto07_libri-web.webp",
+    "assets/foto08_libri-web.webp",
+    "assets/foto09_libri-web.webp",
+    "assets/foto10_libri-web.webp"
+  ],
+  "cerimonia": {
+    "nome": "Assembleia de Deus",
+    "maps": "https://maps.app.goo.gl/942Y3gVmL9rF9pF29",
+    "endereco": "R. 8, 702 - 860, Luziânia - GO, 72855-811, Brasil",
+    "waze": "https://waze.com/ul?q=R.+8%2C+702+-+860%2C+Luzi%C3%A2nia+-+GO%2C+72855-811%2C+Brasil&navigate=yes",
+    "uber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=R.+8%2C+702+-+860%2C+Luzi%C3%A2nia+-+GO%2C+72855-811%2C+Brasil&dropoff%5Bnickname%5D=Assembleia+de+Deus"
+  },
+  "recepcao": {
+    "nome": "Chácara Peniel",
+    "maps": "https://maps.google.com/?q=-16.3460691,-47.9105304",
+    "waze": "https://waze.com/ul?ll=-16.3460691,-47.9105304&navigate=yes",
+    "uber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=-16.3460691&dropoff[longitude]=-47.9105304&dropoff[nickname]=Ch%C3%A1cara%20Peniel"
+  }
+}

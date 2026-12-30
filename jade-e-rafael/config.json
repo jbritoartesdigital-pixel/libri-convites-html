@@ -5,13 +5,16 @@
   "rsvpUrl": "https://confirmacao.libriconvites.com.br/e/jade-rafael",
   "musica": "https://midia.libriconvites.com.br/jade-e-rafael/musica.mp3",
   "fotos": [
-    "assets/foto-01.webp",
-    "assets/foto-02.webp",
-    "assets/foto-03.webp",
-    "assets/foto-04.webp",
-    "assets/foto-05.webp",
-    "assets/foto-06.webp",
-    "assets/foto-07.webp"
+    "assets/foto01_libri-web.webp",
+    "assets/foto02_libri-web.webp",
+    "assets/foto03_libri-web.webp",
+    "assets/foto04_libri-web.webp",
+    "assets/foto05_libri-web.webp",
+    "assets/foto06_libri-web.webp",
+    "assets/foto07_libri-web.webp",
+    "assets/foto08_libri-web.webp",
+    "assets/foto09_libri-web.webp",
+    "assets/foto10_libri-web.webp"
   ],
   "cerimonia": {
     "nome": "Assembleia de Deus",

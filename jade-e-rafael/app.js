@@ -2,16 +2,9 @@ const $=id=>document.getElementById(id);let cfg={data:'2027-03-06T09:00:00-03:00
 
 $('rsvpClose').onclick=()=>$('rsvpModal').close();$('rsvpModal').addEventListener('close',()=>{document.body.classList.remove('rsvp-open');$('rsvp').focus()});
 
-if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.gold-path,.dresses').forEach(s=>io.observe(s))}
-
 function estadoSom(){const t=!audio.paused,b=$('sound');b.classList.toggle('tocando',t);b.setAttribute('aria-pressed',t);b.setAttribute('aria-label',t?'Pausar música':'Tocar música')}
 audio.addEventListener('play',estadoSom);audio.addEventListener('pause',estadoSom);
 
-
 function startAlbum(){const p=$('photos');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let until=0,last=0,pos=0,startX=0,startY=0,drag=false;const hold=()=>{until=performance.now()+1800;pos=p.scrollLeft};p.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;drag=true},{passive:true});p.addEventListener('pointermove',e=>{if(drag&&Math.abs(e.clientX-startX)>12&&Math.abs(e.clientX-startX)>Math.abs(e.clientY-startY))hold()},{passive:true});for(const ev of ['pointerup','pointercancel'])p.addEventListener(ev,()=>{drag=false},{passive:true});p.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))hold()},{passive:true});p.addEventListener('keydown',hold);p.addEventListener('scroll',()=>{if(performance.now()<until)pos=p.scrollLeft},{passive:true});function frame(t){const dt=Math.min(80,t-(last||t));last=t;const mid=p.children[p.children.length/2];if(mid&&!document.hidden&&opened&&!drag&&t>until&&!document.body.classList.contains('rsvp-open')){const span=mid.offsetLeft-p.firstElementChild.offsetLeft;if(span>0){pos+=dt*.032;if(pos>=span)pos%=span;p.scrollLeft=pos}}else pos=p.scrollLeft;requestAnimationFrame(frame)}requestAnimationFrame(frame)}
 
-if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const sig=document.querySelector('footer .signature');if(sig){const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){sig.classList.add('write-on');obs.disconnect()}},{threshold:.65});obs.observe(sig)}}
-
-
-
-if('IntersectionObserver'in window){const f=document.querySelector('footer');if(f){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){f.classList.add('in');o.disconnect()}},{threshold:.15});o.observe(f)}}
+if('IntersectionObserver' in window){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function observeOnce(selector,threshold,className){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add(className);observer.unobserve(entry.target)}}},{threshold});document.querySelectorAll(selector).forEach(target=>observer.observe(target))}if(!reduced){observeOnce('.gold-path,.dresses',.12,'in');observeOnce('footer .signature',.65,'write-on')}observeOnce('footer',.15,'in')}

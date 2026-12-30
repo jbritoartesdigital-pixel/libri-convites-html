@@ -85,3 +85,8 @@ html,body{overflow-anchor:none}body:not(.opened) main{min-height:100svh}
 footer .signature.write-on{animation:signatureLoop 10s ease-in-out infinite;mask-repeat:no-repeat;mask-image:linear-gradient(#000,#000)}
 @keyframes signatureLoop{0%{mask-size:0% 100%;opacity:1}34%,94%{mask-size:100% 100%;opacity:1}99%{mask-size:100% 100%;opacity:0}100%{mask-size:0% 100%;opacity:0}}
 @media(prefers-reduced-motion:reduce){footer .signature.write-on,.scratch:not(.revealed)::before{animation:none!important;mask-size:100% 100%}}
+
+/* V8.29 final interaction polish */
+img,#intro,.envelope,.scratch canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+footer .signature.write-on{animation-duration:3.9s}
+@keyframes signatureLoop{0%{mask-size:0% 100%;opacity:1}87%{mask-size:100% 100%;opacity:1}99%{mask-size:100% 100%;opacity:0}100%{mask-size:0% 100%;opacity:0}}

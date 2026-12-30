@@ -25,3 +25,6 @@ section,footer{padding:38px 22px}.hero{padding:28px 22px;gap:5px;background:url(
 
 /* V8.7: navy countdown, approved contrast */
 #countSection{background:radial-gradient(ellipse at top,#2e4665,var(--navy));color:var(--paper);border-block:1px solid var(--gold)}#countSection .eyebrow{color:#e5d4a4}#countSection .count strong{color:#f5e6c7}#countSection .count small{color:var(--paper)}
+
+/* V8.7: approved navy date and countdown */
+.date,#countSection{background:radial-gradient(ellipse at top,#2e4665,var(--navy));color:var(--paper);border-block:1px solid var(--gold)}.date .eyebrow,#countSection .eyebrow{color:#e5d4a4}

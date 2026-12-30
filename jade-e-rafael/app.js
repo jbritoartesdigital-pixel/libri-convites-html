@@ -13,3 +13,5 @@ function startAlbum(){const p=$('photos');if(matchMedia('(prefers-reduced-motion
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const sig=document.querySelector('footer .signature');if(sig){sig.classList.add('final-reveal');const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){sig.classList.add('in');obs.disconnect()}},{threshold:.3});obs.observe(sig)}}
 
 
+
+if('IntersectionObserver'in window){const f=document.querySelector('footer');if(f){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){f.classList.add('in');o.disconnect()}},{threshold:.15});o.observe(f)}}

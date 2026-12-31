@@ -129,3 +129,6 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 #modalLocalizacao .local-emblem{margin-bottom:2px}
 #modalLocalizacao .local-rule{margin:2px 0}
 #modalLocalizacao #rotas{width:91%;align-self:center;margin-top:clamp(4px,1.4vw,9px);gap:clamp(7px,1.8vw,11px)}
+
+/* RSVP: elevar o conjunto sem deslocar a moldura */
+#modalConfirmacao:not(.keyboard-open) .libri-frame-content{top:17%;bottom:22%}

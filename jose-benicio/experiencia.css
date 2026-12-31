@@ -5,10 +5,6 @@
 @keyframes libri-cta{0%,100%{opacity:.86;transform:translateX(-50%) scale(.98)}50%{opacity:1;transform:translateX(-50%) scale(1.025)}}
 @keyframes libri-star{0%,100%{opacity:.25;transform:scale(.65)}50%{opacity:1;transform:scale(1.2)}}
 #finalTela.ativo .hotspot::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:20%;background:linear-gradient(115deg,transparent 35%,#fff2bd50 49%,transparent 63%);background-size:300% 100%;background-position:100% 0;opacity:0}
-#finalTela.ativo.libri-card-vivo .hotspot::after{animation:libri-reflexo 9s ease-in-out infinite}
-#finalTela.ativo.libri-card-vivo [data-hotspot="confirmacao"]::after{animation-delay:1.3s}
-#finalTela.ativo.libri-card-vivo [data-hotspot="presentes"]::after{animation-delay:2.6s}
-@keyframes libri-reflexo{0%{opacity:0;background-position:100% 0}4%{opacity:.7}14%{opacity:.7;background-position:0 0}18%,100%{opacity:0;background-position:0 0}}
 .libri-frame-content{font-family:Georgia,serif;color:#294762}
 .libri-frame-content h2{color:#294762;font-weight:600}
 .local-card .libri-frame-content>p:first-child{color:#806137;font-style:italic}
@@ -19,7 +15,6 @@
 
 #capaViva{bottom:12%;text-shadow:0 2px 4px #14243c,0 0 12px #14243c,0 0 24px #294762;filter:drop-shadow(0 3px 5px #29476288)}
 #capaViva::before,#capaViva::after{font-size:.9em;text-shadow:0 0 6px #fff,0 0 14px #ffc65c}
-#finalTela.ativo.libri-card-vivo .hotspot::after{animation-duration:5s;background-image:linear-gradient(115deg,transparent 35%,#fff2bd99 49%,transparent 63%)}
 @media(prefers-reduced-motion:reduce){#finalTela.ativo.libri-card-vivo .hotspot::after{animation:none}}
 
 /* RSVP: bilhete da Estação do Tempo */

@@ -90,3 +90,9 @@
 .spinner::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px dotted #9a7947}
 .spinner::after{content:'';position:absolute;left:calc(50% - 1px);top:8px;width:2px;height:12px;background:#294762;border-radius:2px;transform-origin:50% 100%;animation:libri-spin 1.2s linear infinite}
 @media(prefers-reduced-motion:reduce){.spinner::after{animation:none!important}}
+
+/* Feedback localizado, sem superfície visível */
+.hotspot::before{content:'✦';position:absolute;left:50%;top:40%;color:#fff7dc;text-shadow:0 0 5px #fff,0 0 12px #e7bd69;line-height:1;font-size:clamp(16px,5vw,28px);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.hotspot.libri-touched::before{animation:libri-touch-glint 360ms ease-out both}
+@keyframes libri-touch-glint{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
+@media(prefers-reduced-motion:reduce){.hotspot.libri-touched::before{animation:none!important}}

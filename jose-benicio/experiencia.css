@@ -1,8 +1,8 @@
 /* LIBRI-1114 | O Tempo Voa */
-#capaViva{position:absolute;z-index:3;left:50%;bottom:19%;transform:translateX(-50%);width:max-content;max-width:85%;padding:.65em 1.2em;color:#fff9ed;font:600 clamp(18px,4.5vw,28px)/1.2 Georgia,serif;letter-spacing:.025em;text-align:center;text-shadow:0 2px 5px #294762,0 0 12px #c5a16b;animation:libri-cta 2.8s ease-in-out infinite}
+#capaViva{position:absolute;z-index:3;left:50%;bottom:19%;transform:translateX(-50%);width:max-content;max-width:85%;padding:.65em 1.2em;color:#fff9ed;font:600 clamp(18px,4.5vw,28px)/1.2 Georgia,serif;letter-spacing:.025em;text-align:center;text-shadow:0 2px 5px #294762,0 0 12px #c5a16b;animation:libri-cta 3.8s ease-in-out infinite}
 #capaViva::before,#capaViva::after{content:'✦';position:absolute;color:#fff3ca;font-size:.65em;text-shadow:0 0 8px #ffe6a2;animation:libri-star 2.4s ease-in-out infinite}
 #capaViva::before{left:0;top:0}#capaViva::after{right:0;bottom:0;animation-delay:1.2s}
-@keyframes libri-cta{0%,100%{opacity:.86;transform:translateX(-50%) scale(.98)}50%{opacity:1;transform:translateX(-50%) scale(1.025)}}
+@keyframes libri-cta{0%,100%{opacity:.86;transform:translateX(-50%) scale(.995)}50%{opacity:1;transform:translateX(-50%) scale(1.012)}}
 @keyframes libri-star{0%,100%{opacity:.25;transform:scale(.65)}50%{opacity:1;transform:scale(1.2)}}
 #finalTela.ativo .hotspot::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:20%;background:linear-gradient(115deg,transparent 35%,#fff2bd50 49%,transparent 63%);background-size:300% 100%;background-position:100% 0;opacity:0}
 .libri-frame-content{font-family:Georgia,serif;color:#294762}
@@ -13,7 +13,6 @@
 .libri-wa-scroll-content button{width:100%}
 @media(prefers-reduced-motion:reduce){#capaViva,#capaViva::before,#capaViva::after,#finalTela.ativo.libri-card-vivo .hotspot::after{animation:none!important}#finalTela .hotspot::after{display:none}}
 
-#capaViva{bottom:12%;text-shadow:0 2px 4px #14243c,0 0 12px #14243c,0 0 24px #294762;filter:drop-shadow(0 3px 5px #29476288)}
 #capaViva::before,#capaViva::after{font-size:.9em;text-shadow:0 0 6px #fff,0 0 14px #ffc65c}
 @media(prefers-reduced-motion:reduce){#finalTela.ativo.libri-card-vivo .hotspot::after{animation:none}}
 
@@ -54,13 +53,13 @@
 @media(prefers-reduced-motion:reduce){.local-emblem svg,#modalLocalizacao .libri-frame-content>*{animation:none!important}}
 
 /* Viva: cintilação localizada, sem alterar hotspots */
-#capaViva{bottom:9%;text-shadow:0 2px 3px #14243c,0 0 9px #14243c,0 0 18px #294762;font-weight:700;pointer-events:none}
+#capaViva{bottom:9%;text-shadow:0 2px 3px #14243c,0 0 9px #14243c,0 0 18px #294762;font-weight:500;pointer-events:none}
 #capaViva[hidden]~.libri-door-lights,#capaViva[hidden]{display:none!important}
 .libri-door-lights{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.libri-door-lights i{position:absolute;left:var(--x);top:var(--y);width:clamp(12px,4vw,25px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffdf4 0%,#ffe6a5 15%,transparent 68%);animation:libri-door-glint 5s ease-in-out infinite;animation-delay:var(--d)}
+.libri-door-lights i{position:absolute;left:var(--x);top:var(--y);width:clamp(12px,4vw,25px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffdf4 0%,#ffe6a5 15%,transparent 68%);animation:libri-door-glint 6.4s ease-in-out infinite;animation-delay:var(--d)}
 .libri-door-lights i::after{content:'✦';position:absolute;inset:0;text-align:center;color:#fff8dc;text-shadow:0 0 8px #e8b75c;font-size:clamp(12px,3.5vw,22px);line-height:1}
-@keyframes libri-door-glint{0%,100%{opacity:.12;transform:translate(-50%,-50%) scale(.65)}22%{opacity:.9;transform:translate(-50%,-50%) scale(1.12)}48%{opacity:.28;transform:translate(-50%,-50%) scale(.8)}}
-#finalTela.ativo.libri-card-vivo .hotspot::after{inset:9% 8%;border-radius:25%;background:radial-gradient(ellipse at 50% 50%,#fff6d9b0 0%,#ffe4a54a 30%,transparent 65%);background-size:55% 100%;background-repeat:no-repeat;animation:libri-satin 5.4s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes libri-door-glint{0%,100%{opacity:.12;transform:translate(-50%,-50%) scale(.65)}22%{opacity:.78;transform:translate(-50%,-50%) scale(1.04)}48%{opacity:.28;transform:translate(-50%,-50%) scale(.8)}}
+#finalTela.ativo.libri-card-vivo .hotspot::after{inset:9% 8%;border-radius:25%;background:radial-gradient(ellipse at 50% 50%,#fff6d98c 0%,#ffe4a533 30%,transparent 65%);background-size:55% 100%;background-repeat:no-repeat;animation:libri-satin 5.4s ease-in-out infinite;mix-blend-mode:screen}
 #finalTela.ativo.libri-card-vivo [data-hotspot="confirmacao"]::after{animation-delay:1.8s}
 #finalTela.ativo.libri-card-vivo [data-hotspot="presentes"]::after{animation-delay:3.6s}
 @keyframes libri-satin{0%{opacity:0;background-position:0 0}6%{opacity:.85}23%{opacity:.8;background-position:100% 0}31%,100%{opacity:0;background-position:100% 0}}
@@ -68,12 +67,12 @@
 
 /* Microinterações dos modais: preservar moldura e alfa */
 .modal:not([hidden]){animation:libri-backdrop-in 180ms ease-out both}
-.modal:not([hidden])>.modal-card,.modal:not([hidden])>.imagem-shell,.modal:not([hidden])>.rsvp-shell{animation:libri-modal-in 220ms cubic-bezier(.2,.75,.3,1) both;transform-origin:center}
+.modal:not([hidden])>.modal-card,.modal:not([hidden])>.imagem-shell,.modal:not([hidden])>.rsvp-shell{animation:libri-modal-in 280ms cubic-bezier(.22,.8,.3,1) both;transform-origin:center}
 .modal.libri-closing{animation:libri-backdrop-out 150ms ease-in both;pointer-events:none}
 .modal.libri-closing>.modal-card,.modal.libri-closing>.imagem-shell,.modal.libri-closing>.rsvp-shell{animation:libri-modal-out 150ms ease-in both}
 @keyframes libri-backdrop-in{from{background-color:transparent}to{background-color:#14243c99}}
 @keyframes libri-backdrop-out{from{background-color:#14243c99}to{background-color:transparent}}
-@keyframes libri-modal-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes libri-modal-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 @keyframes libri-modal-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.985)}}
 @media(prefers-reduced-motion:reduce){.modal,.modal>*{animation:none!important}}
 
@@ -91,3 +90,17 @@
 .hotspot.libri-touched::before{animation:libri-touch-glint 360ms ease-out both}
 @keyframes libri-touch-glint{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
 @media(prefers-reduced-motion:reduce){.hotspot.libri-touched::before{animation:none!important}}
+
+/* Lapidação tátil: sem destaque nativo no toque, foco de teclado preservado */
+button,a,input{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+.hotspot:focus-visible,#abrirConvite:focus-visible{outline:2px solid #d8bd8b;outline-offset:-4px;border-radius:18px}
+#waBody button:not(.wa-back),#rotas a,.modal-fechar,#pular{transition:transform 180ms cubic-bezier(.2,.7,.3,1),box-shadow 180ms ease,filter 180ms ease;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#waBody button:not(.wa-back),#rotas a{border-radius:15px;font-weight:500;box-shadow:inset 0 1px 0 #ffffff38,0 2px 4px #2947621c}
+#waBody button:not(.wa-back):active,#rotas a:active,.modal-fechar:active,#pular:active{transform:translateY(1px) scale(.985);box-shadow:inset 0 2px 5px #14243c30,0 1px 1px #29476212;filter:brightness(.98)}
+#waBody .wa-back{transition:transform 180ms ease,color 180ms ease;box-shadow:none}
+#waBody .wa-back:active{transform:scale(.97);color:#806137}
+.modal-fechar{font:300 23px/1 Arial,sans-serif;background:linear-gradient(#fffdf7,#f4ead8);border-color:#c5a16b99;box-shadow:0 2px 4px #29476218}
+#pular{font-weight:500;background:linear-gradient(145deg,#42617cdb,#294762c9);border-color:#d8bd8bb3;box-shadow:0 2px 7px #14243c33,inset 0 1px 0 #ffffff20}
+#waBody input:focus{outline:1px solid #b99a65;outline-offset:1px;box-shadow:inset 0 1px 4px #29476212,0 0 0 3px #c5a16b20}
+@media(prefers-reduced-motion:reduce){button:active,a:active{transform:none!important}}

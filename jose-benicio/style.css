@@ -37,3 +37,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .rsvp-shell iframe{display:block;width:100%;height:min(650px,80vh);border:0;background:transparent}
 #toastPix{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);background:var(--escuro);color:white;padding:8px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#pular{top:auto;bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));min-height:40px;font-size:14px;padding:9px 13px;backdrop-filter:blur(7px)}
+#finalTela.ativo{z-index:4;opacity:1}
+.libri-frame-content{gap:10px;justify-content:safe center;line-height:1.35}
+.libri-wa-scroll-content button,.acoes a{min-height:42px;font-weight:650;border-radius:14px}
+.libri-wa-scroll-content .wa-back{background:transparent;color:var(--escuro);box-shadow:none;border:0}
+.wa-counter{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:5px;align-items:center}.wa-counter input{text-align:center;padding:4px;appearance:textfield}.wa-counter input::-webkit-inner-spin-button{appearance:none}
+#modalConfirmacao.keyboard-open{top:var(--vv-top);bottom:auto;height:var(--vv-height);align-items:flex-start;overflow:auto}
+#modalConfirmacao.keyboard-open .modal-card{flex-shrink:0}

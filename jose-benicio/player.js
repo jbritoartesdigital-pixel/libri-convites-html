@@ -1,5 +1,5 @@
-import { initInteractions } from './interacoes.js?v=20261231-02';
-import { initExperience } from './experiencia.js?v=20261231-02';
+import { initInteractions } from './interacoes.js?v=20261231-03';
+import { initExperience } from './experiencia.js?v=20261231-03';
 const $=id=>document.getElementById(id);
 const v=$('video'),m=$('musica'),open=$('abrirConvite'),skip=$('pular');
 let cfg,state='loading',first=false,skipped=false,drift=false,fade=false,hidden=false,blocked=false;

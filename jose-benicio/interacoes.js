@@ -2,8 +2,9 @@ const $=id=>document.getElementById(id);
 export function initInteractions(cfg){
 let active=null,previous=null,nome='',step=0;
 const modals=[...document.querySelectorAll('.modal')];
-function close(){if(!active)return;active.hidden=true;active=null;$('finalTela').inert=false;previous?.focus();}
-function show(id){if(active)close();previous=document.activeElement;active=$(id);active.hidden=false;$('finalTela').inert=true;active.querySelector('.modal-fechar')?.focus();}
+let closingTimer=0;
+function close(immediate=false){if(!active)return;const modal=active;if(modal.classList.contains('libri-closing')&&!immediate)return;clearTimeout(closingTimer);const finish=()=>{modal.hidden=true;modal.classList.remove('libri-closing');if(active===modal){active=null;$('finalTela').inert=false;previous?.focus({preventScroll:true});}};if(immediate===true||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}if(modal.contains(document.activeElement))document.activeElement.blur();modal.classList.add('libri-closing');closingTimer=setTimeout(finish,155);}
+function show(id){if(active)close(true);previous=document.activeElement;active=$(id);active.hidden=false;$('finalTela').inert=true;active.querySelector('.modal-fechar')?.focus();}
 for(const modal of modals){modal.querySelector('.modal-fechar')?.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});}
 document.addEventListener('keydown',e=>{if(!active)return;if(e.key==='Escape')close();if(e.key==='Tab'){const nodes=[...active.querySelectorAll('button,input,a[href],iframe')].filter(x=>!x.disabled&&x.getClientRects().length);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;if(label==='Não')b.classList.add('wa-no');if(label.includes('Voltar'))b.classList.add('wa-back');b.addEventListener('click',fn);return b;}

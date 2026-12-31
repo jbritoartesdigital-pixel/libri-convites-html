@@ -104,3 +104,22 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 #pular{font-weight:500;background:linear-gradient(145deg,#42617cdb,#294762c9);border-color:#d8bd8bb3;box-shadow:0 2px 7px #14243c33,inset 0 1px 0 #ffffff20}
 #waBody input:focus{outline:1px solid #b99a65;outline-offset:1px;box-shadow:inset 0 1px 4px #29476212,0 0 0 3px #c5a16b20}
 @media(prefers-reduced-motion:reduce){button:active,a:active{transform:none!important}}
+
+/* Acabamento integrado: controles, campos e ritmo visual */
+:root{--libri-soft-ease:cubic-bezier(.22,.75,.25,1);--libri-fine-shadow:0 2px 5px #29476216}
+#waBody input{border-radius:12px;padding:9px 12px;caret-color:#806137;font-weight:400;transition:box-shadow .18s ease,border-color .18s ease;min-width:0}
+#waBody .wa-counter{grid-template-columns:38px minmax(0,1fr) 38px;gap:7px}
+#waBody .wa-counter button{padding:0;min-height:38px;font:400 21px/1 system-ui,sans-serif;border-radius:50%;aspect-ratio:1}
+#waBody .wa-counter input{padding:5px;text-align:center;font-variant-numeric:tabular-nums}
+#waBody .wa-back{display:flex;align-items:center;justify-content:center;gap:3px;min-height:32px}
+.wa-back svg,.modal-fechar svg{width:18px;height:18px;flex:none;display:block}
+.modal-fechar{display:grid;place-items:center;width:34px;height:34px;padding:0;box-shadow:var(--libri-fine-shadow)}
+#waBody,#modalLocalizacao .libri-frame-content{scrollbar-width:thin;scrollbar-color:#c5a16b66 transparent;overscroll-behavior:contain;min-height:0}
+#waBody h2,#localNome{letter-spacing:-.015em;font-weight:500;line-height:1.18}
+#waBody.wa-enter>*{animation-duration:.3s;animation-timing-function:var(--libri-soft-ease)}
+#rotas a{gap:7px;padding:8px 5px;line-height:1.25}#rotas svg{width:16px;height:16px}
+#popupImagem{transition:opacity .24s var(--libri-soft-ease)}#popupImagem.libri-gift-loading{opacity:0}
+.libri-door-lights i{animation-duration:var(--period,6.4s);width:calc(clamp(12px,4vw,25px) * var(--size,1))}
+#finalTela.ativo.libri-card-vivo .hotspot::after{background:radial-gradient(ellipse at center,#fff9e37a 0%,#ffe8b32e 24%,transparent 64%);background-size:48% 80%;background-repeat:no-repeat;animation-timing-function:var(--libri-soft-ease)}
+#modalConfirmacao.keyboard-open .libri-frame-content{justify-content:flex-start;scroll-padding:10px}
+@media(prefers-reduced-motion:reduce){#popupImagem,#waBody input{transition:none!important}}

@@ -1,0 +1,39 @@
+:root{--ratio:.5625;--escuro:#294762;--principal:#729BC1;--claro:#DCECF8;--acento:#C5A16B;--superficie:#FFF9ED;--texto:#294762;--altura:100vh;color-scheme:light}
+@supports(height:100dvh){:root{--altura:100dvh}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#294762;font-family:system-ui,sans-serif;color:var(--texto);overscroll-behavior:none}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.tela{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;visibility:hidden;pointer-events:none}
+.tela.ativo{visibility:visible;pointer-events:auto}
+#finalTela{z-index:1}#videoTela{z-index:2}#capaTela{z-index:3}
+.quadro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,calc(var(--altura) * var(--ratio)));aspect-ratio:var(--ratio);overflow:hidden}
+.arte,#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+#abrirConvite{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;z-index:2}
+#capaViva{pointer-events:none}
+#hotspots{position:absolute;inset:0;pointer-events:none}
+.hotspot,#hotspots button{position:absolute;border:0;padding:0;background:transparent;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+#pular,#controleSom{position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));border:1px solid #ffffff66;border-radius:999px;background:#14243caa;color:white;padding:10px 16px}
+.spinner{position:absolute;z-index:6;left:50%;top:50%;width:32px;height:32px;margin:-16px;border:3px solid #ffffff55;border-top-color:white;border-radius:50%;animation:libri-spin .8s linear infinite;pointer-events:none}
+@keyframes libri-spin{to{transform:rotate(360deg)}}
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#14243c99;overflow:auto}
+.modal-card,.imagem-shell,.rsvp-shell{position:relative;width:min(100%,460px);max-height:calc(var(--altura) - 32px);background:transparent}
+.modal-card{aspect-ratio:4/5;background:url('imagens/moldura.webp') center/contain no-repeat;width:min(100%,460px,calc((var(--altura) - 32px)*.8))}
+.libri-frame-content{position:absolute;inset:20% 15% 17%;overflow:auto;overscroll-behavior:contain;text-align:center;display:flex;flex-direction:column;justify-content:safe center;gap:8px}
+.libri-frame-content h2,.libri-frame-content p{margin:0;overflow-wrap:anywhere}
+.libri-frame-content h2{font-size:clamp(16px,4vw,24px)}
+.libri-frame-content p{font-size:clamp(12px,3.4vw,16px)}
+.modal-fechar{position:absolute;z-index:3;top:3%;right:3%;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--acento);border-radius:50%;background:var(--superficie);color:var(--escuro);font-size:25px;line-height:1;padding:0}
+.imagem-shell{width:min(100%,460px,calc((var(--altura) - 32px)*.8));aspect-ratio:4/5}
+#popupImagem{display:block;width:100%;height:100%;object-fit:contain}
+#localFoto{max-width:100%;max-height:90px;object-fit:contain}
+.acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.acoes a,.acoes button,.libri-wa-scroll-content button{display:flex;align-items:center;justify-content:center;min-height:38px;padding:7px;border:0;border-radius:9px;background:var(--escuro);color:white;text-decoration:none;font-size:13px;text-align:center}
+.acoes a:first-child{grid-column:1/-1}
+.acoes a[href*="uber.com"]{background:#000}
+.libri-wa-scroll-content input{width:100%;min-height:42px;font-size:16px;border:1px solid var(--principal);border-radius:8px;background:var(--superficie);color:var(--texto);padding:8px}
+.rsvp-shell iframe{display:block;width:100%;height:min(650px,80vh);border:0;background:transparent}
+#toastPix{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);background:var(--escuro);color:white;padding:8px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

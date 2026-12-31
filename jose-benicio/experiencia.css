@@ -1,0 +1,18 @@
+/* LIBRI-1114 | O Tempo Voa */
+#capaViva{position:absolute;z-index:3;left:50%;bottom:19%;transform:translateX(-50%);width:max-content;max-width:85%;padding:.65em 1.2em;color:#fff9ed;font:600 clamp(18px,4.5vw,28px)/1.2 Georgia,serif;letter-spacing:.025em;text-align:center;text-shadow:0 2px 5px #294762,0 0 12px #c5a16b;animation:libri-cta 2.8s ease-in-out infinite}
+#capaViva::before,#capaViva::after{content:'✦';position:absolute;color:#fff3ca;font-size:.65em;text-shadow:0 0 8px #ffe6a2;animation:libri-star 2.4s ease-in-out infinite}
+#capaViva::before{left:0;top:0}#capaViva::after{right:0;bottom:0;animation-delay:1.2s}
+@keyframes libri-cta{0%,100%{opacity:.86;transform:translateX(-50%) scale(.98)}50%{opacity:1;transform:translateX(-50%) scale(1.025)}}
+@keyframes libri-star{0%,100%{opacity:.25;transform:scale(.65)}50%{opacity:1;transform:scale(1.2)}}
+#finalTela.ativo .hotspot::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:20%;background:linear-gradient(115deg,transparent 35%,#fff2bd50 49%,transparent 63%);background-size:300% 100%;background-position:100% 0;opacity:0}
+#finalTela.ativo.libri-card-vivo .hotspot::after{animation:libri-reflexo 9s ease-in-out infinite}
+#finalTela.ativo.libri-card-vivo [data-hotspot="confirmacao"]::after{animation-delay:1.3s}
+#finalTela.ativo.libri-card-vivo [data-hotspot="presentes"]::after{animation-delay:2.6s}
+@keyframes libri-reflexo{0%{opacity:0;background-position:100% 0}4%{opacity:.7}14%{opacity:.7;background-position:0 0}18%,100%{opacity:0;background-position:0 0}}
+.libri-frame-content{font-family:Georgia,serif;color:#294762}
+.libri-frame-content h2{color:#294762;font-weight:600}
+.local-card .libri-frame-content>p:first-child{color:#806137;font-style:italic}
+.libri-frame-content .acoes a,.libri-wa-scroll-content button{font-family:system-ui,sans-serif;border:1px solid #c5a16b;box-shadow:0 2px 5px #29476220}
+.libri-wa-scroll-content form{display:grid;gap:8px}
+.libri-wa-scroll-content button{width:100%}
+@media(prefers-reduced-motion:reduce){#capaViva,#capaViva::before,#capaViva::after,#finalTela.ativo.libri-card-vivo .hotspot::after{animation:none!important}#finalTela .hotspot::after{display:none}}

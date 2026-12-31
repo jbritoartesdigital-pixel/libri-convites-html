@@ -1,0 +1,81 @@
+{
+  "tituloPagina": "O Tempo Voa! | José Benício, 1 aninho",
+  "pastaCliente": "jose-benicio",
+  "hostMidia": "https://midia.libriconvites.com.br",
+  "capaArquivo": "imagens/capa",
+  "videoArquivo": "abertura.mp4",
+  "musicaArquivo": "musica.mp3",
+  "finalArquivo": "imagens/final",
+  "presentesArquivo": "imagens/presentes.webp",
+  "versaoArquivos": "1",
+  "versaoMidia": "1",
+  "inicioMusica": 0.2,
+  "atrasoMusica": 0,
+  "volumeMusica": 0.5,
+  "transicaoAudio": 260,
+  "tempoPular": 7000,
+  "preloadInteligente": true,
+  "numeroWhatsapp": "5585989361247",
+  "mensagemWhatsapp": "Olá, Raquel! 🎈 Aqui é {nome}. Confirmo minha presença na comemoração do primeiro aninho do José Benício! Seremos {quantidade} pessoas.",
+  "chavePix": "",
+  "local": {
+    "fotoArquivo": "",
+    "nome": "Buffet Magic Boom",
+    "linha1": "R. Carlos Vasconcelos, 655",
+    "linha2": "Meireles",
+    "linha3": "Fortaleza - CE, 60115-171"
+  },
+  "botoes": {
+    "mapa": "Abrir no Google Maps",
+    "waze": "Abrir no Waze",
+    "uber": "Chamar Uber"
+  },
+  "linkMapa": "https://www.google.com/maps/search/?api=1&query=Buffet%20Magic%20Boom%2C%20R.%20Carlos%20Vasconcelos%2C%20655%20-%20Meireles%2C%20Fortaleza%20-%20CE%2C%2060115-171",
+  "linkWaze": "https://www.waze.com/ul?q=Buffet%20Magic%20Boom%2C%20R.%20Carlos%20Vasconcelos%2C%20655%20-%20Meireles%2C%20Fortaleza%20-%20CE%2C%2060115-171&navigate=yes",
+  "linkUber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D=Buffet%20Magic%20Boom&dropoff%5Bformatted_address%5D=Buffet%20Magic%20Boom%2C%20R.%20Carlos%20Vasconcelos%2C%20655%20-%20Meireles%2C%20Fortaleza%20-%20CE%2C%2060115-171",
+  "uberDestinoNome": "Buffet Magic Boom",
+  "uberDestinoEndereco": "Buffet Magic Boom, R. Carlos Vasconcelos, 655 - Meireles, Fortaleza - CE, 60115-171",
+  "uberDestinoLatitude": null,
+  "uberDestinoLongitude": null,
+  "hotspotsFinal": {
+    "localizacao": {
+      "left": "3.66%",
+      "top": "73.91%",
+      "width": "29.96%",
+      "height": "15.78%"
+    },
+    "confirmacao": {
+      "left": "35.13%",
+      "top": "73.91%",
+      "width": "29.53%",
+      "height": "15.78%"
+    },
+    "presentes": {
+      "left": "66.16%",
+      "top": "73.91%",
+      "width": "30.82%",
+      "height": "15.78%"
+    }
+  },
+  "hotspotPresentes": {
+    "pix": {
+      "left": "0%",
+      "top": "0%",
+      "width": "0%",
+      "height": "0%"
+    }
+  },
+  "tema": {
+    "escuro": "#294762",
+    "principal": "#729BC1",
+    "claro": "#DCECF8",
+    "acento": "#C5A16B",
+    "superficie": "#FFF9ED",
+    "texto": "#294762"
+  },
+  "modoConfirmacao": "whatsapp",
+  "linkRSVP": "",
+  "popupsImagem": {
+    "manual": ""
+  }
+}

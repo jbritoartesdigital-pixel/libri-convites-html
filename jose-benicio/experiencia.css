@@ -81,3 +81,12 @@
 @keyframes libri-modal-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @keyframes libri-modal-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.985)}}
 @media(prefers-reduced-motion:reduce){.modal,.modal>*{animation:none!important}}
+
+/* Relógio da estação e Pular */
+#pular{right:max(16px,calc(env(safe-area-inset-right) + 8px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));color:#fff9ed;background:linear-gradient(145deg,#294762e8,#14243cbb);border:1px solid #d8bd8b;box-shadow:0 3px 12px #14243c55,inset 0 1px 0 #ffffff26;font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.025em;min-height:44px;padding:10px 15px;display:flex;align-items:center;gap:7px}
+#pular::after{content:'';width:7px;height:7px;border-top:1.5px solid #f6dfae;border-right:1.5px solid #f6dfae;transform:rotate(45deg)}
+#pular:active{transform:scale(.97)}
+.spinner{width:42px;height:42px;margin:-21px;border:2px solid #d8bd8b;background:radial-gradient(circle,#fff9ed,#dcecf8);box-shadow:0 3px 14px #14243c66;animation:none;color:#294762}
+.spinner::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px dotted #9a7947}
+.spinner::after{content:'';position:absolute;left:calc(50% - 1px);top:8px;width:2px;height:12px;background:#294762;border-radius:2px;transform-origin:50% 100%;animation:libri-spin 1.2s linear infinite}
+@media(prefers-reduced-motion:reduce){.spinner::after{animation:none!important}}

@@ -7,15 +7,15 @@ let fadeStart=0,fadeDuration=500,fadeLead=650,target=1;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function screen(id){for(const el of document.querySelectorAll('.tela')){const on=el.id===id;el.classList.toggle('ativo',on);el.inert=!on;}}
 function spinner(on){$('capaSpinner').hidden=!on||first;$('videoSpinner').hidden=!on||!first;}
-function error(){spinner(false);if(state==='card')return;state='ready';v.pause();m.pause();v.muted=false;v.volume=1;m.muted=true;first=false;fade=false;screen('capaTela');open.disabled=false;$('capaViva').textContent='Toque para tentar novamente';skip.hidden=true;}
+function error(){spinner(false);if(state==='card')return;state='ready';v.pause();m.pause();v.muted=false;v.volume=1;m.muted=true;first=false;fade=false;$('capaViva').hidden=false;screen('capaTela');open.disabled=false;$('capaViva').textContent='Toque para tentar novamente';skip.hidden=true;}
 function reveal(){if(state!=='playing'||first)return;first=true;screen('videoTela');spinner(false);}
 function frame(){if(typeof v.requestVideoFrameCallback==='function')v.requestVideoFrameCallback(reveal);else if(v.readyState>=2&&!v.paused)reveal();}
-function finish(){if(state!=='playing')return;state='card';skip.hidden=true;spinner(false);v.muted=true;v.pause();if(!blocked){m.volume=target;m.muted=false;}screen('finalTela');document.dispatchEvent(new Event('libri:card'));}
-function start(){if(state!=='ready')return;state='playing';first=false;skipped=false;drift=false;fade=false;blocked=false;open.disabled=true;$('capaViva').hidden=true;spinner(true);v.muted=false;v.volume=1;m.muted=true;m.volume=0;try{v.currentTime=0;m.currentTime=Number(cfg.inicioMusica)||0;}catch{}const vp=v.play();const mp=m.play();Promise.resolve(vp).catch(error);Promise.resolve(mp).catch(()=>{blocked=true;m.muted=true;});frame();}
+function finish(){if(state!=='playing')return;state='card';skip.hidden=true;spinner(false);v.muted=true;v.pause();if(!blocked){m.volume=target;m.muted=false;if(m.paused&&!hidden)m.play().catch(()=>{blocked=true;});}screen('finalTela');document.dispatchEvent(new Event('libri:card'));}
+function start(){if(state!=='ready')return;state='playing';first=false;skipped=false;drift=false;fade=false;blocked=false;open.disabled=true;$('capaViva').hidden=true;spinner(true);v.muted=false;v.volume=1;m.muted=true;m.volume=0;if(v.error)v.load();try{v.currentTime=0;m.currentTime=Number(cfg.inicioMusica)||0;}catch{}const vp=v.play();const mp=m.play();Promise.resolve(vp).catch(error);Promise.resolve(mp).catch(()=>{blocked=true;m.muted=true;});frame();}
 function tick(){if(state==='playing'&&!hidden){const t=v.currentTime;skip.hidden=!first||skipped||t>=Number(cfg.tempoPular??7000)/1000;if(t>=Number(cfg.tempoPular??7000)/1000)skipped=true;
-if(!drift&&!blocked&&t>1&&v.duration-t>5&&Number.isFinite(m.duration)&&m.duration>0){drift=true;const expected=((t+(Number(cfg.inicioMusica)||0))%m.duration+m.duration)%m.duration;if(Math.abs(m.currentTime-expected)>.25)try{m.currentTime=expected;}catch{}}
+if(!drift&&!blocked&&!v.paused&&t>1&&v.duration-t>5&&Number.isFinite(m.duration)&&m.duration>0){drift=true;const expected=((t+(Number(cfg.inicioMusica)||0))%m.duration+m.duration)%m.duration;if(Math.abs(m.currentTime-expected)>.25)try{m.currentTime=expected;}catch{}}
 if(!blocked&&Number.isFinite(v.duration)&&!v.paused&&!v.seeking&&v.readyState>=3){const left=(v.duration-t)*1000;if(left<=fadeLead&&!fade){fade=true;fadeStart=t;}if(fade){const p=clamp((t-fadeStart)*1000/fadeDuration,0,1),s=p*p*(3-2*p);v.volume=1-s;m.volume=target*s;if(Math.abs(v.volume-(1-s))<.05&&Math.abs(m.volume-target*s)<.05)m.muted=false;else m.muted=true;}}}requestAnimationFrame(tick);}
-v.addEventListener('playing',()=>{spinner(false);frame();if(state==='playing'&&!hidden&&!blocked&&m.paused)m.play().catch(()=>{blocked=true;});});
+v.addEventListener('playing',()=>{spinner(false);frame();if(state==='playing'&&!hidden&&!blocked&&m.paused){drift=false;m.play().catch(()=>{blocked=true;});}});
 v.addEventListener('waiting',()=>{if(state==='playing'){spinner(true);m.pause();}});
 v.addEventListener('ended',finish);
 v.addEventListener('error',error);

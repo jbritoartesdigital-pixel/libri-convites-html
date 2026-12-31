@@ -57,3 +57,16 @@
 #modalLocalizacao:not([hidden]) .libri-frame-content>*{animation:wa-ticket-in .25s ease-out both}
 #modalLocalizacao .modal-fechar{background:linear-gradient(#fffdf5,#f0e6d3);box-shadow:0 2px 5px #29476222}
 @media(prefers-reduced-motion:reduce){.local-emblem svg,#modalLocalizacao .libri-frame-content>*{animation:none!important}}
+
+/* Viva: cintilação localizada, sem alterar hotspots */
+#capaViva{bottom:9%;text-shadow:0 2px 3px #14243c,0 0 9px #14243c,0 0 18px #294762;font-weight:700;pointer-events:none}
+#capaViva[hidden]~.libri-door-lights,#capaViva[hidden]{display:none!important}
+.libri-door-lights{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.libri-door-lights i{position:absolute;left:var(--x);top:var(--y);width:clamp(12px,4vw,25px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffdf4 0%,#ffe6a5 15%,transparent 68%);animation:libri-door-glint 5s ease-in-out infinite;animation-delay:var(--d)}
+.libri-door-lights i::after{content:'✦';position:absolute;inset:0;text-align:center;color:#fff8dc;text-shadow:0 0 8px #e8b75c;font-size:clamp(12px,3.5vw,22px);line-height:1}
+@keyframes libri-door-glint{0%,100%{opacity:.12;transform:translate(-50%,-50%) scale(.65)}22%{opacity:.9;transform:translate(-50%,-50%) scale(1.12)}48%{opacity:.28;transform:translate(-50%,-50%) scale(.8)}}
+#finalTela.ativo.libri-card-vivo .hotspot::after{inset:9% 8%;border-radius:25%;background:radial-gradient(ellipse at 50% 50%,#fff6d9b0 0%,#ffe4a54a 30%,transparent 65%);background-size:55% 100%;background-repeat:no-repeat;animation:libri-satin 5.4s ease-in-out infinite;mix-blend-mode:screen}
+#finalTela.ativo.libri-card-vivo [data-hotspot="confirmacao"]::after{animation-delay:1.8s}
+#finalTela.ativo.libri-card-vivo [data-hotspot="presentes"]::after{animation-delay:3.6s}
+@keyframes libri-satin{0%{opacity:0;background-position:0 0}6%{opacity:.85}23%{opacity:.8;background-position:100% 0}31%,100%{opacity:0;background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.libri-door-lights{display:none!important}#finalTela.ativo.libri-card-vivo .hotspot::after{display:none!important}}

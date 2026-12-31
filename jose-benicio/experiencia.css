@@ -21,3 +21,21 @@
 #capaViva::before,#capaViva::after{font-size:.9em;text-shadow:0 0 6px #fff,0 0 14px #ffc65c}
 #finalTela.ativo.libri-card-vivo .hotspot::after{animation-duration:5s;background-image:linear-gradient(115deg,transparent 35%,#fff2bd99 49%,transparent 63%)}
 @media(prefers-reduced-motion:reduce){#finalTela.ativo.libri-card-vivo .hotspot::after{animation:none}}
+
+/* RSVP: bilhete da Estação do Tempo */
+#waBody{gap:clamp(5px,1.6vw,10px);align-items:stretch;justify-content:safe center;padding:3px 2px;color:#294762}
+#waBody .wa-emblem{flex:none;align-self:center;width:clamp(28px,9vw,42px);aspect-ratio:1;border:1px solid #b99a65;border-radius:50%;background:radial-gradient(circle,#fffdf5,#dcecf8);padding:3px}
+.wa-emblem svg{display:block;width:100%;height:100%}.wa-emblem .hand{transform-origin:20px 20px;animation:wa-clock 24s linear infinite}
+@keyframes wa-clock{to{transform:rotate(360deg)}}
+#waBody .wa-kicker{font:600 clamp(8px,2.3vw,10px)/1.2 system-ui,sans-serif;letter-spacing:.12em;color:#806137;text-align:center}
+#waBody h2{font:italic 600 clamp(18px,5vw,28px)/1.12 Georgia,'Times New Roman',serif;text-wrap:balance;margin:0}
+#waBody .wa-rule{height:1px;flex:none;width:64%;align-self:center;background:linear-gradient(90deg,transparent,#c5a16b,transparent);margin:3px 0}
+#waBody button:not(.wa-back){background:linear-gradient(180deg,#537b9c,#294762);color:#fff9ed;border:1px solid #c5a16b;border-radius:11px;box-shadow:inset 0 1px 0 #ffffff44,0 3px 5px #29476225;min-height:38px;font:600 14px/1.2 system-ui,sans-serif;transition:transform .15s}
+#waBody button.wa-no{background:linear-gradient(#eef5fa,#dcecf8);color:#294762;border-color:#9cb4c7}
+#waBody button:active{transform:translateY(1px)}
+#waBody .wa-back{min-height:28px;font-size:12px;font-weight:500}
+#waBody input{background:linear-gradient(#fffdf7,#fff9ed);box-shadow:inset 0 1px 4px #29476218;border-color:#b99a65}
+#waBody.wa-enter>*{animation:wa-ticket-in .25s ease-out both}
+@keyframes wa-ticket-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#modalConfirmacao .modal-fechar{box-shadow:0 2px 5px #29476222;background:linear-gradient(#fffdf5,#f0e6d3)}
+@media(prefers-reduced-motion:reduce){#waBody.wa-enter>*,.wa-emblem .hand{animation:none}}

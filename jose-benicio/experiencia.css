@@ -123,3 +123,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 #finalTela.ativo.libri-card-vivo .hotspot::after{background:radial-gradient(ellipse at center,#fff9e37a 0%,#ffe8b32e 24%,transparent 64%);background-size:48% 80%;background-repeat:no-repeat;animation-timing-function:var(--libri-soft-ease)}
 #modalConfirmacao.keyboard-open .libri-frame-content{justify-content:flex-start;scroll-padding:10px}
 @media(prefers-reduced-motion:reduce){#popupImagem,#waBody input{transition:none!important}}
+
+/* Local: equilíbrio na área creme, preservando os ornamentos */
+#modalLocalizacao .libri-frame-content{top:18%;bottom:22%;left:15%;right:15%;gap:clamp(6px,1.65vw,11px);padding:2px 0;justify-content:safe center}
+#modalLocalizacao .local-emblem{margin-bottom:2px}
+#modalLocalizacao .local-rule{margin:2px 0}
+#modalLocalizacao #rotas{width:91%;align-self:center;margin-top:clamp(4px,1.4vw,9px);gap:clamp(7px,1.8vw,11px)}
